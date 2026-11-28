@@ -11,6 +11,7 @@ import {
 	View,
 } from "react-native";
 import { getDeviceTimezone } from "@/lib/date";
+import { useThemeColors } from "@/lib/theme";
 import { showMessage } from "@/lib/toast";
 import { queryClient, trpc } from "@/utils/trpc";
 
@@ -26,6 +27,7 @@ function getTimezones() {
 
 export default function TimezoneScreen() {
 	const router = useRouter();
+	const colors = useThemeColors();
 	const [search, setSearch] = useState("");
 	const { data: profile } = useQuery(trpc.profile.get.queryOptions());
 	const current = profile?.timezone || getDeviceTimezone();
@@ -53,17 +55,17 @@ export default function TimezoneScreen() {
 	);
 
 	return (
-		<View className="flex-1 bg-neutral-50">
-			<View className="border-neutral-200 border-b bg-white p-4">
+		<View className="flex-1 bg-canvas">
+			<View className="border-line border-b bg-surface p-4">
 				<TextInput
 					value={search}
 					onChangeText={setSearch}
 					placeholder="Search timezone..."
-					placeholderTextColor="#a3a3a3"
+					placeholderTextColor={colors.inkFaint}
 					autoCorrect={false}
 					autoCapitalize="none"
 					clearButtonMode="while-editing"
-					className="rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-base text-neutral-900"
+					className="rounded-xl border border-line bg-subtle px-4 py-3 text-base text-ink"
 				/>
 			</View>
 			<FlatList
@@ -86,23 +88,23 @@ export default function TimezoneScreen() {
 							disabled={updateTimezone.isPending}
 							accessibilityRole="radio"
 							accessibilityState={{ selected: isSelected }}
-							className="flex-row items-center justify-between border-neutral-100 border-b bg-white px-4 py-3.5 active:bg-neutral-50"
+							className="flex-row items-center justify-between border-line border-b bg-surface px-4 py-3.5 active:bg-subtle"
 						>
 							<Text
-								className={`text-base ${isSelected ? "font-semibold text-lime-700" : "text-neutral-900"}`}
+								className={`text-base ${isSelected ? "font-semibold text-lime-700 dark:text-lime-400" : "text-ink"}`}
 							>
 								{item.replaceAll("_", " ")}
 							</Text>
 							{isSaving ? (
 								<ActivityIndicator size="small" />
 							) : isSelected ? (
-								<Ionicons name="checkmark" size={20} color="#4d7c0f" />
+								<Ionicons name="checkmark" size={20} color={colors.lime} />
 							) : null}
 						</Pressable>
 					);
 				}}
 				ListEmptyComponent={
-					<Text className="p-6 text-center text-neutral-500">
+					<Text className="p-6 text-center text-ink-muted">
 						No timezones found
 					</Text>
 				}

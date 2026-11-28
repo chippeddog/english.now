@@ -7,6 +7,7 @@ import { ProgressBar } from "@/components/ui/progress-bar";
 import { FieldLabel, SectionHeader } from "@/components/ui/section-header";
 import { apiFetch } from "@/lib/api";
 import type { RouterOutputs } from "@/lib/api-types";
+import { useThemeColors } from "@/lib/theme";
 import { showMessage } from "@/lib/toast";
 import { trpc } from "@/utils/trpc";
 
@@ -28,9 +29,9 @@ const USAGE_ITEMS: { key: LimitKey; label: string }[] = [
 function PlanLabel({ status }: { status: string | null | undefined }) {
 	if (status === "active" || status === "trialing") {
 		return (
-			<Text className="font-medium text-base text-neutral-900">
+			<Text className="font-medium text-base text-ink">
 				Pro{" "}
-				<Text className="text-lime-700 italic">
+				<Text className="text-lime-700 italic dark:text-lime-400">
 					({status === "trialing" ? "Trial" : "Active"})
 				</Text>
 			</Text>
@@ -42,16 +43,16 @@ function PlanLabel({ status }: { status: string | null | undefined }) {
 				<View
 					className={`size-2 rounded-full ${status === "paused" ? "bg-yellow-500" : "bg-red-500"}`}
 				/>
-				<Text className="font-medium text-base text-neutral-900">
+				<Text className="font-medium text-base text-ink">
 					Pro{" "}
-					<Text className="text-neutral-500">
+					<Text className="text-ink-muted">
 						({status === "paused" ? "Paused" : "Past Due"})
 					</Text>
 				</Text>
 			</View>
 		);
 	}
-	return <Text className="font-medium text-base text-neutral-500">Free</Text>;
+	return <Text className="font-medium text-base text-ink-muted">Free</Text>;
 }
 
 export function BillingSection() {
@@ -61,6 +62,7 @@ export function BillingSection() {
 	const { data: limits, isLoading: isLoadingLimits } = useQuery(
 		trpc.profile.getUsageLimits.queryOptions(),
 	);
+	const colors = useThemeColors();
 	const [isOpeningPortal, setIsOpeningPortal] = useState(false);
 
 	const status = subscription?.status;
@@ -108,7 +110,7 @@ export function BillingSection() {
 			{isActive && subscription?.currentPeriodEnd ? (
 				<View>
 					<FieldLabel label="Next billing date" />
-					<Text className="font-medium text-base text-neutral-900">
+					<Text className="font-medium text-base text-ink">
 						{new Date(subscription.currentPeriodEnd).toLocaleDateString(
 							"en-US",
 							{ year: "numeric", month: "long", day: "numeric" },
@@ -119,7 +121,7 @@ export function BillingSection() {
 
 			{subscription && status !== "canceled" ? (
 				<View>
-					<Text className="mb-2 text-neutral-600 text-sm">
+					<Text className="mb-2 text-ink-muted text-sm">
 						To manage your subscription, update payment details, or cancel, open
 						your customer portal.
 					</Text>
@@ -129,30 +131,30 @@ export function BillingSection() {
 						accessibilityRole="button"
 						className="flex-row items-center gap-1 self-start active:opacity-70"
 					>
-						<Text className="font-medium text-lime-700">
+						<Text className="font-medium text-lime-700 dark:text-lime-400">
 							{isOpeningPortal ? "Opening portal..." : "Manage subscription"}
 						</Text>
 						<Ionicons
 							name="arrow-up-outline"
 							size={14}
-							color="#4d7c0f"
+							color={colors.lime}
 							style={{ transform: [{ rotate: "45deg" }] }}
 						/>
 					</Pressable>
 				</View>
 			) : null}
 
-			<View className="border-neutral-200 border-t pt-5">
+			<View className="border-line border-t pt-5">
 				<SectionHeader title="Usage" />
 				{isLoadingLimits ? (
 					<View className="flex-row items-center gap-2 py-4">
 						<ActivityIndicator size="small" />
-						<Text className="text-neutral-500 text-sm">
+						<Text className="text-ink-muted text-sm">
 							Loading usage limits...
 						</Text>
 					</View>
 				) : !limits ? (
-					<Text className="py-4 text-neutral-500 text-sm">
+					<Text className="py-4 text-ink-muted text-sm">
 						Unable to load usage limits right now.
 					</Text>
 				) : (
@@ -183,12 +185,12 @@ function UsageItem({ label, limit }: { label: string; limit: DailyLimit }) {
 	return (
 		<View>
 			<View className="mb-2 flex-row items-center justify-between gap-3">
-				<Text className="font-medium text-neutral-900 text-sm">{label}</Text>
+				<Text className="font-medium text-ink text-sm">{label}</Text>
 				<View
-					className={`rounded-full px-2.5 py-1 ${isUnlimited ? "bg-lime-100" : isExhausted ? "bg-amber-100" : "bg-neutral-100"}`}
+					className={`rounded-full px-2.5 py-1 ${isUnlimited ? "bg-lime-100 dark:bg-lime-400/15" : isExhausted ? "bg-amber-100 dark:bg-amber-500/20" : "bg-subtle"}`}
 				>
 					<Text
-						className={`font-medium text-xs ${isUnlimited ? "text-lime-700" : isExhausted ? "text-amber-700" : "text-neutral-700"}`}
+						className={`font-medium text-xs ${isUnlimited ? "text-lime-700 dark:text-lime-400" : isExhausted ? "text-amber-700 dark:text-amber-400" : "text-ink-muted"}`}
 					>
 						{isUnlimited ? "Unlimited" : `${remaining}/${total} left`}
 					</Text>
@@ -197,14 +199,10 @@ function UsageItem({ label, limit }: { label: string; limit: DailyLimit }) {
 			<ProgressBar
 				value={progress}
 				colorClassName={
-					isUnlimited
-						? "bg-lime-500"
-						: isExhausted
-							? "bg-amber-500"
-							: "bg-neutral-900"
+					isUnlimited ? "bg-lime-500" : isExhausted ? "bg-amber-500" : "bg-ink"
 				}
 			/>
-			<Text className="mt-2 text-neutral-500 text-xs">
+			<Text className="mt-2 text-ink-muted text-xs">
 				{isUnlimited
 					? "Unlimited access on your current plan."
 					: isExhausted

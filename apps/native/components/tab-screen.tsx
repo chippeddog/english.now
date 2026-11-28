@@ -20,6 +20,7 @@ type TabScreenProps = {
 	refreshing?: boolean;
 	onRefresh?: () => void;
 	avoidKeyboard?: boolean;
+	showHeader?: boolean;
 };
 
 export function TabScreen({
@@ -27,6 +28,7 @@ export function TabScreen({
 	refreshing = false,
 	onRefresh,
 	avoidKeyboard = false,
+	showHeader = true,
 }: TabScreenProps) {
 	const insets = useSafeAreaInsets();
 	// The floating tab bar overlays the scene, so content must scroll clear of it.
@@ -50,8 +52,8 @@ export function TabScreen({
 	);
 
 	return (
-		<SafeAreaView className="flex-1 bg-neutral-50" edges={["top"]}>
-			<AppHeader />
+		<SafeAreaView className="flex-1 bg-canvas" edges={["top"]}>
+			{showHeader ? <AppHeader /> : null}
 			{avoidKeyboard ? (
 				<KeyboardAvoidingView
 					className="flex-1"

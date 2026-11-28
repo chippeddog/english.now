@@ -1,22 +1,64 @@
+import { Ionicons } from "@expo/vector-icons";
+import { GlassView } from "expo-glass-effect";
 import { useState } from "react";
 import { Text, TextInput, View } from "react-native";
+import { canUseLiquidGlass } from "@/lib/glass";
 import { LANGUAGES } from "@/lib/onboarding-options";
-import { ContinueButton } from "./continue-button";
-import { OptionGrid, OptionTile } from "./option-tile";
+import { useThemeColors } from "@/lib/theme";
+import { OptionList, OptionTile } from "./option-tile";
 import { StepLayout } from "./step-layout";
 
 type NativeLanguageStepProps = {
 	selected: string;
 	onSelect: (id: string) => void;
-	onNext: () => void;
-	canProceed: boolean;
 };
+
+function SearchField({
+	value,
+	onChangeText,
+}: {
+	value: string;
+	onChangeText: (text: string) => void;
+}) {
+	const colors = useThemeColors();
+	const field = (
+		<View className="h-12 flex-row items-center gap-2 px-4">
+			<Ionicons name="search" size={18} color={colors.inkFaint} />
+			<TextInput
+				value={value}
+				onChangeText={onChangeText}
+				placeholder="Search language"
+				placeholderTextColor={colors.inkFaint}
+				autoCorrect={false}
+				autoCapitalize="none"
+				clearButtonMode="while-editing"
+				returnKeyType="search"
+				accessibilityLabel="Search language"
+				className="h-full flex-1 text-[17px] text-ink"
+			/>
+		</View>
+	);
+
+	if (canUseLiquidGlass) {
+		return (
+			<GlassView
+				isInteractive
+				glassEffectStyle="clear"
+				style={{ borderRadius: 24, overflow: "hidden" }}
+			>
+				{field}
+			</GlassView>
+		);
+	}
+
+	return (
+		<View className="rounded-full border border-line bg-surface">{field}</View>
+	);
+}
 
 export function NativeLanguageStep({
 	selected,
 	onSelect,
-	onNext,
-	canProceed,
 }: NativeLanguageStepProps) {
 	const [search, setSearch] = useState("");
 	const filtered = LANGUAGES.filter((lang) =>
@@ -27,35 +69,26 @@ export function NativeLanguageStep({
 		<StepLayout
 			title="What's your native language?"
 			subtitle="We'll use this to personalize translations and explanations"
-			footer={<ContinueButton onPress={onNext} disabled={!canProceed} />}
 		>
 			<View className="mb-4">
-				<TextInput
-					value={search}
-					onChangeText={setSearch}
-					placeholder="Search language..."
-					placeholderTextColor="#a3a3a3"
-					autoCorrect={false}
-					autoCapitalize="none"
-					clearButtonMode="while-editing"
-					className="rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-base text-neutral-900"
-				/>
+				<SearchField value={search} onChangeText={setSearch} />
 			</View>
 
-			<OptionGrid>
+			<OptionList>
 				{filtered.map((lang) => (
 					<OptionTile
 						key={lang.id}
 						name={lang.name}
 						flag={lang.flag}
+						fullWidth
 						isSelected={selected === lang.id}
 						onPress={() => onSelect(lang.id)}
 					/>
 				))}
-			</OptionGrid>
+			</OptionList>
 
 			{filtered.length === 0 ? (
-				<Text className="mt-4 text-center text-neutral-500 text-sm">
+				<Text className="mt-4 text-center text-ink-muted text-sm">
 					No languages found
 				</Text>
 			) : null}

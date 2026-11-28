@@ -13,7 +13,7 @@ export function ProgressBar({
 
 	return (
 		<View
-			className={`h-1.5 overflow-hidden rounded-full bg-neutral-100 ${className}`}
+			className={`h-1.5 overflow-hidden rounded-full bg-subtle ${className}`}
 		>
 			<View
 				className={`h-full rounded-full ${colorClassName}`}

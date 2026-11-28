@@ -1,6 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { View } from "react-native";
 import type { IconName } from "@/lib/onboarding-options";
+import { useThemeColors } from "@/lib/theme";
 
 export type LessonStatus = "completed" | "current" | "available" | "locked";
 export type UnitStatus = "completed" | "active" | "locked";
@@ -47,18 +48,22 @@ const COMPLETED = (
 		size={16}
 	/>
 );
-const LOCKED = (
-	<Circle
-		className="border-neutral-200 bg-white"
-		icon="lock-closed"
-		color="#d4d4d4"
-		size={12}
-	/>
-);
+function Locked() {
+	const colors = useThemeColors();
+	return (
+		<Circle
+			className="border-line bg-surface"
+			icon="lock-closed"
+			color={colors.inkFaint}
+			size={12}
+		/>
+	);
+}
 
 export function LessonIcon({ status, type }: { status: string; type: string }) {
+	const colors = useThemeColors();
 	if (status === "completed") return COMPLETED;
-	if (status === "locked") return LOCKED;
+	if (status === "locked") return <Locked />;
 	const icon = LESSON_TYPE_ICONS[type] ?? "book-outline";
 	return status === "current" ? (
 		<Circle
@@ -68,16 +73,16 @@ export function LessonIcon({ status, type }: { status: string; type: string }) {
 		/>
 	) : (
 		<Circle
-			className="border-neutral-200 bg-white"
+			className="border-line bg-surface"
 			icon={icon}
-			color="#a3a3a3"
+			color={colors.inkFaint}
 		/>
 	);
 }
 
 export function UnitStatusIcon({ status }: { status: string }) {
 	if (status === "completed") return COMPLETED;
-	if (status === "locked") return LOCKED;
+	if (status === "locked") return <Locked />;
 	return (
 		<Circle
 			className="border-lime-300 bg-lime-200"

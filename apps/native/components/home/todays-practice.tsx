@@ -1,16 +1,11 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import {
-	ActivityIndicator,
-	Pressable,
-	ScrollView,
-	Text,
-	View,
-} from "react-native";
-import { Card, CardHeader } from "@/components/ui/card";
+import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { Panel, PanelHeader } from "@/components/ui/panel";
 import { Skeleton } from "@/components/ui/skeleton";
 import { openOnWeb } from "@/lib/open-on-web";
+import { COLORS, SKILL_TINT, useThemeColors } from "@/lib/theme";
 import { showMessage } from "@/lib/toast";
 import { queryClient, trpc } from "@/utils/trpc";
 
@@ -38,7 +33,7 @@ type PracticeAccess = {
 
 type GateState = "available" | "resume" | "locked";
 
-const SKELETON_KEYS = ["s1", "s2", "s3"] as const;
+const SKELETON_KEYS = ["s1", "s2", "s3", "s4"] as const;
 const PREPARING_STATUSES = new Set(["missing", "queued", "generating"]);
 
 function getGateState(
@@ -179,197 +174,167 @@ export function TodaysPractice() {
 		}
 	}
 
-	const renderSkeletons = () => (
-		<View className="flex-row gap-3">
-			{SKELETON_KEYS.map((key) => (
-				<View
-					key={key}
-					className="h-44 w-44 justify-between rounded-2xl border border-neutral-100 p-4"
-				>
-					<View className="gap-2">
-						<Skeleton className="h-4 w-16" />
-						<Skeleton className="size-9" />
-						<Skeleton className="h-4 w-full" />
-					</View>
-					<Skeleton className="h-7 w-24" />
-				</View>
-			))}
-		</View>
+	const totalMinutes = activities.reduce(
+		(sum, activity) => sum + activity.duration,
+		0,
 	);
 
+	const skeletonRows = SKELETON_KEYS.map((key) => (
+		<View key={key} className="flex-row items-center gap-3 px-4 py-3">
+			<Skeleton className="size-10 rounded-[10px]" />
+			<View className="flex-1 gap-1.5">
+				<Skeleton className="h-3.5 w-1/2" />
+				<Skeleton className="h-3 w-1/4" />
+			</View>
+		</View>
+	));
+
 	return (
-		<Card className="p-2.5">
-			<CardHeader
-				title="Today's Practice"
+		<Panel>
+			<PanelHeader
+				title="Today's plan"
 				right={
 					activities.length > 0 ? (
-						<Text className="text-neutral-500 text-sm">
-							{completedCount}/{activities.length}
-						</Text>
+						<View className="flex-row gap-3">
+							<Text className="text-ink-muted text-xs">
+								{completedCount} of {activities.length} done
+							</Text>
+							<Text className="text-ink-muted text-xs">{totalMinutes} min</Text>
+						</View>
 					) : undefined
 				}
 			/>
+			{activities.length > 0 ? (
+				<View className="-mt-1 mb-3 flex-row gap-1 px-4">
+					{activities.map((activity) => (
+						<View
+							key={activity.id}
+							className={`h-1.5 flex-1 rounded-full ${activity.completedAt ? "bg-[#3479D7]" : "bg-track"}`}
+						/>
+					))}
+				</View>
+			) : null}
 
-			{isLoading && activities.length === 0 ? (
-				renderSkeletons()
-			) : isPreparing && activities.length === 0 ? (
-				<View>
-					<View className="opacity-40">{renderSkeletons()}</View>
-					<View className="absolute inset-0 items-center justify-center">
-						<View className="flex-row items-center gap-2 rounded-2xl bg-neutral-200/80 px-4 py-3">
-							<ActivityIndicator size="small" color="#737373" />
-							<Text className="font-medium text-neutral-600 text-sm">
-								Preparing your daily practice
-							</Text>
+			<View className="border-line border-t">
+				{isLoading && activities.length === 0 ? (
+					skeletonRows
+				) : isPreparing && activities.length === 0 ? (
+					<View>
+						<View className="opacity-50">{skeletonRows}</View>
+						<View className="absolute inset-0 items-center justify-center">
+							<View className="flex-row items-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5">
+								<ActivityIndicator size="small" color={COLORS.blue} />
+								<Text className="font-medium text-ink text-sm">
+									Preparing today's plan
+								</Text>
+							</View>
 						</View>
 					</View>
-				</View>
-			) : activities.length === 0 ? (
-				<View className="items-center rounded-2xl border border-neutral-200 border-dashed bg-neutral-50 px-4 py-6">
-					<Text className="text-center text-neutral-500 text-sm">
-						{status === "failed"
-							? data?.error || "We could not prepare today's practice yet."
-							: "We're preparing today's practice for you."}
-					</Text>
-					<Pressable
-						onPress={() => ensure()}
-						disabled={isEnsuring}
-						accessibilityRole="button"
-						className="mt-3 rounded-xl border border-neutral-200 bg-white px-4 py-2 active:opacity-70"
-					>
-						<Text className="font-medium text-neutral-900 text-sm">
-							{isEnsuring ? "Preparing..." : "Try again"}
+				) : activities.length === 0 ? (
+					<View className="px-4 py-6">
+						<Text className="text-ink-muted text-sm">
+							{status === "failed"
+								? data?.error || "Today's plan couldn't be prepared."
+								: "We're preparing today's plan for you."}
 						</Text>
-					</Pressable>
-				</View>
-			) : (
-				<ScrollView
-					horizontal
-					showsHorizontalScrollIndicator={false}
-					contentContainerClassName="gap-3"
-				>
-					{activities.map((activity) => (
-						<ActivityCard
+						<Pressable
+							onPress={() => ensure()}
+							disabled={isEnsuring}
+							accessibilityRole="button"
+							className="mt-3 self-start rounded-[10px] border border-line-strong bg-surface px-4 py-2 active:opacity-70"
+						>
+							<Text className="font-medium text-ink text-sm">
+								{isEnsuring ? "Preparing…" : "Try again"}
+							</Text>
+						</Pressable>
+					</View>
+				) : (
+					activities.map((activity, index) => (
+						<ActivityRow
 							key={activity.id}
 							activity={activity}
 							gateState={getGateState(access, activity)}
 							isStarting={startingId === activity.id}
+							isLast={index === activities.length - 1}
 							onPress={() => handleStart(activity)}
 						/>
-					))}
-				</ScrollView>
-			)}
-		</Card>
+					))
+				)}
+			</View>
+		</Panel>
 	);
 }
 
-function ActivityCard({
+function ActivityRow({
 	activity,
 	gateState,
 	isStarting,
+	isLast,
 	onPress,
 }: {
 	activity: PracticeActivity;
 	gateState: GateState;
 	isStarting: boolean;
+	isLast: boolean;
 	onPress: () => void;
 }) {
+	const colors = useThemeColors();
 	const isCompleted = activity.completedAt !== null;
 	const isStarted =
 		!isCompleted &&
 		(activity.startedAt !== null || activity.sessionId !== null);
 	const isLocked = gateState === "locked";
 
-	const tone = isCompleted
-		? {
-				card: "border-lime-200 bg-lime-50",
-				pill: "border-lime-200 bg-lime-50",
-				text: "text-lime-700",
-				title: "text-lime-900",
-			}
-		: isLocked
-			? {
-					card: "border-neutral-200 bg-neutral-50",
-					pill: "border-neutral-200 bg-neutral-100",
-					text: "text-neutral-600",
-					title: "text-neutral-900",
-				}
-			: isStarted
-				? {
-						card: "border-amber-200 bg-amber-50",
-						pill: "border-amber-200 bg-amber-50",
-						text: "text-amber-700",
-						title: "text-amber-900",
-					}
-				: {
-						card: "border-neutral-200 bg-white",
-						pill: "border-neutral-200 bg-white",
-						text: "text-neutral-600",
-						title: "text-neutral-900",
-					};
-
-	const badge = isCompleted
-		? {
-				icon: "checkmark" as const,
-				className: "border-lime-400 bg-lime-200",
-				color: "#65a30d",
-			}
-		: isLocked
-			? {
-					icon: "lock-closed" as const,
-					className: "border-neutral-300 bg-neutral-100",
-					color: "#737373",
-				}
-			: isStarted
-				? {
-						icon: "time-outline" as const,
-						className: "border-amber-400 bg-amber-200",
-						color: "#d97706",
-					}
-				: null;
-
 	return (
 		<Pressable
 			onPress={onPress}
 			disabled={isCompleted || isStarting}
 			accessibilityRole="button"
-			className={`min-h-44 w-48 justify-between rounded-2xl border p-4 active:opacity-80 ${tone.card} ${isStarting ? "opacity-70" : ""}`}
+			accessibilityLabel={`${activity.title}, ${activity.typeLabel}, ${activity.duration} minutes${isCompleted ? ", done" : ""}`}
+			className={`flex-row items-center gap-3 px-4 py-3 active:bg-subtle ${isLast ? "" : "border-line border-b"} ${isStarting ? "opacity-70" : ""}`}
 		>
-			{badge ? (
-				<View
-					className={`absolute top-4 right-4 size-6 items-center justify-center rounded-full border ${badge.className}`}
-				>
-					<Ionicons name={badge.icon} size={13} color={badge.color} />
-				</View>
-			) : null}
-			<View>
-				<Text className="mb-4 font-medium text-neutral-600 text-xs italic">
-					{activity.duration} {activity.duration === 1 ? "minute" : "minutes"}
-				</Text>
-				<Text className="mb-2 text-3xl">{activity.emoji}</Text>
+			<View
+				className="size-10 items-center justify-center rounded-[10px]"
+				style={{
+					backgroundColor: SKILL_TINT[activity.type],
+					opacity: isCompleted ? 0.5 : 1,
+				}}
+			>
+				<Text className="text-xl">{activity.emoji}</Text>
+			</View>
+			<View className="min-w-0 flex-1">
 				<Text
-					className={`font-medium text-sm leading-snug ${tone.title}`}
-					numberOfLines={3}
+					className={`font-medium text-[15px] ${isCompleted ? "text-ink-muted" : "text-ink"}`}
+					numberOfLines={1}
 				>
 					{activity.title}
 				</Text>
-			</View>
-			<View className="mt-3 flex-row items-center justify-between">
-				<View className={`rounded-xl border px-2.5 py-1.5 ${tone.pill}`}>
-					<Text className={`font-medium text-xs italic ${tone.text}`}>
-						{isLocked
-							? "Upgrade to unlock"
-							: gateState === "resume"
-								? "Resume"
-								: activity.typeLabel}
+				<View className="mt-0.5 flex-row gap-3">
+					<Text className="text-ink-muted text-xs">{activity.typeLabel}</Text>
+					<Text className="text-ink-muted text-xs">
+						{activity.duration} min
 					</Text>
 				</View>
-				{isStarting ? (
-					<ActivityIndicator size="small" color="#737373" />
-				) : !isCompleted && !isLocked && !isStarted ? (
-					<Ionicons name="chevron-forward" size={16} color="#a3a3a3" />
-				) : null}
 			</View>
+
+			{isStarting ? (
+				<ActivityIndicator size="small" color={colors.inkMuted} />
+			) : isCompleted ? (
+				<View className="size-7 items-center justify-center rounded-full bg-[#3479D7]">
+					<Ionicons name="checkmark" size={15} color="#fff" />
+				</View>
+			) : isLocked ? (
+				<View className="flex-row items-center gap-1 rounded-md bg-subtle px-2 py-1">
+					<Ionicons name="lock-closed" size={11} color={colors.inkMuted} />
+					<Text className="font-medium text-ink-muted text-xs">Pro</Text>
+				</View>
+			) : isStarted || gateState === "resume" ? (
+				<View className="rounded-md bg-accent-soft px-2 py-1">
+					<Text className="font-medium text-accent text-xs">Resume</Text>
+				</View>
+			) : (
+				<Ionicons name="chevron-forward" size={18} color={colors.inkMuted} />
+			)}
 		</Pressable>
 	);
 }

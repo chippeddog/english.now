@@ -24,10 +24,10 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
 					</View>
 				</View>
 
-				<Text className="mb-4 text-center font-bold text-4xl text-neutral-900 tracking-tight">
+				<Text className="mb-4 text-center font-bold text-4xl text-ink tracking-tight">
 					Learn English, The Smart Way
 				</Text>
-				<Text className="mb-8 text-center text-base text-neutral-500">
+				<Text className="mb-8 text-center text-base text-ink-muted">
 					Practice English with AI, build vocabulary, and master grammar - all
 					personalized for you.
 				</Text>
@@ -36,13 +36,13 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
 					{FEATURES.map((feature) => (
 						<View
 							key={feature.text}
-							className="flex-row items-center gap-3 rounded-2xl bg-white p-3"
+							className="flex-row items-center gap-3 rounded-2xl bg-surface p-3"
 							style={elevatedCardShadow}
 						>
 							<View className="size-10 items-center justify-center rounded-xl border border-[#C6F64D] bg-[#D8FF76]">
 								<Ionicons name={feature.icon} size={20} color="#4d7c0f" />
 							</View>
-							<Text className="font-medium text-base text-neutral-900">
+							<Text className="font-medium text-base text-ink">
 								{feature.text}
 							</Text>
 						</View>

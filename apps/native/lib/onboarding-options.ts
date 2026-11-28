@@ -34,6 +34,17 @@ export const STEPS = [
 
 export type StepId = (typeof STEPS)[number];
 
+export function isOnboardingComplete(data: OnboardingData) {
+	return (
+		!!data.nativeLanguage &&
+		!!data.level &&
+		!!data.goal &&
+		!!data.time &&
+		data.focus.length > 0 &&
+		data.interests.length > 0
+	);
+}
+
 export const LANGUAGES = [
 	{ id: "uk", name: "Ukrainian", flag: "🇺🇦" },
 	{ id: "en", name: "English", flag: "🇬🇧" },

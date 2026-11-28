@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Modal, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { IconName } from "@/lib/onboarding-options";
+import { useThemeColors } from "@/lib/theme";
 
 export type SelectOption = {
 	id: string;
@@ -30,6 +31,7 @@ export function SelectSheet({
 	onClose,
 	onSubmit,
 }: SelectSheetProps) {
+	const colors = useThemeColors();
 	const [draft, setDraft] = useState(selected);
 
 	useEffect(() => {
@@ -56,14 +58,12 @@ export function SelectSheet({
 			presentationStyle="pageSheet"
 			onRequestClose={onClose}
 		>
-			<SafeAreaView className="flex-1 bg-neutral-50" edges={["bottom"]}>
-				<View className="flex-row items-center justify-between border-neutral-200 border-b bg-white px-4 py-3">
+			<SafeAreaView className="flex-1 bg-canvas" edges={["bottom"]}>
+				<View className="flex-row items-center justify-between border-line border-b bg-surface px-4 py-3">
 					<Pressable onPress={onClose} hitSlop={8} accessibilityRole="button">
-						<Text className="text-base text-neutral-500">Cancel</Text>
+						<Text className="text-base text-ink-muted">Cancel</Text>
 					</Pressable>
-					<Text className="font-semibold text-base text-neutral-900">
-						{title}
-					</Text>
+					<Text className="font-semibold text-base text-ink">{title}</Text>
 					{multiple ? (
 						<Pressable
 							onPress={() => {
@@ -73,7 +73,7 @@ export function SelectSheet({
 							hitSlop={8}
 							accessibilityRole="button"
 						>
-							<Text className="font-semibold text-base text-lime-700">
+							<Text className="font-semibold text-base text-lime-700 dark:text-lime-400">
 								Done
 							</Text>
 						</Pressable>
@@ -92,18 +92,26 @@ export function SelectSheet({
 								accessibilityState={
 									multiple ? { checked: isSelected } : { selected: isSelected }
 								}
-								className={`flex-row items-center gap-3 rounded-2xl border px-4 py-3.5 ${isSelected ? "border-lime-400 bg-lime-50" : "border-neutral-200 bg-white"}`}
+								className={`flex-row items-center gap-3 rounded-2xl border px-4 py-3.5 ${isSelected ? "border-lime-400 bg-lime-50 dark:bg-lime-400/10" : "border-line bg-surface"}`}
 							>
 								{option.flag ? (
 									<Text className="text-xl">{option.flag}</Text>
 								) : option.icon ? (
-									<Ionicons name={option.icon} size={20} color="#525252" />
+									<Ionicons
+										name={option.icon}
+										size={20}
+										color={colors.inkMuted}
+									/>
 								) : null}
-								<Text className="flex-1 text-base text-neutral-900">
+								<Text className="flex-1 text-base text-ink">
 									{option.label}
 								</Text>
 								{isSelected ? (
-									<Ionicons name="checkmark-circle" size={22} color="#65a30d" />
+									<Ionicons
+										name="checkmark-circle"
+										size={22}
+										color={colors.lime}
+									/>
 								) : null}
 							</Pressable>
 						);
@@ -127,24 +135,24 @@ export function SelectField({
 	disabled?: boolean;
 	onPress: () => void;
 }) {
+	const colors = useThemeColors();
+
 	return (
 		<View>
-			<Text className="mb-1.5 font-medium text-neutral-700 text-sm">
-				{label}
-			</Text>
+			<Text className="mb-1.5 font-medium text-ink-muted text-sm">{label}</Text>
 			<Pressable
 				onPress={onPress}
 				disabled={disabled}
 				accessibilityRole="button"
-				className={`min-h-12 flex-row items-center justify-between gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-3 active:opacity-70 ${disabled ? "opacity-50" : ""}`}
+				className={`min-h-12 flex-row items-center justify-between gap-2 rounded-xl border border-line bg-surface px-4 py-3 active:opacity-70 ${disabled ? "opacity-50" : ""}`}
 			>
 				<Text
-					className={`flex-1 text-base ${value ? "text-neutral-900" : "text-neutral-400"}`}
+					className={`flex-1 text-base ${value ? "text-ink" : "text-ink-faint"}`}
 					numberOfLines={2}
 				>
 					{value || placeholder}
 				</Text>
-				<Ionicons name="chevron-down" size={18} color="#a3a3a3" />
+				<Ionicons name="chevron-down" size={18} color={colors.inkFaint} />
 			</Pressable>
 		</View>
 	);

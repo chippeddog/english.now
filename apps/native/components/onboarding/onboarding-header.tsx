@@ -1,54 +1,47 @@
-import { Ionicons } from "@expo/vector-icons";
-import { Pressable, Text, View } from "react-native";
+import { View } from "react-native";
+import Animated, { cubicBezier } from "react-native-reanimated";
+import { IconButton, type IconButtonProps } from "@/components/ui/icon-button";
+
+export type OnboardingHeaderAction = Pick<
+	IconButtonProps,
+	"icon" | "label" | "onPress" | "disabled"
+>;
 
 type OnboardingHeaderProps = {
 	progress?: number;
 	onBack?: () => void;
-	onSignOut: () => void;
-	isSigningOut?: boolean;
+	action?: OnboardingHeaderAction;
 };
+
+const PROGRESS_EASING = cubicBezier(0.77, 0, 0.175, 1);
 
 export function OnboardingHeader({
 	progress,
 	onBack,
-	onSignOut,
-	isSigningOut = false,
+	action,
 }: OnboardingHeaderProps) {
 	return (
 		<View>
-			<View className="h-1 bg-neutral-200">
+			<View className="h-1 overflow-hidden bg-track">
 				{progress !== undefined ? (
-					<View
-						className="h-full bg-[#C6F64D]"
-						style={{ width: `${Math.round(progress * 100)}%` }}
+					<Animated.View
+						className="absolute inset-y-0 left-0 bg-[#C6F64D]"
+						style={{
+							width: `${Math.round(progress * 100)}%`,
+							transitionProperty: "width",
+							transitionDuration: 300,
+							transitionTimingFunction: PROGRESS_EASING,
+						}}
 					/>
 				) : null}
 			</View>
 			<View className="flex-row items-center justify-between px-4 py-3">
 				{onBack ? (
-					<Pressable
-						onPress={onBack}
-						accessibilityRole="button"
-						accessibilityLabel="Back"
-						hitSlop={8}
-						className="size-10 items-center justify-center rounded-xl border border-neutral-200 bg-white active:opacity-70"
-					>
-						<Ionicons name="chevron-back" size={20} color="#171717" />
-					</Pressable>
+					<IconButton icon="chevron-back" label="Back" onPress={onBack} />
 				) : (
-					<View className="size-10" />
+					<View className="size-11" />
 				)}
-				<Text className="font-bold text-lg text-neutral-900">english.now</Text>
-				<Pressable
-					onPress={onSignOut}
-					disabled={isSigningOut}
-					accessibilityRole="button"
-					accessibilityLabel="Sign out"
-					hitSlop={8}
-					className={`size-10 items-center justify-center rounded-xl border border-neutral-200 bg-white active:opacity-70 ${isSigningOut ? "opacity-50" : ""}`}
-				>
-					<Ionicons name="log-out-outline" size={18} color="#171717" />
-				</Pressable>
+				{action ? <IconButton {...action} /> : <View className="size-11" />}
 			</View>
 		</View>
 	);

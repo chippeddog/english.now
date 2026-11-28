@@ -8,9 +8,10 @@ import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
+import * as SystemUI from "expo-system-ui";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect } from "react";
 import {
 	ActivityIndicator,
 	Platform,
@@ -19,40 +20,53 @@ import {
 	View,
 } from "react-native";
 import { setAndroidNavigationBar } from "@/lib/android-navigation-bar";
+import { restoreAppearancePreference } from "@/lib/appearance";
 import { authClient } from "@/lib/auth-client";
-import { NAV_THEME } from "@/lib/constants";
 import { signOut } from "@/lib/social-auth";
+import { PALETTE } from "@/lib/theme";
 import { useColorScheme } from "@/lib/use-color-scheme";
 import { queryClient, trpc } from "@/utils/trpc";
 
-const LIGHT_THEME: Theme = {
-	...DefaultTheme,
-	colors: NAV_THEME.light,
-};
-const DARK_THEME: Theme = {
-	...DarkTheme,
-	colors: NAV_THEME.dark,
+function navigationTheme(scheme: "light" | "dark"): Theme {
+	const base = scheme === "dark" ? DarkTheme : DefaultTheme;
+	const colors = PALETTE[scheme];
+	return {
+		...base,
+		colors: {
+			...base.colors,
+			background: colors.canvas,
+			card: colors.surface,
+			border: colors.line,
+			primary: colors.accent,
+			text: colors.ink,
+		},
+	};
+}
+
+const NAVIGATION_THEMES = {
+	light: navigationTheme("light"),
+	dark: navigationTheme("dark"),
 };
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-	const hasMounted = useRef(false);
 	const { colorScheme, isDarkColorScheme } = useColorScheme();
 	const [isColorSchemeLoaded, setIsColorSchemeLoaded] = React.useState(false);
 
-	useIsomorphicLayoutEffect(() => {
-		if (hasMounted.current) {
-			return;
-		}
+	useEffect(() => {
+		restoreAppearancePreference().finally(() => setIsColorSchemeLoaded(true));
+	}, []);
 
+	useEffect(() => {
 		if (Platform.OS === "web") {
-			document.documentElement.classList.add("bg-background");
+			document.documentElement.classList.add("bg-canvas");
 		}
 		setAndroidNavigationBar(colorScheme);
-		setIsColorSchemeLoaded(true);
-		hasMounted.current = true;
-	}, []);
+		SystemUI.setBackgroundColorAsync(PALETTE[colorScheme].canvas).catch(
+			() => {},
+		);
+	}, [colorScheme]);
 
 	if (!isColorSchemeLoaded) {
 		return null;
@@ -60,7 +74,7 @@ export default function RootLayout() {
 
 	return (
 		<QueryClientProvider client={queryClient}>
-			<ThemeProvider value={isDarkColorScheme ? DARK_THEME : LIGHT_THEME}>
+			<ThemeProvider value={NAVIGATION_THEMES[colorScheme]}>
 				<StatusBar style={isDarkColorScheme ? "light" : "dark"} />
 				<GestureHandlerRootView style={{ flex: 1 }}>
 					<RootNavigator />
@@ -115,7 +129,7 @@ function RootNavigator() {
 
 	if (isUserStateLoading) {
 		return (
-			<View className="flex-1 items-center justify-center bg-background">
+			<View className="flex-1 items-center justify-center bg-canvas">
 				<ActivityIndicator />
 			</View>
 		);
@@ -123,8 +137,8 @@ function RootNavigator() {
 
 	if (userStateError) {
 		return (
-			<View className="flex-1 items-center justify-center gap-4 bg-background px-6">
-				<Text className="text-center text-base text-foreground">
+			<View className="flex-1 items-center justify-center gap-4 bg-canvas px-6">
+				<Text className="text-center text-base text-ink">
 					Couldn't load your profile. Check your connection and try again.
 				</Text>
 				<Pressable
@@ -133,12 +147,12 @@ function RootNavigator() {
 						enrollmentQuery.refetch();
 					}}
 					accessibilityRole="button"
-					className="rounded-xl border border-border px-5 py-2.5 active:opacity-70"
+					className="rounded-xl border border-line-strong px-5 py-2.5 active:opacity-70"
 				>
-					<Text className="font-medium text-foreground">Try Again</Text>
+					<Text className="font-medium text-ink">Try Again</Text>
 				</Pressable>
 				<Pressable onPress={() => signOut()} accessibilityRole="button">
-					<Text className="text-muted-foreground text-sm">Sign out</Text>
+					<Text className="text-ink-muted text-sm">Sign out</Text>
 				</Pressable>
 			</View>
 		);
@@ -161,8 +175,3 @@ function RootNavigator() {
 		</Stack>
 	);
 }
-
-const useIsomorphicLayoutEffect =
-	Platform.OS === "web" && typeof window === "undefined"
-		? React.useEffect
-		: React.useLayoutEffect;

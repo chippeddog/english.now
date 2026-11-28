@@ -8,6 +8,8 @@ import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { canUseLiquidGlass } from "@/lib/glass";
 import type { IconName } from "@/lib/onboarding-options";
+import { useThemeColors } from "@/lib/theme";
+import { useColorScheme } from "@/lib/use-color-scheme";
 
 type TabBarProps = Parameters<
 	NonNullable<ComponentProps<typeof Tabs>["tabBar"]>
@@ -17,9 +19,10 @@ export const GLASS_TAB_BAR_HEIGHT = 64;
 export const GLASS_TAB_BAR_MARGIN = 12;
 
 const TAB_ICONS: Record<string, { active: IconName; inactive: IconName }> = {
-	index: { active: "home", inactive: "home-outline" },
+	index: { active: "mic", inactive: "mic-outline" },
+	vocabulary: { active: "book", inactive: "book-outline" },
 	progress: { active: "stats-chart", inactive: "stats-chart-outline" },
-	settings: { active: "settings", inactive: "settings-outline" },
+	profile: { active: "person", inactive: "person-outline" },
 };
 
 const capsuleStyle = {
@@ -32,9 +35,11 @@ const capsuleStyle = {
 } as const;
 
 function TabBarSurface({ children }: { children: React.ReactNode }) {
+	const { isDarkColorScheme } = useColorScheme();
+
 	if (canUseLiquidGlass) {
 		return (
-			<GlassView isInteractive glassEffectStyle="regular" style={capsuleStyle}>
+			<GlassView isInteractive glassEffectStyle="clear" style={capsuleStyle}>
 				{children}
 			</GlassView>
 		);
@@ -42,7 +47,7 @@ function TabBarSurface({ children }: { children: React.ReactNode }) {
 
 	return (
 		<View
-			className="rounded-full border border-white/70"
+			className="rounded-full border border-white/70 dark:border-white/10"
 			style={{
 				shadowColor: "#000",
 				shadowOffset: { width: 0, height: 8 },
@@ -53,18 +58,28 @@ function TabBarSurface({ children }: { children: React.ReactNode }) {
 		>
 			<BlurView
 				intensity={60}
-				tint="systemChromeMaterialLight"
+				tint={
+					isDarkColorScheme
+						? "systemChromeMaterialDark"
+						: "systemChromeMaterialLight"
+				}
 				style={capsuleStyle}
 			>
-				<View className="absolute inset-0 bg-white/50" />
+				<View className="absolute inset-0 bg-surface/50" />
 				{children}
 			</BlurView>
 		</View>
 	);
 }
 
-export function GlassTabBar({ state, descriptors, navigation }: TabBarProps) {
+export function GlassTabBar({
+	state,
+	descriptors,
+	emitter,
+	navigateToTab,
+}: TabBarProps) {
 	const insets = useSafeAreaInsets();
+	const colors = useThemeColors();
 
 	return (
 		<View
@@ -87,13 +102,13 @@ export function GlassTabBar({ state, descriptors, navigation }: TabBarProps) {
 						};
 
 						const onPress = () => {
-							const event = navigation.emit({
+							const event = emitter.emit({
 								type: "tabPress",
 								target: route.key,
 								canPreventDefault: true,
 							});
 							if (!isFocused && !event.defaultPrevented) {
-								navigation.navigate(route.name, route.params);
+								navigateToTab(route.key);
 							}
 						};
 
@@ -102,20 +117,20 @@ export function GlassTabBar({ state, descriptors, navigation }: TabBarProps) {
 								key={route.key}
 								onPress={onPress}
 								onLongPress={() =>
-									navigation.emit({ type: "tabLongPress", target: route.key })
+									emitter.emit({ type: "tabLongPress", target: route.key })
 								}
 								accessibilityRole="tab"
 								accessibilityState={{ selected: isFocused }}
 								accessibilityLabel={label}
-								className={`h-full flex-1 items-center justify-center gap-0.5 rounded-full ${isFocused ? "bg-[#D8FF76]/80" : ""}`}
+								className={`h-full flex-1 items-center justify-center gap-0.5 rounded-full ${isFocused ? "bg-accent-soft" : ""}`}
 							>
 								<Ionicons
 									name={isFocused ? icons.active : icons.inactive}
 									size={22}
-									color={isFocused ? "#3f6212" : "#404040"}
+									color={isFocused ? colors.accent : colors.inkMuted}
 								/>
 								<Text
-									className={`text-[11px] ${isFocused ? "font-semibold text-lime-900" : "font-medium text-neutral-700"}`}
+									className={`text-[11px] ${isFocused ? "font-semibold text-accent" : "font-medium text-ink-muted"}`}
 								>
 									{label}
 								</Text>

@@ -13,6 +13,8 @@ import { StepLayout } from "./step-layout";
 type PlanSummaryStepProps = {
 	data: OnboardingData;
 	onSubmit: () => void;
+	submitLabel: string;
+	subtitle?: string;
 	isSubmitting: boolean;
 	error: string | null;
 };
@@ -20,6 +22,8 @@ type PlanSummaryStepProps = {
 export function PlanSummaryStep({
 	data,
 	onSubmit,
+	submitLabel,
+	subtitle = "Based on your preferences, we've created a custom learning path",
 	isSubmitting,
 	error,
 }: PlanSummaryStepProps) {
@@ -45,31 +49,33 @@ export function PlanSummaryStep({
 		<StepLayout
 			centered
 			title="Your Personal Plan is Ready!"
-			subtitle="Based on your preferences, we've created a custom learning path"
+			subtitle={subtitle}
 			footer={
 				<View className="gap-3">
 					{error ? (
-						<Text className="text-center text-red-600 text-sm">{error}</Text>
+						<Text className="text-center text-red-600 text-sm dark:text-red-400">
+							{error}
+						</Text>
 					) : null}
 					<ContinueButton
-						label="Start Learning"
+						label={submitLabel}
 						onPress={onSubmit}
 						isLoading={isSubmitting}
 					/>
 				</View>
 			}
 		>
-			<View className="rounded-3xl bg-white p-6" style={elevatedCardShadow}>
-				<Text className="mb-4 font-bold text-2xl text-neutral-900 tracking-tight">
+			<View className="rounded-3xl bg-surface p-6" style={elevatedCardShadow}>
+				<Text className="mb-4 font-bold text-2xl text-ink tracking-tight">
 					Your Learning Profile
 				</Text>
 				{rows.map((row, index) => (
 					<View
 						key={row.label}
-						className={`flex-row items-start justify-between gap-4 py-3 ${index < rows.length - 1 ? "border-neutral-200 border-b border-dashed" : ""}`}
+						className={`flex-row items-start justify-between gap-4 py-3 ${index < rows.length - 1 ? "border-line border-b border-dashed" : ""}`}
 					>
-						<Text className="text-base text-neutral-500">{row.label}</Text>
-						<Text className="max-w-[60%] text-right font-medium text-base text-neutral-900">
+						<Text className="text-base text-ink-muted">{row.label}</Text>
+						<Text className="max-w-[60%] text-right font-medium text-base text-ink">
 							{row.value}
 						</Text>
 					</View>

@@ -44,34 +44,36 @@ export default function GeneratingScreen() {
 	}, [generate]);
 
 	return (
-		<SafeAreaView className="flex-1 bg-neutral-50">
+		<SafeAreaView className="flex-1 bg-canvas">
 			<View className="flex-1 items-center justify-center gap-8 px-6">
 				<View className="size-16 items-center justify-center rounded-3xl border border-[#C6F64D] bg-[#D8FF76]">
 					<Ionicons name="sparkles" size={28} color="#3f6212" />
 				</View>
 
 				<View className="items-center gap-2">
-					<Text className="text-center font-bold text-2xl text-neutral-900 tracking-tight">
+					<Text className="text-center font-bold text-2xl text-ink tracking-tight">
 						Setting Up Your Course
 					</Text>
-					<Text className="text-center text-neutral-500 text-sm">
+					<Text className="text-center text-ink-muted text-sm">
 						We're preparing your personalized learning path.
 					</Text>
 				</View>
 
 				{error ? (
 					<View className="items-center gap-3">
-						<Text className="text-center text-red-600 text-sm">{error}</Text>
+						<Text className="text-center text-red-600 text-sm dark:text-red-400">
+							{error}
+						</Text>
 						<Pressable
 							onPress={generate}
 							accessibilityRole="button"
-							className="rounded-xl border border-neutral-200 bg-white px-5 py-2.5 active:opacity-70"
+							className="rounded-xl border border-line bg-surface px-5 py-2.5 active:opacity-70"
 						>
-							<Text className="font-medium text-neutral-900">Try Again</Text>
+							<Text className="font-medium text-ink">Try Again</Text>
 						</Pressable>
 					</View>
 				) : (
-					<ActivityIndicator size="large" color="#65a30d" />
+					<ActivityIndicator size="large" color="#65A30D" />
 				)}
 			</View>
 		</SafeAreaView>

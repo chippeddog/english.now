@@ -4,7 +4,7 @@ import { ScrollView, Text, View } from "react-native";
 type StepLayoutProps = {
 	title: string;
 	subtitle?: string;
-	footer: React.ReactNode;
+	footer?: React.ReactNode;
 	children?: React.ReactNode;
 	centered?: boolean;
 };
@@ -25,18 +25,18 @@ export function StepLayout({
 				showsVerticalScrollIndicator={false}
 			>
 				<View className="mb-8">
-					<Text className="mb-3 text-center font-bold text-3xl text-neutral-900 tracking-tight">
+					<Text className="mb-3 text-center font-bold text-3xl text-ink tracking-tight">
 						{title}
 					</Text>
 					{subtitle ? (
-						<Text className="text-center text-base text-neutral-500">
+						<Text className="text-center text-base text-ink-muted">
 							{subtitle}
 						</Text>
 					) : null}
 				</View>
 				{children}
 			</ScrollView>
-			<View className="px-5 pt-2 pb-4">{footer}</View>
+			{footer ? <View className="px-5 pt-2 pb-4">{footer}</View> : null}
 		</View>
 	);
 }

@@ -32,27 +32,23 @@ export function StreakCard({
 		<Card className="p-2.5">
 			<View className="mt-1 mb-3 flex-row items-end justify-between px-1.5">
 				<View className="flex-row items-baseline gap-1.5">
-					<Text className="font-bold text-3xl text-neutral-900">
-						{currentStreak}
-					</Text>
-					<Text className="font-semibold text-neutral-900 text-sm">
-						Day Streak
-					</Text>
+					<Text className="font-bold text-3xl text-ink">{currentStreak}</Text>
+					<Text className="font-semibold text-ink text-sm">Day Streak</Text>
 				</View>
 				{showLongest ? (
-					<Text className="text-neutral-500 text-xs">
+					<Text className="text-ink-muted text-xs">
 						Longest: {longestStreak} {longestStreak === 1 ? "day" : "days"}
 					</Text>
 				) : null}
 			</View>
 
-			<View className="flex-row items-center justify-between rounded-2xl border border-neutral-100 p-3">
+			<View className="flex-row items-center justify-between rounded-2xl border border-line p-3">
 				{WEEKDAY_SHORT.map((day, index) => {
 					const isCompleted = activeDays[index];
 					const isToday = index === todayIndex;
 					return (
 						<View key={day} className="items-center gap-2">
-							<Text className="font-medium text-neutral-500 text-xs">
+							<Text className="font-medium text-ink-muted text-xs">
 								{day.charAt(0)}
 							</Text>
 							{isLoading ? (
@@ -61,14 +57,14 @@ export function StreakCard({
 								<View
 									className={`size-9 items-center justify-center rounded-full ${
 										isCompleted
-											? "border border-amber-400 bg-amber-300"
+											? "border border-amber-400 bg-amber-300 dark:border-amber-500/60 dark:bg-amber-500/25"
 											: isToday
 												? "border border-amber-400"
-												: "bg-neutral-100"
+												: "bg-subtle"
 									}`}
 								>
 									{isCompleted ? (
-										<Ionicons name="flame" size={16} color="#d97706" />
+										<Ionicons name="flame" size={16} color="#D97706" />
 									) : null}
 								</View>
 							)}

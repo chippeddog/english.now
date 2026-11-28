@@ -1,13 +1,7 @@
-import { Ionicons } from "@expo/vector-icons";
 import * as AppleAuthentication from "expo-apple-authentication";
 import { useEffect, useState } from "react";
-import {
-	ActivityIndicator,
-	Platform,
-	Text,
-	TouchableOpacity,
-	View,
-} from "react-native";
+import { Platform, Text, View } from "react-native";
+import { Button } from "@/components/ui/button";
 import {
 	type SocialAuthResult,
 	signInWithApple,
@@ -17,6 +11,7 @@ import { useColorScheme } from "@/lib/use-color-scheme";
 
 type SocialButtonsProps = {
 	onError: (message: string | null) => void;
+	onEmailPress?: () => void;
 	disabled?: boolean;
 };
 
@@ -24,6 +19,7 @@ type Provider = "apple" | "google";
 
 export function SocialButtons({
 	onError,
+	onEmailPress,
 	disabled = false,
 }: SocialButtonsProps) {
 	const { isDarkColorScheme } = useColorScheme();
@@ -55,14 +51,24 @@ export function SocialButtons({
 		}
 	};
 
-	const isDisabled = disabled || pendingProvider !== null;
+	const isBlockedBy = (provider: Provider | "email") =>
+		disabled || (pendingProvider !== null && pendingProvider !== provider);
 
 	return (
 		<View className="gap-3">
-			{isAppleAvailable && (
+			{isAppleAvailable ? (
 				<View
-					style={{ pointerEvents: isDisabled ? "none" : "auto" }}
-					className={isDisabled ? "opacity-60" : ""}
+					style={{
+						pointerEvents:
+							isBlockedBy("apple") || pendingProvider === "apple"
+								? "none"
+								: "auto",
+					}}
+					className={
+						isBlockedBy("apple") || pendingProvider === "apple"
+							? "opacity-50"
+							: ""
+					}
 				>
 					<AppleAuthentication.AppleAuthenticationButton
 						buttonType={
@@ -73,33 +79,31 @@ export function SocialButtons({
 								? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE
 								: AppleAuthentication.AppleAuthenticationButtonStyle.BLACK
 						}
-						cornerRadius={8}
-						style={{ height: 48, width: "100%" }}
+						cornerRadius={28}
+						style={{ height: 56, width: "100%" }}
 						onPress={() => run("apple", signInWithApple)}
 					/>
 				</View>
-			)}
-
-			<TouchableOpacity
+			) : null}
+			<Button
+				label="Continue with Google"
+				variant="soft"
+				size="lg"
+				icon="logo-google"
 				onPress={() => run("google", signInWithGoogle)}
-				disabled={isDisabled}
-				className={`h-12 flex-row items-center justify-center gap-2 rounded-md border border-border bg-card ${isDisabled ? "opacity-60" : ""}`}
-			>
-				{pendingProvider === "google" ? (
-					<ActivityIndicator size="small" />
-				) : (
-					<>
-						<Ionicons
-							name="logo-google"
-							size={18}
-							color={isDarkColorScheme ? "#fff" : "#111"}
-						/>
-						<Text className="font-semibold text-base text-foreground">
-							Continue with Google
-						</Text>
-					</>
-				)}
-			</TouchableOpacity>
+				disabled={isBlockedBy("google")}
+				isLoading={pendingProvider === "google"}
+			/>
+			{onEmailPress ? (
+				<Button
+					label="Continue with Email"
+					variant="soft"
+					size="lg"
+					icon="mail"
+					onPress={onEmailPress}
+					disabled={isBlockedBy("email")}
+				/>
+			) : null}
 		</View>
 	);
 }
@@ -107,9 +111,9 @@ export function SocialButtons({
 export function AuthDivider() {
 	return (
 		<View className="my-6 flex-row items-center gap-3">
-			<View className="h-px flex-1 bg-border" />
-			<Text className="text-muted-foreground text-sm">or</Text>
-			<View className="h-px flex-1 bg-border" />
+			<View className="h-px flex-1 bg-line" />
+			<Text className="text-[13px] text-ink-faint">or use email</Text>
+			<View className="h-px flex-1 bg-line" />
 		</View>
 	);
 }

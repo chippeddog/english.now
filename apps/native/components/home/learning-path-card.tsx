@@ -5,6 +5,7 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { CourseData, CourseLesson, CourseUnit } from "@/lib/api-types";
 import { openOnWeb } from "@/lib/open-on-web";
+import { useThemeColors } from "@/lib/theme";
 import { LessonIcon, UnitStatusIcon } from "./lesson-icons";
 
 type NextStep =
@@ -73,6 +74,8 @@ function Row({
 	active?: boolean;
 	onPress?: () => void;
 }) {
+	const colors = useThemeColors();
+
 	return (
 		<View className="min-h-14 flex-row gap-2">
 			<View className="z-10 w-8 items-center pt-2">{icon}</View>
@@ -80,24 +83,24 @@ function Row({
 				onPress={onPress}
 				disabled={!onPress}
 				accessibilityRole={onPress ? "button" : undefined}
-				className={`flex-1 flex-row items-center justify-between gap-3 rounded-xl px-3 py-2 active:opacity-70 ${active ? "bg-neutral-100" : ""}`}
+				className={`flex-1 flex-row items-center justify-between gap-3 rounded-xl px-3 py-2 active:opacity-70 ${active ? "bg-subtle" : ""}`}
 			>
 				<View className="flex-1">
 					<Text
-						className={`font-semibold text-sm ${muted ? "text-neutral-400" : "text-neutral-900"}`}
+						className={`font-semibold text-sm ${muted ? "text-ink-faint" : "text-ink"}`}
 						numberOfLines={1}
 					>
 						{title}
 					</Text>
 					<Text
-						className={`text-xs ${muted ? "text-neutral-400" : "text-neutral-500"}`}
+						className={`text-xs ${muted ? "text-ink-faint" : "text-ink-muted"}`}
 						numberOfLines={1}
 					>
 						{subtitle}
 					</Text>
 				</View>
 				{onPress ? (
-					<Ionicons name="chevron-forward" size={16} color="#a3a3a3" />
+					<Ionicons name="chevron-forward" size={16} color={colors.inkFaint} />
 				) : null}
 			</Pressable>
 		</View>
@@ -111,6 +114,7 @@ export function LearningPathCard({
 	courseData: CourseData | null;
 	isLoading: boolean;
 }) {
+	const colors = useThemeColors();
 	const summary = getLessonsSummary(courseData);
 	const nextLesson =
 		summary?.nextStep?.kind === "lesson" ? summary.nextStep.lesson : null;
@@ -132,15 +136,15 @@ export function LearningPathCard({
 					<Skeleton className="h-10 rounded-2xl" />
 				</View>
 			) : !summary ? (
-				<View className="min-h-40 items-center justify-center rounded-2xl border border-neutral-100 px-4 py-5">
-					<Text className="font-medium text-neutral-500 text-sm">
+				<View className="min-h-40 items-center justify-center rounded-2xl border border-line px-4 py-5">
+					<Text className="font-medium text-ink-muted text-sm">
 						No active lessons yet.
 					</Text>
 				</View>
 			) : (
 				<View className="gap-1">
 					<View
-						className="absolute top-9 bottom-9 left-3.5 border-neutral-200 border-l border-dashed"
+						className="absolute top-9 bottom-9 left-3.5 border-line border-l border-dashed"
 						aria-hidden
 					/>
 
@@ -150,19 +154,19 @@ export function LearningPathCard({
 						</View>
 						<View className="flex-1 px-3 py-2">
 							<View className="mb-0.5 flex-row items-center gap-2">
-								<Text className="font-medium text-[11px] text-neutral-500 uppercase italic">
+								<Text className="font-medium text-[11px] text-ink-muted uppercase italic">
 									Unit {summary.unitIndex + 1}
 								</Text>
 								{summary.currentUnit.status === "active" ? (
-									<View className="rounded-full bg-lime-200 px-2 py-0.5">
-										<Text className="font-bold text-[9px] text-lime-700 uppercase">
+									<View className="rounded-full bg-lime-200 px-2 py-0.5 dark:bg-lime-400/20">
+										<Text className="font-bold text-[9px] text-lime-700 uppercase dark:text-lime-400">
 											Now
 										</Text>
 									</View>
 								) : null}
 							</View>
 							<Text
-								className={`font-semibold text-sm ${summary.currentUnit.status === "locked" ? "text-neutral-400" : "text-neutral-900"}`}
+								className={`font-semibold text-sm ${summary.currentUnit.status === "locked" ? "text-ink-faint" : "text-ink"}`}
 								numberOfLines={1}
 							>
 								{summary.currentUnit.title}
@@ -215,7 +219,7 @@ export function LearningPathCard({
 					) : nextUnit ? (
 						<Row
 							icon={
-								<View className="size-7 items-center justify-center rounded-full border border-neutral-200 bg-white">
+								<View className="size-7 items-center justify-center rounded-full border border-line bg-surface">
 									<Ionicons
 										name={
 											nextUnit.status === "locked"
@@ -223,7 +227,7 @@ export function LearningPathCard({
 												: "arrow-forward"
 										}
 										size={12}
-										color={nextUnit.status === "locked" ? "#d4d4d4" : "#a3a3a3"}
+										color={colors.inkFaint}
 									/>
 								</View>
 							}

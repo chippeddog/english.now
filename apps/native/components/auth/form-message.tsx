@@ -1,4 +1,6 @@
+import { Ionicons } from "@expo/vector-icons";
 import { Text, View } from "react-native";
+import { useThemeColors } from "@/lib/theme";
 
 type FormMessageProps = {
 	message: string | null;
@@ -6,24 +8,29 @@ type FormMessageProps = {
 };
 
 export function FormMessage({ message, variant = "error" }: FormMessageProps) {
+	const colors = useThemeColors();
+
 	if (!message) {
 		return null;
 	}
 
+	const isError = variant === "error";
+
 	return (
 		<View
-			className={
-				variant === "error"
-					? "mb-4 rounded-md bg-destructive/10 p-3"
-					: "mb-4 rounded-md bg-primary/10 p-3"
-			}
+			accessibilityLiveRegion="polite"
+			className={`mb-4 flex-row gap-2 rounded-2xl p-3.5 ${isError ? "bg-red-50 dark:bg-red-500/15" : "bg-accent-soft"}`}
+			style={{ borderCurve: "continuous" }}
 		>
+			<Ionicons
+				name={isError ? "alert-circle" : "checkmark-circle"}
+				size={16}
+				color={isError ? colors.destructive : colors.accent}
+				style={{ marginTop: 1 }}
+			/>
 			<Text
-				className={
-					variant === "error"
-						? "text-destructive text-sm"
-						: "text-primary text-sm"
-				}
+				selectable
+				className={`flex-1 text-sm leading-5 ${isError ? "text-red-700 dark:text-red-400" : "text-accent"}`}
 			>
 				{message}
 			</Text>

@@ -1,10 +1,10 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { Text, TouchableOpacity, View } from "react-native";
+import { View } from "react-native";
 import { AuthInput } from "@/components/auth/auth-input";
-import { AuthScreen } from "@/components/auth/auth-screen";
+import { AuthScreen, InlineLink } from "@/components/auth/auth-screen";
 import { FormMessage } from "@/components/auth/form-message";
-import { PrimaryButton } from "@/components/auth/primary-button";
+import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
 import { WEB_URL } from "@/lib/constants";
 
@@ -16,7 +16,7 @@ export default function ForgotPasswordScreen() {
 
 	const handleSubmit = async () => {
 		if (!email.trim()) {
-			setError("Enter your email");
+			setError("Enter the email you signed up with.");
 			return;
 		}
 
@@ -31,7 +31,9 @@ export default function ForgotPasswordScreen() {
 		setIsLoading(false);
 
 		if (resetError) {
-			setError(resetError.message || "Failed to send reset email");
+			setError(
+				resetError.message || "Couldn't send the reset email. Try again.",
+			);
 			return;
 		}
 
@@ -42,9 +44,9 @@ export default function ForgotPasswordScreen() {
 		return (
 			<AuthScreen
 				title="Check your email"
-				subtitle={`If an account exists for ${email.trim()}, you'll receive a link to reset your password.`}
+				subtitle={`If an account exists for ${email.trim()}, you'll get a link to reset your password.`}
 			>
-				<PrimaryButton
+				<Button
 					label="Back to sign in"
 					onPress={() => router.replace("/sign-in")}
 				/>
@@ -54,8 +56,16 @@ export default function ForgotPasswordScreen() {
 
 	return (
 		<AuthScreen
-			title="Reset password"
-			subtitle="Enter your email and we'll send you a reset link"
+			title="Reset your password"
+			subtitle={
+				<>
+					Remembered it?{" "}
+					<InlineLink
+						label="Sign in"
+						onPress={() => router.replace("/sign-in")}
+					/>
+				</>
+			}
 		>
 			<FormMessage message={error} />
 
@@ -68,22 +78,17 @@ export default function ForgotPasswordScreen() {
 				autoCapitalize="none"
 				autoComplete="email"
 				textContentType="emailAddress"
+				returnKeyType="send"
 				onSubmitEditing={handleSubmit}
 			/>
 
-			<View className="mt-2">
-				<PrimaryButton
+			<View className="mt-1">
+				<Button
 					label="Send reset link"
 					onPress={handleSubmit}
 					isLoading={isLoading}
 				/>
 			</View>
-
-			<TouchableOpacity onPress={() => router.back()} className="mt-6">
-				<Text className="text-center font-medium text-primary text-sm">
-					Back to sign in
-				</Text>
-			</TouchableOpacity>
 		</AuthScreen>
 	);
 }

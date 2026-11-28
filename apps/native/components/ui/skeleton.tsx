@@ -17,7 +17,7 @@ export function Skeleton({ className = "" }: { className?: string }) {
 
 	return (
 		<Animated.View
-			className={`rounded-lg bg-neutral-100 ${className}`}
+			className={`rounded-lg bg-subtle ${className}`}
 			style={style}
 		/>
 	);

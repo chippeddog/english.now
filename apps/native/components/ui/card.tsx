@@ -11,7 +11,7 @@ export function Card({
 }) {
 	return (
 		<View
-			className={`rounded-3xl bg-white p-4 ${className}`}
+			className={`rounded-3xl bg-surface p-4 ${className}`}
 			style={elevatedCardShadow}
 		>
 			{children}
@@ -32,10 +32,10 @@ export function CardHeader({
 }) {
 	return (
 		<View className="mb-3 flex-row items-center justify-between px-1">
-			<Text className="font-semibold text-neutral-900 text-sm">{title}</Text>
+			<Text className="font-semibold text-ink text-sm">{title}</Text>
 			{actionLabel && onAction ? (
 				<Pressable onPress={onAction} hitSlop={8} accessibilityRole="button">
-					<Text className="font-medium text-neutral-500 text-xs">
+					<Text className="font-medium text-ink-muted text-xs">
 						{actionLabel}
 					</Text>
 				</Pressable>

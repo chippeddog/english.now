@@ -1,9 +1,15 @@
 import { useMutation } from "@tanstack/react-query";
 import { Stack } from "expo-router";
 import { useEffect } from "react";
+import { useThemeColors } from "@/lib/theme";
 import { trpc } from "@/utils/trpc";
 
+export const unstable_settings = {
+	anchor: "(tabs)",
+};
+
 export default function AppLayout() {
+	const colors = useThemeColors();
 	const ensureTodayPlan = useMutation(
 		trpc.practice.ensureTodayPlan.mutationOptions({}),
 	);
@@ -16,6 +22,36 @@ export default function AppLayout() {
 	return (
 		<Stack screenOptions={{ headerShown: false }}>
 			<Stack.Screen name="(tabs)" />
+			<Stack.Screen
+				name="daily-goal"
+				options={{
+					presentation: "formSheet",
+					sheetAllowedDetents: "fitToContents",
+					sheetGrabberVisible: true,
+					contentStyle: { backgroundColor: colors.surface },
+				}}
+			/>
+			<Stack.Screen
+				name="settings/index"
+				options={{ contentStyle: { backgroundColor: colors.canvas } }}
+			/>
+			<Stack.Screen
+				name="settings/name"
+				options={{
+					presentation: "formSheet",
+					sheetAllowedDetents: "fitToContents",
+					sheetGrabberVisible: true,
+					contentStyle: { backgroundColor: colors.surface },
+				}}
+			/>
+			<Stack.Screen
+				name="settings/billing"
+				options={{
+					presentation: "modal",
+					headerShown: true,
+					title: "Plan & usage",
+				}}
+			/>
 			<Stack.Screen
 				name="settings/timezone"
 				options={{

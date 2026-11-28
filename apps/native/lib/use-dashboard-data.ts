@@ -23,6 +23,8 @@ export function useDashboardData() {
 				queryClient.invalidateQueries({ queryKey: trpc.profile.pathKey() }),
 				queryClient.invalidateQueries({ queryKey: trpc.content.pathKey() }),
 				queryClient.invalidateQueries({ queryKey: trpc.practice.pathKey() }),
+				queryClient.invalidateQueries({ queryKey: trpc.vocabulary.pathKey() }),
+				queryClient.invalidateQueries({ queryKey: trpc.grammar.pathKey() }),
 			]);
 		} finally {
 			setIsRefreshing(false);

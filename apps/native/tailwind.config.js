@@ -1,5 +1,7 @@
 import { hairlineWidth } from "nativewind/theme";
 
+const channel = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export const darkMode = "class";
 export const content = [
@@ -10,40 +12,24 @@ export const presets = [require("nativewind/preset")];
 export const theme = {
 	extend: {
 		colors: {
-			background: "hsl(var(--background))",
-			foreground: "hsl(var(--foreground))",
-			card: {
-				DEFAULT: "hsl(var(--card))",
-				foreground: "hsl(var(--card-foreground))",
+			canvas: channel("canvas"),
+			surface: channel("surface"),
+			subtle: channel("subtle"),
+			track: channel("track"),
+			ink: {
+				DEFAULT: channel("ink"),
+				muted: channel("ink-muted"),
+				faint: channel("ink-faint"),
 			},
-			popover: {
-				DEFAULT: "hsl(var(--popover))",
-				foreground: "hsl(var(--popover-foreground))",
-			},
-			primary: {
-				DEFAULT: "hsl(var(--primary))",
-				foreground: "hsl(var(--primary-foreground))",
-			},
-			secondary: {
-				DEFAULT: "hsl(var(--secondary))",
-				foreground: "hsl(var(--secondary-foreground))",
-			},
-			muted: {
-				DEFAULT: "hsl(var(--muted))",
-				foreground: "hsl(var(--muted-foreground))",
+			line: {
+				DEFAULT: "rgb(var(--ink) / 0.08)",
+				strong: "rgb(var(--ink) / 0.14)",
 			},
 			accent: {
-				DEFAULT: "hsl(var(--accent))",
-				foreground: "hsl(var(--accent-foreground))",
+				DEFAULT: channel("accent"),
+				soft: channel("accent-soft"),
 			},
-			destructive: {
-				DEFAULT: "hsl(var(--destructive))",
-				foreground: "hsl(var(--destructive-foreground))",
-			},
-			border: "hsl(var(--border))",
-			input: "hsl(var(--input))",
-			ring: "hsl(var(--ring))",
-			radius: "var(--radius)",
+			destructive: channel("destructive"),
 		},
 		borderRadius: {
 			xl: "calc(var(--radius) + 4px)",

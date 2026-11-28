@@ -1,11 +1,11 @@
-import { Link, router } from "expo-router";
+import { router } from "expo-router";
 import { useState } from "react";
-import { Text, TouchableOpacity, View } from "react-native";
+import { View } from "react-native";
 import { AuthInput } from "@/components/auth/auth-input";
-import { AuthScreen } from "@/components/auth/auth-screen";
+import { AuthScreen, InlineLink } from "@/components/auth/auth-screen";
 import { FormMessage } from "@/components/auth/form-message";
-import { PrimaryButton } from "@/components/auth/primary-button";
 import { AuthDivider, SocialButtons } from "@/components/auth/social-buttons";
+import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
 import { WEB_URL } from "@/lib/constants";
 
@@ -21,11 +21,13 @@ export default function SignUpScreen() {
 
 	const handleSignUp = async () => {
 		if (!name.trim() || !email.trim() || !password) {
-			setError("Fill in all fields");
+			setError("Fill in your name, email, and password.");
 			return;
 		}
 		if (password.length < MIN_PASSWORD_LENGTH) {
-			setError(`Password must be at least ${MIN_PASSWORD_LENGTH} characters`);
+			setError(
+				`Use at least ${MIN_PASSWORD_LENGTH} characters for your password.`,
+			);
 			return;
 		}
 
@@ -42,7 +44,9 @@ export default function SignUpScreen() {
 		setIsLoading(false);
 
 		if (signUpError) {
-			setError(signUpError.message || "Failed to create account");
+			setError(
+				signUpError.message || "Couldn't create your account. Try again.",
+			);
 			return;
 		}
 
@@ -56,7 +60,7 @@ export default function SignUpScreen() {
 				title="Check your email"
 				subtitle={`We sent a verification link to ${sentToEmail}. Open it to activate your account, then sign in.`}
 			>
-				<PrimaryButton
+				<Button
 					label="Back to sign in"
 					onPress={() => router.replace("/sign-in")}
 				/>
@@ -67,7 +71,16 @@ export default function SignUpScreen() {
 	return (
 		<AuthScreen
 			title="Create your account"
-			subtitle="Start practicing English with AI"
+			subtitle={
+				<>
+					Already have an account?{" "}
+					<InlineLink
+						label="Sign in"
+						onPress={() => router.replace("/sign-in")}
+					/>
+				</>
+			}
+			showLegal
 		>
 			<FormMessage message={error} />
 
@@ -82,6 +95,7 @@ export default function SignUpScreen() {
 				onChangeText={setName}
 				autoComplete="name"
 				textContentType="name"
+				returnKeyType="next"
 			/>
 			<AuthInput
 				label="Email"
@@ -92,35 +106,26 @@ export default function SignUpScreen() {
 				autoCapitalize="none"
 				autoComplete="email"
 				textContentType="emailAddress"
+				returnKeyType="next"
 			/>
 			<AuthInput
 				label="Password"
 				placeholder={`At least ${MIN_PASSWORD_LENGTH} characters`}
 				value={password}
 				onChangeText={setPassword}
-				secureTextEntry
+				canToggleSecure
 				autoComplete="new-password"
 				textContentType="newPassword"
+				returnKeyType="go"
 				onSubmitEditing={handleSignUp}
 			/>
 
-			<View className="mt-2">
-				<PrimaryButton
+			<View className="mt-1">
+				<Button
 					label="Create account"
 					onPress={handleSignUp}
 					isLoading={isLoading}
 				/>
-			</View>
-
-			<View className="mt-6 flex-row justify-center gap-1">
-				<Text className="text-muted-foreground text-sm">
-					Already have an account?
-				</Text>
-				<Link href="/sign-in" asChild>
-					<TouchableOpacity>
-						<Text className="font-semibold text-primary text-sm">Sign in</Text>
-					</TouchableOpacity>
-				</Link>
 			</View>
 		</AuthScreen>
 	);
