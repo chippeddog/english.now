@@ -1,384 +1,386 @@
 {
-  "nav": {
-    "home": "Startseite",
-    "lessons": "Lektionen",
-    "practice": "Üben",
-    "vocabulary": "Wortschatz",
-    "settings": "Einstellungen",
-    "preferences": "Präferenzen",
-    "voices": "Stimmen",
-    "signOut": "Abmelden",
-    "more": "Mehr",
-    "language": "Sprache",
-    "upgrade": "Auf Pro upgraden",
-    "feedback": "Feedback geben",
-    "menu": "Menü öffnen",
-    "close": "Menü schließen"
-  },
-  "home": {
-    "welcomeBack": "Willkommen zurück, {{firstName}}",
-    "subtitle": "Weiter so! Du machst ausgezeichnete Fortschritte."
-  },
-  "streak": {
-    "title": "{{count}} Tage in Folge",
-    "currentStreak": "Deine aktuelle Serie beträgt {{count}} Tage.",
-    "longestStreak": "Deine längste Serie beträgt {{count}} Tage.",
-    "currentStreakLabel": "Aktuelle Serie",
-    "longestStreakLabel": "Längste Serie"
-  },
-  "todaysActivities": {
-    "title": "Heutige Aktivitäten",
-    "minute_one": "{{count}} Minute",
-    "minute_other": "{{count}} Minuten",
-    "chat": "Chat",
-    "readAloud": "Laut vorlesen",
-    "speak": "Sprechen"
-  },
-  "practiceTime": {
-    "title": "Tägliche Sprechzeit",
-    "duration": "Dauer"
-  },
-  "lessonsWidget": {
-    "title": "Lektionen",
-    "reachToUnlock": "Erreiche {{percentage}}%, um die nächste Einheit zu öffnen."
-  },
-  "practice": {
-    "title": "Üben",
-    "recentSessions": "Kürzliche Sitzungen",
-    "filterAll": "Alle",
-    "filterConversations": "Unterhaltungen",
-    "filterPronunciations": "Aussprache",
-    "emptyTitle": "Du hast noch keine Aufzeichnungen",
-    "emptyDescription": "Die meisten Menschen erstellen täglich mehrere Aufzeichnungen, um ihre Sprechfähigkeiten zu verbessern",
-    "noSessionsYet": "Noch keine {{type}} Sitzungen.",
-    "cantFind": "Kannst du nicht finden, was du brauchst?",
-    "completed": "Abgeschlossen",
-    "inProgress": "In Bearbeitung",
-    "view": "Ansehen",
-    "continue": "Fortsetzen",
-    "deleteSession": "Sitzung löschen",
-    "deleteConfirmation": "Bist du sicher, dass du \"{{title}}\" löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.",
-    "cancel": "Abbrechen",
-    "delete": "Löschen",
-    "deleting": "Löschen...",
-    "deleteSuccess": "Sitzung erfolgreich gelöscht",
-    "deleteError": "Fehler beim Löschen der Sitzung",
-    "conversation": "Konversation",
-    "pronunciation": "Aussprache",
-    "practiceYourEnglish": "Üben Sie Ihr Englisch",
-    "practiceYourPronunciation": "Üben Sie Ihre Aussprache",
-    "practiceYourPronunciationDescription": "Wählen Sie einen Absatz aus und üben Sie Ihre Aussprache mit KI",
-    "grammar": "Grammatik",
-    "practiceYourGrammar": "Üben Sie Ihre Grammatik",
-    "loadMore": "Mehr laden"
-  },
-  "vocabulary": {
-    "title": "Wortschatz",
-    "words": "Wörter",
-    "phrases": "Phrasen",
-    "progress": "Fortschritt",
-    "itemRow": {
-      "dueNow": "Fällig jetzt",
-      "inHours": "In {{count}}h",
-      "tomorrow": "Morgen",
-      "inDays": "In {{count}}d",
-      "deleteTitle": "Element löschen",
-      "deleteDescription": "Sind Sie sicher, dass Sie dieses Element löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
-      "cancel": "Abbrechen",
-      "delete": "Löschen"
-    }
-  },
-  "settings": {
-    "title": "Einstellungen",
-    "general": "Allgemein",
-    "personalization": "Personalisierung",
-    "billing": "Abrechnung & Abonnement",
-    "signOut": "Abmelden",
-    "account": "Konto",
-    "common": {
-      "save": "Speichern"
-    },
-    "profile": {
-      "avatarAlt": "Avatar",
-      "avatarHelp": "Klicken Sie, um einen neuen Avatar hochzuladen",
-      "avatarRequirements": "JPG, PNG oder GIF. Max 5MB.",
-      "nameLabel": "Name",
-      "namePlaceholder": "Ihr Name",
-      "emailLabel": "E-Mail",
-      "emailHelp": "Wenn Sie Ihre E-Mail ändern müssen, kontaktieren Sie bitte den Support.",
-      "timezoneLabel": "Zeitzone",
-      "timezoneDetected": "Von Ihrem Browser erkannt: {{timezone}}.",
-      "deleteTitle": "Konto löschen",
-      "deleteDescription": "Löschen Sie Ihr Konto und alle Daten dauerhaft. Diese Aktion kann nicht rückgängig gemacht werden.",
-      "deleteButton": "Löschen",
-      "deleteDialog": {
-        "title": "Konto löschen",
-        "description": "Diese Aktion ist unwiderruflich. Alle Ihre Daten, Fortschritte und Abonnements werden dauerhaft gelöscht.",
-        "confirmLabel": "Geben Sie {{keyword}} ein, um zu bestätigen",
-        "cancel": "Abbrechen",
-        "confirmButton": "Konto löschen"
-      },
-      "toasts": {
-        "timezoneUpdated": "Zeitzone erfolgreich aktualisiert",
-        "timezoneUpdateError": "Fehler beim Aktualisieren der Zeitzone",
-        "nameRequired": "Name darf nicht leer sein",
-        "profileUpdated": "Profil erfolgreich aktualisiert",
-        "profileUpdateError": "Fehler beim Aktualisieren des Profils",
-        "invalidImageType": "Bitte wählen Sie eine Bilddatei",
-        "imageTooLarge": "Bild muss kleiner als 5MB sein",
-        "avatarUpdated": "Avatar erfolgreich aktualisiert",
-        "avatarUploadError": "Fehler beim Hochladen des Avatars",
-        "deleteKeywordRequired": "Bitte geben Sie \"{{keyword}}\" ein, um zu bestätigen",
-        "accountDeleted": "Konto erfolgreich gelöscht",
-        "accountDeleteError": "Fehler beim Löschen des Kontos"
-      }
-    },
-    "personalizationSection": {
-      "nativeLanguage": "Muttersprache",
-      "selectLanguage": "Sprache auswählen",
-      "dailyLearningGoal": "Tägliches Lernziel",
-      "selectGoal": "Ziel auswählen",
-      "learningGoal": "Lernziel",
-      "interestsLabel": "Interessen",
-      "selectInterests": "Interessen auswählen...",
-      "focusAreasLabel": "Schwerpunkte",
-      "selectFocusAreas": "Schwerpunkte auswählen...",
-      "dailyGoals": {
-        "option": "{{minutes}} Min/Tag - {{label}}",
-        "casual": "Gelegentlich",
-        "steady": "Stetig",
-        "serious": "Ernsthaft",
-        "intensive": "Intensiv"
-      },
-      "goals": {
-        "career": "Karrierewachstum",
-        "travel": "Reisen",
-        "education": "Bildung",
-        "social": "Sozial",
-        "personal": "Persönliches Wachstum",
-        "content": "Unterhaltung"
-      },
-      "focusAreas": {
-        "speaking": "Sprechen",
-        "vocabulary": "Wortschatz",
-        "grammar": "Grammatik",
-        "pronunciation": "Aussprache"
-      },
-      "interests": {
-        "technology": "Technologie",
-        "travel": "Reisen",
-        "music": "Musik",
-        "movies": "Filme & TV",
-        "food": "Essen & Kochen",
-        "fitness": "Gesundheit & Fitness",
-        "business": "Geschäft",
-        "art": "Kunst & Design",
-        "gaming": "Spiele",
-        "books": "Bücher & Literatur"
-      },
-      "toasts": {
-        "updated": "Einstellungen aktualisiert",
-        "updateError": "Fehler beim Aktualisieren der Einstellungen",
-        "focusAreaRequired": "Sie benötigen mindestens einen Schwerpunkt"
-      }
-    },
-    "billingSection": {
-      "currentPlan": "Ihr aktueller Plan",
-      "free": "Kostenlos",
-      "getPro": "PRO erhalten",
-      "pro": "Pro",
-      "nextBillingDate": "Nächstes Abrechnungsdatum",
-      "manageDescription": "Um Ihr Abonnement zu verwalten, Zahlungsdetails zu aktualisieren oder zu kündigen, öffnen Sie Ihr",
-      "customerPortal": "Paddle-Kundenportal",
-      "customerPortalLoading": "Portal wird geöffnet...",
-      "statuses": {
-        "trial": "Testphase",
-        "active": "Aktiv",
-        "paused": "Pausiert",
-        "pastDue": "Überfällig"
-      },
-      "errors": {
-        "createPortalSession": "Fehler beim Erstellen einer Kundenportalsitzung",
-        "openCustomerPortal": "Fehler beim Öffnen des Kundenportals"
-      }
-    }
-  },
-  "upgrade": {
-    "pro": "PRO",
-    "title": "Upgrade auf Pro",
-    "description": "Schließe dich <highlight>{{count}}+</highlight> Lernenden an und beginne noch heute deine Reise zur Sprachbeherrschung.",
-    "features": {
-      "conversations": "Unbegrenzte KI-Unterhaltungen",
-      "feedback": "Erweitertes KI-Feedback",
-      "vocabulary": "Vollständige Wortschatzbibliothek",
-      "learningPath": "Personalisierter Lernpfad",
-      "analytics": "Fortschrittsverfolgung und Analysen",
-      "lessons": "Voller Zugang zu Lektionen"
-    },
-    "yearly": "Jährlich",
-    "monthly": "Monatlich",
-    "save": "{{percent}}% sparen",
-    "perYear": "/Jahr",
-    "perMonth": "/Monat",
-    "startTrial": "7-tägige kostenlose Testversion starten",
-    "legal": "Indem du fortfährst, stimmst du unseren <terms>Nutzungsbedingungen</terms>, <privacy>Datenschutz</privacy> und <refund>Rückerstattungs- & Stornierungsrichtlinien</refund> zu.",
-    "subscriptionSuccess": "Abonnement erfolgreich"
-  },
-  "voicesDialog": {
-    "title": "KI-Stimme wählen",
-    "description": "Wähle die Stimme für KI-Unterhaltungen und Ausspracheübungen",
-    "loading": "Laden…",
-    "updated": "Stimme aktualisiert",
-    "updateError": "Fehler beim Aktualisieren der Stimme"
-  },
-  "pronunciation": {
-    "title": "Ausspracheübung",
-    "subtitle": "Lies einen Absatz laut vor und erhalte detailliertes Aussprache-Feedback von der KI",
-    "chooseLevel": "Wähle dein Niveau",
-    "levels": {
-      "A1": {
-        "label": "Anfänger",
-        "wordRange": "60-80 Wörter",
-        "description": "Einfache Sätze über das tägliche Leben, Familie und vertraute Themen"
-      },
-      "A2": {
-        "label": "Grundstufe",
-        "wordRange": "80-100 Wörter",
-        "description": "Einfache Erzählungen mit allgemeinem Wortschatz über Reisen und Hobbys"
-      },
-      "B1": {
-        "label": "Mittelstufe",
-        "wordRange": "100-130 Wörter",
-        "description": "Nachrichtenartikel-Stil mit komplexen Strukturen und verschiedenen Zeiten"
-      },
-      "B2": {
-        "label": "Obere Mittelstufe",
-        "wordRange": "120-150 Wörter",
-        "description": "Akademische und berufliche Themen mit variierter Syntax"
-      }
-    },
-    "generating": "Absatz wird generiert...",
-    "startPractice": "{{level}} Übung starten",
-    "howItWorks": "Wie es funktioniert",
-    "steps": {
-      "read": "Lies den Absatz",
-      "readDescription": "Ein KI-generierter Absatz, der auf dein Niveau zugeschnitten ist",
-      "record": "Nimm dich auf",
-      "recordDescription": "Live-Transkript erscheint, während du mit Deepgram sprichst",
-      "feedback": "Erhalte Feedback",
-      "feedbackDescription": "Azure-Bewertung + KI-Coach-Vorschläge"
-    },
-    "recentSessions": "Kürzliche Sitzungen",
-    "readAloud": "Laut vorlesen",
-    "unknownDate": "Unbekanntes Datum",
-    "feedbackReady": "Feedback bereit",
-    "session": {
-      "noSpeechDetected": "Keine Sprache erkannt. Sagen Sie mindestens einen kurzen Satz, bevor Sie speichern.",
-      "savingRecording": "Aufnahme wird gespeichert...",
-      "savePausedRecording": "Pausierte Aufnahme speichern",
-      "stopRecording": "Aufnahme stoppen",
-      "recordingStartsIn": "Aufnahme beginnt in {{count}}",
-      "attemptLimitReached": "Maximal {{count}} Aufnahmen für diese Überprüfung erreicht",
-      "freeAttemptLimitReached": "Kostenlose Benutzer können einmal pro Überprüfung aufnehmen",
-      "microphoneAccessRequired": "Erlauben Sie den Mikrofonzugriff in Ihrem Browser, um die Aufnahme zu starten",
-      "recordingsLeft_one": "Sie haben noch {{count}} Aufnahme übrig",
-      "recordingsLeft_other": "Sie haben noch {{count}} Aufnahmen übrig",
-      "startRecording": "Aufnahme starten",
-      "readParagraph": "Lesen Sie den folgenden Absatz:",
-      "liveTranscript": "Live-Transkript",
-      "startSpeaking": "Beginnen Sie zu sprechen...",
-      "backToPractice": "Zurück zur Übung",
-      "processing": {
-        "analyzing": "Ihre Aufnahmen werden analysiert",
-        "computing": "Ihre Ergebnisse werden berechnet",
-        "generatingFeedback": "Personalisierte Rückmeldung wird generiert",
-        "title": "Ihre Sitzung wird verarbeitet",
-        "subtitle": "Dies dauert normalerweise etwa 30 Sekunden"
-      },
-      "controls": {
-        "continueRecording": "Aufnahme fortsetzen",
-        "pauseRecording": "Aufnahme pausieren",
-        "clearAndStartAgain": "Löschen und neu beginnen",
-        "saving": "Speichern...",
-        "saveRecording": "Aufnahme speichern",
-        "record": "Aufnehmen",
-        "finishReviewTitle": "Überprüfung beenden?",
-        "finishReviewDescription": "Sie werden die Aufnahme beenden und zu den Überprüfungsergebnissen wechseln.",
-        "finish": "Beenden"
-      },
-      "attemptQuota": {
-        "ariaLabel": "{{used}} von {{limit}} Aufnahmen verwendet, {{remaining}} übrig",
-        "used_one": "{{used}} von {{limit}} Aufnahme verwendet",
-        "used_other": "{{used}} von {{limit}} Aufnahmen verwendet",
-        "left_one": "{{count}} Aufnahme übrig{{suffix}}",
-        "left_other": "{{count}} Aufnahmen übrig{{suffix}}",
-        "proSuffix": " in dieser Überprüfung.",
-        "freeSuffix": " im kostenlosen Plan."
-      },
-      "attemptCount": {
-        "ariaLabel_one": "{{count}} Versuch in dieser Sitzung",
-        "ariaLabel_other": "{{count}} Versuche in dieser Sitzung",
-        "tooltip_one": "{{count}} Versuch in dieser Sitzung aufgezeichnet",
-        "tooltip_other": "{{count}} Versuche in dieser Sitzung aufgezeichnet"
-      },
-      "attempts": {
-        "unknownDate": "Unbekanntes Datum",
-        "deleteConfirm": "Klicken Sie erneut, um zu löschen",
-        "label": "Versuch {{count}}",
-        "emptyTitle": "Noch keine Aufnahmen",
-        "emptyDescription": "Ihre gespeicherten Versuche werden hier angezeigt, nachdem Sie eine aufgenommen haben."
-      },
-      "settings": {
-        "close": "Einstellungen schließen",
-        "interfaceLanguage": "Schnittstellensprache",
-        "inputDevice": "Eingabegerät",
-        "selectMicrophone": "Mikrofon auswählen",
-        "microphoneLabel": "Mikrofon {{count}}",
-        "noAudioDevices": "Keine Audiogeräte gefunden. Öffnen Sie die Einstellungen erneut, nachdem Sie den Mikrofonzugriff erlaubt haben."
-      }
-    }
-  },
-  "lessons": {
-    "title": "Lektionen",
-    "cefrLabels": {
-      "A1": "Anfänger A1",
-      "A2": "Grundstufe A2",
-      "B1": "Mittelstufe B1",
-      "B2": "Obere Mittelstufe B2",
-      "C1": "Fortgeschritten C1",
-      "C2": "Kompetenz C2"
-    },
-    "reachNextLevel": "Erreiche {{percentage}}%, um <strong>{{nextLevel}}</strong> zu erreichen",
-    "unlockMessage": "Vervollständige vorherige Einheiten, um freizuschalten",
-    "next": "Weiter",
-    "lessonTypes": {
-      "grammar": "Grammatik",
-      "vocabulary": "Wortschatz",
-      "pronunciation": "Aussprache",
-      "explanation": "Erklärung",
-      "reading": "Lesen",
-      "listening": "Hören",
-      "speaking": "Sprechen",
-      "practice": "Üben"
-    },
-    "exerciseTypes": {
-      "lecture": "Vortrag",
-      "practice": "Üben",
-      "quiz": "Quiz",
-      "conversation": "Unterhaltung"
-    },
-    "words": "Wörter",
-    "grammar": "Grammatik",
-    "exercises": "Übungen",
-    "grammarToPractice": "Grammatik zum Üben",
-    "wordsToPractice": "Wörter zum Üben",
-    "review": "Überprüfung",
-    "continue": "Fortsetzen",
-    "gotIt": "Verstanden!",
-    "noLessons": "Noch keine Lektionen verfügbar.",
-    "completeOnboarding": "Vervollständige das Onboarding, um deinen personalisierten Lernpfad zu erstellen.",
-    "finishLessons": "Beende diese Lektionen, um neues Material zu erhalten.",
-    "module": "Modul {{number}}",
-    "moduleProgress": "Du hast {{talked}} Minuten gesprochen. Sprich noch {{remaining}} Minuten, um das Modul abzuschließen."
-  }
+	"nav": {
+		"home": "Startseite",
+		"lessons": "Lektionen",
+		"practice": "Üben",
+		"vocabulary": "Wortschatz",
+		"settings": "Einstellungen",
+		"preferences": "Präferenzen",
+		"voices": "Stimmen",
+		"signOut": "Abmelden",
+		"more": "Mehr",
+		"language": "Sprache",
+		"upgrade": "Auf Pro upgraden",
+		"feedback": "Feedback geben",
+		"menu": "Menü öffnen",
+		"close": "Menü schließen"
+	},
+	"home": {
+		"welcomeBack": "Willkommen zurück, {{firstName}}",
+		"subtitle": "Weiter so! Du machst ausgezeichnete Fortschritte."
+	},
+	"streak": {
+		"title": "{{count}} Tage in Folge",
+		"currentStreak": "Deine aktuelle Serie beträgt {{count}} Tage.",
+		"longestStreak": "Deine längste Serie beträgt {{count}} Tage.",
+		"currentStreakLabel": "Aktuelle Serie",
+		"longestStreakLabel": "Längste Serie"
+	},
+	"todaysActivities": {
+		"title": "Heutige Aktivitäten",
+		"minute_one": "{{count}} Minute",
+		"minute_other": "{{count}} Minuten",
+		"chat": "Chat",
+		"readAloud": "Laut vorlesen",
+		"speak": "Sprechen"
+	},
+	"practiceTime": {
+		"title": "Tägliche Sprechzeit",
+		"duration": "Dauer"
+	},
+	"lessonsWidget": {
+		"title": "Lektionen",
+		"reachToUnlock": "Erreiche {{percentage}}%, um die nächste Einheit zu öffnen."
+	},
+	"practice": {
+		"title": "Üben",
+		"recentSessions": "Kürzliche Sitzungen",
+		"filterAll": "Alle",
+		"filterConversations": "Unterhaltungen",
+		"filterPronunciations": "Aussprache",
+		"emptyTitle": "Du hast noch keine Aufzeichnungen",
+		"emptyDescription": "Die meisten Menschen erstellen täglich mehrere Aufzeichnungen, um ihre Sprechfähigkeiten zu verbessern",
+		"noSessionsYet": "Noch keine {{type}} Sitzungen.",
+		"cantFind": "Kannst du nicht finden, was du brauchst?",
+		"completed": "Abgeschlossen",
+		"inProgress": "In Bearbeitung",
+		"view": "Ansehen",
+		"continue": "Fortsetzen",
+		"deleteSession": "Sitzung löschen",
+		"deleteConfirmation": "Bist du sicher, dass du \"{{title}}\" löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.",
+		"cancel": "Abbrechen",
+		"delete": "Löschen",
+		"deleting": "Löschen...",
+		"deleteSuccess": "Sitzung erfolgreich gelöscht",
+		"deleteError": "Fehler beim Löschen der Sitzung",
+		"conversation": "Konversation",
+		"pronunciation": "Aussprache",
+		"practiceYourEnglish": "Üben Sie Ihr Englisch",
+		"practiceYourPronunciation": "Üben Sie Ihre Aussprache",
+		"practiceYourPronunciationDescription": "Wählen Sie einen Absatz aus und üben Sie Ihre Aussprache mit KI",
+		"grammar": "Grammatik",
+		"practiceYourGrammar": "Üben Sie Ihre Grammatik",
+		"loadMore": "Mehr laden"
+	},
+	"vocabulary": {
+		"title": "Wortschatz",
+		"words": "Wörter",
+		"phrases": "Phrasen",
+		"progress": "Fortschritt",
+		"itemRow": {
+			"dueNow": "Fällig jetzt",
+			"inHours": "In {{count}}h",
+			"tomorrow": "Morgen",
+			"inDays": "In {{count}}d",
+			"deleteTitle": "Element löschen",
+			"deleteDescription": "Sind Sie sicher, dass Sie dieses Element löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
+			"cancel": "Abbrechen",
+			"delete": "Löschen"
+		}
+	},
+	"settings": {
+		"title": "Einstellungen",
+		"general": "Allgemein",
+		"personalization": "Personalisierung",
+		"billing": "Abrechnung & Abonnement",
+		"signOut": "Abmelden",
+		"account": "Konto",
+		"common": {
+			"save": "Speichern"
+		},
+		"profile": {
+			"avatarAlt": "Avatar",
+			"avatarHelp": "Klicken Sie, um einen neuen Avatar hochzuladen",
+			"avatarRequirements": "JPG, PNG oder GIF. Max 5MB.",
+			"nameLabel": "Name",
+			"namePlaceholder": "Ihr Name",
+			"emailLabel": "E-Mail",
+			"emailHelp": "Wenn Sie Ihre E-Mail ändern müssen, kontaktieren Sie bitte den Support.",
+			"timezoneLabel": "Zeitzone",
+			"timezoneDetected": "Von Ihrem Browser erkannt: {{timezone}}.",
+			"deleteTitle": "Konto löschen",
+			"deleteDescription": "Löschen Sie Ihr Konto und alle Daten dauerhaft. Diese Aktion kann nicht rückgängig gemacht werden.",
+			"deleteButton": "Löschen",
+			"deleteDialog": {
+				"title": "Konto löschen",
+				"description": "Diese Aktion ist unwiderruflich. Alle Ihre Daten, Fortschritte und Abonnements werden dauerhaft gelöscht.",
+				"confirmLabel": "Geben Sie {{keyword}} ein, um zu bestätigen",
+				"cancel": "Abbrechen",
+				"confirmButton": "Konto löschen"
+			},
+			"toasts": {
+				"timezoneUpdated": "Zeitzone erfolgreich aktualisiert",
+				"timezoneUpdateError": "Fehler beim Aktualisieren der Zeitzone",
+				"nameRequired": "Name darf nicht leer sein",
+				"profileUpdated": "Profil erfolgreich aktualisiert",
+				"profileUpdateError": "Fehler beim Aktualisieren des Profils",
+				"invalidImageType": "Bitte wählen Sie eine Bilddatei",
+				"imageTooLarge": "Bild muss kleiner als 5MB sein",
+				"avatarUpdated": "Avatar erfolgreich aktualisiert",
+				"avatarUploadError": "Fehler beim Hochladen des Avatars",
+				"deleteKeywordRequired": "Bitte geben Sie \"{{keyword}}\" ein, um zu bestätigen",
+				"accountDeleted": "Konto erfolgreich gelöscht",
+				"accountDeleteError": "Fehler beim Löschen des Kontos",
+				"accountDeleteReauth": "Bitte melden Sie sich aus Sicherheitsgründen erneut an, bevor Sie Ihr Konto löschen.",
+				"accountDeleteActiveSubscription": "Bitte kündigen Sie Ihr Abonnement, bevor Sie Ihr Konto löschen."
+			}
+		},
+		"personalizationSection": {
+			"nativeLanguage": "Muttersprache",
+			"selectLanguage": "Sprache auswählen",
+			"dailyLearningGoal": "Tägliches Lernziel",
+			"selectGoal": "Ziel auswählen",
+			"learningGoal": "Lernziel",
+			"interestsLabel": "Interessen",
+			"selectInterests": "Interessen auswählen...",
+			"focusAreasLabel": "Schwerpunkte",
+			"selectFocusAreas": "Schwerpunkte auswählen...",
+			"dailyGoals": {
+				"option": "{{minutes}} Min/Tag - {{label}}",
+				"casual": "Gelegentlich",
+				"steady": "Stetig",
+				"serious": "Ernsthaft",
+				"intensive": "Intensiv"
+			},
+			"goals": {
+				"career": "Karrierewachstum",
+				"travel": "Reisen",
+				"education": "Bildung",
+				"social": "Sozial",
+				"personal": "Persönliches Wachstum",
+				"content": "Unterhaltung"
+			},
+			"focusAreas": {
+				"speaking": "Sprechen",
+				"vocabulary": "Wortschatz",
+				"grammar": "Grammatik",
+				"pronunciation": "Aussprache"
+			},
+			"interests": {
+				"technology": "Technologie",
+				"travel": "Reisen",
+				"music": "Musik",
+				"movies": "Filme & TV",
+				"food": "Essen & Kochen",
+				"fitness": "Gesundheit & Fitness",
+				"business": "Geschäft",
+				"art": "Kunst & Design",
+				"gaming": "Spiele",
+				"books": "Bücher & Literatur"
+			},
+			"toasts": {
+				"updated": "Einstellungen aktualisiert",
+				"updateError": "Fehler beim Aktualisieren der Einstellungen",
+				"focusAreaRequired": "Sie benötigen mindestens einen Schwerpunkt"
+			}
+		},
+		"billingSection": {
+			"currentPlan": "Ihr aktueller Plan",
+			"free": "Kostenlos",
+			"getPro": "PRO erhalten",
+			"pro": "Pro",
+			"nextBillingDate": "Nächstes Abrechnungsdatum",
+			"manageDescription": "Um Ihr Abonnement zu verwalten, Zahlungsdetails zu aktualisieren oder zu kündigen, öffnen Sie Ihr",
+			"customerPortal": "Paddle-Kundenportal",
+			"customerPortalLoading": "Portal wird geöffnet...",
+			"statuses": {
+				"trial": "Testphase",
+				"active": "Aktiv",
+				"paused": "Pausiert",
+				"pastDue": "Überfällig"
+			},
+			"errors": {
+				"createPortalSession": "Fehler beim Erstellen einer Kundenportalsitzung",
+				"openCustomerPortal": "Fehler beim Öffnen des Kundenportals"
+			}
+		}
+	},
+	"upgrade": {
+		"pro": "PRO",
+		"title": "Upgrade auf Pro",
+		"description": "Schließe dich <highlight>{{count}}+</highlight> Lernenden an und beginne noch heute deine Reise zur Sprachbeherrschung.",
+		"features": {
+			"conversations": "Unbegrenzte KI-Unterhaltungen",
+			"feedback": "Erweitertes KI-Feedback",
+			"vocabulary": "Vollständige Wortschatzbibliothek",
+			"learningPath": "Personalisierter Lernpfad",
+			"analytics": "Fortschrittsverfolgung und Analysen",
+			"lessons": "Voller Zugang zu Lektionen"
+		},
+		"yearly": "Jährlich",
+		"monthly": "Monatlich",
+		"save": "{{percent}}% sparen",
+		"perYear": "/Jahr",
+		"perMonth": "/Monat",
+		"startTrial": "7-tägige kostenlose Testversion starten",
+		"legal": "Indem du fortfährst, stimmst du unseren <terms>Nutzungsbedingungen</terms>, <privacy>Datenschutz</privacy> und <refund>Rückerstattungs- & Stornierungsrichtlinien</refund> zu.",
+		"subscriptionSuccess": "Abonnement erfolgreich"
+	},
+	"voicesDialog": {
+		"title": "KI-Stimme wählen",
+		"description": "Wähle die Stimme für KI-Unterhaltungen und Ausspracheübungen",
+		"loading": "Laden…",
+		"updated": "Stimme aktualisiert",
+		"updateError": "Fehler beim Aktualisieren der Stimme"
+	},
+	"pronunciation": {
+		"title": "Ausspracheübung",
+		"subtitle": "Lies einen Absatz laut vor und erhalte detailliertes Aussprache-Feedback von der KI",
+		"chooseLevel": "Wähle dein Niveau",
+		"levels": {
+			"A1": {
+				"label": "Anfänger",
+				"wordRange": "60-80 Wörter",
+				"description": "Einfache Sätze über das tägliche Leben, Familie und vertraute Themen"
+			},
+			"A2": {
+				"label": "Grundstufe",
+				"wordRange": "80-100 Wörter",
+				"description": "Einfache Erzählungen mit allgemeinem Wortschatz über Reisen und Hobbys"
+			},
+			"B1": {
+				"label": "Mittelstufe",
+				"wordRange": "100-130 Wörter",
+				"description": "Nachrichtenartikel-Stil mit komplexen Strukturen und verschiedenen Zeiten"
+			},
+			"B2": {
+				"label": "Obere Mittelstufe",
+				"wordRange": "120-150 Wörter",
+				"description": "Akademische und berufliche Themen mit variierter Syntax"
+			}
+		},
+		"generating": "Absatz wird generiert...",
+		"startPractice": "{{level}} Übung starten",
+		"howItWorks": "Wie es funktioniert",
+		"steps": {
+			"read": "Lies den Absatz",
+			"readDescription": "Ein KI-generierter Absatz, der auf dein Niveau zugeschnitten ist",
+			"record": "Nimm dich auf",
+			"recordDescription": "Live-Transkript erscheint, während du mit Deepgram sprichst",
+			"feedback": "Erhalte Feedback",
+			"feedbackDescription": "Azure-Bewertung + KI-Coach-Vorschläge"
+		},
+		"recentSessions": "Kürzliche Sitzungen",
+		"readAloud": "Laut vorlesen",
+		"unknownDate": "Unbekanntes Datum",
+		"feedbackReady": "Feedback bereit",
+		"session": {
+			"noSpeechDetected": "Keine Sprache erkannt. Sagen Sie mindestens einen kurzen Satz, bevor Sie speichern.",
+			"savingRecording": "Aufnahme wird gespeichert...",
+			"savePausedRecording": "Pausierte Aufnahme speichern",
+			"stopRecording": "Aufnahme stoppen",
+			"recordingStartsIn": "Aufnahme beginnt in {{count}}",
+			"attemptLimitReached": "Maximal {{count}} Aufnahmen für diese Überprüfung erreicht",
+			"freeAttemptLimitReached": "Kostenlose Benutzer können einmal pro Überprüfung aufnehmen",
+			"microphoneAccessRequired": "Erlauben Sie den Mikrofonzugriff in Ihrem Browser, um die Aufnahme zu starten",
+			"recordingsLeft_one": "Sie haben noch {{count}} Aufnahme übrig",
+			"recordingsLeft_other": "Sie haben noch {{count}} Aufnahmen übrig",
+			"startRecording": "Aufnahme starten",
+			"readParagraph": "Lesen Sie den folgenden Absatz:",
+			"liveTranscript": "Live-Transkript",
+			"startSpeaking": "Beginnen Sie zu sprechen...",
+			"backToPractice": "Zurück zur Übung",
+			"processing": {
+				"analyzing": "Ihre Aufnahmen werden analysiert",
+				"computing": "Ihre Ergebnisse werden berechnet",
+				"generatingFeedback": "Personalisierte Rückmeldung wird generiert",
+				"title": "Ihre Sitzung wird verarbeitet",
+				"subtitle": "Dies dauert normalerweise etwa 30 Sekunden"
+			},
+			"controls": {
+				"continueRecording": "Aufnahme fortsetzen",
+				"pauseRecording": "Aufnahme pausieren",
+				"clearAndStartAgain": "Löschen und neu beginnen",
+				"saving": "Speichern...",
+				"saveRecording": "Aufnahme speichern",
+				"record": "Aufnehmen",
+				"finishReviewTitle": "Überprüfung beenden?",
+				"finishReviewDescription": "Sie werden die Aufnahme beenden und zu den Überprüfungsergebnissen wechseln.",
+				"finish": "Beenden"
+			},
+			"attemptQuota": {
+				"ariaLabel": "{{used}} von {{limit}} Aufnahmen verwendet, {{remaining}} übrig",
+				"used_one": "{{used}} von {{limit}} Aufnahme verwendet",
+				"used_other": "{{used}} von {{limit}} Aufnahmen verwendet",
+				"left_one": "{{count}} Aufnahme übrig{{suffix}}",
+				"left_other": "{{count}} Aufnahmen übrig{{suffix}}",
+				"proSuffix": " in dieser Überprüfung.",
+				"freeSuffix": " im kostenlosen Plan."
+			},
+			"attemptCount": {
+				"ariaLabel_one": "{{count}} Versuch in dieser Sitzung",
+				"ariaLabel_other": "{{count}} Versuche in dieser Sitzung",
+				"tooltip_one": "{{count}} Versuch in dieser Sitzung aufgezeichnet",
+				"tooltip_other": "{{count}} Versuche in dieser Sitzung aufgezeichnet"
+			},
+			"attempts": {
+				"unknownDate": "Unbekanntes Datum",
+				"deleteConfirm": "Klicken Sie erneut, um zu löschen",
+				"label": "Versuch {{count}}",
+				"emptyTitle": "Noch keine Aufnahmen",
+				"emptyDescription": "Ihre gespeicherten Versuche werden hier angezeigt, nachdem Sie eine aufgenommen haben."
+			},
+			"settings": {
+				"close": "Einstellungen schließen",
+				"interfaceLanguage": "Schnittstellensprache",
+				"inputDevice": "Eingabegerät",
+				"selectMicrophone": "Mikrofon auswählen",
+				"microphoneLabel": "Mikrofon {{count}}",
+				"noAudioDevices": "Keine Audiogeräte gefunden. Öffnen Sie die Einstellungen erneut, nachdem Sie den Mikrofonzugriff erlaubt haben."
+			}
+		}
+	},
+	"lessons": {
+		"title": "Lektionen",
+		"cefrLabels": {
+			"A1": "Anfänger A1",
+			"A2": "Grundstufe A2",
+			"B1": "Mittelstufe B1",
+			"B2": "Obere Mittelstufe B2",
+			"C1": "Fortgeschritten C1",
+			"C2": "Kompetenz C2"
+		},
+		"reachNextLevel": "Erreiche {{percentage}}%, um <strong>{{nextLevel}}</strong> zu erreichen",
+		"unlockMessage": "Vervollständige vorherige Einheiten, um freizuschalten",
+		"next": "Weiter",
+		"lessonTypes": {
+			"grammar": "Grammatik",
+			"vocabulary": "Wortschatz",
+			"pronunciation": "Aussprache",
+			"explanation": "Erklärung",
+			"reading": "Lesen",
+			"listening": "Hören",
+			"speaking": "Sprechen",
+			"practice": "Üben"
+		},
+		"exerciseTypes": {
+			"lecture": "Vortrag",
+			"practice": "Üben",
+			"quiz": "Quiz",
+			"conversation": "Unterhaltung"
+		},
+		"words": "Wörter",
+		"grammar": "Grammatik",
+		"exercises": "Übungen",
+		"grammarToPractice": "Grammatik zum Üben",
+		"wordsToPractice": "Wörter zum Üben",
+		"review": "Überprüfung",
+		"continue": "Fortsetzen",
+		"gotIt": "Verstanden!",
+		"noLessons": "Noch keine Lektionen verfügbar.",
+		"completeOnboarding": "Vervollständige das Onboarding, um deinen personalisierten Lernpfad zu erstellen.",
+		"finishLessons": "Beende diese Lektionen, um neues Material zu erhalten.",
+		"module": "Modul {{number}}",
+		"moduleProgress": "Du hast {{talked}} Minuten gesprochen. Sprich noch {{remaining}} Minuten, um das Modul abzuschließen."
+	}
 }

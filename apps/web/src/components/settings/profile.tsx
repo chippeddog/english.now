@@ -179,7 +179,20 @@ export const Profile = () => {
 
 		setIsDeleting(true);
 		try {
-			await authClient.deleteUser();
+			const { error } = await authClient.deleteUser();
+			if (error) {
+				if (error.code === "SESSION_EXPIRED") {
+					toast.error(t("settings.profile.toasts.accountDeleteReauth"));
+				} else if (error.code === "ACTIVE_SUBSCRIPTION") {
+					toast.error(
+						t("settings.profile.toasts.accountDeleteActiveSubscription"),
+					);
+				} else {
+					toast.error(t("settings.profile.toasts.accountDeleteError"));
+					console.error(error);
+				}
+				return;
+			}
 			toast.success(t("settings.profile.toasts.accountDeleted"));
 			navigate({ to: "/" });
 		} catch (error) {

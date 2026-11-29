@@ -1,12 +1,28 @@
 import { expo } from "@better-auth/expo";
-import { db, userProfile } from "@english.now/db";
+import {
+	and,
+	db,
+	eq,
+	inArray,
+	subscription,
+	userProfile,
+} from "@english.now/db";
 import * as schema from "@english.now/db/schema/auth";
 import { sendEmail } from "@english.now/email";
 import { capabilities, env } from "@english.now/env/server";
 import { type BetterAuthOptions, betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { APIError } from "better-auth/api";
 
 const isDevelopment = env.NODE_ENV === "development";
+
+// Paddle keeps billing these, and the subscription row cascades away with the user.
+const BILLABLE_SUBSCRIPTION_STATUSES = [
+	"active",
+	"trialing",
+	"past_due",
+	"paused",
+];
 
 const socialProviders: BetterAuthOptions["socialProviders"] = {};
 
@@ -69,10 +85,37 @@ export const auth = betterAuth<BetterAuthOptions>({
 				]
 			: []),
 	],
+	user: {
+		deleteUser: {
+			enabled: true,
+			beforeDelete: async (user) => {
+				const [billable] = await db
+					.select({ id: subscription.id })
+					.from(subscription)
+					.where(
+						and(
+							eq(subscription.userId, user.id),
+							inArray(subscription.status, BILLABLE_SUBSCRIPTION_STATUSES),
+						),
+					)
+					.limit(1);
+				if (billable) {
+					throw new APIError("BAD_REQUEST", {
+						code: "ACTIVE_SUBSCRIPTION",
+						message: "Cancel your subscription before deleting your account.",
+					});
+				}
+			},
+		},
+	},
 	emailAndPassword: {
 		enabled: true,
 		// Without an email provider, verification links could never be delivered.
 		requireEmailVerification: capabilities.email,
+		// Keep in sync with the password rules in the web and native auth forms.
+		minPasswordLength: 8,
+		maxPasswordLength: 128,
+		revokeSessionsOnPasswordReset: true,
 		sendResetPassword: async ({ user, url }) => {
 			void sendEmail({
 				to: user.email,
@@ -112,13 +155,29 @@ export const auth = betterAuth<BetterAuthOptions>({
 				window: 10,
 				max: 3,
 			},
-			"/forget-password": {
+			"/request-password-reset": {
 				window: 60,
 				max: 3,
 			},
+			"/send-verification-email": {
+				window: 60,
+				max: 3,
+			},
+			"/reset-password": {
+				window: 60,
+				max: 5,
+			},
+			// Polled by web SSR (from Cloudflare egress IPs) and on native app focus; lookups
+			// need a valid session cookie, so there is nothing to brute-force here.
+			"/get-session": false,
 		},
 	},
 	advanced: {
+		ipAddress: {
+			// Production traffic is proxied by Cloudflare, so X-Forwarded-For carries the edge
+			// hop too and Better Auth would put every client in one shared rate-limit bucket.
+			ipAddressHeaders: ["cf-connecting-ip"],
+		},
 		defaultCookieAttributes: {
 			sameSite: "lax",
 			// Browsers drop Secure cookies over plain http on LAN IPs (only localhost is exempt).

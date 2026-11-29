@@ -1,384 +1,386 @@
 {
-  "nav": {
-    "home": "मुख्य पृष्ठ",
-    "lessons": "पाठ",
-    "practice": "अभ्यास",
-    "vocabulary": "शब्दावली",
-    "settings": "सेटिंग्स",
-    "preferences": "प्राथमिकताएँ",
-    "voices": "आवाज़ें",
-    "signOut": "साइन आउट",
-    "more": "और",
-    "language": "भाषा",
-    "upgrade": "Pro में अपग्रेड करें",
-    "feedback": "प्रतिक्रिया दें",
-    "menu": "मेनू खोलें",
-    "close": "मेनू बंद करें"
-  },
-  "home": {
-    "welcomeBack": "वापसी पर स्वागत है, {{firstName}}",
-    "subtitle": "उत्कृष्ट कार्य जारी रखें! आप शानदार प्रगति कर रहे हैं।"
-  },
-  "streak": {
-    "title": "{{count}} दिन की लकीर",
-    "currentStreak": "आपकी वर्तमान लकीर {{count}} दिन की है।",
-    "longestStreak": "आपकी सबसे लंबी लकीर {{count}} दिन की है।",
-    "currentStreakLabel": "वर्तमान लकीर",
-    "longestStreakLabel": "सबसे लंबी लकीर"
-  },
-  "todaysActivities": {
-    "title": "आज की गतिविधियाँ",
-    "minute_one": "{{count}} मिनट",
-    "minute_other": "{{count}} मिनट",
-    "chat": "चैट",
-    "readAloud": "जोर से पढ़ें",
-    "speak": "बोलें"
-  },
-  "practiceTime": {
-    "title": "दैनिक बोलने का समय",
-    "duration": "अवधि"
-  },
-  "lessonsWidget": {
-    "title": "पाठ",
-    "reachToUnlock": "अगली इकाई खोलने के लिए {{percentage}}% तक पहुँचें।"
-  },
-  "practice": {
-    "title": "अभ्यास",
-    "recentSessions": "हाल की सत्र",
-    "filterAll": "सभी",
-    "filterConversations": "वार्तालाप",
-    "filterPronunciations": "उच्चारण",
-    "emptyTitle": "आपके पास अभी तक कोई रिकॉर्ड नहीं है",
-    "emptyDescription": "अधिकांश लोग बोलने में सुधार के लिए प्रतिदिन कई रिकॉर्ड बनाते हैं",
-    "noSessionsYet": "अभी तक कोई {{type}} सत्र नहीं।",
-    "cantFind": "क्या आपको जो चाहिए वह नहीं मिल रहा?",
-    "completed": "पूरा हुआ",
-    "inProgress": "प्रगति में",
-    "view": "देखें",
-    "continue": "जारी रखें",
-    "deleteSession": "सत्र हटाएं",
-    "deleteConfirmation": "क्या आप वाकई \"{{title}}\" हटाना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।",
-    "cancel": "रद्द करें",
-    "delete": "हटाएं",
-    "deleting": "हटा रहे हैं...",
-    "deleteSuccess": "सत्र सफलतापूर्वक हटाया गया",
-    "deleteError": "सत्र हटाने में विफल",
-    "conversation": "संवाद",
-    "pronunciation": "उच्चारण",
-    "practiceYourEnglish": "अपनी अंग्रेजी का अभ्यास करें",
-    "practiceYourPronunciation": "अपने उच्चारण का अभ्यास करें",
-    "practiceYourPronunciationDescription": "एक पैराग्राफ चुनें और एआई के साथ अपने उच्चारण का अभ्यास करें",
-    "grammar": "व्याकरण",
-    "practiceYourGrammar": "अपने व्याकरण का अभ्यास करें",
-    "loadMore": "और लोड करें"
-  },
-  "vocabulary": {
-    "title": "शब्दावली",
-    "words": "शब्द",
-    "phrases": "वाक्यांश",
-    "progress": "प्रगति",
-    "itemRow": {
-      "dueNow": "अभी देय",
-      "inHours": "{{count}} घंटे में",
-      "tomorrow": "कल",
-      "inDays": "{{count}} दिन में",
-      "deleteTitle": "आइटम हटाएं",
-      "deleteDescription": "क्या आप वाकई इस आइटम को हटाना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।",
-      "cancel": "रद्द करें",
-      "delete": "हटाएं"
-    }
-  },
-  "settings": {
-    "title": "सेटिंग्स",
-    "general": "सामान्य",
-    "personalization": "व्यक्तिगतकरण",
-    "billing": "बिलिंग और सदस्यता",
-    "signOut": "साइन आउट",
-    "account": "खाता",
-    "common": {
-      "save": "सहेजें"
-    },
-    "profile": {
-      "avatarAlt": "अवतार",
-      "avatarHelp": "नया अवतार अपलोड करने के लिए क्लिक करें",
-      "avatarRequirements": "JPG, PNG या GIF। अधिकतम 5MB।",
-      "nameLabel": "नाम",
-      "namePlaceholder": "आपका नाम",
-      "emailLabel": "ईमेल",
-      "emailHelp": "यदि आपको अपना ईमेल बदलने की आवश्यकता है, तो कृपया सहायता से संपर्क करें।",
-      "timezoneLabel": "समय क्षेत्र",
-      "timezoneDetected": "आपके ब्राउज़र से पता लगाया गया: {{timezone}}।",
-      "deleteTitle": "खाता हटाएं",
-      "deleteDescription": "अपने खाते और सभी डेटा को स्थायी रूप से हटा दें। यह क्रिया पूर्ववत नहीं की जा सकती।",
-      "deleteButton": "हटाएं",
-      "deleteDialog": {
-        "title": "खाता हटाएं",
-        "description": "यह क्रिया अपरिवर्तनीय है। आपका सारा डेटा, प्रगति, और सदस्यता स्थायी रूप से हटा दी जाएगी।",
-        "confirmLabel": "पुष्टि करने के लिए {{keyword}} टाइप करें",
-        "cancel": "रद्द करें",
-        "confirmButton": "खाता हटाएं"
-      },
-      "toasts": {
-        "timezoneUpdated": "समय क्षेत्र सफलतापूर्वक अपडेट किया गया",
-        "timezoneUpdateError": "समय क्षेत्र अपडेट करने में विफल",
-        "nameRequired": "नाम खाली नहीं हो सकता",
-        "profileUpdated": "प्रोफ़ाइल सफलतापूर्वक अपडेट की गई",
-        "profileUpdateError": "प्रोफ़ाइल अपडेट करने में विफल",
-        "invalidImageType": "कृपया एक छवि फ़ाइल चुनें",
-        "imageTooLarge": "छवि 5MB से छोटी होनी चाहिए",
-        "avatarUpdated": "अवतार सफलतापूर्वक अपडेट किया गया",
-        "avatarUploadError": "अवतार अपलोड करने में विफल",
-        "deleteKeywordRequired": "कृपया पुष्टि करने के लिए \"{{keyword}}\" टाइप करें",
-        "accountDeleted": "खाता सफलतापूर्वक हटाया गया",
-        "accountDeleteError": "खाता हटाने में विफल"
-      }
-    },
-    "personalizationSection": {
-      "nativeLanguage": "मातृभाषा",
-      "selectLanguage": "भाषा चुनें",
-      "dailyLearningGoal": "दैनिक सीखने का लक्ष्य",
-      "selectGoal": "लक्ष्य चुनें",
-      "learningGoal": "सीखने का लक्ष्य",
-      "interestsLabel": "रुचियाँ",
-      "selectInterests": "रुचियाँ चुनें...",
-      "focusAreasLabel": "फोकस क्षेत्र",
-      "selectFocusAreas": "फोकस क्षेत्र चुनें...",
-      "dailyGoals": {
-        "option": "{{minutes}} मिनट/दिन - {{label}}",
-        "casual": "आकस्मिक",
-        "steady": "स्थिर",
-        "serious": "गंभीर",
-        "intensive": "गहन"
-      },
-      "goals": {
-        "career": "करियर विकास",
-        "travel": "यात्रा",
-        "education": "शिक्षा",
-        "social": "सामाजिक",
-        "personal": "व्यक्तिगत विकास",
-        "content": "मनोरंजन"
-      },
-      "focusAreas": {
-        "speaking": "बोलना",
-        "vocabulary": "शब्दावली",
-        "grammar": "व्याकरण",
-        "pronunciation": "उच्चारण"
-      },
-      "interests": {
-        "technology": "प्रौद्योगिकी",
-        "travel": "यात्रा",
-        "music": "संगीत",
-        "movies": "फिल्में और टीवी",
-        "food": "भोजन और पाक कला",
-        "fitness": "स्वास्थ्य और फिटनेस",
-        "business": "व्यवसाय",
-        "art": "कला और डिज़ाइन",
-        "gaming": "गेमिंग",
-        "books": "पुस्तकें और साहित्य"
-      },
-      "toasts": {
-        "updated": "सेटिंग्स अपडेट की गईं",
-        "updateError": "सेटिंग्स अपडेट करने में विफल",
-        "focusAreaRequired": "आपको कम से कम एक फोकस क्षेत्र की आवश्यकता है"
-      }
-    },
-    "billingSection": {
-      "currentPlan": "आपकी वर्तमान योजना",
-      "free": "मुफ़्त",
-      "getPro": "PRO प्राप्त करें",
-      "pro": "प्रो",
-      "nextBillingDate": "अगली बिलिंग तिथि",
-      "manageDescription": "अपनी सदस्यता प्रबंधित करने, भुगतान विवरण अपडेट करने, या रद्द करने के लिए, अपना खोलें",
-      "customerPortal": "Paddle ग्राहक पोर्टल",
-      "customerPortalLoading": "पोर्टल खोल रहा है...",
-      "statuses": {
-        "trial": "परीक्षण",
-        "active": "सक्रिय",
-        "paused": "विरामित",
-        "pastDue": "अतिदेय"
-      },
-      "errors": {
-        "createPortalSession": "ग्राहक पोर्टल सत्र बनाने में विफल",
-        "openCustomerPortal": "ग्राहक पोर्टल खोलने में विफल"
-      }
-    }
-  },
-  "upgrade": {
-    "pro": "प्रो",
-    "title": "प्रो में अपग्रेड करें",
-    "description": "<highlight>{{count}}+</highlight> शिक्षार्थियों में शामिल हों और आज ही अपनी धाराप्रवाह यात्रा शुरू करें।",
-    "features": {
-      "conversations": "असीमित एआई वार्तालाप",
-      "feedback": "उन्नत एआई प्रतिक्रिया",
-      "vocabulary": "पूर्ण शब्दावली पुस्तकालय",
-      "learningPath": "व्यक्तिगत सीखने का मार्ग",
-      "analytics": "प्रगति ट्रैकिंग और विश्लेषण",
-      "lessons": "पूर्ण पाठ पहुँच"
-    },
-    "yearly": "वार्षिक",
-    "monthly": "मासिक",
-    "save": "{{percent}}% बचाएं",
-    "perYear": "/वर्ष",
-    "perMonth": "/माह",
-    "startTrial": "7-दिन की मुफ्त परीक्षण शुरू करें",
-    "legal": "जारी रखते हुए, आप हमारे <terms>सेवा की शर्तों</terms>, <privacy>गोपनीयता</privacy> और <refund>रिफंड और रद्दीकरण नीति</refund> से सहमत हैं।",
-    "subscriptionSuccess": "सदस्यता सफल"
-  },
-  "voicesDialog": {
-    "title": "एआई आवाज़ चुनें",
-    "description": "एआई वार्तालाप और उच्चारण अभ्यास के लिए आवाज़ चुनें",
-    "loading": "लोड हो रहा है…",
-    "updated": "आवाज़ अपडेट की गई",
-    "updateError": "आवाज़ अपडेट करने में विफल"
-  },
-  "pronunciation": {
-    "title": "उच्चारण अभ्यास",
-    "subtitle": "एक पैराग्राफ को जोर से पढ़ें और एआई द्वारा संचालित विस्तृत उच्चारण प्रतिक्रिया प्राप्त करें",
-    "chooseLevel": "अपना स्तर चुनें",
-    "levels": {
-      "A1": {
-        "label": "शुरुआती",
-        "wordRange": "60-80 शब्द",
-        "description": "दैनिक जीवन, परिवार और परिचित विषयों के बारे में सरल वाक्य"
-      },
-      "A2": {
-        "label": "प्राथमिक",
-        "wordRange": "80-100 शब्द",
-        "description": "यात्रा और शौक के बारे में सामान्य शब्दावली के साथ सरल कथाएँ"
-      },
-      "B1": {
-        "label": "मध्यम",
-        "wordRange": "100-130 शब्द",
-        "description": "समाचार लेख शैली जटिल संरचनाओं और विविध कालों के साथ"
-      },
-      "B2": {
-        "label": "उच्च-मध्यवर्ती",
-        "wordRange": "120-150 शब्द",
-        "description": "विविध वाक्य रचना के साथ शैक्षणिक और पेशेवर विषय"
-      }
-    },
-    "generating": "पैराग्राफ उत्पन्न कर रहा है...",
-    "startPractice": "{{level}} अभ्यास शुरू करें",
-    "howItWorks": "यह कैसे काम करता है",
-    "steps": {
-      "read": "पैराग्राफ पढ़ें",
-      "readDescription": "आपके स्तर के अनुसार एआई-जनित पैराग्राफ",
-      "record": "खुद को रिकॉर्ड करें",
-      "recordDescription": "जैसे ही आप बोलते हैं, लाइव ट्रांसक्रिप्ट दिखाई देता है",
-      "feedback": "प्रतिक्रिया प्राप्त करें",
-      "feedbackDescription": "एज़्योर मूल्यांकन + एआई कोच सुझाव"
-    },
-    "recentSessions": "हाल की सत्र",
-    "readAloud": "जोर से पढ़ें",
-    "unknownDate": "अज्ञात तिथि",
-    "feedbackReady": "प्रतिक्रिया तैयार",
-    "session": {
-      "noSpeechDetected": "कोई आवाज़ नहीं सुनी गई। सहेजने से पहले कम से कम एक छोटा वाक्यांश बोलें।",
-      "savingRecording": "रिकॉर्डिंग सहेज रहा है...",
-      "savePausedRecording": "रुकी हुई रिकॉर्डिंग सहेजें",
-      "stopRecording": "रिकॉर्डिंग रोकें",
-      "recordingStartsIn": "रिकॉर्डिंग {{count}} में शुरू होगी",
-      "attemptLimitReached": "इस समीक्षा के लिए अधिकतम {{count}} रिकॉर्डिंग्स की सीमा पूरी हो गई है",
-      "freeAttemptLimitReached": "मुफ्त उपयोगकर्ता प्रति समीक्षा एक बार रिकॉर्ड कर सकते हैं",
-      "microphoneAccessRequired": "रिकॉर्डिंग शुरू करने के लिए अपने ब्राउज़र में माइक्रोफ़ोन की अनुमति दें",
-      "recordingsLeft_one": "आपके पास {{count}} रिकॉर्डिंग बची है",
-      "recordingsLeft_other": "आपके पास {{count}} रिकॉर्डिंग्स बची हैं",
-      "startRecording": "रिकॉर्डिंग शुरू करें",
-      "readParagraph": "निम्नलिखित अनुच्छेद पढ़ें:",
-      "liveTranscript": "लाइव प्रतिलेख",
-      "startSpeaking": "बोलना शुरू करें...",
-      "backToPractice": "अभ्यास पर वापस जाएं",
-      "processing": {
-        "analyzing": "आपकी रिकॉर्डिंग्स का विश्लेषण कर रहा है",
-        "computing": "आपके परिणामों की गणना कर रहा है",
-        "generatingFeedback": "व्यक्तिगत प्रतिक्रिया उत्पन्न कर रहा है",
-        "title": "आपके सत्र को प्रोसेस कर रहा है",
-        "subtitle": "इसमें आमतौर पर लगभग 30 सेकंड लगते हैं"
-      },
-      "controls": {
-        "continueRecording": "रिकॉर्डिंग जारी रखें",
-        "pauseRecording": "रिकॉर्डिंग रोकें",
-        "clearAndStartAgain": "साफ करें और फिर से शुरू करें",
-        "saving": "सहेज रहा है...",
-        "saveRecording": "रिकॉर्डिंग सहेजें",
-        "record": "रिकॉर्ड",
-        "finishReviewTitle": "समीक्षा समाप्त करें?",
-        "finishReviewDescription": "आप रिकॉर्डिंग रोक देंगे और समीक्षा परिणामों पर जाएंगे।",
-        "finish": "समाप्त करें"
-      },
-      "attemptQuota": {
-        "ariaLabel": "{{used}} में से {{limit}} रिकॉर्डिंग्स उपयोग की गईं, {{remaining}} बची हैं",
-        "used_one": "{{used}} में से {{limit}} रिकॉर्डिंग उपयोग की गई",
-        "used_other": "{{used}} में से {{limit}} रिकॉर्डिंग्स उपयोग की गईं",
-        "left_one": "{{count}} रिकॉर्डिंग बची है{{suffix}}",
-        "left_other": "{{count}} रिकॉर्डिंग्स बची हैं{{suffix}}",
-        "proSuffix": " इस समीक्षा में।",
-        "freeSuffix": " मुफ्त योजना पर।"
-      },
-      "attemptCount": {
-        "ariaLabel_one": "इस सत्र में {{count}} प्रयास",
-        "ariaLabel_other": "इस सत्र में {{count}} प्रयास",
-        "tooltip_one": "इस सत्र में {{count}} प्रयास रिकॉर्ड किया गया",
-        "tooltip_other": "इस सत्र में {{count}} प्रयास रिकॉर्ड किए गए"
-      },
-      "attempts": {
-        "unknownDate": "अज्ञात तिथि",
-        "deleteConfirm": "हटाने के लिए फिर से क्लिक करें",
-        "label": "प्रयास {{count}}",
-        "emptyTitle": "अभी तक कोई रिकॉर्डिंग नहीं",
-        "emptyDescription": "आपके सहेजे गए प्रयास यहां दिखाई देंगे जब आप एक रिकॉर्ड करेंगे।"
-      },
-      "settings": {
-        "close": "सेटिंग्स बंद करें",
-        "interfaceLanguage": "इंटरफ़ेस भाषा",
-        "inputDevice": "इनपुट डिवाइस",
-        "selectMicrophone": "माइक्रोफोन चुनें",
-        "microphoneLabel": "माइक्रोफोन {{count}}",
-        "noAudioDevices": "कोई ऑडियो डिवाइस नहीं मिला। माइक्रोफ़ोन की अनुमति देने के बाद सेटिंग्स को फिर से खोलें।"
-      }
-    }
-  },
-  "lessons": {
-    "title": "पाठ",
-    "cefrLabels": {
-      "A1": "शुरुआती A1",
-      "A2": "प्राथमिक A2",
-      "B1": "मध्यम B1",
-      "B2": "उच्च-मध्यवर्ती B2",
-      "C1": "उन्नत C1",
-      "C2": "प्रवीणता C2"
-    },
-    "reachNextLevel": "{{percentage}}% तक पहुँचें <strong>{{nextLevel}}</strong> प्राप्त करने के लिए",
-    "unlockMessage": "अनलॉक करने के लिए पिछले इकाइयों को पूरा करें",
-    "next": "अगला",
-    "lessonTypes": {
-      "grammar": "व्याकरण",
-      "vocabulary": "शब्दावली",
-      "pronunciation": "उच्चारण",
-      "explanation": "व्याख्या",
-      "reading": "पढ़ाई",
-      "listening": "सुनना",
-      "speaking": "बोलना",
-      "practice": "अभ्यास"
-    },
-    "exerciseTypes": {
-      "lecture": "व्याख्यान",
-      "practice": "अभ्यास",
-      "quiz": "प्रश्नोत्तरी",
-      "conversation": "वार्तालाप"
-    },
-    "words": "शब्द",
-    "grammar": "व्याकरण",
-    "exercises": "अभ्यास",
-    "grammarToPractice": "अभ्यास के लिए व्याकरण",
-    "wordsToPractice": "अभ्यास के लिए शब्द",
-    "review": "समीक्षा",
-    "continue": "जारी रखें",
-    "gotIt": "समझ गया!",
-    "noLessons": "अभी तक कोई पाठ उपलब्ध नहीं है।",
-    "completeOnboarding": "अपना व्यक्तिगत सीखने का मार्ग उत्पन्न करने के लिए ऑनबोर्डिंग पूरा करें।",
-    "finishLessons": "नया सामग्री प्राप्त करने के लिए इन पाठों को पूरा करें।",
-    "module": "मॉड्यूल {{number}}",
-    "moduleProgress": "आपने {{talked}} मिनट बात की। मॉड्यूल पूरा करने के लिए {{remaining}} और मिनट बोलें।"
-  }
+	"nav": {
+		"home": "मुख्य पृष्ठ",
+		"lessons": "पाठ",
+		"practice": "अभ्यास",
+		"vocabulary": "शब्दावली",
+		"settings": "सेटिंग्स",
+		"preferences": "प्राथमिकताएँ",
+		"voices": "आवाज़ें",
+		"signOut": "साइन आउट",
+		"more": "और",
+		"language": "भाषा",
+		"upgrade": "Pro में अपग्रेड करें",
+		"feedback": "प्रतिक्रिया दें",
+		"menu": "मेनू खोलें",
+		"close": "मेनू बंद करें"
+	},
+	"home": {
+		"welcomeBack": "वापसी पर स्वागत है, {{firstName}}",
+		"subtitle": "उत्कृष्ट कार्य जारी रखें! आप शानदार प्रगति कर रहे हैं।"
+	},
+	"streak": {
+		"title": "{{count}} दिन की लकीर",
+		"currentStreak": "आपकी वर्तमान लकीर {{count}} दिन की है।",
+		"longestStreak": "आपकी सबसे लंबी लकीर {{count}} दिन की है।",
+		"currentStreakLabel": "वर्तमान लकीर",
+		"longestStreakLabel": "सबसे लंबी लकीर"
+	},
+	"todaysActivities": {
+		"title": "आज की गतिविधियाँ",
+		"minute_one": "{{count}} मिनट",
+		"minute_other": "{{count}} मिनट",
+		"chat": "चैट",
+		"readAloud": "जोर से पढ़ें",
+		"speak": "बोलें"
+	},
+	"practiceTime": {
+		"title": "दैनिक बोलने का समय",
+		"duration": "अवधि"
+	},
+	"lessonsWidget": {
+		"title": "पाठ",
+		"reachToUnlock": "अगली इकाई खोलने के लिए {{percentage}}% तक पहुँचें।"
+	},
+	"practice": {
+		"title": "अभ्यास",
+		"recentSessions": "हाल की सत्र",
+		"filterAll": "सभी",
+		"filterConversations": "वार्तालाप",
+		"filterPronunciations": "उच्चारण",
+		"emptyTitle": "आपके पास अभी तक कोई रिकॉर्ड नहीं है",
+		"emptyDescription": "अधिकांश लोग बोलने में सुधार के लिए प्रतिदिन कई रिकॉर्ड बनाते हैं",
+		"noSessionsYet": "अभी तक कोई {{type}} सत्र नहीं।",
+		"cantFind": "क्या आपको जो चाहिए वह नहीं मिल रहा?",
+		"completed": "पूरा हुआ",
+		"inProgress": "प्रगति में",
+		"view": "देखें",
+		"continue": "जारी रखें",
+		"deleteSession": "सत्र हटाएं",
+		"deleteConfirmation": "क्या आप वाकई \"{{title}}\" हटाना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।",
+		"cancel": "रद्द करें",
+		"delete": "हटाएं",
+		"deleting": "हटा रहे हैं...",
+		"deleteSuccess": "सत्र सफलतापूर्वक हटाया गया",
+		"deleteError": "सत्र हटाने में विफल",
+		"conversation": "संवाद",
+		"pronunciation": "उच्चारण",
+		"practiceYourEnglish": "अपनी अंग्रेजी का अभ्यास करें",
+		"practiceYourPronunciation": "अपने उच्चारण का अभ्यास करें",
+		"practiceYourPronunciationDescription": "एक पैराग्राफ चुनें और एआई के साथ अपने उच्चारण का अभ्यास करें",
+		"grammar": "व्याकरण",
+		"practiceYourGrammar": "अपने व्याकरण का अभ्यास करें",
+		"loadMore": "और लोड करें"
+	},
+	"vocabulary": {
+		"title": "शब्दावली",
+		"words": "शब्द",
+		"phrases": "वाक्यांश",
+		"progress": "प्रगति",
+		"itemRow": {
+			"dueNow": "अभी देय",
+			"inHours": "{{count}} घंटे में",
+			"tomorrow": "कल",
+			"inDays": "{{count}} दिन में",
+			"deleteTitle": "आइटम हटाएं",
+			"deleteDescription": "क्या आप वाकई इस आइटम को हटाना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।",
+			"cancel": "रद्द करें",
+			"delete": "हटाएं"
+		}
+	},
+	"settings": {
+		"title": "सेटिंग्स",
+		"general": "सामान्य",
+		"personalization": "व्यक्तिगतकरण",
+		"billing": "बिलिंग और सदस्यता",
+		"signOut": "साइन आउट",
+		"account": "खाता",
+		"common": {
+			"save": "सहेजें"
+		},
+		"profile": {
+			"avatarAlt": "अवतार",
+			"avatarHelp": "नया अवतार अपलोड करने के लिए क्लिक करें",
+			"avatarRequirements": "JPG, PNG या GIF। अधिकतम 5MB।",
+			"nameLabel": "नाम",
+			"namePlaceholder": "आपका नाम",
+			"emailLabel": "ईमेल",
+			"emailHelp": "यदि आपको अपना ईमेल बदलने की आवश्यकता है, तो कृपया सहायता से संपर्क करें।",
+			"timezoneLabel": "समय क्षेत्र",
+			"timezoneDetected": "आपके ब्राउज़र से पता लगाया गया: {{timezone}}।",
+			"deleteTitle": "खाता हटाएं",
+			"deleteDescription": "अपने खाते और सभी डेटा को स्थायी रूप से हटा दें। यह क्रिया पूर्ववत नहीं की जा सकती।",
+			"deleteButton": "हटाएं",
+			"deleteDialog": {
+				"title": "खाता हटाएं",
+				"description": "यह क्रिया अपरिवर्तनीय है। आपका सारा डेटा, प्रगति, और सदस्यता स्थायी रूप से हटा दी जाएगी।",
+				"confirmLabel": "पुष्टि करने के लिए {{keyword}} टाइप करें",
+				"cancel": "रद्द करें",
+				"confirmButton": "खाता हटाएं"
+			},
+			"toasts": {
+				"timezoneUpdated": "समय क्षेत्र सफलतापूर्वक अपडेट किया गया",
+				"timezoneUpdateError": "समय क्षेत्र अपडेट करने में विफल",
+				"nameRequired": "नाम खाली नहीं हो सकता",
+				"profileUpdated": "प्रोफ़ाइल सफलतापूर्वक अपडेट की गई",
+				"profileUpdateError": "प्रोफ़ाइल अपडेट करने में विफल",
+				"invalidImageType": "कृपया एक छवि फ़ाइल चुनें",
+				"imageTooLarge": "छवि 5MB से छोटी होनी चाहिए",
+				"avatarUpdated": "अवतार सफलतापूर्वक अपडेट किया गया",
+				"avatarUploadError": "अवतार अपलोड करने में विफल",
+				"deleteKeywordRequired": "कृपया पुष्टि करने के लिए \"{{keyword}}\" टाइप करें",
+				"accountDeleted": "खाता सफलतापूर्वक हटाया गया",
+				"accountDeleteError": "खाता हटाने में विफल",
+				"accountDeleteReauth": "आपकी सुरक्षा के लिए, खाता हटाने से पहले कृपया फिर से साइन इन करें।",
+				"accountDeleteActiveSubscription": "खाता हटाने से पहले अपनी सदस्यता रद्द करें।"
+			}
+		},
+		"personalizationSection": {
+			"nativeLanguage": "मातृभाषा",
+			"selectLanguage": "भाषा चुनें",
+			"dailyLearningGoal": "दैनिक सीखने का लक्ष्य",
+			"selectGoal": "लक्ष्य चुनें",
+			"learningGoal": "सीखने का लक्ष्य",
+			"interestsLabel": "रुचियाँ",
+			"selectInterests": "रुचियाँ चुनें...",
+			"focusAreasLabel": "फोकस क्षेत्र",
+			"selectFocusAreas": "फोकस क्षेत्र चुनें...",
+			"dailyGoals": {
+				"option": "{{minutes}} मिनट/दिन - {{label}}",
+				"casual": "आकस्मिक",
+				"steady": "स्थिर",
+				"serious": "गंभीर",
+				"intensive": "गहन"
+			},
+			"goals": {
+				"career": "करियर विकास",
+				"travel": "यात्रा",
+				"education": "शिक्षा",
+				"social": "सामाजिक",
+				"personal": "व्यक्तिगत विकास",
+				"content": "मनोरंजन"
+			},
+			"focusAreas": {
+				"speaking": "बोलना",
+				"vocabulary": "शब्दावली",
+				"grammar": "व्याकरण",
+				"pronunciation": "उच्चारण"
+			},
+			"interests": {
+				"technology": "प्रौद्योगिकी",
+				"travel": "यात्रा",
+				"music": "संगीत",
+				"movies": "फिल्में और टीवी",
+				"food": "भोजन और पाक कला",
+				"fitness": "स्वास्थ्य और फिटनेस",
+				"business": "व्यवसाय",
+				"art": "कला और डिज़ाइन",
+				"gaming": "गेमिंग",
+				"books": "पुस्तकें और साहित्य"
+			},
+			"toasts": {
+				"updated": "सेटिंग्स अपडेट की गईं",
+				"updateError": "सेटिंग्स अपडेट करने में विफल",
+				"focusAreaRequired": "आपको कम से कम एक फोकस क्षेत्र की आवश्यकता है"
+			}
+		},
+		"billingSection": {
+			"currentPlan": "आपकी वर्तमान योजना",
+			"free": "मुफ़्त",
+			"getPro": "PRO प्राप्त करें",
+			"pro": "प्रो",
+			"nextBillingDate": "अगली बिलिंग तिथि",
+			"manageDescription": "अपनी सदस्यता प्रबंधित करने, भुगतान विवरण अपडेट करने, या रद्द करने के लिए, अपना खोलें",
+			"customerPortal": "Paddle ग्राहक पोर्टल",
+			"customerPortalLoading": "पोर्टल खोल रहा है...",
+			"statuses": {
+				"trial": "परीक्षण",
+				"active": "सक्रिय",
+				"paused": "विरामित",
+				"pastDue": "अतिदेय"
+			},
+			"errors": {
+				"createPortalSession": "ग्राहक पोर्टल सत्र बनाने में विफल",
+				"openCustomerPortal": "ग्राहक पोर्टल खोलने में विफल"
+			}
+		}
+	},
+	"upgrade": {
+		"pro": "प्रो",
+		"title": "प्रो में अपग्रेड करें",
+		"description": "<highlight>{{count}}+</highlight> शिक्षार्थियों में शामिल हों और आज ही अपनी धाराप्रवाह यात्रा शुरू करें।",
+		"features": {
+			"conversations": "असीमित एआई वार्तालाप",
+			"feedback": "उन्नत एआई प्रतिक्रिया",
+			"vocabulary": "पूर्ण शब्दावली पुस्तकालय",
+			"learningPath": "व्यक्तिगत सीखने का मार्ग",
+			"analytics": "प्रगति ट्रैकिंग और विश्लेषण",
+			"lessons": "पूर्ण पाठ पहुँच"
+		},
+		"yearly": "वार्षिक",
+		"monthly": "मासिक",
+		"save": "{{percent}}% बचाएं",
+		"perYear": "/वर्ष",
+		"perMonth": "/माह",
+		"startTrial": "7-दिन की मुफ्त परीक्षण शुरू करें",
+		"legal": "जारी रखते हुए, आप हमारे <terms>सेवा की शर्तों</terms>, <privacy>गोपनीयता</privacy> और <refund>रिफंड और रद्दीकरण नीति</refund> से सहमत हैं।",
+		"subscriptionSuccess": "सदस्यता सफल"
+	},
+	"voicesDialog": {
+		"title": "एआई आवाज़ चुनें",
+		"description": "एआई वार्तालाप और उच्चारण अभ्यास के लिए आवाज़ चुनें",
+		"loading": "लोड हो रहा है…",
+		"updated": "आवाज़ अपडेट की गई",
+		"updateError": "आवाज़ अपडेट करने में विफल"
+	},
+	"pronunciation": {
+		"title": "उच्चारण अभ्यास",
+		"subtitle": "एक पैराग्राफ को जोर से पढ़ें और एआई द्वारा संचालित विस्तृत उच्चारण प्रतिक्रिया प्राप्त करें",
+		"chooseLevel": "अपना स्तर चुनें",
+		"levels": {
+			"A1": {
+				"label": "शुरुआती",
+				"wordRange": "60-80 शब्द",
+				"description": "दैनिक जीवन, परिवार और परिचित विषयों के बारे में सरल वाक्य"
+			},
+			"A2": {
+				"label": "प्राथमिक",
+				"wordRange": "80-100 शब्द",
+				"description": "यात्रा और शौक के बारे में सामान्य शब्दावली के साथ सरल कथाएँ"
+			},
+			"B1": {
+				"label": "मध्यम",
+				"wordRange": "100-130 शब्द",
+				"description": "समाचार लेख शैली जटिल संरचनाओं और विविध कालों के साथ"
+			},
+			"B2": {
+				"label": "उच्च-मध्यवर्ती",
+				"wordRange": "120-150 शब्द",
+				"description": "विविध वाक्य रचना के साथ शैक्षणिक और पेशेवर विषय"
+			}
+		},
+		"generating": "पैराग्राफ उत्पन्न कर रहा है...",
+		"startPractice": "{{level}} अभ्यास शुरू करें",
+		"howItWorks": "यह कैसे काम करता है",
+		"steps": {
+			"read": "पैराग्राफ पढ़ें",
+			"readDescription": "आपके स्तर के अनुसार एआई-जनित पैराग्राफ",
+			"record": "खुद को रिकॉर्ड करें",
+			"recordDescription": "जैसे ही आप बोलते हैं, लाइव ट्रांसक्रिप्ट दिखाई देता है",
+			"feedback": "प्रतिक्रिया प्राप्त करें",
+			"feedbackDescription": "एज़्योर मूल्यांकन + एआई कोच सुझाव"
+		},
+		"recentSessions": "हाल की सत्र",
+		"readAloud": "जोर से पढ़ें",
+		"unknownDate": "अज्ञात तिथि",
+		"feedbackReady": "प्रतिक्रिया तैयार",
+		"session": {
+			"noSpeechDetected": "कोई आवाज़ नहीं सुनी गई। सहेजने से पहले कम से कम एक छोटा वाक्यांश बोलें।",
+			"savingRecording": "रिकॉर्डिंग सहेज रहा है...",
+			"savePausedRecording": "रुकी हुई रिकॉर्डिंग सहेजें",
+			"stopRecording": "रिकॉर्डिंग रोकें",
+			"recordingStartsIn": "रिकॉर्डिंग {{count}} में शुरू होगी",
+			"attemptLimitReached": "इस समीक्षा के लिए अधिकतम {{count}} रिकॉर्डिंग्स की सीमा पूरी हो गई है",
+			"freeAttemptLimitReached": "मुफ्त उपयोगकर्ता प्रति समीक्षा एक बार रिकॉर्ड कर सकते हैं",
+			"microphoneAccessRequired": "रिकॉर्डिंग शुरू करने के लिए अपने ब्राउज़र में माइक्रोफ़ोन की अनुमति दें",
+			"recordingsLeft_one": "आपके पास {{count}} रिकॉर्डिंग बची है",
+			"recordingsLeft_other": "आपके पास {{count}} रिकॉर्डिंग्स बची हैं",
+			"startRecording": "रिकॉर्डिंग शुरू करें",
+			"readParagraph": "निम्नलिखित अनुच्छेद पढ़ें:",
+			"liveTranscript": "लाइव प्रतिलेख",
+			"startSpeaking": "बोलना शुरू करें...",
+			"backToPractice": "अभ्यास पर वापस जाएं",
+			"processing": {
+				"analyzing": "आपकी रिकॉर्डिंग्स का विश्लेषण कर रहा है",
+				"computing": "आपके परिणामों की गणना कर रहा है",
+				"generatingFeedback": "व्यक्तिगत प्रतिक्रिया उत्पन्न कर रहा है",
+				"title": "आपके सत्र को प्रोसेस कर रहा है",
+				"subtitle": "इसमें आमतौर पर लगभग 30 सेकंड लगते हैं"
+			},
+			"controls": {
+				"continueRecording": "रिकॉर्डिंग जारी रखें",
+				"pauseRecording": "रिकॉर्डिंग रोकें",
+				"clearAndStartAgain": "साफ करें और फिर से शुरू करें",
+				"saving": "सहेज रहा है...",
+				"saveRecording": "रिकॉर्डिंग सहेजें",
+				"record": "रिकॉर्ड",
+				"finishReviewTitle": "समीक्षा समाप्त करें?",
+				"finishReviewDescription": "आप रिकॉर्डिंग रोक देंगे और समीक्षा परिणामों पर जाएंगे।",
+				"finish": "समाप्त करें"
+			},
+			"attemptQuota": {
+				"ariaLabel": "{{used}} में से {{limit}} रिकॉर्डिंग्स उपयोग की गईं, {{remaining}} बची हैं",
+				"used_one": "{{used}} में से {{limit}} रिकॉर्डिंग उपयोग की गई",
+				"used_other": "{{used}} में से {{limit}} रिकॉर्डिंग्स उपयोग की गईं",
+				"left_one": "{{count}} रिकॉर्डिंग बची है{{suffix}}",
+				"left_other": "{{count}} रिकॉर्डिंग्स बची हैं{{suffix}}",
+				"proSuffix": " इस समीक्षा में।",
+				"freeSuffix": " मुफ्त योजना पर।"
+			},
+			"attemptCount": {
+				"ariaLabel_one": "इस सत्र में {{count}} प्रयास",
+				"ariaLabel_other": "इस सत्र में {{count}} प्रयास",
+				"tooltip_one": "इस सत्र में {{count}} प्रयास रिकॉर्ड किया गया",
+				"tooltip_other": "इस सत्र में {{count}} प्रयास रिकॉर्ड किए गए"
+			},
+			"attempts": {
+				"unknownDate": "अज्ञात तिथि",
+				"deleteConfirm": "हटाने के लिए फिर से क्लिक करें",
+				"label": "प्रयास {{count}}",
+				"emptyTitle": "अभी तक कोई रिकॉर्डिंग नहीं",
+				"emptyDescription": "आपके सहेजे गए प्रयास यहां दिखाई देंगे जब आप एक रिकॉर्ड करेंगे।"
+			},
+			"settings": {
+				"close": "सेटिंग्स बंद करें",
+				"interfaceLanguage": "इंटरफ़ेस भाषा",
+				"inputDevice": "इनपुट डिवाइस",
+				"selectMicrophone": "माइक्रोफोन चुनें",
+				"microphoneLabel": "माइक्रोफोन {{count}}",
+				"noAudioDevices": "कोई ऑडियो डिवाइस नहीं मिला। माइक्रोफ़ोन की अनुमति देने के बाद सेटिंग्स को फिर से खोलें।"
+			}
+		}
+	},
+	"lessons": {
+		"title": "पाठ",
+		"cefrLabels": {
+			"A1": "शुरुआती A1",
+			"A2": "प्राथमिक A2",
+			"B1": "मध्यम B1",
+			"B2": "उच्च-मध्यवर्ती B2",
+			"C1": "उन्नत C1",
+			"C2": "प्रवीणता C2"
+		},
+		"reachNextLevel": "{{percentage}}% तक पहुँचें <strong>{{nextLevel}}</strong> प्राप्त करने के लिए",
+		"unlockMessage": "अनलॉक करने के लिए पिछले इकाइयों को पूरा करें",
+		"next": "अगला",
+		"lessonTypes": {
+			"grammar": "व्याकरण",
+			"vocabulary": "शब्दावली",
+			"pronunciation": "उच्चारण",
+			"explanation": "व्याख्या",
+			"reading": "पढ़ाई",
+			"listening": "सुनना",
+			"speaking": "बोलना",
+			"practice": "अभ्यास"
+		},
+		"exerciseTypes": {
+			"lecture": "व्याख्यान",
+			"practice": "अभ्यास",
+			"quiz": "प्रश्नोत्तरी",
+			"conversation": "वार्तालाप"
+		},
+		"words": "शब्द",
+		"grammar": "व्याकरण",
+		"exercises": "अभ्यास",
+		"grammarToPractice": "अभ्यास के लिए व्याकरण",
+		"wordsToPractice": "अभ्यास के लिए शब्द",
+		"review": "समीक्षा",
+		"continue": "जारी रखें",
+		"gotIt": "समझ गया!",
+		"noLessons": "अभी तक कोई पाठ उपलब्ध नहीं है।",
+		"completeOnboarding": "अपना व्यक्तिगत सीखने का मार्ग उत्पन्न करने के लिए ऑनबोर्डिंग पूरा करें।",
+		"finishLessons": "नया सामग्री प्राप्त करने के लिए इन पाठों को पूरा करें।",
+		"module": "मॉड्यूल {{number}}",
+		"moduleProgress": "आपने {{talked}} मिनट बात की। मॉड्यूल पूरा करने के लिए {{remaining}} और मिनट बोलें।"
+	}
 }

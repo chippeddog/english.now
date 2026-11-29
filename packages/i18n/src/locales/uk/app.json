@@ -1,384 +1,386 @@
 {
-  "nav": {
-    "home": "Головна",
-    "lessons": "Уроки",
-    "practice": "Практика",
-    "vocabulary": "Словник",
-    "settings": "Налаштування",
-    "preferences": "Переваги",
-    "voices": "Голоси",
-    "signOut": "Вийти",
-    "more": "Більше",
-    "language": "Мова",
-    "upgrade": "Перейти на Pro",
-    "feedback": "Залишити відгук",
-    "menu": "Відкрити меню",
-    "close": "Закрити меню"
-  },
-  "home": {
-    "welcomeBack": "Ласкаво просимо, {{firstName}}",
-    "subtitle": "Продовжуйте в тому ж дусі! Ви робите чудовий прогрес."
-  },
-  "streak": {
-    "title": "{{count}} днів підряд",
-    "currentStreak": "Ваш поточний рядок - {{count}} днів.",
-    "longestStreak": "Ваш найдовший рядок - {{count}} днів.",
-    "currentStreakLabel": "Поточний рядок",
-    "longestStreakLabel": "Найдовший рядок"
-  },
-  "todaysActivities": {
-    "title": "Сьогоднішні заняття",
-    "minute_one": "{{count}} хвилина",
-    "minute_other": "{{count}} хвилин",
-    "chat": "Чат",
-    "readAloud": "Читати вголос",
-    "speak": "Говорити"
-  },
-  "practiceTime": {
-    "title": "Щоденний час розмови",
-    "duration": "Тривалість"
-  },
-  "lessonsWidget": {
-    "title": "Уроки",
-    "reachToUnlock": "Досягніть {{percentage}}%, щоб відкрити наступний блок."
-  },
-  "practice": {
-    "title": "Практика",
-    "recentSessions": "Останні сесії",
-    "filterAll": "Усі",
-    "filterConversations": "Розмови",
-    "filterPronunciations": "Вимова",
-    "emptyTitle": "У вас ще немає записів",
-    "emptyDescription": "Більшість людей створюють кілька записів щодня, щоб покращити свої навички мовлення",
-    "noSessionsYet": "Ще немає сесій {{type}}.",
-    "cantFind": "Не можете знайти те, що вам потрібно?",
-    "completed": "Завершено",
-    "inProgress": "В процесі",
-    "view": "Переглянути",
-    "continue": "Продовжити",
-    "deleteSession": "Видалити сесію",
-    "deleteConfirmation": "Ви впевнені, що хочете видалити \"{{title}}\"? Цю дію не можна скасувати.",
-    "cancel": "Скасувати",
-    "delete": "Видалити",
-    "deleting": "Видалення...",
-    "deleteSuccess": "Сесію успішно видалено",
-    "deleteError": "Не вдалося видалити сесію",
-    "conversation": "Розмова",
-    "pronunciation": "Вимова",
-    "practiceYourEnglish": "Практикуйте свою англійську",
-    "practiceYourPronunciation": "Практикуйте свою вимову",
-    "practiceYourPronunciationDescription": "Виберіть абзац і практикуйте свою вимову",
-    "grammar": "Граматика",
-    "practiceYourGrammar": "Практикуйте свою граматику",
-    "loadMore": "Завантажити більше"
-  },
-  "vocabulary": {
-    "title": "Словник",
-    "words": "Слова",
-    "phrases": "Фрази",
-    "progress": "Прогрес",
-    "itemRow": {
-      "dueNow": "На зараз",
-      "inHours": "Через {{count}} год",
-      "tomorrow": "Завтра",
-      "inDays": "Через {{count}} дн",
-      "deleteTitle": "Видалити елемент",
-      "deleteDescription": "Ви впевнені, що хочете видалити цей елемент? Цю дію не можна скасувати.",
-      "cancel": "Скасувати",
-      "delete": "Видалити"
-    }
-  },
-  "settings": {
-    "title": "Налаштування",
-    "general": "Загальні",
-    "personalization": "Персоналізація",
-    "billing": "Оплата та підписка",
-    "signOut": "Вийти",
-    "account": "Обліковий запис",
-    "common": {
-      "save": "Зберегти"
-    },
-    "profile": {
-      "avatarAlt": "Аватар",
-      "avatarHelp": "Натисніть, щоб завантажити новий аватар",
-      "avatarRequirements": "JPG, PNG або GIF. Максимум 5MB.",
-      "nameLabel": "Ім'я",
-      "namePlaceholder": "Ваше ім'я",
-      "emailLabel": "Електронна пошта",
-      "emailHelp": "Якщо вам потрібно змінити електронну пошту, будь ласка, зв'яжіться з підтримкою.",
-      "timezoneLabel": "Часовий пояс",
-      "timezoneDetected": "Визначено з вашого браузера: {{timezone}}.",
-      "deleteTitle": "Видалити обліковий запис",
-      "deleteDescription": "Назавжди видалити ваш обліковий запис та всі дані. Цю дію не можна скасувати.",
-      "deleteButton": "Видалити",
-      "deleteDialog": {
-        "title": "Видалити обліковий запис",
-        "description": "Ця дія є незворотною. Всі ваші дані, прогрес та підписка будуть назавжди видалені.",
-        "confirmLabel": "Введіть {{keyword}}, щоб підтвердити",
-        "cancel": "Скасувати",
-        "confirmButton": "Видалити обліковий запис"
-      },
-      "toasts": {
-        "timezoneUpdated": "Часовий пояс успішно оновлено",
-        "timezoneUpdateError": "Не вдалося оновити часовий пояс",
-        "nameRequired": "Ім'я не може бути порожнім",
-        "profileUpdated": "Профіль успішно оновлено",
-        "profileUpdateError": "Не вдалося оновити профіль",
-        "invalidImageType": "Будь ласка, виберіть файл зображення",
-        "imageTooLarge": "Зображення має бути менше 5MB",
-        "avatarUpdated": "Аватар успішно оновлено",
-        "avatarUploadError": "Не вдалося завантажити аватар",
-        "deleteKeywordRequired": "Будь ласка, введіть \"{{keyword}}\", щоб підтвердити",
-        "accountDeleted": "Обліковий запис успішно видалено",
-        "accountDeleteError": "Не вдалося видалити обліковий запис"
-      }
-    },
-    "personalizationSection": {
-      "nativeLanguage": "Рідна мова",
-      "selectLanguage": "Виберіть мову",
-      "dailyLearningGoal": "Щоденна навчальна мета",
-      "selectGoal": "Виберіть мету",
-      "learningGoal": "Навчальна мета",
-      "interestsLabel": "Інтереси",
-      "selectInterests": "Виберіть інтереси...",
-      "focusAreasLabel": "Області фокусу",
-      "selectFocusAreas": "Виберіть області фокусу...",
-      "dailyGoals": {
-        "option": "{{minutes}} хв/день - {{label}}",
-        "casual": "Легкий",
-        "steady": "Стабільний",
-        "serious": "Серйозний",
-        "intensive": "Інтенсивний"
-      },
-      "goals": {
-        "career": "Кар'єрний ріст",
-        "travel": "Подорожі",
-        "education": "Освіта",
-        "social": "Соціальні",
-        "personal": "Особистий ріст",
-        "content": "Розваги"
-      },
-      "focusAreas": {
-        "speaking": "Говоріння",
-        "vocabulary": "Словниковий запас",
-        "grammar": "Граматика",
-        "pronunciation": "Вимова"
-      },
-      "interests": {
-        "technology": "Технології",
-        "travel": "Подорожі",
-        "music": "Музика",
-        "movies": "Фільми та ТБ",
-        "food": "Їжа та кулінарія",
-        "fitness": "Здоров'я та фітнес",
-        "business": "Бізнес",
-        "art": "Мистецтво та дизайн",
-        "gaming": "Ігри",
-        "books": "Книги та література"
-      },
-      "toasts": {
-        "updated": "Налаштування оновлено",
-        "updateError": "Не вдалося оновити налаштування",
-        "focusAreaRequired": "Вам потрібна принаймні одна область фокусу"
-      }
-    },
-    "billingSection": {
-      "currentPlan": "Ваш поточний план",
-      "free": "Безкоштовний",
-      "getPro": "Отримати PRO",
-      "pro": "Pro",
-      "nextBillingDate": "Наступна дата виставлення рахунку",
-      "manageDescription": "Щоб керувати підпискою, оновити платіжні дані або скасувати, відкрийте ваш",
-      "customerPortal": "Портал клієнта Paddle",
-      "customerPortalLoading": "Відкриття порталу...",
-      "statuses": {
-        "trial": "Пробний",
-        "active": "Активний",
-        "paused": "Призупинено",
-        "pastDue": "Прострочено"
-      },
-      "errors": {
-        "createPortalSession": "Не вдалося створити сесію порталу клієнта",
-        "openCustomerPortal": "Не вдалося відкрити портал клієнта"
-      }
-    }
-  },
-  "upgrade": {
-    "pro": "PRO",
-    "title": "Оновити до Pro",
-    "description": "Приєднуйтесь до <highlight>{{count}}+</highlight> учнів і почніть свій шлях до вільного володіння сьогодні.",
-    "features": {
-      "conversations": "Необмежені розмови з AI",
-      "feedback": "Розширений зворотний зв'язок AI",
-      "vocabulary": "Повна бібліотека словника",
-      "learningPath": "Персоналізований шлях навчання",
-      "analytics": "Відстеження прогресу та аналітика",
-      "lessons": "Повний доступ до уроків"
-    },
-    "yearly": "Щорічно",
-    "monthly": "Щомісяця",
-    "save": "Зберегти {{percent}}%",
-    "perYear": "/рік",
-    "perMonth": "/місяць",
-    "startTrial": "Почати 7-денний безкоштовний пробний період",
-    "legal": "Продовжуючи, ви погоджуєтеся з нашими <terms>Умовами обслуговування</terms>, <privacy>Політикою конфіденційності</privacy> та <refund>Політикою повернення та скасування</refund>.",
-    "subscriptionSuccess": "Підписка успішна"
-  },
-  "voicesDialog": {
-    "title": "Виберіть голос AI",
-    "description": "Виберіть голос для розмов з AI та практики вимови",
-    "loading": "Завантаження…",
-    "updated": "Голос оновлено",
-    "updateError": "Не вдалося оновити голос"
-  },
-  "pronunciation": {
-    "title": "Практика вимови",
-    "subtitle": "Прочитайте абзац вголос і отримайте детальний зворотний зв'язок щодо вимови за допомогою AI",
-    "chooseLevel": "Виберіть свій рівень",
-    "levels": {
-      "A1": {
-        "label": "Початківець",
-        "wordRange": "60-80 слів",
-        "description": "Прості речення про повсякденне життя, сім'ю та знайомі теми"
-      },
-      "A2": {
-        "label": "Елементарний",
-        "wordRange": "80-100 слів",
-        "description": "Прості розповіді з загальновживаною лексикою про подорожі та хобі"
-      },
-      "B1": {
-        "label": "Середній",
-        "wordRange": "100-130 слів",
-        "description": "Стиль статті новин зі складними структурами та різноманітними часами"
-      },
-      "B2": {
-        "label": "Вище середнього",
-        "wordRange": "120-150 слів",
-        "description": "Академічні та професійні теми з різноманітним синтаксисом"
-      }
-    },
-    "generating": "Генерація абзацу...",
-    "startPractice": "Почати практику {{level}}",
-    "howItWorks": "Як це працює",
-    "steps": {
-      "read": "Прочитайте абзац",
-      "readDescription": "Абзац, згенерований AI, відповідно до вашого рівня",
-      "record": "Запишіть себе",
-      "recordDescription": "Живий транскрипт з'являється, коли ви говорите з Deepgram",
-      "feedback": "Отримайте зворотний зв'язок",
-      "feedbackDescription": "Оцінка Azure + пропозиції AI тренера"
-    },
-    "recentSessions": "Останні сесії",
-    "readAloud": "Читати вголос",
-    "unknownDate": "Невідома дата",
-    "feedbackReady": "Зворотний зв'язок готовий",
-    "session": {
-      "noSpeechDetected": "Мовлення не виявлено. Скажіть хоча б коротку фразу перед збереженням.",
-      "savingRecording": "Збереження запису...",
-      "savePausedRecording": "Зберегти призупинений запис",
-      "stopRecording": "Зупинити запис",
-      "recordingStartsIn": "Запис почнеться через {{count}}",
-      "attemptLimitReached": "Досягнуто максимум {{count}} записів для цього огляду",
-      "freeAttemptLimitReached": "Безкоштовні користувачі можуть записати один раз на огляд",
-      "microphoneAccessRequired": "Дозвольте доступ до мікрофона у вашому браузері, щоб почати запис",
-      "recordingsLeft_one": "У вас залишився {{count}} запис",
-      "recordingsLeft_other": "У вас залишилося {{count}} записів",
-      "startRecording": "Почати запис",
-      "readParagraph": "Прочитайте наступний абзац:",
-      "liveTranscript": "Живий транскрипт",
-      "startSpeaking": "Почніть говорити...",
-      "backToPractice": "Повернутися до практики",
-      "processing": {
-        "analyzing": "Аналізуємо ваші записи",
-        "computing": "Обчислюємо ваші результати",
-        "generatingFeedback": "Генеруємо персоналізований відгук",
-        "title": "Обробка вашої сесії",
-        "subtitle": "Це зазвичай займає близько 30 секунд"
-      },
-      "controls": {
-        "continueRecording": "Продовжити запис",
-        "pauseRecording": "Призупинити запис",
-        "clearAndStartAgain": "Очистити і почати знову",
-        "saving": "Збереження...",
-        "saveRecording": "Зберегти запис",
-        "record": "Записати",
-        "finishReviewTitle": "Завершити огляд?",
-        "finishReviewDescription": "Ви зупините запис і перейдете до результатів огляду.",
-        "finish": "Завершити"
-      },
-      "attemptQuota": {
-        "ariaLabel": "{{used}} з {{limit}} записів використано, {{remaining}} залишилося",
-        "used_one": "{{used}} з {{limit}} запису використано",
-        "used_other": "{{used}} з {{limit}} записів використано",
-        "left_one": "{{count}} запис залишився{{suffix}}",
-        "left_other": "{{count}} записів залишилося{{suffix}}",
-        "proSuffix": " у цьому огляді.",
-        "freeSuffix": " на безкоштовному плані."
-      },
-      "attemptCount": {
-        "ariaLabel_one": "{{count}} спроба у цій сесії",
-        "ariaLabel_other": "{{count}} спроб у цій сесії",
-        "tooltip_one": "{{count}} спроба записана у цій сесії",
-        "tooltip_other": "{{count}} спроб записано у цій сесії"
-      },
-      "attempts": {
-        "unknownDate": "Невідома дата",
-        "deleteConfirm": "Натисніть ще раз, щоб видалити",
-        "label": "Спроба {{count}}",
-        "emptyTitle": "Записів ще немає",
-        "emptyDescription": "Ваші збережені спроби з'являться тут після запису."
-      },
-      "settings": {
-        "close": "Закрити налаштування",
-        "interfaceLanguage": "Мова інтерфейсу",
-        "inputDevice": "Пристрій введення",
-        "selectMicrophone": "Виберіть мікрофон",
-        "microphoneLabel": "Мікрофон {{count}}",
-        "noAudioDevices": "Аудіопристроїв не знайдено. Відкрийте налаштування знову після дозволу доступу до мікрофона."
-      }
-    }
-  },
-  "lessons": {
-    "title": "Уроки",
-    "cefrLabels": {
-      "A1": "Початківець A1",
-      "A2": "Елементарний A2",
-      "B1": "Середній B1",
-      "B2": "Вище середнього B2",
-      "C1": "Просунутий C1",
-      "C2": "Вільне володіння C2"
-    },
-    "reachNextLevel": "Досягніть {{percentage}}%, щоб отримати <strong>{{nextLevel}}</strong>",
-    "unlockMessage": "Завершіть попередні блоки, щоб відкрити",
-    "next": "Далі",
-    "lessonTypes": {
-      "grammar": "Граматика",
-      "vocabulary": "Словник",
-      "pronunciation": "Вимова",
-      "explanation": "Пояснення",
-      "reading": "Читання",
-      "listening": "Слухання",
-      "speaking": "Говоріння",
-      "practice": "Практика"
-    },
-    "exerciseTypes": {
-      "lecture": "Лекція",
-      "practice": "Практика",
-      "quiz": "Вікторина",
-      "conversation": "Розмова"
-    },
-    "words": "Слова",
-    "grammar": "Граматика",
-    "exercises": "Вправи",
-    "grammarToPractice": "Граматика для практики",
-    "wordsToPractice": "Слова для практики",
-    "review": "Огляд",
-    "continue": "Продовжити",
-    "gotIt": "Зрозуміло!",
-    "noLessons": "Уроки ще не доступні.",
-    "completeOnboarding": "Завершіть ознайомлення, щоб створити свій персоналізований шлях навчання.",
-    "finishLessons": "Завершіть ці уроки, щоб отримати новий матеріал.",
-    "module": "Модуль {{number}}",
-    "moduleProgress": "Ви говорили {{talked}} хвилин. Говоріть ще {{remaining}} хвилин, щоб завершити модуль."
-  }
+	"nav": {
+		"home": "Головна",
+		"lessons": "Уроки",
+		"practice": "Практика",
+		"vocabulary": "Словник",
+		"settings": "Налаштування",
+		"preferences": "Переваги",
+		"voices": "Голоси",
+		"signOut": "Вийти",
+		"more": "Більше",
+		"language": "Мова",
+		"upgrade": "Перейти на Pro",
+		"feedback": "Залишити відгук",
+		"menu": "Відкрити меню",
+		"close": "Закрити меню"
+	},
+	"home": {
+		"welcomeBack": "Ласкаво просимо, {{firstName}}",
+		"subtitle": "Продовжуйте в тому ж дусі! Ви робите чудовий прогрес."
+	},
+	"streak": {
+		"title": "{{count}} днів підряд",
+		"currentStreak": "Ваш поточний рядок - {{count}} днів.",
+		"longestStreak": "Ваш найдовший рядок - {{count}} днів.",
+		"currentStreakLabel": "Поточний рядок",
+		"longestStreakLabel": "Найдовший рядок"
+	},
+	"todaysActivities": {
+		"title": "Сьогоднішні заняття",
+		"minute_one": "{{count}} хвилина",
+		"minute_other": "{{count}} хвилин",
+		"chat": "Чат",
+		"readAloud": "Читати вголос",
+		"speak": "Говорити"
+	},
+	"practiceTime": {
+		"title": "Щоденний час розмови",
+		"duration": "Тривалість"
+	},
+	"lessonsWidget": {
+		"title": "Уроки",
+		"reachToUnlock": "Досягніть {{percentage}}%, щоб відкрити наступний блок."
+	},
+	"practice": {
+		"title": "Практика",
+		"recentSessions": "Останні сесії",
+		"filterAll": "Усі",
+		"filterConversations": "Розмови",
+		"filterPronunciations": "Вимова",
+		"emptyTitle": "У вас ще немає записів",
+		"emptyDescription": "Більшість людей створюють кілька записів щодня, щоб покращити свої навички мовлення",
+		"noSessionsYet": "Ще немає сесій {{type}}.",
+		"cantFind": "Не можете знайти те, що вам потрібно?",
+		"completed": "Завершено",
+		"inProgress": "В процесі",
+		"view": "Переглянути",
+		"continue": "Продовжити",
+		"deleteSession": "Видалити сесію",
+		"deleteConfirmation": "Ви впевнені, що хочете видалити \"{{title}}\"? Цю дію не можна скасувати.",
+		"cancel": "Скасувати",
+		"delete": "Видалити",
+		"deleting": "Видалення...",
+		"deleteSuccess": "Сесію успішно видалено",
+		"deleteError": "Не вдалося видалити сесію",
+		"conversation": "Розмова",
+		"pronunciation": "Вимова",
+		"practiceYourEnglish": "Практикуйте свою англійську",
+		"practiceYourPronunciation": "Практикуйте свою вимову",
+		"practiceYourPronunciationDescription": "Виберіть абзац і практикуйте свою вимову",
+		"grammar": "Граматика",
+		"practiceYourGrammar": "Практикуйте свою граматику",
+		"loadMore": "Завантажити більше"
+	},
+	"vocabulary": {
+		"title": "Словник",
+		"words": "Слова",
+		"phrases": "Фрази",
+		"progress": "Прогрес",
+		"itemRow": {
+			"dueNow": "На зараз",
+			"inHours": "Через {{count}} год",
+			"tomorrow": "Завтра",
+			"inDays": "Через {{count}} дн",
+			"deleteTitle": "Видалити елемент",
+			"deleteDescription": "Ви впевнені, що хочете видалити цей елемент? Цю дію не можна скасувати.",
+			"cancel": "Скасувати",
+			"delete": "Видалити"
+		}
+	},
+	"settings": {
+		"title": "Налаштування",
+		"general": "Загальні",
+		"personalization": "Персоналізація",
+		"billing": "Оплата та підписка",
+		"signOut": "Вийти",
+		"account": "Обліковий запис",
+		"common": {
+			"save": "Зберегти"
+		},
+		"profile": {
+			"avatarAlt": "Аватар",
+			"avatarHelp": "Натисніть, щоб завантажити новий аватар",
+			"avatarRequirements": "JPG, PNG або GIF. Максимум 5MB.",
+			"nameLabel": "Ім'я",
+			"namePlaceholder": "Ваше ім'я",
+			"emailLabel": "Електронна пошта",
+			"emailHelp": "Якщо вам потрібно змінити електронну пошту, будь ласка, зв'яжіться з підтримкою.",
+			"timezoneLabel": "Часовий пояс",
+			"timezoneDetected": "Визначено з вашого браузера: {{timezone}}.",
+			"deleteTitle": "Видалити обліковий запис",
+			"deleteDescription": "Назавжди видалити ваш обліковий запис та всі дані. Цю дію не можна скасувати.",
+			"deleteButton": "Видалити",
+			"deleteDialog": {
+				"title": "Видалити обліковий запис",
+				"description": "Ця дія є незворотною. Всі ваші дані, прогрес та підписка будуть назавжди видалені.",
+				"confirmLabel": "Введіть {{keyword}}, щоб підтвердити",
+				"cancel": "Скасувати",
+				"confirmButton": "Видалити обліковий запис"
+			},
+			"toasts": {
+				"timezoneUpdated": "Часовий пояс успішно оновлено",
+				"timezoneUpdateError": "Не вдалося оновити часовий пояс",
+				"nameRequired": "Ім'я не може бути порожнім",
+				"profileUpdated": "Профіль успішно оновлено",
+				"profileUpdateError": "Не вдалося оновити профіль",
+				"invalidImageType": "Будь ласка, виберіть файл зображення",
+				"imageTooLarge": "Зображення має бути менше 5MB",
+				"avatarUpdated": "Аватар успішно оновлено",
+				"avatarUploadError": "Не вдалося завантажити аватар",
+				"deleteKeywordRequired": "Будь ласка, введіть \"{{keyword}}\", щоб підтвердити",
+				"accountDeleted": "Обліковий запис успішно видалено",
+				"accountDeleteError": "Не вдалося видалити обліковий запис",
+				"accountDeleteReauth": "З міркувань безпеки увійдіть знову, перш ніж видаляти обліковий запис.",
+				"accountDeleteActiveSubscription": "Скасуйте підписку, перш ніж видаляти обліковий запис."
+			}
+		},
+		"personalizationSection": {
+			"nativeLanguage": "Рідна мова",
+			"selectLanguage": "Виберіть мову",
+			"dailyLearningGoal": "Щоденна навчальна мета",
+			"selectGoal": "Виберіть мету",
+			"learningGoal": "Навчальна мета",
+			"interestsLabel": "Інтереси",
+			"selectInterests": "Виберіть інтереси...",
+			"focusAreasLabel": "Області фокусу",
+			"selectFocusAreas": "Виберіть області фокусу...",
+			"dailyGoals": {
+				"option": "{{minutes}} хв/день - {{label}}",
+				"casual": "Легкий",
+				"steady": "Стабільний",
+				"serious": "Серйозний",
+				"intensive": "Інтенсивний"
+			},
+			"goals": {
+				"career": "Кар'єрний ріст",
+				"travel": "Подорожі",
+				"education": "Освіта",
+				"social": "Соціальні",
+				"personal": "Особистий ріст",
+				"content": "Розваги"
+			},
+			"focusAreas": {
+				"speaking": "Говоріння",
+				"vocabulary": "Словниковий запас",
+				"grammar": "Граматика",
+				"pronunciation": "Вимова"
+			},
+			"interests": {
+				"technology": "Технології",
+				"travel": "Подорожі",
+				"music": "Музика",
+				"movies": "Фільми та ТБ",
+				"food": "Їжа та кулінарія",
+				"fitness": "Здоров'я та фітнес",
+				"business": "Бізнес",
+				"art": "Мистецтво та дизайн",
+				"gaming": "Ігри",
+				"books": "Книги та література"
+			},
+			"toasts": {
+				"updated": "Налаштування оновлено",
+				"updateError": "Не вдалося оновити налаштування",
+				"focusAreaRequired": "Вам потрібна принаймні одна область фокусу"
+			}
+		},
+		"billingSection": {
+			"currentPlan": "Ваш поточний план",
+			"free": "Безкоштовний",
+			"getPro": "Отримати PRO",
+			"pro": "Pro",
+			"nextBillingDate": "Наступна дата виставлення рахунку",
+			"manageDescription": "Щоб керувати підпискою, оновити платіжні дані або скасувати, відкрийте ваш",
+			"customerPortal": "Портал клієнта Paddle",
+			"customerPortalLoading": "Відкриття порталу...",
+			"statuses": {
+				"trial": "Пробний",
+				"active": "Активний",
+				"paused": "Призупинено",
+				"pastDue": "Прострочено"
+			},
+			"errors": {
+				"createPortalSession": "Не вдалося створити сесію порталу клієнта",
+				"openCustomerPortal": "Не вдалося відкрити портал клієнта"
+			}
+		}
+	},
+	"upgrade": {
+		"pro": "PRO",
+		"title": "Оновити до Pro",
+		"description": "Приєднуйтесь до <highlight>{{count}}+</highlight> учнів і почніть свій шлях до вільного володіння сьогодні.",
+		"features": {
+			"conversations": "Необмежені розмови з AI",
+			"feedback": "Розширений зворотний зв'язок AI",
+			"vocabulary": "Повна бібліотека словника",
+			"learningPath": "Персоналізований шлях навчання",
+			"analytics": "Відстеження прогресу та аналітика",
+			"lessons": "Повний доступ до уроків"
+		},
+		"yearly": "Щорічно",
+		"monthly": "Щомісяця",
+		"save": "Зберегти {{percent}}%",
+		"perYear": "/рік",
+		"perMonth": "/місяць",
+		"startTrial": "Почати 7-денний безкоштовний пробний період",
+		"legal": "Продовжуючи, ви погоджуєтеся з нашими <terms>Умовами обслуговування</terms>, <privacy>Політикою конфіденційності</privacy> та <refund>Політикою повернення та скасування</refund>.",
+		"subscriptionSuccess": "Підписка успішна"
+	},
+	"voicesDialog": {
+		"title": "Виберіть голос AI",
+		"description": "Виберіть голос для розмов з AI та практики вимови",
+		"loading": "Завантаження…",
+		"updated": "Голос оновлено",
+		"updateError": "Не вдалося оновити голос"
+	},
+	"pronunciation": {
+		"title": "Практика вимови",
+		"subtitle": "Прочитайте абзац вголос і отримайте детальний зворотний зв'язок щодо вимови за допомогою AI",
+		"chooseLevel": "Виберіть свій рівень",
+		"levels": {
+			"A1": {
+				"label": "Початківець",
+				"wordRange": "60-80 слів",
+				"description": "Прості речення про повсякденне життя, сім'ю та знайомі теми"
+			},
+			"A2": {
+				"label": "Елементарний",
+				"wordRange": "80-100 слів",
+				"description": "Прості розповіді з загальновживаною лексикою про подорожі та хобі"
+			},
+			"B1": {
+				"label": "Середній",
+				"wordRange": "100-130 слів",
+				"description": "Стиль статті новин зі складними структурами та різноманітними часами"
+			},
+			"B2": {
+				"label": "Вище середнього",
+				"wordRange": "120-150 слів",
+				"description": "Академічні та професійні теми з різноманітним синтаксисом"
+			}
+		},
+		"generating": "Генерація абзацу...",
+		"startPractice": "Почати практику {{level}}",
+		"howItWorks": "Як це працює",
+		"steps": {
+			"read": "Прочитайте абзац",
+			"readDescription": "Абзац, згенерований AI, відповідно до вашого рівня",
+			"record": "Запишіть себе",
+			"recordDescription": "Живий транскрипт з'являється, коли ви говорите з Deepgram",
+			"feedback": "Отримайте зворотний зв'язок",
+			"feedbackDescription": "Оцінка Azure + пропозиції AI тренера"
+		},
+		"recentSessions": "Останні сесії",
+		"readAloud": "Читати вголос",
+		"unknownDate": "Невідома дата",
+		"feedbackReady": "Зворотний зв'язок готовий",
+		"session": {
+			"noSpeechDetected": "Мовлення не виявлено. Скажіть хоча б коротку фразу перед збереженням.",
+			"savingRecording": "Збереження запису...",
+			"savePausedRecording": "Зберегти призупинений запис",
+			"stopRecording": "Зупинити запис",
+			"recordingStartsIn": "Запис почнеться через {{count}}",
+			"attemptLimitReached": "Досягнуто максимум {{count}} записів для цього огляду",
+			"freeAttemptLimitReached": "Безкоштовні користувачі можуть записати один раз на огляд",
+			"microphoneAccessRequired": "Дозвольте доступ до мікрофона у вашому браузері, щоб почати запис",
+			"recordingsLeft_one": "У вас залишився {{count}} запис",
+			"recordingsLeft_other": "У вас залишилося {{count}} записів",
+			"startRecording": "Почати запис",
+			"readParagraph": "Прочитайте наступний абзац:",
+			"liveTranscript": "Живий транскрипт",
+			"startSpeaking": "Почніть говорити...",
+			"backToPractice": "Повернутися до практики",
+			"processing": {
+				"analyzing": "Аналізуємо ваші записи",
+				"computing": "Обчислюємо ваші результати",
+				"generatingFeedback": "Генеруємо персоналізований відгук",
+				"title": "Обробка вашої сесії",
+				"subtitle": "Це зазвичай займає близько 30 секунд"
+			},
+			"controls": {
+				"continueRecording": "Продовжити запис",
+				"pauseRecording": "Призупинити запис",
+				"clearAndStartAgain": "Очистити і почати знову",
+				"saving": "Збереження...",
+				"saveRecording": "Зберегти запис",
+				"record": "Записати",
+				"finishReviewTitle": "Завершити огляд?",
+				"finishReviewDescription": "Ви зупините запис і перейдете до результатів огляду.",
+				"finish": "Завершити"
+			},
+			"attemptQuota": {
+				"ariaLabel": "{{used}} з {{limit}} записів використано, {{remaining}} залишилося",
+				"used_one": "{{used}} з {{limit}} запису використано",
+				"used_other": "{{used}} з {{limit}} записів використано",
+				"left_one": "{{count}} запис залишився{{suffix}}",
+				"left_other": "{{count}} записів залишилося{{suffix}}",
+				"proSuffix": " у цьому огляді.",
+				"freeSuffix": " на безкоштовному плані."
+			},
+			"attemptCount": {
+				"ariaLabel_one": "{{count}} спроба у цій сесії",
+				"ariaLabel_other": "{{count}} спроб у цій сесії",
+				"tooltip_one": "{{count}} спроба записана у цій сесії",
+				"tooltip_other": "{{count}} спроб записано у цій сесії"
+			},
+			"attempts": {
+				"unknownDate": "Невідома дата",
+				"deleteConfirm": "Натисніть ще раз, щоб видалити",
+				"label": "Спроба {{count}}",
+				"emptyTitle": "Записів ще немає",
+				"emptyDescription": "Ваші збережені спроби з'являться тут після запису."
+			},
+			"settings": {
+				"close": "Закрити налаштування",
+				"interfaceLanguage": "Мова інтерфейсу",
+				"inputDevice": "Пристрій введення",
+				"selectMicrophone": "Виберіть мікрофон",
+				"microphoneLabel": "Мікрофон {{count}}",
+				"noAudioDevices": "Аудіопристроїв не знайдено. Відкрийте налаштування знову після дозволу доступу до мікрофона."
+			}
+		}
+	},
+	"lessons": {
+		"title": "Уроки",
+		"cefrLabels": {
+			"A1": "Початківець A1",
+			"A2": "Елементарний A2",
+			"B1": "Середній B1",
+			"B2": "Вище середнього B2",
+			"C1": "Просунутий C1",
+			"C2": "Вільне володіння C2"
+		},
+		"reachNextLevel": "Досягніть {{percentage}}%, щоб отримати <strong>{{nextLevel}}</strong>",
+		"unlockMessage": "Завершіть попередні блоки, щоб відкрити",
+		"next": "Далі",
+		"lessonTypes": {
+			"grammar": "Граматика",
+			"vocabulary": "Словник",
+			"pronunciation": "Вимова",
+			"explanation": "Пояснення",
+			"reading": "Читання",
+			"listening": "Слухання",
+			"speaking": "Говоріння",
+			"practice": "Практика"
+		},
+		"exerciseTypes": {
+			"lecture": "Лекція",
+			"practice": "Практика",
+			"quiz": "Вікторина",
+			"conversation": "Розмова"
+		},
+		"words": "Слова",
+		"grammar": "Граматика",
+		"exercises": "Вправи",
+		"grammarToPractice": "Граматика для практики",
+		"wordsToPractice": "Слова для практики",
+		"review": "Огляд",
+		"continue": "Продовжити",
+		"gotIt": "Зрозуміло!",
+		"noLessons": "Уроки ще не доступні.",
+		"completeOnboarding": "Завершіть ознайомлення, щоб створити свій персоналізований шлях навчання.",
+		"finishLessons": "Завершіть ці уроки, щоб отримати новий матеріал.",
+		"module": "Модуль {{number}}",
+		"moduleProgress": "Ви говорили {{talked}} хвилин. Говоріть ще {{remaining}} хвилин, щоб завершити модуль."
+	}
 }

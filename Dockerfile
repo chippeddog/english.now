@@ -19,6 +19,7 @@ WORKDIR /repo
 FROM base AS deps
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY patches ./patches
 
 COPY apps/server/package.json apps/server/package.json
 COPY packages ./packages
@@ -31,6 +32,7 @@ RUN pnpm install --frozen-lockfile
 FROM base AS proddeps
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY patches ./patches
 
 COPY apps/server/package.json apps/server/package.json
 COPY packages ./packages

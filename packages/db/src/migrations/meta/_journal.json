@@ -1,321 +1,328 @@
 {
-  "version": "7",
-  "dialect": "postgresql",
-  "entries": [
-    {
-      "idx": 0,
-      "version": "7",
-      "when": 1761645765841,
-      "tag": "0000_thankful_nightcrawler",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1767907262573,
-      "tag": "0001_complete_stick",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1769374812252,
-      "tag": "0002_amusing_jigsaw",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1769377306954,
-      "tag": "0003_ancient_lucky_pierre",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "7",
-      "when": 1769553156534,
-      "tag": "0004_lethal_rhino",
-      "breakpoints": true
-    },
-    {
-      "idx": 5,
-      "version": "7",
-      "when": 1770655296268,
-      "tag": "0005_modern_vermin",
-      "breakpoints": true
-    },
-    {
-      "idx": 6,
-      "version": "7",
-      "when": 1770925658474,
-      "tag": "0006_quiet_dorian_gray",
-      "breakpoints": true
-    },
-    {
-      "idx": 7,
-      "version": "7",
-      "when": 1770985953616,
-      "tag": "0007_material_silver_centurion",
-      "breakpoints": true
-    },
-    {
-      "idx": 8,
-      "version": "7",
-      "when": 1771276976723,
-      "tag": "0008_spicy_daimon_hellstrom",
-      "breakpoints": true
-    },
-    {
-      "idx": 9,
-      "version": "7",
-      "when": 1771363200000,
-      "tag": "0009_personalized_conversation_suggestions",
-      "breakpoints": true
-    },
-    {
-      "idx": 10,
-      "version": "7",
-      "when": 1771321099850,
-      "tag": "0010_safe_speedball",
-      "breakpoints": true
-    },
-    {
-      "idx": 11,
-      "version": "7",
-      "when": 1771409879811,
-      "tag": "0011_soft_delete_sessions",
-      "breakpoints": true
-    },
-    {
-      "idx": 12,
-      "version": "7",
-      "when": 1771454281931,
-      "tag": "0012_brief_slipstream",
-      "breakpoints": true
-    },
-    {
-      "idx": 13,
-      "version": "7",
-      "when": 1771525431361,
-      "tag": "0013_yummy_human_cannonball",
-      "breakpoints": true
-    },
-    {
-      "idx": 14,
-      "version": "7",
-      "when": 1771761394905,
-      "tag": "0014_lame_selene",
-      "breakpoints": true
-    },
-    {
-      "idx": 15,
-      "version": "7",
-      "when": 1771771699173,
-      "tag": "0015_familiar_psynapse",
-      "breakpoints": true
-    },
-    {
-      "idx": 16,
-      "version": "7",
-      "when": 1771777547143,
-      "tag": "0016_boring_black_crow",
-      "breakpoints": true
-    },
-    {
-      "idx": 17,
-      "version": "7",
-      "when": 1771795338028,
-      "tag": "0017_pronunciation_attempt_audio_url",
-      "breakpoints": true
-    },
-    {
-      "idx": 18,
-      "version": "7",
-      "when": 1771919365885,
-      "tag": "0018_lesson_attempt",
-      "breakpoints": true
-    },
-    {
-      "idx": 19,
-      "version": "7",
-      "when": 1772006400000,
-      "tag": "0019_daily_suggestion",
-      "breakpoints": true
-    },
-    {
-      "idx": 20,
-      "version": "7",
-      "when": 1771936798459,
-      "tag": "0020_thick_hellion",
-      "breakpoints": true
-    },
-    {
-      "idx": 21,
-      "version": "7",
-      "when": 1772143336614,
-      "tag": "0021_nosy_captain_flint",
-      "breakpoints": true
-    },
-    {
-      "idx": 22,
-      "version": "7",
-      "when": 1772205931660,
-      "tag": "0022_classy_norman_osborn",
-      "breakpoints": true
-    },
-    {
-      "idx": 23,
-      "version": "7",
-      "when": 1772265600000,
-      "tag": "0023_vocabulary_catalog_rebuild",
-      "breakpoints": true
-    },
-    {
-      "idx": 24,
-      "version": "7",
-      "when": 1772276165971,
-      "tag": "0024_lazy_fallen_one",
-      "breakpoints": true
-    },
-    {
-      "idx": 25,
-      "version": "7",
-      "when": 1772627124217,
-      "tag": "0025_mature_firedrake",
-      "breakpoints": true
-    },
-    {
-      "idx": 26,
-      "version": "7",
-      "when": 1772650865310,
-      "tag": "0026_chemical_the_hood",
-      "breakpoints": true
-    },
-    {
-      "idx": 27,
-      "version": "7",
-      "when": 1772692447610,
-      "tag": "0027_complex_zaran",
-      "breakpoints": true
-    },
-    {
-      "idx": 28,
-      "version": "7",
-      "when": 1772819718763,
-      "tag": "0028_careless_lady_mastermind",
-      "breakpoints": true
-    },
-    {
-      "idx": 29,
-      "version": "7",
-      "when": 1773392003177,
-      "tag": "0029_glorious_tyger_tiger",
-      "breakpoints": true
-    },
-    {
-      "idx": 30,
-      "version": "7",
-      "when": 1773613844556,
-      "tag": "0030_gigantic_robbie_robertson",
-      "breakpoints": true
-    },
-    {
-      "idx": 31,
-      "version": "7",
-      "when": 1773674637144,
-      "tag": "0031_odd_dust",
-      "breakpoints": true
-    },
-    {
-      "idx": 32,
-      "version": "7",
-      "when": 1774112704920,
-      "tag": "0032_robust_lethal_legion",
-      "breakpoints": true
-    },
-    {
-      "idx": 33,
-      "version": "7",
-      "when": 1774217039192,
-      "tag": "0033_sad_viper",
-      "breakpoints": true
-    },
-    {
-      "idx": 34,
-      "version": "7",
-      "when": 1775529600000,
-      "tag": "0034_canonical_grammar_foundation",
-      "breakpoints": true
-    },
-    {
-      "idx": 35,
-      "version": "7",
-      "when": 1775543299698,
-      "tag": "0035_wide_grandmaster",
-      "breakpoints": true
-    },
-    {
-      "idx": 36,
-      "version": "7",
-      "when": 1775554105801,
-      "tag": "0036_flimsy_klaw",
-      "breakpoints": true
-    },
-    {
-      "idx": 37,
-      "version": "7",
-      "when": 1776116332899,
-      "tag": "0037_deep_weapon_omega",
-      "breakpoints": true
-    },
-    {
-      "idx": 38,
-      "version": "7",
-      "when": 1776416658775,
-      "tag": "0038_stale_rick_jones",
-      "breakpoints": true
-    },
-    {
-      "idx": 39,
-      "version": "7",
-      "when": 1776722814275,
-      "tag": "0039_next_ultimatum",
-      "breakpoints": true
-    },
-    {
-      "idx": 40,
-      "version": "7",
-      "when": 1776787423465,
-      "tag": "0040_aspiring_frog_thor",
-      "breakpoints": true
-    },
-    {
-      "idx": 41,
-      "version": "7",
-      "when": 1776788021014,
-      "tag": "0041_shocking_tempest",
-      "breakpoints": true
-    },
-    {
-      "idx": 42,
-      "version": "7",
-      "when": 1776803963353,
-      "tag": "0042_first_ikaris",
-      "breakpoints": true
-    },
-    {
-      "idx": 43,
-      "version": "7",
-      "when": 1777111479468,
-      "tag": "0043_skinny_blizzard",
-      "breakpoints": true
-    },
-    {
-      "idx": 44,
-      "version": "7",
-      "when": 1794392321959,
-      "tag": "0044_security_hardening",
-      "breakpoints": true
-    }
-  ]
+	"version": "7",
+	"dialect": "postgresql",
+	"entries": [
+		{
+			"idx": 0,
+			"version": "7",
+			"when": 1761645765841,
+			"tag": "0000_thankful_nightcrawler",
+			"breakpoints": true
+		},
+		{
+			"idx": 1,
+			"version": "7",
+			"when": 1767907262573,
+			"tag": "0001_complete_stick",
+			"breakpoints": true
+		},
+		{
+			"idx": 2,
+			"version": "7",
+			"when": 1769374812252,
+			"tag": "0002_amusing_jigsaw",
+			"breakpoints": true
+		},
+		{
+			"idx": 3,
+			"version": "7",
+			"when": 1769377306954,
+			"tag": "0003_ancient_lucky_pierre",
+			"breakpoints": true
+		},
+		{
+			"idx": 4,
+			"version": "7",
+			"when": 1769553156534,
+			"tag": "0004_lethal_rhino",
+			"breakpoints": true
+		},
+		{
+			"idx": 5,
+			"version": "7",
+			"when": 1770655296268,
+			"tag": "0005_modern_vermin",
+			"breakpoints": true
+		},
+		{
+			"idx": 6,
+			"version": "7",
+			"when": 1770925658474,
+			"tag": "0006_quiet_dorian_gray",
+			"breakpoints": true
+		},
+		{
+			"idx": 7,
+			"version": "7",
+			"when": 1770985953616,
+			"tag": "0007_material_silver_centurion",
+			"breakpoints": true
+		},
+		{
+			"idx": 8,
+			"version": "7",
+			"when": 1771276976723,
+			"tag": "0008_spicy_daimon_hellstrom",
+			"breakpoints": true
+		},
+		{
+			"idx": 9,
+			"version": "7",
+			"when": 1771363200000,
+			"tag": "0009_personalized_conversation_suggestions",
+			"breakpoints": true
+		},
+		{
+			"idx": 10,
+			"version": "7",
+			"when": 1771321099850,
+			"tag": "0010_safe_speedball",
+			"breakpoints": true
+		},
+		{
+			"idx": 11,
+			"version": "7",
+			"when": 1771409879811,
+			"tag": "0011_soft_delete_sessions",
+			"breakpoints": true
+		},
+		{
+			"idx": 12,
+			"version": "7",
+			"when": 1771454281931,
+			"tag": "0012_brief_slipstream",
+			"breakpoints": true
+		},
+		{
+			"idx": 13,
+			"version": "7",
+			"when": 1771525431361,
+			"tag": "0013_yummy_human_cannonball",
+			"breakpoints": true
+		},
+		{
+			"idx": 14,
+			"version": "7",
+			"when": 1771761394905,
+			"tag": "0014_lame_selene",
+			"breakpoints": true
+		},
+		{
+			"idx": 15,
+			"version": "7",
+			"when": 1771771699173,
+			"tag": "0015_familiar_psynapse",
+			"breakpoints": true
+		},
+		{
+			"idx": 16,
+			"version": "7",
+			"when": 1771777547143,
+			"tag": "0016_boring_black_crow",
+			"breakpoints": true
+		},
+		{
+			"idx": 17,
+			"version": "7",
+			"when": 1771795338028,
+			"tag": "0017_pronunciation_attempt_audio_url",
+			"breakpoints": true
+		},
+		{
+			"idx": 18,
+			"version": "7",
+			"when": 1771919365885,
+			"tag": "0018_lesson_attempt",
+			"breakpoints": true
+		},
+		{
+			"idx": 19,
+			"version": "7",
+			"when": 1772006400000,
+			"tag": "0019_daily_suggestion",
+			"breakpoints": true
+		},
+		{
+			"idx": 20,
+			"version": "7",
+			"when": 1771936798459,
+			"tag": "0020_thick_hellion",
+			"breakpoints": true
+		},
+		{
+			"idx": 21,
+			"version": "7",
+			"when": 1772143336614,
+			"tag": "0021_nosy_captain_flint",
+			"breakpoints": true
+		},
+		{
+			"idx": 22,
+			"version": "7",
+			"when": 1772205931660,
+			"tag": "0022_classy_norman_osborn",
+			"breakpoints": true
+		},
+		{
+			"idx": 23,
+			"version": "7",
+			"when": 1772265600000,
+			"tag": "0023_vocabulary_catalog_rebuild",
+			"breakpoints": true
+		},
+		{
+			"idx": 24,
+			"version": "7",
+			"when": 1772276165971,
+			"tag": "0024_lazy_fallen_one",
+			"breakpoints": true
+		},
+		{
+			"idx": 25,
+			"version": "7",
+			"when": 1772627124217,
+			"tag": "0025_mature_firedrake",
+			"breakpoints": true
+		},
+		{
+			"idx": 26,
+			"version": "7",
+			"when": 1772650865310,
+			"tag": "0026_chemical_the_hood",
+			"breakpoints": true
+		},
+		{
+			"idx": 27,
+			"version": "7",
+			"when": 1772692447610,
+			"tag": "0027_complex_zaran",
+			"breakpoints": true
+		},
+		{
+			"idx": 28,
+			"version": "7",
+			"when": 1772819718763,
+			"tag": "0028_careless_lady_mastermind",
+			"breakpoints": true
+		},
+		{
+			"idx": 29,
+			"version": "7",
+			"when": 1773392003177,
+			"tag": "0029_glorious_tyger_tiger",
+			"breakpoints": true
+		},
+		{
+			"idx": 30,
+			"version": "7",
+			"when": 1773613844556,
+			"tag": "0030_gigantic_robbie_robertson",
+			"breakpoints": true
+		},
+		{
+			"idx": 31,
+			"version": "7",
+			"when": 1773674637144,
+			"tag": "0031_odd_dust",
+			"breakpoints": true
+		},
+		{
+			"idx": 32,
+			"version": "7",
+			"when": 1774112704920,
+			"tag": "0032_robust_lethal_legion",
+			"breakpoints": true
+		},
+		{
+			"idx": 33,
+			"version": "7",
+			"when": 1774217039192,
+			"tag": "0033_sad_viper",
+			"breakpoints": true
+		},
+		{
+			"idx": 34,
+			"version": "7",
+			"when": 1775529600000,
+			"tag": "0034_canonical_grammar_foundation",
+			"breakpoints": true
+		},
+		{
+			"idx": 35,
+			"version": "7",
+			"when": 1775543299698,
+			"tag": "0035_wide_grandmaster",
+			"breakpoints": true
+		},
+		{
+			"idx": 36,
+			"version": "7",
+			"when": 1775554105801,
+			"tag": "0036_flimsy_klaw",
+			"breakpoints": true
+		},
+		{
+			"idx": 37,
+			"version": "7",
+			"when": 1776116332899,
+			"tag": "0037_deep_weapon_omega",
+			"breakpoints": true
+		},
+		{
+			"idx": 38,
+			"version": "7",
+			"when": 1776416658775,
+			"tag": "0038_stale_rick_jones",
+			"breakpoints": true
+		},
+		{
+			"idx": 39,
+			"version": "7",
+			"when": 1776722814275,
+			"tag": "0039_next_ultimatum",
+			"breakpoints": true
+		},
+		{
+			"idx": 40,
+			"version": "7",
+			"when": 1776787423465,
+			"tag": "0040_aspiring_frog_thor",
+			"breakpoints": true
+		},
+		{
+			"idx": 41,
+			"version": "7",
+			"when": 1776788021014,
+			"tag": "0041_shocking_tempest",
+			"breakpoints": true
+		},
+		{
+			"idx": 42,
+			"version": "7",
+			"when": 1776803963353,
+			"tag": "0042_first_ikaris",
+			"breakpoints": true
+		},
+		{
+			"idx": 43,
+			"version": "7",
+			"when": 1777111479468,
+			"tag": "0043_skinny_blizzard",
+			"breakpoints": true
+		},
+		{
+			"idx": 44,
+			"version": "7",
+			"when": 1794392321959,
+			"tag": "0044_security_hardening",
+			"breakpoints": true
+		},
+		{
+			"idx": 45,
+			"version": "7",
+			"when": 1795965850889,
+			"tag": "0045_better_auth_1_7_indexes",
+			"breakpoints": true
+		}
+	]
 }

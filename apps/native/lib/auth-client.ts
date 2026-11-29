@@ -18,12 +18,17 @@ export const authClient = createAuthClient({
 
 // On web the browser attaches the httpOnly session cookie itself (with credentials: "include"),
 // and SecureStore has no web implementation, so reading the stored cookie would throw.
-export function getAuthRequestInit(): Pick<RequestInit, "credentials"> & {
-	headers: Record<string, string>;
-} {
+export function getAuthCredentials(): RequestCredentials {
+	return Platform.OS === "web" ? "include" : "omit";
+}
+
+export async function getAuthRequestInit(): Promise<
+	Pick<RequestInit, "credentials"> & { headers: Record<string, string> }
+> {
+	const credentials = getAuthCredentials();
 	if (Platform.OS === "web") {
-		return { credentials: "include", headers: {} };
+		return { credentials, headers: {} };
 	}
-	const cookie = authClient.getCookie();
-	return { credentials: "omit", headers: cookie ? { Cookie: cookie } : {} };
+	const cookie = await authClient.getCookie();
+	return { credentials, headers: cookie ? { Cookie: cookie } : {} };
 }

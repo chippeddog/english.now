@@ -1,583 +1,585 @@
 {
-    "nav": {
-        "home": "Home",
-        "lessons": "Lessons",
-        "practice": "Practice",
-        "vocabulary": "Vocabulary",
-        "menu": "Open menu",
-        "close": "Close menu",
-        "settings": "Settings",
-        "preferences": "Preferences",
-        "voices": "Voices",
-        "signOut": "Sign Out",
-        "more": "More",
-        "language": "Language",
-        "upgrade": "Upgrade to Pro",
-        "feedback": "Leave feedback"
-    },
-    "home": {
-        "welcomeBack": "Welcome back, {{firstName}}",
-        "subtitle": "Keep up the great work! You're making excellent progress.",
-        "greeting": {
-            "morning": "Good morning, {{firstName}}",
-            "afternoon": "Good afternoon, {{firstName}}",
-            "evening": "Good evening, {{firstName}}"
-        },
-        "dailyGoal": "Daily goal: {{count}} min",
-        "continue": {
-            "unit": "Unit {{number}}",
-            "lessonOf": "Lesson {{current}} of {{total}}",
-            "minutes": "{{count}} min",
-            "unitProgress": "{{percent}}% of this unit done",
-            "start": "Start lesson",
-            "resume": "Resume lesson",
-            "review": "Review lesson",
-            "allLessons": "All lessons",
-            "upNext": "Up next: {{title}}",
-            "unlockPro": "Unlock with Pro",
-            "lockedDaily": "Your next lesson unlocks tomorrow",
-            "emptyTitle": "Choose your course",
-            "emptyBody": "Pick a level and get a learning path of short lessons you can finish in a few minutes a day.",
-            "emptyCta": "Browse courses"
-        },
-        "today": {
-            "title": "Today",
-            "ofGoal": "of {{goal}} min",
-            "goalReached": "Daily goal reached",
-            "goalLeft_one": "{{count}} minute to reach your goal",
-            "goalLeft_other": "{{count}} minutes to reach your goal",
-            "goalHint": "Lessons, conversations, and reviews all count.",
-            "streak_one": "{{count}}-day streak",
-            "streak_other": "{{count}}-day streak",
-            "noStreak": "Practice today to start a streak",
-            "best_one": "Best: {{count}} day",
-            "best_other": "Best: {{count}} days",
-            "practiced": "Practiced"
-        },
-        "plan": {
-            "title": "Today's plan",
-            "progress": "{{done}} of {{total}} done",
-            "minutes_one": "{{count}} min",
-            "minutes_other": "{{count}} min",
-            "start": "Start",
-            "resume": "Resume",
-            "done": "Done",
-            "pro": "Pro",
-            "preparing": "Preparing today's plan",
-            "failed": "Today's plan couldn't be prepared.",
-            "retry": "Try again",
-            "retrying": "Preparing…"
-        },
-        "review": {
-            "title": "Review",
-            "words": "Words",
-            "wordsDue_one": "{{count}} word due for review",
-            "wordsDue_other": "{{count}} words due for review",
-            "wordsCaughtUp_one": "All caught up. {{count}} word saved",
-            "wordsCaughtUp_other": "All caught up. {{count}} words saved",
-            "wordsEmpty": "Saved words show up here",
-            "mistakes": "Grammar mistakes",
-            "mistakesDue_one": "{{count}} mistake to practice again",
-            "mistakesDue_other": "{{count}} mistakes to practice again",
-            "mistakesEmpty": "No mistakes to review right now",
-            "callDetail": "Talk out loud with an AI tutor"
-        },
-        "usage": {
-            "title": "Your plan",
-            "free": "Free",
-            "practice": "Practice sessions this week",
-            "lessons": "New lessons today",
-            "reviews": "Word reviews today",
-            "upgrade": "Upgrade to Pro"
-        },
-        "recent": {
-            "title": "Recent sessions",
-            "viewAll": "View all",
-            "empty": "Finished conversations, pronunciation, and grammar sessions show up here with their scores.",
-            "inProgress": "In progress",
-            "type": {
-                "conversation": "Conversation",
-                "pronunciation": "Pronunciation",
-                "grammar": "Grammar"
-            }
-        }
-    },
-    "streak": {
-        "title": "{{count}} day streak",
-        "currentStreak": "Your current streak is {{count}} days.",
-        "longestStreak": "Your longest streak is {{count}} days.",
-        "currentStreakLabel": "Current Streak",
-        "longestStreakLabel": "Longest Streak"
-    },
-    "todaysActivities": {
-        "title": "Today's Activities",
-        "minute_one": "{{count}} minute",
-        "minute_other": "{{count}} minutes",
-        "chat": "Chat",
-        "readAloud": "Read Aloud",
-        "speak": "Speak"
-    },
-    "practiceTime": {
-        "title": "Daily speaking time",
-        "subtitle": "Last 7 days",
-        "duration": "Duration",
-        "thisWeek": "this week",
-        "practice": "Practice",
-        "goal": "Goal",
-        "trendingUp": "Trending up",
-        "trendingDown": "Trending down",
-        "steady": "Steady",
-        "minShort": "min",
-        "secShort": "sec"
-    },
-    "lessonsWidget": {
-        "title": "Lessons",
-        "reachToUnlock": "Reach {{percentage}}% to open next unit."
-    },
-    "practice": {
-        "title": "Practice",
-        "recentSessions": "Recent Sessions",
-        "conversation": "Conversation",
-        "pronunciation": "Pronunciation",
-        "grammar": "Grammar",
-        "practiceYourEnglish": "Practice your English",
-        "practiceYourPronunciation": "Practice your pronunciation",
-        "practiceYourGrammar": "Practice your grammar",
-        "practiceYourPronunciationDescription": "Select a paragraph and practice your pronunciation",
-        "filterAll": "All",
-        "filterConversations": "Conversations",
-        "filterPronunciations": "Pronunciations",
-        "emptyTitle": "You don't have records yet",
-        "emptyDescription": "Most people create multiple records daily to get better at speaking",
-        "noSessionsYet": "No {{type}} sessions yet.",
-        "cantFind": "Can't find what you need?",
-        "completed": "Completed",
-        "inProgress": "In progress",
-        "view": "View",
-        "continue": "Continue",
-        "deleteSession": "Delete session",
-        "deleteConfirmation": "Are you sure you want to delete \"{{title}}\"? This action cannot be undone.",
-        "cancel": "Cancel",
-        "delete": "Delete",
-        "deleting": "Deleting...",
-        "deleteSuccess": "Session deleted successfully",
-        "deleteError": "Failed to delete session",
-        "loadMore": "Load more"
-    },
-    "call": {
-        "entryTitle": "Call a tutor",
-        "entryDescription": "Practice speaking on a live voice call",
-        "pickerTitle": "Call a tutor",
-        "pickerSubtitle": "Talk out loud with a tutor on a real-time voice call. When you hang up, you get a review of your English.",
-        "backToPractice": "Back to practice",
-        "chooseTutor": "Choose your tutor",
-        "chooseTopic": "What do you want to talk about?",
-        "anyTopic": "Anything",
-        "callTutor": "Call {{name}}",
-        "starting": "Starting call...",
-        "startError": "The call didn't start. Try again in a moment.",
-        "freeLimitCaption": "Free plan calls last up to {{minutes}} minutes.",
-        "proLimitCaption": "Calls last up to {{minutes}} minutes.",
-        "headphonesTip": "Headphones give the clearest sound.",
-        "phoneCall": "Phone call",
-        "calling": "Calling...",
-        "tapToCall": "Start call",
-        "startCall": "Start call",
-        "youAreSpeaking": "You're speaking",
-        "listening": "Listening",
-        "speaking": "{{name}} is speaking",
-        "muted": "You're muted",
-        "timeLeft": "{{time}} left",
-        "endingSoon": "30 seconds left. {{name}} will wrap up the call.",
-        "mute": "Mute",
-        "unmute": "Unmute",
-        "captions": "Captions",
-        "captionsEmpty": "Captions show up here as you talk.",
-        "help": "Help me",
-        "end": "End",
-        "callEnded": "Call ended",
-        "preparingReview": "Preparing your review...",
-        "callAgain": "Call again",
-        "endCall": "End call",
-        "seeReview": "See your review",
-        "errors": {
-            "MIC_DENIED": "The microphone is blocked. Allow microphone access in your browser settings, then call again.",
-            "CALL_ENDED": "This call has already ended.",
-            "TIME_EXPIRED": "This call ran out of time.",
-            "UNAVAILABLE": "The call couldn't connect. Check your internet connection and try again.",
-            "CONNECTION_LOST": "The call dropped. Call back to pick up where you left off."
-        }
-    },
-    "grammar": {
-        "title": "Grammar",
-        "progress": "Drill progress",
-        "check": "Check",
-        "checking": "Checking...",
-        "next": "Next",
-        "finishing": "Finishing...",
-        "finishDrill": "Finish drill",
-        "starting": "Starting...",
-        "startPractice": "Start practice",
-        "answerPlaceholder": "Type your answer",
-        "reorderPlaceholder": "Build the sentence here",
-        "reset": "Reset",
-        "correct": "Correct",
-        "notQuite": "Not quite",
-        "yourAnswer": "Your answer:",
-        "correctAnswer": "Correct answer:",
-        "emptyAnswer": "(empty)",
-        "noItems": "No drill items available for this session.",
-        "phase": {
-            "controlled": "Controlled",
-            "semi": "Semi-controlled",
-            "freer": "Freer"
-        },
-        "hint": {
-            "show": "Show hint",
-            "reveal": "Hint"
-        },
-        "translation": {
-            "show": "Show translation",
-            "hide": "Hide translation"
-        },
-        "diagnose": {
-            "title": "Quick check",
-            "subtitle": "A few questions to tune this drill before practice."
-        },
-        "review": {
-            "complete": "Drill complete",
-            "focusNext": "Focus next time",
-            "bank": "Review mistakes",
-            "bankAdded_one": "{{count}} item was added to your mistake bank for spaced review.",
-            "bankAdded_other": "{{count}} items were added to your mistake bank for spaced review.",
-            "due_one": "{{count}} due mistake waiting for review.",
-            "due_other": "{{count}} due mistakes waiting for review.",
-            "backToTopic": "Back to topic",
-            "practiceAgain": "Practice again",
-            "answers": "Your answers",
-            "questionNumber": "Question {{count}}",
-            "incorrect": "Incorrect",
-            "hintUsed": "Hint used"
-        },
-        "startCard": {
-            "title": "Recommended path",
-            "description": "Open the next best topic and keep your grammar streak moving.",
-            "descriptionWithTopic": "Pick up with {{topic}} and keep building from your current level."
-        },
-        "signal": "When to use it",
-        "contrast": {
-            "wrong": "Not this",
-            "right": "Use this"
-        }
-    },
-    "vocabulary": {
-        "title": "Vocabulary",
-        "words": "Words",
-        "phrases": "Phrases",
-        "progress": "Progress",
-        "itemRow": {
-            "dueNow": "Due now",
-            "inHours": "In {{count}}h",
-            "tomorrow": "Tomorrow",
-            "inDays": "In {{count}}d",
-            "deleteTitle": "Delete item",
-            "deleteDescription": "Are you sure you want to delete this item? This action cannot be undone.",
-            "cancel": "Cancel",
-            "delete": "Delete",
-            "edit": "Edit"
-        }
-    },
-    "settings": {
-        "title": "Settings",
-        "account": "Account",
-        "general": "General",
-        "personalization": "Personalization",
-        "billing": "Billing & Subscription",
-        "signOut": "Sign Out",
-        "common": {
-            "save": "Save"
-        },
-        "profile": {
-            "avatarAlt": "Avatar",
-            "avatarHelp": "Click to upload a new avatar",
-            "avatarRequirements": "JPG, PNG or GIF. Max 5MB.",
-            "nameLabel": "Name",
-            "namePlaceholder": "Your name",
-            "emailLabel": "Email",
-            "emailHelp": "If you need to change your email, please contact support.",
-            "timezoneLabel": "Timezone",
-            "timezoneDetected": "Detected from your browser: {{timezone}}.",
-            "deleteTitle": "Delete Account",
-            "deleteDescription": "Permanently delete your account and all data. This action cannot be undone.",
-            "deleteButton": "Delete",
-            "deleteDialog": {
-                "title": "Delete Account",
-                "description": "This action is irreversible. All your data, progress, and subscription will be permanently deleted.",
-                "confirmLabel": "Type {{keyword}} to confirm",
-                "cancel": "Cancel",
-                "confirmButton": "Delete Account"
-            },
-            "toasts": {
-                "timezoneUpdated": "Timezone updated successfully",
-                "timezoneUpdateError": "Failed to update timezone",
-                "nameRequired": "Name cannot be empty",
-                "profileUpdated": "Profile updated successfully",
-                "profileUpdateError": "Failed to update profile",
-                "invalidImageType": "Please select an image file",
-                "imageTooLarge": "Image must be smaller than 5MB",
-                "avatarUpdated": "Avatar updated successfully",
-                "avatarUploadError": "Failed to upload avatar",
-                "deleteKeywordRequired": "Please type \"{{keyword}}\" to confirm",
-                "accountDeleted": "Account deleted successfully",
-                "accountDeleteError": "Failed to delete account"
-            }
-        },
-        "personalizationSection": {
-            "nativeLanguage": "Native Language",
-            "selectLanguage": "Select language",
-            "dailyLearningGoal": "Daily Learning Goal",
-            "selectGoal": "Select goal",
-            "learningGoal": "Learning Goal",
-            "interestsLabel": "Interests",
-            "selectInterests": "Select interests...",
-            "focusAreasLabel": "Focus Areas",
-            "selectFocusAreas": "Select focus areas...",
-            "dailyGoals": {
-                "option": "{{minutes}} min/day - {{label}}",
-                "casual": "Casual",
-                "steady": "Steady",
-                "serious": "Serious",
-                "intensive": "Intensive"
-            },
-            "goals": {
-                "career": "Career Growth",
-                "travel": "Travel",
-                "education": "Education",
-                "social": "Social",
-                "personal": "Personal Growth",
-                "content": "Entertainment"
-            },
-            "focusAreas": {
-                "speaking": "Speaking",
-                "vocabulary": "Vocabulary",
-                "grammar": "Grammar",
-                "pronunciation": "Pronunciation"
-            },
-            "interests": {
-                "technology": "Technology",
-                "travel": "Travel",
-                "music": "Music",
-                "movies": "Movies & TV",
-                "food": "Food & Cooking",
-                "fitness": "Health & Fitness",
-                "business": "Business",
-                "art": "Art & Design",
-                "gaming": "Gaming",
-                "books": "Books & Literature"
-            },
-            "toasts": {
-                "updated": "Settings updated",
-                "updateError": "Failed to update settings",
-                "focusAreaRequired": "You need at least one focus area"
-            }
-        },
-        "billingSection": {
-            "currentPlan": "Your current plan",
-            "free": "Free",
-            "getPro": "Get PRO",
-            "pro": "Pro",
-            "nextBillingDate": "Next billing date",
-            "manageDescription": "To manage your subscription, update payment details, or cancel, open your",
-            "customerPortal": "Paddle customer portal",
-            "customerPortalLoading": "Opening portal...",
-            "statuses": {
-                "trial": "Trial",
-                "active": "Active",
-                "paused": "Paused",
-                "pastDue": "Past Due"
-            },
-            "errors": {
-                "createPortalSession": "Failed to create a customer portal session",
-                "openCustomerPortal": "Failed to open the customer portal"
-            }
-        }
-    },
-    "upgrade": {
-        "pro": "PRO",
-        "title": "Upgrade to Pro",
-        "description": "Join <highlight>{{count}}+</highlight> learners and start your journey to fluency today.",
-        "features": {
-            "conversations": "Unlimited AI conversations and pronunciation",
-            "lessons": "Full lesson access",
-            "feedback": "Full AI feedback and corrections",
-            "vocabulary": "Unlimited vocabulary practice and saves",
-            "learningPath": "Personalized learning path",
-            "analytics": "Progress tracking and analytics"
-        },
-        "yearly": "Yearly",
-        "monthly": "Monthly",
-        "save": "Save {{percent}}%",
-        "perYear": "/year",
-        "perMonth": "/month",
-        "startTrial": "Start 7-Day Free Trial",
-        "legal": "By continuing, you agree to our <terms>Terms of Service</terms>, <privacy>Privacy</privacy> and <refund>Refund & Cancellation Policy</refund>.",
-        "subscriptionSuccess": "Subscription successful"
-    },
-    "voicesDialog": {
-        "title": "Choose AI Voice",
-        "description": "Select the voice for AI conversations and pronunciation practice",
-        "loading": "Loading…",
-        "updated": "Voice updated",
-        "updateError": "Failed to update voice"
-    },
-    "pronunciation": {
-        "title": "Pronunciation Practice",
-        "subtitle": "Read a paragraph aloud and get detailed pronunciation feedback powered by AI",
-        "chooseLevel": "Choose your level",
-        "levels": {
-            "A1": {
-                "label": "Beginner",
-                "wordRange": "60-80 words",
-                "description": "Simple sentences about daily life, family, and familiar topics"
-            },
-            "A2": {
-                "label": "Elementary",
-                "wordRange": "80-100 words",
-                "description": "Simple narratives with common vocabulary about travel and hobbies"
-            },
-            "B1": {
-                "label": "Intermediate",
-                "wordRange": "100-130 words",
-                "description": "News article style with complex structures and varied tenses"
-            },
-            "B2": {
-                "label": "Upper Intermediate",
-                "wordRange": "120-150 words",
-                "description": "Academic and professional topics with varied syntax"
-            }
-        },
-        "generating": "Generating paragraph...",
-        "startPractice": "Start {{level}} Practice",
-        "howItWorks": "How it works",
-        "steps": {
-            "read": "Read the paragraph",
-            "readDescription": "An AI-generated paragraph tailored to your level",
-            "record": "Record yourself",
-            "recordDescription": "Live transcript appears as you speak with Deepgram",
-            "feedback": "Get feedback",
-            "feedbackDescription": "Azure assessment + AI coach suggestions"
-        },
-        "recentSessions": "Recent Sessions",
-        "readAloud": "Read Aloud",
-        "unknownDate": "Unknown date",
-        "feedbackReady": "Feedback ready",
-        "session": {
-            "noSpeechDetected": "No speech detected. Say at least a short phrase before saving.",
-            "savingRecording": "Saving recording...",
-            "savePausedRecording": "Save paused recording",
-            "stopRecording": "Stop recording",
-            "recordingStartsIn": "Recording starts in {{count}}",
-            "attemptLimitReached": "Maximum {{count}} recordings reached for this review",
-            "freeAttemptLimitReached": "Free users can record once per review",
-            "microphoneAccessRequired": "Allow microphone access in your browser to start recording",
-            "recordingsLeft_one": "You have {{count}} recording left",
-            "recordingsLeft_other": "You have {{count}} recordings left",
-            "startRecording": "Start recording",
-            "readParagraph": "Read the following paragraph:",
-            "liveTranscript": "Live transcript",
-            "startSpeaking": "Start speaking...",
-            "backToPractice": "Back to practice",
-            "processing": {
-                "analyzing": "Analyzing your recordings",
-                "computing": "Computing your results",
-                "generatingFeedback": "Generating personalized feedback",
-                "title": "Processing your session",
-                "subtitle": "This usually takes about 30 seconds"
-            },
-            "controls": {
-                "continueRecording": "Continue recording",
-                "pauseRecording": "Pause recording",
-                "clearAndStartAgain": "Clear and start again",
-                "saving": "Saving...",
-                "saveRecording": "Save Recording",
-                "record": "Record",
-                "finishReviewTitle": "Finish review?",
-                "finishReviewDescription": "You will stop recording and move to the review results.",
-                "finish": "Finish"
-            },
-            "attemptQuota": {
-                "ariaLabel": "{{used}} of {{limit}} recordings used, {{remaining}} left",
-                "used_one": "{{used}} of {{limit}} recording used",
-                "used_other": "{{used}} of {{limit}} recordings used",
-                "left_one": "{{count}} recording left{{suffix}}",
-                "left_other": "{{count}} recordings left{{suffix}}",
-                "proSuffix": " in this review.",
-                "freeSuffix": " on the free plan."
-            },
-            "attemptCount": {
-                "ariaLabel_one": "{{count}} attempt this session",
-                "ariaLabel_other": "{{count}} attempts this session",
-                "tooltip_one": "{{count}} attempt recorded this session",
-                "tooltip_other": "{{count}} attempts recorded this session"
-            },
-            "attempts": {
-                "unknownDate": "Unknown date",
-                "deleteConfirm": "Click again to delete",
-                "label": "Attempt {{count}}",
-                "emptyTitle": "No recordings yet",
-                "emptyDescription": "Your saved attempts will appear here after you record one."
-            },
-            "settings": {
-                "close": "Close settings",
-                "interfaceLanguage": "Interface language",
-                "inputDevice": "Input device",
-                "selectMicrophone": "Select microphone",
-                "microphoneLabel": "Microphone {{count}}",
-                "noAudioDevices": "No audio devices found. Open settings again after allowing microphone access."
-            }
-        }
-    },
-    "lessons": {
-        "title": "Lessons",
-        "cefrLabels": {
-            "A1": "Beginner A1",
-            "A2": "Elementary A2",
-            "B1": "Intermediate B1",
-            "B2": "Upper-Intermediate B2",
-            "C1": "Advanced C1",
-            "C2": "Proficiency C2"
-        },
-        "reachNextLevel": "Reach {{percentage}}% to get <strong>{{nextLevel}}</strong>",
-        "unlockMessage": "Complete previous units to unlock",
-        "next": "Next",
-        "lessonTypes": {
-            "grammar": "Grammar",
-            "vocabulary": "Vocabulary",
-            "pronunciation": "Pronunciation",
-            "explanation": "Explanation",
-            "reading": "Reading",
-            "listening": "Listening",
-            "speaking": "Speaking",
-            "practice": "Practice"
-        },
-        "exerciseTypes": {
-            "lecture": "Lecture",
-            "practice": "Practice",
-            "quiz": "Quiz",
-            "conversation": "Conversation"
-        },
-        "words": "Words",
-        "grammar": "Grammar",
-        "exercises": "Exercises",
-        "grammarToPractice": "Grammar to Practice",
-        "wordsToPractice": "Words to Practice",
-        "review": "Review",
-        "continue": "Continue",
-        "gotIt": "Got It!",
-        "noLessons": "No lessons available yet.",
-        "completeOnboarding": "Complete onboarding to generate your personalized learning path.",
-        "finishLessons": "Finish these lessons to receive new material.",
-        "module": "Module {{number}}",
-        "moduleProgress": "You talked {{talked}} minutes. Speak {{remaining}} more minutes to complete module."
-    }
+	"nav": {
+		"home": "Home",
+		"lessons": "Lessons",
+		"practice": "Practice",
+		"vocabulary": "Vocabulary",
+		"menu": "Open menu",
+		"close": "Close menu",
+		"settings": "Settings",
+		"preferences": "Preferences",
+		"voices": "Voices",
+		"signOut": "Sign Out",
+		"more": "More",
+		"language": "Language",
+		"upgrade": "Upgrade to Pro",
+		"feedback": "Leave feedback"
+	},
+	"home": {
+		"welcomeBack": "Welcome back, {{firstName}}",
+		"subtitle": "Keep up the great work! You're making excellent progress.",
+		"greeting": {
+			"morning": "Good morning, {{firstName}}",
+			"afternoon": "Good afternoon, {{firstName}}",
+			"evening": "Good evening, {{firstName}}"
+		},
+		"dailyGoal": "Daily goal: {{count}} min",
+		"continue": {
+			"unit": "Unit {{number}}",
+			"lessonOf": "Lesson {{current}} of {{total}}",
+			"minutes": "{{count}} min",
+			"unitProgress": "{{percent}}% of this unit done",
+			"start": "Start lesson",
+			"resume": "Resume lesson",
+			"review": "Review lesson",
+			"allLessons": "All lessons",
+			"upNext": "Up next: {{title}}",
+			"unlockPro": "Unlock with Pro",
+			"lockedDaily": "Your next lesson unlocks tomorrow",
+			"emptyTitle": "Choose your course",
+			"emptyBody": "Pick a level and get a learning path of short lessons you can finish in a few minutes a day.",
+			"emptyCta": "Browse courses"
+		},
+		"today": {
+			"title": "Today",
+			"ofGoal": "of {{goal}} min",
+			"goalReached": "Daily goal reached",
+			"goalLeft_one": "{{count}} minute to reach your goal",
+			"goalLeft_other": "{{count}} minutes to reach your goal",
+			"goalHint": "Lessons, conversations, and reviews all count.",
+			"streak_one": "{{count}}-day streak",
+			"streak_other": "{{count}}-day streak",
+			"noStreak": "Practice today to start a streak",
+			"best_one": "Best: {{count}} day",
+			"best_other": "Best: {{count}} days",
+			"practiced": "Practiced"
+		},
+		"plan": {
+			"title": "Today's plan",
+			"progress": "{{done}} of {{total}} done",
+			"minutes_one": "{{count}} min",
+			"minutes_other": "{{count}} min",
+			"start": "Start",
+			"resume": "Resume",
+			"done": "Done",
+			"pro": "Pro",
+			"preparing": "Preparing today's plan",
+			"failed": "Today's plan couldn't be prepared.",
+			"retry": "Try again",
+			"retrying": "Preparing…"
+		},
+		"review": {
+			"title": "Review",
+			"words": "Words",
+			"wordsDue_one": "{{count}} word due for review",
+			"wordsDue_other": "{{count}} words due for review",
+			"wordsCaughtUp_one": "All caught up. {{count}} word saved",
+			"wordsCaughtUp_other": "All caught up. {{count}} words saved",
+			"wordsEmpty": "Saved words show up here",
+			"mistakes": "Grammar mistakes",
+			"mistakesDue_one": "{{count}} mistake to practice again",
+			"mistakesDue_other": "{{count}} mistakes to practice again",
+			"mistakesEmpty": "No mistakes to review right now",
+			"callDetail": "Talk out loud with an AI tutor"
+		},
+		"usage": {
+			"title": "Your plan",
+			"free": "Free",
+			"practice": "Practice sessions this week",
+			"lessons": "New lessons today",
+			"reviews": "Word reviews today",
+			"upgrade": "Upgrade to Pro"
+		},
+		"recent": {
+			"title": "Recent sessions",
+			"viewAll": "View all",
+			"empty": "Finished conversations, pronunciation, and grammar sessions show up here with their scores.",
+			"inProgress": "In progress",
+			"type": {
+				"conversation": "Conversation",
+				"pronunciation": "Pronunciation",
+				"grammar": "Grammar"
+			}
+		}
+	},
+	"streak": {
+		"title": "{{count}} day streak",
+		"currentStreak": "Your current streak is {{count}} days.",
+		"longestStreak": "Your longest streak is {{count}} days.",
+		"currentStreakLabel": "Current Streak",
+		"longestStreakLabel": "Longest Streak"
+	},
+	"todaysActivities": {
+		"title": "Today's Activities",
+		"minute_one": "{{count}} minute",
+		"minute_other": "{{count}} minutes",
+		"chat": "Chat",
+		"readAloud": "Read Aloud",
+		"speak": "Speak"
+	},
+	"practiceTime": {
+		"title": "Daily speaking time",
+		"subtitle": "Last 7 days",
+		"duration": "Duration",
+		"thisWeek": "this week",
+		"practice": "Practice",
+		"goal": "Goal",
+		"trendingUp": "Trending up",
+		"trendingDown": "Trending down",
+		"steady": "Steady",
+		"minShort": "min",
+		"secShort": "sec"
+	},
+	"lessonsWidget": {
+		"title": "Lessons",
+		"reachToUnlock": "Reach {{percentage}}% to open next unit."
+	},
+	"practice": {
+		"title": "Practice",
+		"recentSessions": "Recent Sessions",
+		"conversation": "Conversation",
+		"pronunciation": "Pronunciation",
+		"grammar": "Grammar",
+		"practiceYourEnglish": "Practice your English",
+		"practiceYourPronunciation": "Practice your pronunciation",
+		"practiceYourGrammar": "Practice your grammar",
+		"practiceYourPronunciationDescription": "Select a paragraph and practice your pronunciation",
+		"filterAll": "All",
+		"filterConversations": "Conversations",
+		"filterPronunciations": "Pronunciations",
+		"emptyTitle": "You don't have records yet",
+		"emptyDescription": "Most people create multiple records daily to get better at speaking",
+		"noSessionsYet": "No {{type}} sessions yet.",
+		"cantFind": "Can't find what you need?",
+		"completed": "Completed",
+		"inProgress": "In progress",
+		"view": "View",
+		"continue": "Continue",
+		"deleteSession": "Delete session",
+		"deleteConfirmation": "Are you sure you want to delete \"{{title}}\"? This action cannot be undone.",
+		"cancel": "Cancel",
+		"delete": "Delete",
+		"deleting": "Deleting...",
+		"deleteSuccess": "Session deleted successfully",
+		"deleteError": "Failed to delete session",
+		"loadMore": "Load more"
+	},
+	"call": {
+		"entryTitle": "Call a tutor",
+		"entryDescription": "Practice speaking on a live voice call",
+		"pickerTitle": "Call a tutor",
+		"pickerSubtitle": "Talk out loud with a tutor on a real-time voice call. When you hang up, you get a review of your English.",
+		"backToPractice": "Back to practice",
+		"chooseTutor": "Choose your tutor",
+		"chooseTopic": "What do you want to talk about?",
+		"anyTopic": "Anything",
+		"callTutor": "Call {{name}}",
+		"starting": "Starting call...",
+		"startError": "The call didn't start. Try again in a moment.",
+		"freeLimitCaption": "Free plan calls last up to {{minutes}} minutes.",
+		"proLimitCaption": "Calls last up to {{minutes}} minutes.",
+		"headphonesTip": "Headphones give the clearest sound.",
+		"phoneCall": "Phone call",
+		"calling": "Calling...",
+		"tapToCall": "Start call",
+		"startCall": "Start call",
+		"youAreSpeaking": "You're speaking",
+		"listening": "Listening",
+		"speaking": "{{name}} is speaking",
+		"muted": "You're muted",
+		"timeLeft": "{{time}} left",
+		"endingSoon": "30 seconds left. {{name}} will wrap up the call.",
+		"mute": "Mute",
+		"unmute": "Unmute",
+		"captions": "Captions",
+		"captionsEmpty": "Captions show up here as you talk.",
+		"help": "Help me",
+		"end": "End",
+		"callEnded": "Call ended",
+		"preparingReview": "Preparing your review...",
+		"callAgain": "Call again",
+		"endCall": "End call",
+		"seeReview": "See your review",
+		"errors": {
+			"MIC_DENIED": "The microphone is blocked. Allow microphone access in your browser settings, then call again.",
+			"CALL_ENDED": "This call has already ended.",
+			"TIME_EXPIRED": "This call ran out of time.",
+			"UNAVAILABLE": "The call couldn't connect. Check your internet connection and try again.",
+			"CONNECTION_LOST": "The call dropped. Call back to pick up where you left off."
+		}
+	},
+	"grammar": {
+		"title": "Grammar",
+		"progress": "Drill progress",
+		"check": "Check",
+		"checking": "Checking...",
+		"next": "Next",
+		"finishing": "Finishing...",
+		"finishDrill": "Finish drill",
+		"starting": "Starting...",
+		"startPractice": "Start practice",
+		"answerPlaceholder": "Type your answer",
+		"reorderPlaceholder": "Build the sentence here",
+		"reset": "Reset",
+		"correct": "Correct",
+		"notQuite": "Not quite",
+		"yourAnswer": "Your answer:",
+		"correctAnswer": "Correct answer:",
+		"emptyAnswer": "(empty)",
+		"noItems": "No drill items available for this session.",
+		"phase": {
+			"controlled": "Controlled",
+			"semi": "Semi-controlled",
+			"freer": "Freer"
+		},
+		"hint": {
+			"show": "Show hint",
+			"reveal": "Hint"
+		},
+		"translation": {
+			"show": "Show translation",
+			"hide": "Hide translation"
+		},
+		"diagnose": {
+			"title": "Quick check",
+			"subtitle": "A few questions to tune this drill before practice."
+		},
+		"review": {
+			"complete": "Drill complete",
+			"focusNext": "Focus next time",
+			"bank": "Review mistakes",
+			"bankAdded_one": "{{count}} item was added to your mistake bank for spaced review.",
+			"bankAdded_other": "{{count}} items were added to your mistake bank for spaced review.",
+			"due_one": "{{count}} due mistake waiting for review.",
+			"due_other": "{{count}} due mistakes waiting for review.",
+			"backToTopic": "Back to topic",
+			"practiceAgain": "Practice again",
+			"answers": "Your answers",
+			"questionNumber": "Question {{count}}",
+			"incorrect": "Incorrect",
+			"hintUsed": "Hint used"
+		},
+		"startCard": {
+			"title": "Recommended path",
+			"description": "Open the next best topic and keep your grammar streak moving.",
+			"descriptionWithTopic": "Pick up with {{topic}} and keep building from your current level."
+		},
+		"signal": "When to use it",
+		"contrast": {
+			"wrong": "Not this",
+			"right": "Use this"
+		}
+	},
+	"vocabulary": {
+		"title": "Vocabulary",
+		"words": "Words",
+		"phrases": "Phrases",
+		"progress": "Progress",
+		"itemRow": {
+			"dueNow": "Due now",
+			"inHours": "In {{count}}h",
+			"tomorrow": "Tomorrow",
+			"inDays": "In {{count}}d",
+			"deleteTitle": "Delete item",
+			"deleteDescription": "Are you sure you want to delete this item? This action cannot be undone.",
+			"cancel": "Cancel",
+			"delete": "Delete",
+			"edit": "Edit"
+		}
+	},
+	"settings": {
+		"title": "Settings",
+		"account": "Account",
+		"general": "General",
+		"personalization": "Personalization",
+		"billing": "Billing & Subscription",
+		"signOut": "Sign Out",
+		"common": {
+			"save": "Save"
+		},
+		"profile": {
+			"avatarAlt": "Avatar",
+			"avatarHelp": "Click to upload a new avatar",
+			"avatarRequirements": "JPG, PNG or GIF. Max 5MB.",
+			"nameLabel": "Name",
+			"namePlaceholder": "Your name",
+			"emailLabel": "Email",
+			"emailHelp": "If you need to change your email, please contact support.",
+			"timezoneLabel": "Timezone",
+			"timezoneDetected": "Detected from your browser: {{timezone}}.",
+			"deleteTitle": "Delete Account",
+			"deleteDescription": "Permanently delete your account and all data. This action cannot be undone.",
+			"deleteButton": "Delete",
+			"deleteDialog": {
+				"title": "Delete Account",
+				"description": "This action is irreversible. All your data, progress, and subscription will be permanently deleted.",
+				"confirmLabel": "Type {{keyword}} to confirm",
+				"cancel": "Cancel",
+				"confirmButton": "Delete Account"
+			},
+			"toasts": {
+				"timezoneUpdated": "Timezone updated successfully",
+				"timezoneUpdateError": "Failed to update timezone",
+				"nameRequired": "Name cannot be empty",
+				"profileUpdated": "Profile updated successfully",
+				"profileUpdateError": "Failed to update profile",
+				"invalidImageType": "Please select an image file",
+				"imageTooLarge": "Image must be smaller than 5MB",
+				"avatarUpdated": "Avatar updated successfully",
+				"avatarUploadError": "Failed to upload avatar",
+				"deleteKeywordRequired": "Please type \"{{keyword}}\" to confirm",
+				"accountDeleted": "Account deleted successfully",
+				"accountDeleteError": "Failed to delete account",
+				"accountDeleteReauth": "For your security, please sign in again before deleting your account.",
+				"accountDeleteActiveSubscription": "Cancel your subscription before deleting your account."
+			}
+		},
+		"personalizationSection": {
+			"nativeLanguage": "Native Language",
+			"selectLanguage": "Select language",
+			"dailyLearningGoal": "Daily Learning Goal",
+			"selectGoal": "Select goal",
+			"learningGoal": "Learning Goal",
+			"interestsLabel": "Interests",
+			"selectInterests": "Select interests...",
+			"focusAreasLabel": "Focus Areas",
+			"selectFocusAreas": "Select focus areas...",
+			"dailyGoals": {
+				"option": "{{minutes}} min/day - {{label}}",
+				"casual": "Casual",
+				"steady": "Steady",
+				"serious": "Serious",
+				"intensive": "Intensive"
+			},
+			"goals": {
+				"career": "Career Growth",
+				"travel": "Travel",
+				"education": "Education",
+				"social": "Social",
+				"personal": "Personal Growth",
+				"content": "Entertainment"
+			},
+			"focusAreas": {
+				"speaking": "Speaking",
+				"vocabulary": "Vocabulary",
+				"grammar": "Grammar",
+				"pronunciation": "Pronunciation"
+			},
+			"interests": {
+				"technology": "Technology",
+				"travel": "Travel",
+				"music": "Music",
+				"movies": "Movies & TV",
+				"food": "Food & Cooking",
+				"fitness": "Health & Fitness",
+				"business": "Business",
+				"art": "Art & Design",
+				"gaming": "Gaming",
+				"books": "Books & Literature"
+			},
+			"toasts": {
+				"updated": "Settings updated",
+				"updateError": "Failed to update settings",
+				"focusAreaRequired": "You need at least one focus area"
+			}
+		},
+		"billingSection": {
+			"currentPlan": "Your current plan",
+			"free": "Free",
+			"getPro": "Get PRO",
+			"pro": "Pro",
+			"nextBillingDate": "Next billing date",
+			"manageDescription": "To manage your subscription, update payment details, or cancel, open your",
+			"customerPortal": "Paddle customer portal",
+			"customerPortalLoading": "Opening portal...",
+			"statuses": {
+				"trial": "Trial",
+				"active": "Active",
+				"paused": "Paused",
+				"pastDue": "Past Due"
+			},
+			"errors": {
+				"createPortalSession": "Failed to create a customer portal session",
+				"openCustomerPortal": "Failed to open the customer portal"
+			}
+		}
+	},
+	"upgrade": {
+		"pro": "PRO",
+		"title": "Upgrade to Pro",
+		"description": "Join <highlight>{{count}}+</highlight> learners and start your journey to fluency today.",
+		"features": {
+			"conversations": "Unlimited AI conversations and pronunciation",
+			"lessons": "Full lesson access",
+			"feedback": "Full AI feedback and corrections",
+			"vocabulary": "Unlimited vocabulary practice and saves",
+			"learningPath": "Personalized learning path",
+			"analytics": "Progress tracking and analytics"
+		},
+		"yearly": "Yearly",
+		"monthly": "Monthly",
+		"save": "Save {{percent}}%",
+		"perYear": "/year",
+		"perMonth": "/month",
+		"startTrial": "Start 7-Day Free Trial",
+		"legal": "By continuing, you agree to our <terms>Terms of Service</terms>, <privacy>Privacy</privacy> and <refund>Refund & Cancellation Policy</refund>.",
+		"subscriptionSuccess": "Subscription successful"
+	},
+	"voicesDialog": {
+		"title": "Choose AI Voice",
+		"description": "Select the voice for AI conversations and pronunciation practice",
+		"loading": "Loading…",
+		"updated": "Voice updated",
+		"updateError": "Failed to update voice"
+	},
+	"pronunciation": {
+		"title": "Pronunciation Practice",
+		"subtitle": "Read a paragraph aloud and get detailed pronunciation feedback powered by AI",
+		"chooseLevel": "Choose your level",
+		"levels": {
+			"A1": {
+				"label": "Beginner",
+				"wordRange": "60-80 words",
+				"description": "Simple sentences about daily life, family, and familiar topics"
+			},
+			"A2": {
+				"label": "Elementary",
+				"wordRange": "80-100 words",
+				"description": "Simple narratives with common vocabulary about travel and hobbies"
+			},
+			"B1": {
+				"label": "Intermediate",
+				"wordRange": "100-130 words",
+				"description": "News article style with complex structures and varied tenses"
+			},
+			"B2": {
+				"label": "Upper Intermediate",
+				"wordRange": "120-150 words",
+				"description": "Academic and professional topics with varied syntax"
+			}
+		},
+		"generating": "Generating paragraph...",
+		"startPractice": "Start {{level}} Practice",
+		"howItWorks": "How it works",
+		"steps": {
+			"read": "Read the paragraph",
+			"readDescription": "An AI-generated paragraph tailored to your level",
+			"record": "Record yourself",
+			"recordDescription": "Live transcript appears as you speak with Deepgram",
+			"feedback": "Get feedback",
+			"feedbackDescription": "Azure assessment + AI coach suggestions"
+		},
+		"recentSessions": "Recent Sessions",
+		"readAloud": "Read Aloud",
+		"unknownDate": "Unknown date",
+		"feedbackReady": "Feedback ready",
+		"session": {
+			"noSpeechDetected": "No speech detected. Say at least a short phrase before saving.",
+			"savingRecording": "Saving recording...",
+			"savePausedRecording": "Save paused recording",
+			"stopRecording": "Stop recording",
+			"recordingStartsIn": "Recording starts in {{count}}",
+			"attemptLimitReached": "Maximum {{count}} recordings reached for this review",
+			"freeAttemptLimitReached": "Free users can record once per review",
+			"microphoneAccessRequired": "Allow microphone access in your browser to start recording",
+			"recordingsLeft_one": "You have {{count}} recording left",
+			"recordingsLeft_other": "You have {{count}} recordings left",
+			"startRecording": "Start recording",
+			"readParagraph": "Read the following paragraph:",
+			"liveTranscript": "Live transcript",
+			"startSpeaking": "Start speaking...",
+			"backToPractice": "Back to practice",
+			"processing": {
+				"analyzing": "Analyzing your recordings",
+				"computing": "Computing your results",
+				"generatingFeedback": "Generating personalized feedback",
+				"title": "Processing your session",
+				"subtitle": "This usually takes about 30 seconds"
+			},
+			"controls": {
+				"continueRecording": "Continue recording",
+				"pauseRecording": "Pause recording",
+				"clearAndStartAgain": "Clear and start again",
+				"saving": "Saving...",
+				"saveRecording": "Save Recording",
+				"record": "Record",
+				"finishReviewTitle": "Finish review?",
+				"finishReviewDescription": "You will stop recording and move to the review results.",
+				"finish": "Finish"
+			},
+			"attemptQuota": {
+				"ariaLabel": "{{used}} of {{limit}} recordings used, {{remaining}} left",
+				"used_one": "{{used}} of {{limit}} recording used",
+				"used_other": "{{used}} of {{limit}} recordings used",
+				"left_one": "{{count}} recording left{{suffix}}",
+				"left_other": "{{count}} recordings left{{suffix}}",
+				"proSuffix": " in this review.",
+				"freeSuffix": " on the free plan."
+			},
+			"attemptCount": {
+				"ariaLabel_one": "{{count}} attempt this session",
+				"ariaLabel_other": "{{count}} attempts this session",
+				"tooltip_one": "{{count}} attempt recorded this session",
+				"tooltip_other": "{{count}} attempts recorded this session"
+			},
+			"attempts": {
+				"unknownDate": "Unknown date",
+				"deleteConfirm": "Click again to delete",
+				"label": "Attempt {{count}}",
+				"emptyTitle": "No recordings yet",
+				"emptyDescription": "Your saved attempts will appear here after you record one."
+			},
+			"settings": {
+				"close": "Close settings",
+				"interfaceLanguage": "Interface language",
+				"inputDevice": "Input device",
+				"selectMicrophone": "Select microphone",
+				"microphoneLabel": "Microphone {{count}}",
+				"noAudioDevices": "No audio devices found. Open settings again after allowing microphone access."
+			}
+		}
+	},
+	"lessons": {
+		"title": "Lessons",
+		"cefrLabels": {
+			"A1": "Beginner A1",
+			"A2": "Elementary A2",
+			"B1": "Intermediate B1",
+			"B2": "Upper-Intermediate B2",
+			"C1": "Advanced C1",
+			"C2": "Proficiency C2"
+		},
+		"reachNextLevel": "Reach {{percentage}}% to get <strong>{{nextLevel}}</strong>",
+		"unlockMessage": "Complete previous units to unlock",
+		"next": "Next",
+		"lessonTypes": {
+			"grammar": "Grammar",
+			"vocabulary": "Vocabulary",
+			"pronunciation": "Pronunciation",
+			"explanation": "Explanation",
+			"reading": "Reading",
+			"listening": "Listening",
+			"speaking": "Speaking",
+			"practice": "Practice"
+		},
+		"exerciseTypes": {
+			"lecture": "Lecture",
+			"practice": "Practice",
+			"quiz": "Quiz",
+			"conversation": "Conversation"
+		},
+		"words": "Words",
+		"grammar": "Grammar",
+		"exercises": "Exercises",
+		"grammarToPractice": "Grammar to Practice",
+		"wordsToPractice": "Words to Practice",
+		"review": "Review",
+		"continue": "Continue",
+		"gotIt": "Got It!",
+		"noLessons": "No lessons available yet.",
+		"completeOnboarding": "Complete onboarding to generate your personalized learning path.",
+		"finishLessons": "Finish these lessons to receive new material.",
+		"module": "Module {{number}}",
+		"moduleProgress": "You talked {{talked}} minutes. Speak {{remaining}} more minutes to complete module."
+	}
 }

@@ -1,44 +1,44 @@
 {
-  "name": "@english.now/api",
-  "exports": {
-    ".": {
-      "types": "./src/index.ts",
-      "default": "./src/index.ts"
-    },
-    "./*": {
-      "types": "./src/*.ts",
-      "default": "./src/*.ts"
-    }
-  },
-  "type": "module",
-  "scripts": {
-    "build": "tsdown",
-    "check-types": "tsc -b",
-    "test": "vitest run"
-  },
-  "devDependencies": {
-    "tsdown": "catalog:",
-    "vitest": "^3.2.4"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
-  },
-  "dependencies": {
-    "@ai-sdk/openai": "^3.0.28",
-    "@aws-sdk/client-s3": "^3.705.0",
-    "@english.now/auth": "workspace:*",
-    "@english.now/db": "workspace:*",
-    "@english.now/email": "workspace:*",
-    "@english.now/env": "workspace:*",
-    "@english.now/shared": "workspace:*",
-    "@langfuse/otel": "^5.2.0",
-    "@opentelemetry/sdk-node": "^0.216.0",
-    "@trpc/client": "catalog:",
-    "@trpc/server": "catalog:",
-    "ai": "^6.0.85",
-    "dotenv": "catalog:",
-    "drizzle-orm": "^0.44.2",
-    "hono": "catalog:",
-    "zod": "catalog:"
-  }
+	"name": "@english.now/api",
+	"exports": {
+		".": {
+			"types": "./src/index.ts",
+			"default": "./src/index.ts"
+		},
+		"./*": {
+			"types": "./src/*.ts",
+			"default": "./src/*.ts"
+		}
+	},
+	"type": "module",
+	"scripts": {
+		"build": "tsdown",
+		"check-types": "tsc -b",
+		"test": "vitest run"
+	},
+	"devDependencies": {
+		"tsdown": "catalog:",
+		"vitest": "^3.2.4"
+	},
+	"peerDependencies": {
+		"typescript": "^5"
+	},
+	"dependencies": {
+		"@ai-sdk/openai": "^3.0.28",
+		"@aws-sdk/client-s3": "^3.705.0",
+		"@english.now/auth": "workspace:*",
+		"@english.now/db": "workspace:*",
+		"@english.now/email": "workspace:*",
+		"@english.now/env": "workspace:*",
+		"@english.now/shared": "workspace:*",
+		"@langfuse/otel": "^5.2.0",
+		"@opentelemetry/sdk-node": "^0.216.0",
+		"@trpc/client": "catalog:",
+		"@trpc/server": "catalog:",
+		"ai": "^6.0.85",
+		"dotenv": "catalog:",
+		"drizzle-orm": "^0.45.2",
+		"hono": "catalog:",
+		"zod": "catalog:"
+	}
 }
