@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import type React from "react";
 import { Pressable, Text, View } from "react-native";
-import { LogoMark } from "@/components/brand/logo-mark";
+import { LogoMark } from "@/components/logo-mark";
 import { Bar, CefrBadge } from "@/components/ui/panel";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { CourseData, CourseLesson, CourseUnit } from "@/lib/api-types";
@@ -47,10 +47,6 @@ function NavySurface({ children }: { children: React.ReactNode }) {
 			<View
 				className="absolute inset-0 rounded-2xl border border-[rgba(65,147,255,0.25)]"
 				style={{ pointerEvents: "none" }}
-			/>
-			<LogoMark
-				size={150}
-				style={{ position: "absolute", right: -28, bottom: -34, opacity: 0.95 }}
 			/>
 			<View className="p-5">{children}</View>
 		</View>

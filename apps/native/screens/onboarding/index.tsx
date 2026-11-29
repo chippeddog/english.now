@@ -8,17 +8,6 @@ import {
 } from "react-native";
 import Animated, { FadeIn } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { ContinueButton } from "@/components/onboarding/continue-button";
-import { NativeLanguageStep } from "@/components/onboarding/native-language-step";
-import {
-	OnboardingHeader,
-	type OnboardingHeaderAction,
-} from "@/components/onboarding/onboarding-header";
-import { OptionRow } from "@/components/onboarding/option-row";
-import { OptionGrid, OptionTile } from "@/components/onboarding/option-tile";
-import { PlanSummaryStep } from "@/components/onboarding/plan-summary-step";
-import { StepLayout } from "@/components/onboarding/step-layout";
-import { WelcomeStep } from "@/components/onboarding/welcome-step";
 import {
 	defaultOnboardingData,
 	FOCUS_AREAS,
@@ -33,6 +22,20 @@ import {
 	type OnboardingProgress,
 	saveOnboardingProgress,
 } from "@/lib/onboarding-storage";
+import { ContinueButton } from "@/screens/onboarding/components/continue-button";
+import { NativeLanguageStep } from "@/screens/onboarding/components/native-language-step";
+import {
+	OnboardingHeader,
+	type OnboardingHeaderAction,
+} from "@/screens/onboarding/components/onboarding-header";
+import { OptionRow } from "@/screens/onboarding/components/option-row";
+import {
+	OptionGrid,
+	OptionTile,
+} from "@/screens/onboarding/components/option-tile";
+import { PlanSummaryStep } from "@/screens/onboarding/components/plan-summary-step";
+import { StepLayout } from "@/screens/onboarding/components/step-layout";
+import { WelcomeStep } from "@/screens/onboarding/components/welcome-step";
 
 type OnboardingFlowProps = {
 	steps: readonly StepId[];

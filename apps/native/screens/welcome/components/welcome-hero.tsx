@@ -6,7 +6,7 @@ import Animated, {
 	cubicBezier,
 	useReducedMotion,
 } from "react-native-reanimated";
-import { useColorScheme } from "@/lib/use-color-scheme";
+import { useColorScheme } from "@/hooks/use-color-scheme";
 
 const EASE_OUT = cubicBezier(0.23, 1, 0.32, 1);
 const EASE_IN_OUT = cubicBezier(0.45, 0, 0.55, 1);

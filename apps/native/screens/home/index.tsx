@@ -1,12 +1,12 @@
 import { View } from "react-native";
-import { ContinueLearningCard } from "@/components/home/continue-learning-card";
-import { ReviewCard } from "@/components/home/review-card";
-import { TodayCard } from "@/components/home/today-card";
-import { TodaysPractice } from "@/components/home/todays-practice";
 import { TabScreen } from "@/components/tab-screen";
-import { useDashboardData } from "@/lib/use-dashboard-data";
+import { useDashboardData } from "@/hooks/use-dashboard-data";
+import { ContinueLearningCard } from "@/screens/home/components/continue-learning-card";
+import { ReviewCard } from "@/screens/home/components/review-card";
+import { TodayCard } from "@/screens/home/components/today-card";
+import { TodaysPractice } from "@/screens/home/components/todays-practice";
 
-export default function HomeScreen() {
+export function Home() {
 	const dashboard = useDashboardData();
 	const dailyGoal = dashboard.profile?.dailyGoal ?? 5;
 

@@ -1,4 +1,5 @@
 import { Text, View } from "react-native";
+import { elevatedCardShadow } from "@/lib/card-shadow";
 import {
 	FOCUS_AREAS,
 	GOALS,
@@ -6,9 +7,8 @@ import {
 	LEVELS,
 	type OnboardingData,
 } from "@/lib/onboarding-options";
-import { elevatedCardShadow } from "./card-shadow";
-import { ContinueButton } from "./continue-button";
-import { StepLayout } from "./step-layout";
+import { ContinueButton } from "@/screens/onboarding/components/continue-button";
+import { StepLayout } from "@/screens/onboarding/components/step-layout";
 
 type PlanSummaryStepProps = {
 	data: OnboardingData;

@@ -6,10 +6,10 @@ import type React from "react";
 import type { ComponentProps } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useColorScheme } from "@/hooks/use-color-scheme";
 import { canUseLiquidGlass } from "@/lib/glass";
 import type { IconName } from "@/lib/onboarding-options";
 import { useThemeColors } from "@/lib/theme";
-import { useColorScheme } from "@/lib/use-color-scheme";
 
 type TabBarProps = Parameters<
 	NonNullable<ComponentProps<typeof Tabs>["tabBar"]>

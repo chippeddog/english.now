@@ -1,6 +1,6 @@
 import { ScrollView } from "react-native";
-import { BillingSection } from "@/components/settings/billing-section";
 import { Card } from "@/components/ui/card";
+import { BillingSection } from "@/screens/settings/components/billing-section";
 
 export default function BillingScreen() {
 	return (

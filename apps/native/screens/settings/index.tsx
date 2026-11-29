@@ -8,16 +8,8 @@ import {
 	SafeAreaView,
 	useSafeAreaInsets,
 } from "react-native-safe-area-context";
-import { AppInfoFooter } from "@/components/profile/app-info-footer";
-import { UserAvatar } from "@/components/profile/user-avatar";
-import { AppearancePicker } from "@/components/settings/appearance-picker";
-import { DeleteAccountDialog } from "@/components/settings/delete-account-dialog";
-import {
-	SettingsGroup,
-	SettingsRow,
-} from "@/components/settings/settings-list";
-import { useAvatarUpload } from "@/components/settings/use-avatar-upload";
 import { type SelectOption, SelectSheet } from "@/components/ui/select-sheet";
+import { UserAvatar } from "@/components/user-avatar";
 import { authClient } from "@/lib/auth-client";
 import { getDeviceTimezone } from "@/lib/date";
 import {
@@ -32,7 +24,15 @@ import { openLegalPage } from "@/lib/open-on-web";
 import { signOut } from "@/lib/social-auth";
 import { useThemeColors } from "@/lib/theme";
 import { confirmAction, showMessage } from "@/lib/toast";
-import { queryClient, trpc } from "@/utils/trpc";
+import { queryClient, trpc } from "@/lib/trpc";
+import { AppInfoFooter } from "@/screens/settings/components/app-info-footer";
+import { AppearancePicker } from "@/screens/settings/components/appearance-picker";
+import { DeleteAccountDialog } from "@/screens/settings/components/delete-account-dialog";
+import {
+	SettingsGroup,
+	SettingsRow,
+} from "@/screens/settings/components/settings-list";
+import { useAvatarUpload } from "@/screens/settings/use-avatar-upload";
 
 const SUPPORT_EMAIL = "support@english.now";
 
@@ -72,7 +72,7 @@ function countLabel(count: number) {
 	return count === 0 ? "None" : `${count} selected`;
 }
 
-export default function SettingsScreen() {
+export function Settings() {
 	const router = useRouter();
 	const insets = useSafeAreaInsets();
 	const colors = useThemeColors();

@@ -7,7 +7,7 @@ import { FormMessage } from "@/components/auth/form-message";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
 import { WEB_URL } from "@/lib/constants";
-import { queryClient } from "@/utils/trpc";
+import { queryClient } from "@/lib/trpc";
 
 export default function SignInEmailSheet() {
 	const insets = useSafeAreaInsets();

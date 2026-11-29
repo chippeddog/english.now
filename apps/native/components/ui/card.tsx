@@ -1,6 +1,6 @@
 import type React from "react";
 import { Pressable, Text, View } from "react-native";
-import { elevatedCardShadow } from "@/components/onboarding/card-shadow";
+import { elevatedCardShadow } from "@/lib/card-shadow";
 
 export function Card({
 	children,

@@ -115,7 +115,7 @@ function RouteComponent() {
 	return (
 		<div className="container relative z-10 mx-auto max-w-5xl px-4 pb-6 md:pb-0">
 			{/* Mobile / tablet: sticky tab strip (sidebar is lg+ only) */}
-			<div className="-mx-4 sticky top-[4.75rem] z-10 mb-4 border-border/50 border-b bg-neutral-50/95 px-4 py-3 backdrop-blur-md lg:hidden dark:bg-neutral-900/95">
+			<div className="-mx-4 sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-10 mb-4 border-border/50 border-b bg-neutral-50/95 px-4 py-3 backdrop-blur-md lg:hidden dark:bg-neutral-900/95">
 				<h1 className="mb-5 font-bold font-lyon text-3xl tracking-tight md:mb-3 md:text-3xl">
 					{t("settings.title")}
 				</h1>
@@ -153,8 +153,8 @@ function RouteComponent() {
 				</div>
 			</div>
 
-			{/* min-h aligns with viewport below navbar so border-r spans full height on desktop */}
-			<div className="flex w-full flex-col lg:min-h-[calc(100dvh-5.75rem)] lg:flex-row lg:items-stretch">
+			{/* min-h fills the viewport below the layout's top padding so border-r spans full height on desktop */}
+			<div className="flex w-full flex-col lg:min-h-[calc(100dvh-2rem)] lg:flex-row lg:items-stretch">
 				<aside className="hidden flex-col border-border/50 border-r pt-6 pr-5 lg:flex lg:w-[25%] lg:shrink-0 lg:self-stretch">
 					<div className="mb-6 flex flex-col gap-1">
 						<h1 className="font-bold font-lyon text-3xl tracking-tight md:text-3xl">

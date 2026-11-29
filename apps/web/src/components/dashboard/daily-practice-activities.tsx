@@ -1,15 +1,15 @@
+import { useTranslation } from "@english.now/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import {
 	CheckIcon,
 	ChevronRightIcon,
-	ClockIcon,
 	LoaderIcon,
 	LockIcon,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { SKILL_TINT } from "@/components/dashboard/home/shared";
 import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -92,68 +92,19 @@ type DailyPracticeActivity =
 	| PronunciationActivity
 	| VocabularyActivity;
 
-function ActivitySkeleton({
-	compact = false,
-	className,
-}: {
-	compact?: boolean;
-	className?: string;
-}) {
+const SKELETON_KEYS = ["row-1", "row-2", "row-3", "row-4", "row-5"] as const;
+
+const ROW_DIVIDER = "divide-y divide-[rgba(23,32,51,0.06)]";
+
+function ActivityRowSkeleton() {
 	return (
-		<div
-			className={cn(
-				"flex flex-col justify-between rounded-2xl border border-border/50 bg-white p-4",
-				compact ? "min-h-48" : "min-h-44",
-				className,
-			)}
-		>
-			<div>
-				<Skeleton className="mb-4 h-6 w-16 rounded-lg" />
-				<Skeleton className="mb-2 size-9 rounded-lg" />
-				<Skeleton className="mb-1 h-4 w-full rounded" />
-				<Skeleton className="h-4 w-2/3 rounded" />
+		<div className="flex items-center gap-3 px-4 py-3">
+			<Skeleton className="size-10 rounded-[10px]" />
+			<div className="flex-1 space-y-1.5">
+				<Skeleton className="h-3.5 w-1/2 rounded" />
+				<Skeleton className="h-3 w-1/4 rounded" />
 			</div>
-			<div className="flex items-center justify-between">
-				<Skeleton className="h-7 w-24 rounded-lg" />
-				<Skeleton className="size-4 rounded" />
-			</div>
-		</div>
-	);
-}
-
-const HOME_SKELETON_KEYS = [
-	"home-1",
-	"home-2",
-	"home-3",
-	"home-4",
-	"home-5",
-	"home-6",
-	"home-7",
-	"home-8",
-	"home-9",
-] as const;
-
-const PRACTICE_SKELETON_KEYS = [
-	"practice-1",
-	"practice-2",
-	"practice-3",
-	"practice-4",
-	"practice-5",
-	"practice-6",
-	"practice-7",
-	"practice-8",
-	"practice-9",
-] as const;
-
-function PreparingOverlay() {
-	return (
-		<div className="absolute inset-0 z-10 flex items-center justify-center rounded-2xl border border-border/50 bg-white/10 p-6 backdrop-blur-xs">
-			<div className="max-w-xs rounded-2xl bg-neutral-200/50 px-4 py-3 text-center backdrop-blur-sm">
-				<div className="flex animate-pulse items-center gap-2 font-medium text-neutral-500 text-sm">
-					<LoaderIcon className="size-4 animate-spin text-muted-foreground" />
-					<span>Preparing your daily practice</span>
-				</div>
-			</div>
+			<Skeleton className="size-7 rounded-full" />
 		</div>
 	);
 }
@@ -163,6 +114,7 @@ export default function DailyPracticeActivities({
 }: {
 	variant: "home" | "practice";
 }) {
+	const { t } = useTranslation("app");
 	const trpc = useTRPC();
 	const navigate = useNavigate();
 	const queryClient = useQueryClient();
@@ -249,8 +201,13 @@ export default function DailyPracticeActivities({
 
 	const activities = (data?.activities ?? []) as DailyPracticeActivity[];
 	const access = data?.access ?? null;
-	const completedCount =
-		activities.filter((activity) => activity.completedAt !== null).length ?? 0;
+	const completedCount = activities.filter(
+		(activity) => activity.completedAt !== null,
+	).length;
+	const totalMinutes = activities.reduce(
+		(sum, activity) => sum + activity.duration,
+		0,
+	);
 	const isPreparingPlan =
 		!isLoading &&
 		(ensurePlan.isPending ||
@@ -349,108 +306,89 @@ export default function DailyPracticeActivities({
 
 	const emptyMessage =
 		data?.status === "failed"
-			? data.error || "We could not prepare today’s practice yet."
-			: "We’re preparing today’s practice for you.";
-	const homeCarouselClasses =
-		"-mx-2.5 flex gap-3 overflow-x-auto px-2.5 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:items-stretch sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden";
-	const homeCarouselItemClasses =
-		"w-[64vw] max-w-50 shrink-0 sm:h-full sm:w-auto sm:max-w-none sm:shrink";
+			? data.error || t("home.plan.failed")
+			: t("home.plan.preparing");
 
 	return (
 		<>
-			<div
-				className={cn(
-					"relative overflow-hidden rounded-3xl bg-white",
-					variant === "home" ? "p-2.5" : "border border-border/50 p-4",
-				)}
-				style={{
-					boxShadow:
-						variant === "home"
-							? "0 0 0 1px rgba(0,0,0,.05),0 10px 10px -5px rgba(0,0,0,.04),0 20px 25px -5px rgba(0,0,0,.04),0 20px 32px -12px rgba(0,0,0,.04)"
-							: undefined,
-				}}
-			>
-				<div className="mt-1 mb-3 flex items-center justify-between px-1.5">
-					<div className="flex items-center gap-3">
-						<h2 className="flex gap-2 font-semibold text-sm">
-							{variant === "home" ? "Today's Practice" : "Today’s Plan"}
+			<section className="overflow-hidden rounded-2xl border border-[rgba(23,32,51,0.08)] bg-white shadow-[0_1px_2px_rgba(23,32,51,0.04)]">
+				<div className="px-4 pt-4 pb-3">
+					<div className="flex items-center justify-between gap-3">
+						<h2 className="font-semibold text-[#172033] text-[15px]">
+							{t("home.plan.title")}
 						</h2>
+						{activities.length > 0 ? (
+							<p className="text-[#5B6478] text-xs tabular-nums">
+								{t("home.plan.progress", {
+									done: completedCount,
+									total: activities.length,
+								})}
+								<span className="mx-1.5" aria-hidden="true" />
+								{t("home.plan.minutes", { count: totalMinutes })}
+							</p>
+						) : null}
 					</div>
-					{activities.length > 0 && (
-						<div className="font-normal text-muted-foreground text-sm">
-							{completedCount}/{activities.length}
-						</div>
-					)}
+					{activities.length > 0 ? (
+						<ol
+							className="mt-3 flex gap-1"
+							aria-label={t("home.plan.progress", {
+								done: completedCount,
+								total: activities.length,
+							})}
+						>
+							{activities.map((activity) => (
+								<li
+									key={activity.id}
+									className={cn(
+										"h-1.5 flex-1 rounded-full",
+										activity.completedAt ? "bg-[#3479D7]" : "bg-[#EEF1F5]",
+									)}
+								/>
+							))}
+						</ol>
+					) : null}
 				</div>
 
 				{isLoading && activities.length === 0 ? (
 					<div
-						className={cn(
-							"gap-3",
-							variant === "home"
-								? homeCarouselClasses
-								: "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3",
-						)}
+						className={cn("border-[rgba(23,32,51,0.08)] border-t", ROW_DIVIDER)}
 					>
-						{(variant === "home"
-							? HOME_SKELETON_KEYS
-							: PRACTICE_SKELETON_KEYS
-						).map((key) => (
-							<ActivitySkeleton
-								key={key}
-								compact={variant === "home"}
-								className={
-									variant === "home" ? homeCarouselItemClasses : undefined
-								}
-							/>
+						{SKELETON_KEYS.map((key) => (
+							<ActivityRowSkeleton key={key} />
 						))}
 					</div>
 				) : isPreparingPlan && activities.length === 0 ? (
-					<div className="relative">
-						<div
-							className={cn(
-								"gap-3 transition duration-300",
-								variant === "home"
-									? `${homeCarouselClasses} blur-[2px]`
-									: "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3",
-							)}
-						>
-							{(variant === "home"
-								? HOME_SKELETON_KEYS
-								: PRACTICE_SKELETON_KEYS
-							).map((key) => (
-								<ActivitySkeleton
-									key={key}
-									compact={variant === "home"}
-									className={
-										variant === "home" ? homeCarouselItemClasses : undefined
-									}
-								/>
+					<div className="relative border-[rgba(23,32,51,0.08)] border-t">
+						<div className={cn("opacity-60", ROW_DIVIDER)} aria-hidden="true">
+							{SKELETON_KEYS.map((key) => (
+								<ActivityRowSkeleton key={key} />
 							))}
 						</div>
-						<PreparingOverlay />
+						<div className="absolute inset-0 flex items-center justify-center">
+							<p className="flex items-center gap-2 rounded-full bg-white px-4 py-2 font-medium text-[#172033] text-sm shadow-[0_0_0_1px_rgba(23,32,51,0.08),0_8px_20px_-8px_rgba(23,32,51,0.18)]">
+								<LoaderIcon className="size-4 animate-spin text-[#3479D7]" />
+								{t("home.plan.preparing")}
+							</p>
+						</div>
 					</div>
 				) : activities.length === 0 ? (
-					<div className="rounded-2xl border border-border/60 border-dashed bg-neutral-50 px-4 py-6 text-center">
-						<p className="text-muted-foreground text-sm">{emptyMessage}</p>
+					<div className="border-[rgba(23,32,51,0.08)] border-t px-4 py-8">
+						<p className="text-[#5B6478] text-sm">{emptyMessage}</p>
 						<Button
 							type="button"
 							variant="outline"
-							className="mt-3 rounded-xl"
+							className="mt-3 h-9 rounded-[10px] border-[rgba(23,32,51,0.14)] shadow-none"
 							disabled={ensurePlan.isPending}
 							onClick={() => ensurePlan.mutate()}
 						>
-							{ensurePlan.isPending ? "Preparing..." : "Try again"}
+							{ensurePlan.isPending
+								? t("home.plan.retrying")
+								: t("home.plan.retry")}
 						</Button>
 					</div>
 				) : (
-					<div
-						className={cn(
-							"gap-3",
-							variant === "home"
-								? homeCarouselClasses
-								: "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3",
-						)}
+					<ul
+						className={cn("border-[rgba(23,32,51,0.08)] border-t", ROW_DIVIDER)}
 					>
 						{activities.map((activity) => {
 							const isCompleted = activity.completedAt !== null;
@@ -464,123 +402,81 @@ export default function DailyPracticeActivities({
 									? getActivityGateState(access, activity)
 									: "available";
 							const isLocked = gateState === "locked";
-							const isResume = gateState === "resume";
 
 							return (
-								<button
-									key={activity.id}
-									type="button"
-									disabled={isCompleted || isStarting}
-									onClick={() => handleStart(activity)}
-									className={cn(
-										"group relative flex min-h-44 flex-col justify-between overflow-hidden rounded-2xl border p-4 text-left transition-all",
-										variant === "home" && homeCarouselItemClasses,
-										isCompleted
-											? "border-lime-200 bg-lime-50/50"
-											: isLocked
-												? "cursor-pointer border-neutral-200 bg-neutral-50/70 hover:bg-neutral-50"
-												: isStarted
-													? "hover:-translate-y-0.5 cursor-pointer border-amber-200 bg-amber-50/50 hover:bg-amber-50"
-													: "hover:-translate-y-0.5 cursor-pointer border-border/50 bg-white hover:bg-neutral-50",
-										isStarting && "pointer-events-none opacity-70",
-									)}
-								>
-									{isCompleted ? (
-										<div className="absolute top-4 right-4 flex size-6 items-center justify-center rounded-full border border-lime-400 bg-lime-200 text-lime-600">
-											<CheckIcon className="size-3.5" strokeWidth={3} />
-										</div>
-									) : isLocked ? (
-										<div className="absolute top-4 right-4 flex size-6 items-center justify-center rounded-full border border-neutral-300 bg-neutral-100 text-neutral-500">
-											<LockIcon className="size-3.5" />
-										</div>
-									) : isStarted ? (
-										<div className="absolute top-4 right-4 flex size-6 items-center justify-center rounded-full border border-amber-400 bg-amber-200 text-amber-600">
-											<ClockIcon className="size-3.5" />
-										</div>
-									) : null}
-
-									<div>
-										<Badge
-											variant="outline"
-											className={cn(
-												//"mb-4 rounded-lg px-2 py-0.5 font-normal text-xs italic",
-												"f mb-4 border-0 p-0 font-medium text-neutral-600 text-xs italic tracking-wide",
-												isCompleted
-													? "border-lime-200 bg-lime-50 text-lime-700"
-													: isLocked
-														? "border-neutral-200 bg-neutral-100 text-neutral-600"
-														: isStarted
-															? "border-amber-200 bg-amber-50 text-amber-700"
-															: "border-neutral-200",
-											)}
-										>
-											{activity.duration}{" "}
-											{activity.duration === 1 ? "minute" : "minutes"}
-										</Badge>
-										<div className="mb-2 text-2xl xl:text-3xl">
-											{activity.emoji}
-										</div>
-										<h3
-											className={cn(
-												"mb-1 font-medium text-sm leading-snug",
-												isCompleted && "text-lime-900",
-												isStarted && "text-amber-900",
-											)}
-										>
-											{activity.title}
-										</h3>
-										{/* <p className="text-muted-foreground text-xs leading-relaxed">
-											{activity.description}
-										</p> */}
-									</div>
-
-									{/* 
-									<div
-										className="relative overflow-hidden rounded-[1.2rem] bg-white transition-all hover:scale-[1.02]"
-										style={{
-											backgroundColor: "rgba(120, 113, 108, 0.06)",
-											borderColor: "rgba(120, 113, 108, 0.086)",
-										}}
-									> */}
-									<div className="relative mt-3 flex items-center justify-between">
-										{/* <span className="pointer-events-none absolute inset-0 rounded-full bg-linear-to-br from-white/80 via-transparent to-transparent opacity-60" />
-										<span className="pointer-events-none absolute top-0 left-1/4 h-px w-1/2 bg-linear-to-r from-transparent via-white to-transparent" /> */}
+								<li key={activity.id}>
+									<button
+										type="button"
+										disabled={isCompleted || isStarting}
+										onClick={() => handleStart(activity)}
+										className={cn(
+											"group flex w-full items-center gap-3 px-4 py-3 text-left outline-none transition-colors focus-visible:bg-[#F5F7FA]",
+											isCompleted
+												? "cursor-default"
+												: "cursor-pointer hover:bg-[#F5F7FA]",
+											isStarting && "opacity-70",
+										)}
+									>
 										<span
 											className={cn(
-												"flex items-center gap-1 whitespace-nowrap rounded-xl border px-2.5 py-1.5 font-medium text-xs italic transition",
-												isCompleted
-													? "border-lime-200 bg-lime-50 text-lime-700"
-													: isLocked
-														? "border-neutral-200 bg-neutral-100 text-neutral-600"
-														: isStarted
-															? "border-amber-200 bg-amber-50 text-amber-700"
-															: "border-neutral-200 text-neutral-600 hover:brightness-95",
+												"flex size-10 shrink-0 items-center justify-center rounded-[10px] text-xl",
+												SKILL_TINT[activity.type],
+												isCompleted && "opacity-50 grayscale",
 											)}
+											aria-hidden="true"
 										>
-											{isLocked
-												? "Upgrade to unlock"
-												: isResume
-													? "Resume"
-													: activity.typeLabel}
+											{activity.emoji}
 										</span>
+										<span className="min-w-0 flex-1">
+											<span
+												className={cn(
+													"block truncate font-medium text-sm",
+													isCompleted ? "text-[#5B6478]" : "text-[#172033]",
+												)}
+											>
+												{activity.title}
+											</span>
+											<span className="mt-0.5 flex items-center gap-3 text-[#5B6478] text-xs">
+												<span>{activity.typeLabel}</span>
+												<span>
+													{t("home.plan.minutes", {
+														count: activity.duration,
+													})}
+												</span>
+											</span>
+										</span>
+
 										{isStarting ? (
-											<LoaderIcon className="size-4 animate-spin text-muted-foreground" />
-										) : isCompleted ? null : isLocked ? null : isStarted ? // <span className="font-medium text-amber-700 text-xs italic">
-										// 	Continue
-										// </span>
-										null : (
-											<ChevronRightIcon
-												className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5"
-												strokeWidth={2}
-											/>
+											<LoaderIcon className="size-4 animate-spin text-[#5B6478]" />
+										) : isCompleted ? (
+											<span className="flex size-7 items-center justify-center rounded-full bg-[#3479D7] text-white">
+												<CheckIcon className="size-3.5" strokeWidth={3} />
+												<span className="sr-only">{t("home.plan.done")}</span>
+											</span>
+										) : isLocked ? (
+											<span className="flex items-center gap-1.5 rounded-md bg-[#F5F7FA] px-2 py-1 font-medium text-[#5B6478] text-xs">
+												<LockIcon className="size-3" />
+												{t("home.plan.pro")}
+											</span>
+										) : isStarted || gateState === "resume" ? (
+											<span className="rounded-md bg-[#EAF2FF] px-2 py-1 font-medium text-[#2458D3] text-xs">
+												{t("home.plan.resume")}
+											</span>
+										) : (
+											<span className="flex items-center gap-1 font-medium text-[#5B6478] text-xs group-hover:text-[#172033]">
+												<span className="hidden sm:inline">
+													{t("home.plan.start")}
+												</span>
+												<ChevronRightIcon className="size-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
+											</span>
 										)}
-									</div>
-								</button>
+									</button>
+								</li>
 							);
 						})}
-					</div>
+					</ul>
 				)}
-			</div>
+			</section>
 
 			{vocabularyActivity && (
 				<PracticeSession

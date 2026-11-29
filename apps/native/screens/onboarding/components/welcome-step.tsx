@@ -1,8 +1,8 @@
 import { Ionicons } from "@expo/vector-icons";
 import { ScrollView, Text, View } from "react-native";
+import { elevatedCardShadow } from "@/lib/card-shadow";
 import type { IconName } from "@/lib/onboarding-options";
-import { elevatedCardShadow } from "./card-shadow";
-import { ContinueButton } from "./continue-button";
+import { ContinueButton } from "@/screens/onboarding/components/continue-button";
 
 const FEATURES: { icon: IconName; text: string }[] = [
 	{ icon: "chatbubble-outline", text: "AI-powered conversations" },

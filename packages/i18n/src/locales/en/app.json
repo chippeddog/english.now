@@ -9,11 +9,98 @@
         "settings": "Settings",
         "preferences": "Preferences",
         "voices": "Voices",
-        "signOut": "Sign Out"
+        "signOut": "Sign Out",
+        "more": "More",
+        "language": "Language",
+        "upgrade": "Upgrade to Pro",
+        "feedback": "Leave feedback"
     },
     "home": {
         "welcomeBack": "Welcome back, {{firstName}}",
-        "subtitle": "Keep up the great work! You're making excellent progress."
+        "subtitle": "Keep up the great work! You're making excellent progress.",
+        "greeting": {
+            "morning": "Good morning, {{firstName}}",
+            "afternoon": "Good afternoon, {{firstName}}",
+            "evening": "Good evening, {{firstName}}"
+        },
+        "dailyGoal": "Daily goal: {{count}} min",
+        "continue": {
+            "unit": "Unit {{number}}",
+            "lessonOf": "Lesson {{current}} of {{total}}",
+            "minutes": "{{count}} min",
+            "unitProgress": "{{percent}}% of this unit done",
+            "start": "Start lesson",
+            "resume": "Resume lesson",
+            "review": "Review lesson",
+            "allLessons": "All lessons",
+            "upNext": "Up next: {{title}}",
+            "unlockPro": "Unlock with Pro",
+            "lockedDaily": "Your next lesson unlocks tomorrow",
+            "emptyTitle": "Choose your course",
+            "emptyBody": "Pick a level and get a learning path of short lessons you can finish in a few minutes a day.",
+            "emptyCta": "Browse courses"
+        },
+        "today": {
+            "title": "Today",
+            "ofGoal": "of {{goal}} min",
+            "goalReached": "Daily goal reached",
+            "goalLeft_one": "{{count}} minute to reach your goal",
+            "goalLeft_other": "{{count}} minutes to reach your goal",
+            "goalHint": "Lessons, conversations, and reviews all count.",
+            "streak_one": "{{count}}-day streak",
+            "streak_other": "{{count}}-day streak",
+            "noStreak": "Practice today to start a streak",
+            "best_one": "Best: {{count}} day",
+            "best_other": "Best: {{count}} days",
+            "practiced": "Practiced"
+        },
+        "plan": {
+            "title": "Today's plan",
+            "progress": "{{done}} of {{total}} done",
+            "minutes_one": "{{count}} min",
+            "minutes_other": "{{count}} min",
+            "start": "Start",
+            "resume": "Resume",
+            "done": "Done",
+            "pro": "Pro",
+            "preparing": "Preparing today's plan",
+            "failed": "Today's plan couldn't be prepared.",
+            "retry": "Try again",
+            "retrying": "Preparing…"
+        },
+        "review": {
+            "title": "Review",
+            "words": "Words",
+            "wordsDue_one": "{{count}} word due for review",
+            "wordsDue_other": "{{count}} words due for review",
+            "wordsCaughtUp_one": "All caught up. {{count}} word saved",
+            "wordsCaughtUp_other": "All caught up. {{count}} words saved",
+            "wordsEmpty": "Saved words show up here",
+            "mistakes": "Grammar mistakes",
+            "mistakesDue_one": "{{count}} mistake to practice again",
+            "mistakesDue_other": "{{count}} mistakes to practice again",
+            "mistakesEmpty": "No mistakes to review right now",
+            "callDetail": "Talk out loud with an AI tutor"
+        },
+        "usage": {
+            "title": "Your plan",
+            "free": "Free",
+            "practice": "Practice sessions this week",
+            "lessons": "New lessons today",
+            "reviews": "Word reviews today",
+            "upgrade": "Upgrade to Pro"
+        },
+        "recent": {
+            "title": "Recent sessions",
+            "viewAll": "View all",
+            "empty": "Finished conversations, pronunciation, and grammar sessions show up here with their scores.",
+            "inProgress": "In progress",
+            "type": {
+                "conversation": "Conversation",
+                "pronunciation": "Pronunciation",
+                "grammar": "Grammar"
+            }
+        }
     },
     "streak": {
         "title": "{{count}} day streak",

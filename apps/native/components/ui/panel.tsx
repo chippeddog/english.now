@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
+import { useColorScheme } from "@/hooks/use-color-scheme";
 import { CEFR_BADGE, panelShadow, useThemeColors } from "@/lib/theme";
-import { useColorScheme } from "@/lib/use-color-scheme";
 
 export function Panel({
 	children,

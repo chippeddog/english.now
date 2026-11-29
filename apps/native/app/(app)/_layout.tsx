@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { Stack } from "expo-router";
 import { useEffect } from "react";
 import { useThemeColors } from "@/lib/theme";
-import { trpc } from "@/utils/trpc";
+import { trpc } from "@/lib/trpc";
 
 export const unstable_settings = {
 	anchor: "(tabs)",
@@ -29,6 +29,46 @@ export default function AppLayout() {
 					sheetAllowedDetents: "fitToContents",
 					sheetGrabberVisible: true,
 					contentStyle: { backgroundColor: colors.surface },
+				}}
+			/>
+			<Stack.Screen
+				name="vocabulary/saved"
+				options={{
+					headerShown: true,
+					headerLargeTitle: true,
+					headerShadowVisible: false,
+					headerLargeTitleShadowVisible: false,
+					headerBackButtonDisplayMode: "minimal",
+					headerTintColor: colors.ink,
+					headerStyle: { backgroundColor: colors.canvas },
+					headerLargeStyle: { backgroundColor: colors.canvas },
+					contentStyle: { backgroundColor: colors.canvas },
+				}}
+			/>
+			<Stack.Screen
+				name="vocabulary/add"
+				options={{
+					presentation: "formSheet",
+					sheetAllowedDetents: "fitToContents",
+					sheetGrabberVisible: true,
+					contentStyle: { backgroundColor: colors.surface },
+				}}
+			/>
+			<Stack.Screen
+				name="vocabulary/entry"
+				options={{
+					presentation: "formSheet",
+					sheetAllowedDetents: "fitToContents",
+					sheetGrabberVisible: true,
+					contentStyle: { backgroundColor: colors.surface },
+				}}
+			/>
+			<Stack.Screen
+				name="vocabulary/study"
+				options={{
+					presentation: "fullScreenModal",
+					gestureEnabled: false,
+					contentStyle: { backgroundColor: colors.canvas },
 				}}
 			/>
 			<Stack.Screen

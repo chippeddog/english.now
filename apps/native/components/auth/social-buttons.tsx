@@ -2,12 +2,12 @@ import * as AppleAuthentication from "expo-apple-authentication";
 import { useEffect, useState } from "react";
 import { Platform, Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
+import { useColorScheme } from "@/hooks/use-color-scheme";
 import {
 	type SocialAuthResult,
 	signInWithApple,
 	signInWithGoogle,
 } from "@/lib/social-auth";
-import { useColorScheme } from "@/lib/use-color-scheme";
 
 type SocialButtonsProps = {
 	onError: (message: string | null) => void;

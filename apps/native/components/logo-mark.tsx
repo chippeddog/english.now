@@ -1,6 +1,6 @@
 import { Image, type ImageStyle, type StyleProp } from "react-native";
 
-const LOGO_MARK = require("../../assets/images/logo-mark.png");
+const LOGO_MARK = require("../assets/images/logo-mark.png");
 
 export function LogoMark({
 	size = 40,

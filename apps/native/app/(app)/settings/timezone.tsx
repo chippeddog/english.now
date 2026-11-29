@@ -13,7 +13,7 @@ import {
 import { getDeviceTimezone } from "@/lib/date";
 import { useThemeColors } from "@/lib/theme";
 import { showMessage } from "@/lib/toast";
-import { queryClient, trpc } from "@/utils/trpc";
+import { queryClient, trpc } from "@/lib/trpc";
 
 function getTimezones() {
 	const detected = getDeviceTimezone();

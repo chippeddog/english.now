@@ -5,8 +5,11 @@ import { Text, TextInput, View } from "react-native";
 import { canUseLiquidGlass } from "@/lib/glass";
 import { LANGUAGES } from "@/lib/onboarding-options";
 import { useThemeColors } from "@/lib/theme";
-import { OptionList, OptionTile } from "./option-tile";
-import { StepLayout } from "./step-layout";
+import {
+	OptionList,
+	OptionTile,
+} from "@/screens/onboarding/components/option-tile";
+import { StepLayout } from "@/screens/onboarding/components/step-layout";
 
 type NativeLanguageStepProps = {
 	selected: string;

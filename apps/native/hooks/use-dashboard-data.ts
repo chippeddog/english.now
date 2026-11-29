@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import { getDeviceTimezone } from "@/lib/date";
-import { queryClient, trpc } from "@/utils/trpc";
+import { queryClient, trpc } from "@/lib/trpc";
 
 export function useDashboardData() {
 	const profileQuery = useQuery(trpc.profile.get.queryOptions());

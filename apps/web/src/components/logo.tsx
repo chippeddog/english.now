@@ -20,9 +20,9 @@ interface LogoProps extends LogoMarkProps {
 	onClick?: React.MouseEventHandler<HTMLAnchorElement>;
 }
 
-export function LogoMark({ className, variant = "lime" }: LogoMarkProps) {
+export function LogoMark({ className }: LogoMarkProps) {
 	return (
-		<div className="relative size-11">
+		<div className={cn("relative size-11", className)}>
 			<svg
 				aria-hidden="true"
 				xmlns="http://www.w3.org/2000/svg"

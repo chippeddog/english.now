@@ -5,7 +5,7 @@ import { Panel, PanelHeader } from "@/components/ui/panel";
 import { Skeleton } from "@/components/ui/skeleton";
 import { openOnWeb } from "@/lib/open-on-web";
 import { COLORS, SKILL_TINT } from "@/lib/theme";
-import { trpc } from "@/utils/trpc";
+import { trpc } from "@/lib/trpc";
 
 const SESSION_STYLE = {
 	conversation: {

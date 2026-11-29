@@ -6,7 +6,7 @@ import {
 	useRouterState,
 } from "@tanstack/react-router";
 import { useEffect } from "react";
-import Navbar from "@/components/app/navbar";
+import { AppMobileNav, AppSidebar } from "@/components/app/sidebar";
 import RouteLoader from "@/components/loader";
 import { getProfile } from "@/functions/get-profile";
 import { getUser } from "@/functions/get-user";
@@ -69,9 +69,10 @@ function DashboardLayout() {
 	}
 
 	return (
-		<div className="flex w-full bg-neutral-50 dark:bg-neutral-900">
-			<main className="relative flex h-fit min-h-screen w-full flex-1 flex-col overflow-visible">
-				<Navbar />
+		<div className="flex min-h-dvh w-full bg-neutral-50 dark:bg-neutral-900">
+			<AppSidebar />
+			<main className="relative flex min-h-dvh min-w-0 flex-1 flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pt-8 lg:pb-0">
+				<AppMobileNav />
 				<Outlet />
 			</main>
 		</div>

@@ -4,20 +4,20 @@ import {
 	SafeAreaView,
 	useSafeAreaInsets,
 } from "react-native-safe-area-context";
+import { Logo } from "@/components/logo";
+import { Button } from "@/components/ui/button";
+import { openLegalPage } from "@/lib/open-on-web";
 import {
 	WELCOME_TIMING,
 	WelcomeBackdrop,
 	WelcomeHero,
 	WelcomeReveal,
-} from "@/components/auth/welcome-hero";
-import { Logo } from "@/components/common/logo";
-import { Button } from "@/components/ui/button";
-import { openLegalPage } from "@/lib/open-on-web";
+} from "@/screens/welcome/components/welcome-hero";
 
 const revealDelay = (order: number) =>
 	WELCOME_TIMING.contentDelay + order * WELCOME_TIMING.contentStagger;
 
-export default function WelcomeScreen() {
+export function Welcome() {
 	const insets = useSafeAreaInsets();
 
 	return (

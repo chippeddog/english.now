@@ -4,7 +4,7 @@ import * as Clipboard from "expo-clipboard";
 import Constants from "expo-constants";
 import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { Logo } from "@/components/common/logo";
+import { Logo } from "@/components/logo";
 import { useThemeColors } from "@/lib/theme";
 
 const COPIED_RESET_MS = 1500;

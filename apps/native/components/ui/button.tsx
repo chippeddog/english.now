@@ -13,6 +13,7 @@ type IconName = ComponentProps<typeof Ionicons>["name"];
 
 export type ButtonVariant =
 	| "primary"
+	| "brand"
 	| "secondary"
 	| "accent"
 	| "soft"
@@ -28,6 +29,11 @@ const VARIANTS: Record<
 > = {
 	primary: {
 		container: "bg-ink",
+		text: "text-surface",
+		tint: (colors) => colors.surface,
+	},
+	brand: {
+		container: "bg-accent",
 		text: "text-surface",
 		tint: (colors) => colors.surface,
 	},

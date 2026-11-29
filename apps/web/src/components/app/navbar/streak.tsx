@@ -21,6 +21,8 @@ interface StreakProps {
 	timezone: string | null;
 	activityDates?: string[];
 	isLoading: boolean;
+	variant?: "compact" | "row";
+	className?: string;
 }
 
 const WEEK_DAY_KEYS = [
@@ -49,6 +51,8 @@ export default function Streak({
 	timezone,
 	activityDates = [],
 	isLoading,
+	variant = "compact",
+	className,
 }: StreakProps) {
 	const { i18n, t } = useTranslation("app");
 	const resolvedTimezone =
@@ -75,15 +79,28 @@ export default function Streak({
 			<PopoverTrigger asChild>
 				<button
 					type="button"
-					className="flex h-[32px] items-center justify-center px-1 py-2 md:hidden"
+					className={cn(
+						variant === "row"
+							? "flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-[#5B6478] text-sm transition-colors hover:bg-[#F5F7FA] hover:text-[#172033]"
+							: "flex h-[32px] cursor-pointer items-center justify-center px-1 py-2",
+						className,
+					)}
 				>
-					<div className="flex items-center gap-0.5">
+					<div
+						className={cn(
+							"flex items-center gap-0.5",
+							variant === "row" && "flex-1 gap-2.5",
+						)}
+					>
 						<svg
 							aria-hidden="true"
 							focusable="false"
 							data-prefix="far"
 							data-icon="fire"
-							className="h-[17px] w-[17px] text-orange-500"
+							className={cn(
+								"text-orange-500",
+								variant === "row" ? "size-4" : "h-[17px] w-[17px]",
+							)}
 							role="img"
 							xmlns="http://www.w3.org/2000/svg"
 							viewBox="0 0 448 512"
@@ -93,13 +110,23 @@ export default function Streak({
 								d="M89.3 156.3C113 115 143.2 77 170.5 50.4c18.7 18.7 40.9 47.2 60.1 71.7c3.8 4.8 7.4 9.5 10.9 13.9c4.6 5.8 11.7 9.2 19.1 9.1s14.4-3.6 18.9-9.5c3.3-4.3 7.7-10.8 12.3-17.4c2.6-3.8 5.3-7.6 7.8-11.2c5.6-7.9 10.5-14.5 14.4-19.1c20 20.8 41 53 57.4 88.4c17.7 38.2 28.6 77 28.6 106.3c0 103-78.8 181.4-176 181.4c-98.3 0-176-78.4-176-181.4c0-37.5 16.2-82.4 41.3-126.2zM199.5 11.6C183.3-3.8 158-3.9 141.8 11.5c-32 30.1-67 73.6-94.1 121C20.7 179.5 0 233 0 282.6C0 410.9 98.1 512 224 512c124.6 0 224-100.9 224-229.4c0-39.1-13.9-85.2-33.1-126.5C395.7 114.6 369.8 74.9 343 49c-16.3-15.8-42-15.8-58.3-.1c-7.9 7.6-17 20-24.3 30.3l-1.1 1.6C240.6 57 218.4 29.5 199.5 11.6zM225.7 416c25.3 0 47.7-7 68.8-21c42.1-29.4 53.4-88.2 28.1-134.4c-4.5-9-16-9.6-22.5-2l-25.2 29.3c-6.6 7.6-18.5 7.4-24.7-.5c-16.5-21-46-58.5-62.8-79.8c-6.3-8-18.3-8.1-24.7-.1c-33.8 42.5-50.8 69.3-50.8 99.4C112 375.4 162.6 416 225.7 416z"
 							/>
 						</svg>
-						<p className="ml-0.5 font-semibold text-orange-500 text-sm tracking-tight">
-							{currentStreak}
-						</p>
+						{variant === "row" ? (
+							<span className="flex-1 text-left">
+								{t("streak.title", { count: streak })}
+							</span>
+						) : (
+							<p className="ml-0.5 font-semibold text-orange-500 text-sm tracking-tight">
+								{currentStreak}
+							</p>
+						)}
 					</div>
 				</button>
 			</PopoverTrigger>
-			<PopoverContent className="rounded-3xl p-2.5" align="end">
+			<PopoverContent
+				className="rounded-3xl p-2.5"
+				align={variant === "row" ? "start" : "end"}
+				side={variant === "row" ? "right" : "bottom"}
+			>
 				<div>
 					<div className="mb-2.5 flex gap-2 pl-1.5 font-medium">
 						<div>

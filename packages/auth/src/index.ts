@@ -121,7 +121,8 @@ export const auth = betterAuth<BetterAuthOptions>({
 	advanced: {
 		defaultCookieAttributes: {
 			sameSite: "lax",
-			secure: true,
+			// Browsers drop Secure cookies over plain http on LAN IPs (only localhost is exempt).
+			secure: !isDevelopment,
 			httpOnly: true,
 		},
 		crossSubDomainCookies: {

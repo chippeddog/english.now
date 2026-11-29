@@ -5,12 +5,12 @@ import { useRouter } from "expo-router";
 import type React from "react";
 import { Pressable, Text, View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
-import { cardShadow } from "@/components/onboarding/card-shadow";
+import { cardShadow } from "@/lib/card-shadow";
 import { getDeviceTimezone, getTodayIndex, getWeekDates } from "@/lib/date";
 import { canUseLiquidGlass } from "@/lib/glass";
 import { openOnWeb } from "@/lib/open-on-web";
 import { COLORS, useThemeColors } from "@/lib/theme";
-import { trpc } from "@/utils/trpc";
+import { trpc } from "@/lib/trpc";
 
 function HeaderCapsule({
 	children,

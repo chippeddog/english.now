@@ -45,6 +45,7 @@ import { Route as PublicFeaturesRouteImport } from './routes/_public.features'
 import { Route as PublicForBusinessRouteImport } from './routes/_public.for-business'
 import { Route as PublicPricingRouteImport } from './routes/_public.pricing'
 import { Route as PublicPrivacyRouteImport } from './routes/_public.privacy'
+import { Route as PublicProductRouteImport } from './routes/_public.product'
 import { Route as PublicRefundRouteImport } from './routes/_public.refund'
 import { Route as PublicTermsRouteImport } from './routes/_public.terms'
 import { Route as PublicToolsRouteImport } from './routes/_public.tools'
@@ -240,6 +241,11 @@ const PublicPrivacyRoute = PublicPrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => PublicRoute,
 } as any)
+const PublicProductRoute = PublicProductRouteImport.update({
+  id: '/product',
+  path: '/product',
+  getParentRoute: () => PublicRoute,
+} as any)
 const PublicRefundRoute = PublicRefundRouteImport.update({
   id: '/refund',
   path: '/refund',
@@ -392,6 +398,7 @@ export interface FileRoutesByFullPath {
   '/for-business': typeof PublicForBusinessRoute
   '/pricing': typeof PublicPricingRoute
   '/privacy': typeof PublicPrivacyRoute
+  '/product': typeof PublicProductRoute
   '/refund': typeof PublicRefundRoute
   '/terms': typeof PublicTermsRoute
   '/tools': typeof PublicToolsRoute
@@ -441,6 +448,7 @@ export interface FileRoutesByTo {
   '/for-business': typeof PublicForBusinessRoute
   '/pricing': typeof PublicPricingRoute
   '/privacy': typeof PublicPrivacyRoute
+  '/product': typeof PublicProductRoute
   '/refund': typeof PublicRefundRoute
   '/terms': typeof PublicTermsRoute
   '/tools': typeof PublicToolsRoute
@@ -502,6 +510,7 @@ export interface FileRoutesById {
   '/_public/for-business': typeof PublicForBusinessRoute
   '/_public/pricing': typeof PublicPricingRoute
   '/_public/privacy': typeof PublicPrivacyRoute
+  '/_public/product': typeof PublicProductRoute
   '/_public/refund': typeof PublicRefundRoute
   '/_public/terms': typeof PublicTermsRoute
   '/_public/tools': typeof PublicToolsRoute
@@ -557,6 +566,7 @@ export interface FileRouteTypes {
     | '/for-business'
     | '/pricing'
     | '/privacy'
+    | '/product'
     | '/refund'
     | '/terms'
     | '/tools'
@@ -606,6 +616,7 @@ export interface FileRouteTypes {
     | '/for-business'
     | '/pricing'
     | '/privacy'
+    | '/product'
     | '/refund'
     | '/terms'
     | '/tools'
@@ -666,6 +677,7 @@ export interface FileRouteTypes {
     | '/_public/for-business'
     | '/_public/pricing'
     | '/_public/privacy'
+    | '/_public/product'
     | '/_public/refund'
     | '/_public/terms'
     | '/_public/tools'
@@ -961,6 +973,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PublicPrivacyRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/product': {
+      id: '/_public/product'
+      path: '/product'
+      fullPath: '/product'
+      preLoaderRoute: typeof PublicProductRouteImport
       parentRoute: typeof PublicRoute
     }
     '/_public/refund': {
@@ -1298,6 +1317,7 @@ interface PublicRouteChildren {
   PublicForBusinessRoute: typeof PublicForBusinessRoute
   PublicPricingRoute: typeof PublicPricingRoute
   PublicPrivacyRoute: typeof PublicPrivacyRoute
+  PublicProductRoute: typeof PublicProductRoute
   PublicRefundRoute: typeof PublicRefundRoute
   PublicTermsRoute: typeof PublicTermsRoute
   PublicToolsRoute: typeof PublicToolsRoute
@@ -1313,6 +1333,7 @@ const PublicRouteChildren: PublicRouteChildren = {
   PublicForBusinessRoute: PublicForBusinessRoute,
   PublicPricingRoute: PublicPricingRoute,
   PublicPrivacyRoute: PublicPrivacyRoute,
+  PublicProductRoute: PublicProductRoute,
   PublicRefundRoute: PublicRefundRoute,
   PublicTermsRoute: PublicTermsRoute,
   PublicToolsRoute: PublicToolsRoute,

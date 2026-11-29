@@ -49,12 +49,12 @@ export const PUBLIC_PAGES = {
 		changefreq: "weekly",
 		priority: "1.0",
 	},
-	features: {
-		path: "/features",
-		name: PAGE_TITLE.features,
-		title: createTitle(PAGE_TITLE.features),
+	product: {
+		path: "/product",
+		name: PAGE_TITLE.product,
+		title: createTitle(PAGE_TITLE.product),
 		description:
-			"Explore English Now features: AI conversation practice, instant feedback, pronunciation coaching, spaced-repetition vocabulary, personalized lessons, and progress tracking.",
+			"How English Now works: CEFR lessons and a personalized learning path, AI conversations and voice calls, pronunciation scoring, grammar feedback, spaced-repetition vocabulary, and progress tracking.",
 		changefreq: "monthly",
 		priority: "0.8",
 	},

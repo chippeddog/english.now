@@ -1,8 +1,8 @@
 import { router } from "expo-router";
 import { ActivityIndicator, View } from "react-native";
-import { OnboardingFlow } from "@/components/onboarding/onboarding-flow";
 import { STEPS } from "@/lib/onboarding-options";
 import { useSavedOnboardingProgress } from "@/lib/onboarding-storage";
+import { OnboardingFlow } from "@/screens/onboarding";
 
 // The welcome screen already introduces the app, so guests start at the first question.
 const GUEST_STEPS = STEPS.filter((step) => step !== "welcome");

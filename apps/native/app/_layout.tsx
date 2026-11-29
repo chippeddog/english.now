@@ -19,13 +19,13 @@ import {
 	Text,
 	View,
 } from "react-native";
+import { useColorScheme } from "@/hooks/use-color-scheme";
 import { setAndroidNavigationBar } from "@/lib/android-navigation-bar";
 import { restoreAppearancePreference } from "@/lib/appearance";
 import { authClient } from "@/lib/auth-client";
 import { signOut } from "@/lib/social-auth";
 import { PALETTE } from "@/lib/theme";
-import { useColorScheme } from "@/lib/use-color-scheme";
-import { queryClient, trpc } from "@/utils/trpc";
+import { queryClient, trpc } from "@/lib/trpc";
 
 function navigationTheme(scheme: "light" | "dark"): Theme {
 	const base = scheme === "dark" ? DarkTheme : DefaultTheme;

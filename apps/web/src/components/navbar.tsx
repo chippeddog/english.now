@@ -12,8 +12,8 @@ export default function Navbar() {
 
 	const _links = [
 		{
-			to: "/features",
-			label: t("nav.features"),
+			to: "/product",
+			label: t("nav.product"),
 		},
 		{
 			to: "/for-business",

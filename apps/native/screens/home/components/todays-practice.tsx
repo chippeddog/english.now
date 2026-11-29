@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { openOnWeb } from "@/lib/open-on-web";
 import { COLORS, SKILL_TINT, useThemeColors } from "@/lib/theme";
 import { showMessage } from "@/lib/toast";
-import { queryClient, trpc } from "@/utils/trpc";
+import { queryClient, trpc } from "@/lib/trpc";
 
 type ActivityType = "conversation" | "pronunciation" | "vocabulary";
 

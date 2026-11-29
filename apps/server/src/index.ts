@@ -76,7 +76,21 @@ app.use(
 /**
  * Auth routes
  */
-app.on(["POST", "GET"], "/api/auth/*", (c) => auth.handler(c.req.raw));
+app.on(["POST", "GET"], "/api/auth/*", (c) =>
+	auth.handler(withExpoOrigin(c.req.raw)),
+);
+
+// Native clients send no Origin header, only `expo-origin`. The Expo plugin's own override doesn't
+// take effect here, so cookie-bearing native requests would fail Better Auth's origin check (403).
+function withExpoOrigin(request: Request) {
+	const expoOrigin = request.headers.get("expo-origin");
+	if (!expoOrigin || request.headers.has("origin")) {
+		return request;
+	}
+	const headers = new Headers(request.headers);
+	headers.set("origin", expoOrigin);
+	return new Request(request, { headers });
+}
 
 /**
  * TRPC routes

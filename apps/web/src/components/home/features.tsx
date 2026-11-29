@@ -638,7 +638,7 @@ export function Features() {
 					<p className="flex items-center justify-center gap-2 text-balance text-muted-foreground text-sm md:max-w-boundary-sm md:text-lg">
 						{t("features.learnMore")}{" "}
 						<Link
-							to="/features"
+							to="/product"
 							className="flex items-center gap-1 text-lime-700 underline transition-all duration-300 hover:text-lime-700/80"
 						>
 							{t("features.learnMoreLink")}{" "}

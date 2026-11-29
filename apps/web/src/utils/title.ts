@@ -17,7 +17,7 @@ export const PAGE_TITLE = {
 	// Public
 	home: "Home",
 	about: "About",
-	features: "Features",
+	product: "Product",
 	pricing: "Pricing",
 	contact: "Contact",
 	blog: "Blog",

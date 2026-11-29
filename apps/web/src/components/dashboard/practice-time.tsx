@@ -41,9 +41,9 @@ const ENGLISH_DAY_LABELS: Record<DayKey, string> = {
 	sun: "Sun",
 };
 
-const LIME_STROKE = "#65A30D";
-const LIME_FILL_TOP = "#A3E635";
-const DASHED_STROKE = "#A3A3A3";
+const LINE_STROKE = "#3479D7";
+const AREA_FILL_TOP = "#4193FF";
+const DASHED_STROKE = "#B4BCCB";
 const AREA_GRADIENT_ID = "practice-time-area-gradient";
 
 function buildWeekData(
@@ -149,7 +149,7 @@ function formatMinutes(minutes: number, t: (key: string) => string): string {
 function PracticeTimeSkeleton() {
 	return (
 		<div className="w-full rounded-xl pt-0">
-			<div className="h-[170px] w-full rounded-xl border border-border/40 bg-neutral-50/70">
+			<div className="mt-2 h-[180px] w-full rounded-xl bg-[#F5F7FA]">
 				<div className="flex h-full items-center justify-center text-neutral-400">
 					<Loader className="size-5 animate-spin" />
 				</div>
@@ -161,7 +161,7 @@ function PracticeTimeSkeleton() {
 const chartConfig = {
 	minutes: {
 		label: "Practice",
-		color: LIME_STROKE,
+		color: LINE_STROKE,
 	},
 	goalMinutes: {
 		label: "Goal",
@@ -174,11 +174,13 @@ export default function DailyPracticeTime({
 	dailyGoal,
 	timezone,
 	isLoading = false,
+	className,
 }: {
 	practiceData: { date: string; seconds: number }[];
 	dailyGoal: number;
 	timezone: string;
 	isLoading?: boolean;
+	className?: string;
 }) {
 	const { i18n, t } = useTranslation("app");
 	const goalMinutes = dailyGoal || 5;
@@ -218,60 +220,50 @@ export default function DailyPracticeTime({
 		trend === "up" ? TrendingUp : trend === "down" ? TrendingDown : Minus;
 	const trendColor =
 		trend === "up"
-			? "text-lime-600"
+			? "text-[#2458D3]"
 			: trend === "down"
-				? "text-orange-500"
-				: "text-neutral-500";
+				? "text-orange-600"
+				: "text-[#5B6478]";
 
 	return (
-		<div
-			className="relative overflow-hidden rounded-3xl bg-white p-4"
-			style={{
-				boxShadow:
-					"0 0 0 1px rgba(0,0,0,.05),0 10px 10px -5px rgba(0,0,0,.04),0 20px 25px -5px rgba(0,0,0,.04),0 20px 32px -12px rgba(0,0,0,.04)",
-			}}
+		<section
+			className={cn(
+				"relative overflow-hidden rounded-2xl border border-[rgba(23,32,51,0.08)] bg-white p-4 shadow-[0_1px_2px_rgba(23,32,51,0.04)]",
+				className,
+			)}
 		>
-			<div className="mb-3 flex items-start justify-between gap-3">
-				<div>
-					<div className="flex items-center gap-1.5">
-						{/* <TrendingUp className="size-4 text-lime-600" strokeWidth={2.5} /> */}
-						<div className="font-semibold text-sm">
-							{t("practiceTime.title")}
-						</div>
+			<div className="flex items-start justify-between gap-3">
+				<h2 className="font-semibold text-[#172033] text-[15px]">
+					{t("practiceTime.title")}
+				</h2>
+				{isLoading ? null : (
+					<div className="text-right">
+						<p className="font-semibold text-[#172033] text-lg tabular-nums leading-tight">
+							{formatMinutes(totalWeekMinutes, t)}
+							<span className="ml-1 font-normal text-[#5B6478] text-xs">
+								{t("practiceTime.thisWeek")}
+							</span>
+						</p>
+						<p
+							className={cn(
+								"mt-0.5 flex items-center justify-end gap-1 font-medium text-xs",
+								trendColor,
+							)}
+						>
+							<TrendIcon className="size-3" strokeWidth={2} />
+							{trendLabel}
+						</p>
 					</div>
-					{/* <div className="mt-0.5 text-neutral-500 text-xs">
-						{t("practiceTime.subtitle")}
-					</div> */}
-				</div>
+				)}
 			</div>
 
 			{isLoading ? (
 				<PracticeTimeSkeleton />
 			) : (
 				<>
-					<div className="absolute top-11 left-5 flex items-end justify-between gap-1">
-						<div>
-							<div className="font-semibold text-neutral-900 text-xl tabular-nums">
-								{formatMinutes(totalWeekMinutes, t)}
-							</div>
-							<div className="text-[11px] text-neutral-500 italic tracking-wide">
-								{t("practiceTime.thisWeek")}
-							</div>
-						</div>
-						<div
-							className={cn(
-								"flex items-center gap-1 font-medium text-[11px] italic",
-								trendColor,
-							)}
-						>
-							<TrendIcon className="size-3" strokeWidth={2} />
-							{trendLabel}
-						</div>
-					</div>
-
 					<ChartContainer
 						config={chartConfig}
-						className="aspect-auto h-[170px] w-full self-stretch"
+						className="mt-2 aspect-auto h-[180px] w-full self-stretch"
 					>
 						<ComposedChart
 							accessibilityLayer
@@ -288,12 +280,12 @@ export default function DailyPracticeTime({
 								>
 									<stop
 										offset="0%"
-										stopColor={LIME_FILL_TOP}
+										stopColor={AREA_FILL_TOP}
 										stopOpacity={0.35}
 									/>
 									<stop
 										offset="100%"
-										stopColor={LIME_FILL_TOP}
+										stopColor={AREA_FILL_TOP}
 										stopOpacity={0}
 									/>
 								</linearGradient>
@@ -306,7 +298,7 @@ export default function DailyPracticeTime({
 								interval={0}
 								tick={{
 									fontSize: 11,
-									fill: "#737373",
+									fill: "#5B6478",
 								}}
 								tickMargin={6}
 							/>
@@ -370,7 +362,7 @@ export default function DailyPracticeTime({
 							<Line
 								type="monotone"
 								dataKey="minutes"
-								stroke={LIME_STROKE}
+								stroke={LINE_STROKE}
 								strokeWidth={2.5}
 								strokeLinecap="round"
 								strokeLinejoin="round"
@@ -391,7 +383,7 @@ export default function DailyPracticeTime({
 												cy={cy}
 												r={5}
 												fill="#FFFFFF"
-												stroke={LIME_STROKE}
+												stroke={LINE_STROKE}
 												strokeWidth={2.5}
 											/>
 										</g>
@@ -399,7 +391,7 @@ export default function DailyPracticeTime({
 								}}
 								activeDot={{
 									r: 4,
-									fill: LIME_STROKE,
+									fill: LINE_STROKE,
 									stroke: "#FFFFFF",
 									strokeWidth: 2,
 								}}
@@ -412,7 +404,7 @@ export default function DailyPracticeTime({
 						<div className="flex items-center gap-1.5">
 							<span
 								className="inline-block h-[2px] w-4 rounded-full"
-								style={{ backgroundColor: LIME_STROKE }}
+								style={{ backgroundColor: LINE_STROKE }}
 							/>
 							<span>{t("practiceTime.practice")}</span>
 						</div>
@@ -430,6 +422,6 @@ export default function DailyPracticeTime({
 					</div> */}
 				</>
 			)}
-		</div>
+		</section>
 	);
 }

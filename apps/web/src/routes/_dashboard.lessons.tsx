@@ -566,7 +566,7 @@ function RouteComponent() {
 								units={units}
 								activeUnitId={activeUnitId}
 								onSelectUnit={handleSelectUnit}
-								className="sticky top-24 hidden lg:block"
+								className="sticky top-8 hidden lg:block"
 							/>
 						</div>
 					</div>

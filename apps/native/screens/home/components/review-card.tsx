@@ -7,7 +7,7 @@ import { Panel, PanelHeader } from "@/components/ui/panel";
 import { Skeleton } from "@/components/ui/skeleton";
 import { openOnWeb } from "@/lib/open-on-web";
 import { COLORS, SKILL_TINT, useThemeColors } from "@/lib/theme";
-import { trpc } from "@/utils/trpc";
+import { trpc } from "@/lib/trpc";
 
 function QueueRow({
 	icon,

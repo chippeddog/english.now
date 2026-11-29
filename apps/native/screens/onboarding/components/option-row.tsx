@@ -1,8 +1,8 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, Text, View } from "react-native";
+import { cardShadow } from "@/lib/card-shadow";
 import type { IconName } from "@/lib/onboarding-options";
 import { useThemeColors } from "@/lib/theme";
-import { cardShadow } from "./card-shadow";
 
 type OptionRowProps = {
 	name: string;

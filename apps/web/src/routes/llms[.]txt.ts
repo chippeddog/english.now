@@ -64,7 +64,7 @@ ${SITE_NAME} helps adult learners improve spoken and written English through sho
 
 ${[
 	PUBLIC_PAGES.home,
-	PUBLIC_PAGES.features,
+	PUBLIC_PAGES.product,
 	PUBLIC_PAGES.pricing,
 	PUBLIC_PAGES.forBusiness,
 	PUBLIC_PAGES.bookADemo,

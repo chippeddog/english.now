@@ -37,5 +37,10 @@
     "tsdown": "^0.15.5",
     "turbo": "^2.5.4"
   },
-  "packageManager": "pnpm@10.2.0"
+  "packageManager": "pnpm@10.2.0",
+  "pnpm": {
+    "patchedDependencies": {
+      "react-native-css-interop@0.2.7": "patches/react-native-css-interop@0.2.7.patch"
+    }
+  }
 }

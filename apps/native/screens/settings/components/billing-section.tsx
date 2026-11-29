@@ -9,7 +9,7 @@ import { apiFetch } from "@/lib/api";
 import type { RouterOutputs } from "@/lib/api-types";
 import { useThemeColors } from "@/lib/theme";
 import { showMessage } from "@/lib/toast";
-import { trpc } from "@/utils/trpc";
+import { trpc } from "@/lib/trpc";
 
 type UsageLimits = RouterOutputs["profile"]["getUsageLimits"];
 type LimitKey =

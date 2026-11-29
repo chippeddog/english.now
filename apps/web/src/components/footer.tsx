@@ -12,7 +12,7 @@ export default function Footer() {
 			label: tHome("footer.product"),
 			items: [
 				{ label: t("nav.home"), to: "/" },
-				{ label: t("nav.features"), to: "/features" },
+				{ label: t("nav.product"), to: "/product" },
 				{ label: t("nav.pricing"), to: "/pricing" },
 			],
 		},
@@ -69,9 +69,9 @@ export default function Footer() {
 							<span className="h-auto w-fit font-medium text-[13px] text-muted-foreground leading-[20px] tracking-[0.1px]">
 								{tHome("footer.description")}
 							</span>
-							<p className="mt-1 h-auto w-fit text-[12px] text-muted-foreground leading-[20px] tracking-[0.1px]">
+							{/* <p className="mt-1 h-auto w-fit text-[12px] text-muted-foreground leading-[20px] tracking-[0.1px]">
 								{tHome("footer.descriptionNote")}
-							</p>
+							</p> */}
 						</div>
 						<LanguageSwitcher />
 					</div>

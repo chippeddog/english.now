@@ -1,7 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
-import { OnboardingFlow } from "@/components/onboarding/onboarding-flow";
 import { apiFetch } from "@/lib/api";
 import {
 	isOnboardingComplete,
@@ -13,7 +12,8 @@ import {
 	useSavedOnboardingProgress,
 } from "@/lib/onboarding-storage";
 import { signOut } from "@/lib/social-auth";
-import { queryClient, trpc } from "@/utils/trpc";
+import { queryClient, trpc } from "@/lib/trpc";
+import { OnboardingFlow } from "@/screens/onboarding";
 
 type OnboardingPayload = {
 	nativeLanguage: string;

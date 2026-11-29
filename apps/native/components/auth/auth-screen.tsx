@@ -8,7 +8,7 @@ import {
 	View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Logo } from "@/components/common/logo";
+import { Logo } from "@/components/logo";
 import { IconButton } from "@/components/ui/icon-button";
 import { openLegalPage } from "@/lib/open-on-web";
 

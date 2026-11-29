@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { DAILY_GOALS } from "@/lib/onboarding-options";
 import { COLORS, useThemeColors } from "@/lib/theme";
 import { showMessage } from "@/lib/toast";
-import { queryClient, trpc } from "@/utils/trpc";
+import { queryClient, trpc } from "@/lib/trpc";
 
 export default function DailyGoalSheet() {
 	const insets = useSafeAreaInsets();

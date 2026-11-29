@@ -1,6 +1,6 @@
 import { TabScreen } from "@/components/tab-screen";
 import { ScreenTitle } from "@/components/ui/section-header";
-import { useDashboardData } from "@/lib/use-dashboard-data";
+import { useDashboardData } from "@/hooks/use-dashboard-data";
 
 export default function ProgressScreen() {
 	const dashboard = useDashboardData();

@@ -1,7 +1,7 @@
 import * as AppleAuthentication from "expo-apple-authentication";
 import Constants, { ExecutionEnvironment } from "expo-constants";
 import { authClient } from "@/lib/auth-client";
-import { queryClient } from "@/utils/trpc";
+import { queryClient } from "@/lib/trpc";
 
 type GoogleSigninModule =
 	typeof import("@react-native-google-signin/google-signin");
