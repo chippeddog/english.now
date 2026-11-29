@@ -37,7 +37,9 @@ COPY patches ./patches
 COPY apps/server/package.json apps/server/package.json
 COPY packages ./packages
 
-RUN pnpm install --frozen-lockfile --prod
+RUN pnpm install --frozen-lockfile --prod \
+  && mkdir -p apps/server/node_modules \
+  && rm -rf apps/server/node_modules/@english.now
 
 ###########
 # Build server via Turbo
@@ -63,6 +65,9 @@ RUN addgroup --system --gid 1001 nodejs \
 COPY --from=builder --chown=hono:nodejs /repo/apps/server/dist ./dist
 COPY --from=builder --chown=hono:nodejs /repo/apps/server/package.json ./package.json
 COPY --from=proddeps --chown=hono:nodejs /repo/node_modules ./node_modules
+# Versions that conflict with the hoisted root (e.g. ws@8) live in the server's own node_modules;
+# dist/node_modules is resolved before /app/node_modules, as apps/server/node_modules was in the repo.
+COPY --from=proddeps --chown=hono:nodejs /repo/apps/server/node_modules ./dist/node_modules
 
 USER hono
 EXPOSE 3000
