@@ -130,9 +130,7 @@ function DailyGoalTimer({
 			<GoalRing progress={progress} done={done} />
 			<Text className="font-semibold text-ink">
 				{todayMinutes}
-				<Text className="font-medium text-ink-muted text-xs">
-					/{dailyGoal} min
-				</Text>
+				<Text className="font-medium"> of {dailyGoal} min</Text>
 			</Text>
 		</HeaderCapsule>
 	);

@@ -63,9 +63,9 @@ export function Profile() {
 				/>
 
 				<Pressable
-					onPress={() => router.navigate("/progress")}
+					onPress={() => router.push("/streak")}
 					accessibilityRole="button"
-					accessibilityLabel="Open progress"
+					accessibilityLabel="View streak details"
 					className="active:opacity-90"
 				>
 					<StreakCard

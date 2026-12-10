@@ -1,27 +1,22 @@
 import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import type React from "react";
 import { Pressable, Text, View } from "react-native";
-import { LogoMark } from "@/components/logo-mark";
 import { Bar, CefrBadge } from "@/components/ui/panel";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { CourseData, CourseLesson, CourseUnit } from "@/lib/api-types";
+import { getCurrentLesson, getCurrentUnit } from "@/lib/course";
 import { openOnWeb } from "@/lib/open-on-web";
 import { COLORS } from "@/lib/theme";
 
 function findCurrent(course: CourseData) {
-	const unitIndex = Math.max(
-		0,
-		course.units.findIndex((unit) => unit.status === "active"),
-	);
-	const unit = course.units[unitIndex];
+	const unit = getCurrentUnit(course);
 	if (!unit) return null;
 
-	const pick = (status: CourseLesson["status"]) =>
-		unit.lessons.findIndex((lesson) => lesson.status === status);
-	const candidates = [pick("current"), pick("available"), pick("locked")];
-	const lessonIndex =
-		candidates.find((index) => index >= 0) ?? unit.lessons.length - 1;
-	const lesson = unit.lessons[lessonIndex] ?? null;
+	const lesson = getCurrentLesson(unit);
+	if (!lesson) return null;
+	const unitIndex = course.units.indexOf(unit);
+	const lessonIndex = unit.lessons.indexOf(lesson);
 	const nextLesson =
 		unit.lessons[lessonIndex + 1] ??
 		course.units[unitIndex + 1]?.lessons[0] ??
@@ -145,6 +140,7 @@ function CurrentLesson({
 	lessonIndex: number;
 	nextLesson: CourseLesson | null;
 }) {
+	const router = useRouter();
 	const isLocked = lesson.status === "locked";
 	const ctaLabel =
 		lesson.status === "completed"
@@ -236,7 +232,7 @@ function CurrentLesson({
 					/>
 				)}
 				<Pressable
-					onPress={() => openOnWeb("/lessons")}
+					onPress={() => router.navigate("/journey")}
 					accessibilityRole="button"
 					className="h-11 justify-center rounded-[10px] px-3 active:bg-white/10"
 				>

@@ -25,11 +25,11 @@ export default function TabsLayout() {
 					md="mic"
 				/>
 			</NativeTabs.Trigger>
-			<NativeTabs.Trigger name="progress">
-				<NativeTabs.Trigger.Label>Progress</NativeTabs.Trigger.Label>
+			<NativeTabs.Trigger name="journey">
+				<NativeTabs.Trigger.Label>Journey</NativeTabs.Trigger.Label>
 				<NativeTabs.Trigger.Icon
-					sf={{ default: "chart.bar", selected: "chart.bar.fill" }}
-					md="bar_chart"
+					sf={{ default: "map", selected: "map.fill" }}
+					md="map"
 				/>
 			</NativeTabs.Trigger>
 			<NativeTabs.Trigger name="vocabulary">
