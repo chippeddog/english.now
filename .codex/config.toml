@@ -1,6 +1,0 @@
-[mcp_servers.trigger]
-command = "npx"
-args = [
-    "trigger.dev@4.4.5",
-    "mcp",
-]
