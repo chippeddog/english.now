@@ -13,6 +13,37 @@ import {
 	getSubscriptionSummaryForUser,
 } from "../services/subscription";
 
+async function getPracticeDays(
+	userId: string,
+	timezone: string,
+	month?: string,
+) {
+	const start = month
+		? sql`${`${month}-01`}::timestamp`
+		: sql`date_trunc('week', now() AT TIME ZONE ${timezone})`;
+	const interval = month ? sql`interval '1 month'` : sql`interval '1 week'`;
+	// activity_at stores UTC without a time zone. Convert each local boundary
+	// separately so weeks and months that cross a DST change include the right days.
+	const rows = await db
+		.select({
+			date: sql<string>`to_char(${userActivity.activityAt} AT TIME ZONE 'UTC' AT TIME ZONE ${timezone}, 'YYYY-MM-DD')`,
+			seconds:
+				sql<number>`coalesce(sum(${userActivity.durationSeconds}), 0)`.mapWith(
+					Number,
+				),
+		})
+		.from(userActivity)
+		.where(
+			and(
+				eq(userActivity.userId, userId),
+				sql`${userActivity.activityAt} >= (${start} AT TIME ZONE ${timezone}) AT TIME ZONE 'UTC'`,
+				sql`${userActivity.activityAt} < ((${start} + ${interval}) AT TIME ZONE ${timezone}) AT TIME ZONE 'UTC'`,
+			),
+		)
+		.groupBy(sql`1`);
+	return rows;
+}
+
 export const profileRouter = router({
 	get: protectedProcedure.query(async ({ ctx }) => {
 		const [profile, subscription] = await Promise.all([
@@ -48,46 +79,22 @@ export const profileRouter = router({
 	getWeeklyActivity: protectedProcedure
 		.input(z.object({ timezone: timeZoneSchema }))
 		.query(async ({ ctx, input }) => {
-			const rows = await db
-				.selectDistinct({
-					date: sql<string>`to_char((${userActivity.activityAt} AT TIME ZONE ${input.timezone})::date, 'YYYY-MM-DD')`.as(
-						"date",
-					),
-				})
-				.from(userActivity)
-				.where(
-					and(
-						eq(userActivity.userId, ctx.session.user.id),
-						sql`${userActivity.activityAt} >= DATE_TRUNC('week', NOW() AT TIME ZONE ${input.timezone})::timestamptz`,
-					),
-				);
-
+			const rows = await getPracticeDays(ctx.session.user.id, input.timezone);
 			return rows.map((r) => r.date);
 		}),
 	getDailyPracticeTime: protectedProcedure
-		.input(z.object({ timezone: timeZoneSchema }))
-		.query(async ({ ctx, input }) => {
-			const rows = await db
-				.select({
-					date: sql<string>`to_char((${userActivity.activityAt} AT TIME ZONE ${input.timezone})::date, 'YYYY-MM-DD')`.as(
-						"date",
-					),
-					seconds:
-						sql<number>`COALESCE(SUM(${userActivity.durationSeconds}), 0)`.as(
-							"seconds",
-						),
-				})
-				.from(userActivity)
-				.where(
-					and(
-						eq(userActivity.userId, ctx.session.user.id),
-						sql`${userActivity.activityAt} >= DATE_TRUNC('week', NOW() AT TIME ZONE ${input.timezone})::timestamptz`,
-					),
-				)
-				.groupBy(sql`1`);
-
-			return rows.map((r) => ({ date: r.date, seconds: Number(r.seconds) }));
-		}),
+		.input(
+			z.object({
+				timezone: timeZoneSchema,
+				month: z
+					.string()
+					.regex(/^(?!0000)\d{4}-(0[1-9]|1[0-2])$/)
+					.optional(),
+			}),
+		)
+		.query(({ ctx, input }) =>
+			getPracticeDays(ctx.session.user.id, input.timezone, input.month),
+		),
 	getSubscription: protectedProcedure.query(async ({ ctx }) => {
 		return getCurrentSubscription(ctx.session.user.id);
 	}),

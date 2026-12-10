@@ -19,7 +19,7 @@
 	}
 
 	.dark:root {
-		--canvas: 15 21 34;
+		--canvas: 0 0 0;
 		--surface: 26 33 48;
 		--subtle: 36 44 61;
 		--track: 45 54 74;

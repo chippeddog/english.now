@@ -1,22 +1,16 @@
-import type React from "react";
+import type { ReactNode } from "react";
 import {
 	KeyboardAvoidingView,
 	Platform,
 	RefreshControl,
 	ScrollView,
+	View,
 } from "react-native";
-import {
-	SafeAreaView,
-	useSafeAreaInsets,
-} from "react-native-safe-area-context";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { AppHeader } from "@/components/app-header";
-import {
-	GLASS_TAB_BAR_HEIGHT,
-	GLASS_TAB_BAR_MARGIN,
-} from "@/components/glass-tab-bar";
 
 type TabScreenProps = {
-	children: React.ReactNode;
+	children: ReactNode;
 	refreshing?: boolean;
 	onRefresh?: () => void;
 	avoidKeyboard?: boolean;
@@ -30,16 +24,11 @@ export function TabScreen({
 	avoidKeyboard = false,
 	showHeader = true,
 }: TabScreenProps) {
-	const insets = useSafeAreaInsets();
-	// The floating tab bar overlays the scene, so content must scroll clear of it.
-	const bottomPadding =
-		GLASS_TAB_BAR_HEIGHT + Math.max(insets.bottom, GLASS_TAB_BAR_MARGIN) + 24;
-
 	const scrollView = (
 		<ScrollView
-			contentContainerClassName="px-4 pt-2"
-			contentContainerStyle={{ paddingBottom: bottomPadding }}
-			contentInsetAdjustmentBehavior="never"
+			contentContainerStyle={{ paddingBottom: 24 }}
+			contentInsetAdjustmentBehavior="automatic"
+			stickyHeaderIndices={showHeader ? [0] : undefined}
 			keyboardShouldPersistTaps="handled"
 			refreshControl={
 				onRefresh ? (
@@ -47,13 +36,21 @@ export function TabScreen({
 				) : undefined
 			}
 		>
-			{children}
+			{showHeader ? (
+				<View className="bg-canvas">
+					<AppHeader />
+				</View>
+			) : null}
+			<View className="px-4 pt-2">{children}</View>
 		</ScrollView>
 	);
 
 	return (
-		<SafeAreaView className="flex-1 bg-canvas" edges={["top"]}>
-			{showHeader ? <AppHeader /> : null}
+		<SafeAreaView
+			collapsable={false}
+			className="flex-1 bg-canvas"
+			edges={["top"]}
+		>
 			{avoidKeyboard ? (
 				<KeyboardAvoidingView
 					className="flex-1"

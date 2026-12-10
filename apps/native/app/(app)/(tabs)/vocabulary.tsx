@@ -1,5 +1,4 @@
+import { withLazyTab } from "@/components/with-lazy-tab";
 import { Vocabulary } from "@/screens/vocabulary";
 
-export default function VocabularyScreen() {
-	return <Vocabulary />;
-}
+export default withLazyTab(Vocabulary);

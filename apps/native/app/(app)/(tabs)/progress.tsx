@@ -1,8 +1,9 @@
 import { TabScreen } from "@/components/tab-screen";
 import { ScreenTitle } from "@/components/ui/section-header";
+import { withLazyTab } from "@/components/with-lazy-tab";
 import { useDashboardData } from "@/hooks/use-dashboard-data";
 
-export default function ProgressScreen() {
+function ProgressScreen() {
 	const dashboard = useDashboardData();
 	return (
 		<TabScreen
@@ -16,3 +17,5 @@ export default function ProgressScreen() {
 		</TabScreen>
 	);
 }
+
+export default withLazyTab(ProgressScreen);

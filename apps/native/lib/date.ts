@@ -1,13 +1,3 @@
-const DAY_NAME_TO_INDEX: Record<string, number> = {
-	Mon: 0,
-	Tue: 1,
-	Wed: 2,
-	Thu: 3,
-	Fri: 4,
-	Sat: 5,
-	Sun: 6,
-};
-
 export const WEEKDAY_SHORT = [
 	"Mon",
 	"Tue",
@@ -26,34 +16,30 @@ export function getDeviceTimezone() {
 	}
 }
 
-export function getTodayIndex(timezone: string): number {
-	const dayName = new Date().toLocaleDateString("en-US", {
-		timeZone: timezone,
-		weekday: "short",
-	});
-	return DAY_NAME_TO_INDEX[dayName] ?? 0;
-}
-
-function toYMD(date: Date, timezone: string) {
-	return new Intl.DateTimeFormat("en-CA", {
+export function getDateKey(timezone: string, date = new Date()) {
+	const parts = new Intl.DateTimeFormat("en-US", {
 		timeZone: timezone,
 		year: "numeric",
 		month: "2-digit",
 		day: "2-digit",
-	}).format(date);
+	}).formatToParts(date);
+	return ["year", "month", "day"]
+		.map((key) => parts.find((part) => part.type === key)?.value)
+		.join("-");
+}
+
+export function getTodayIndex(timezone: string): number {
+	return (new Date(getDateKey(timezone)).getUTCDay() + 6) % 7;
 }
 
 export function getWeekDates(timezone: string): string[] {
-	const now = new Date();
-	const todayIndex = getTodayIndex(timezone);
-	const dates: string[] = [];
-
-	for (let i = 0; i < 7; i++) {
-		const d = new Date(now);
-		d.setDate(d.getDate() - todayIndex + i);
-		dates.push(toYMD(d, timezone));
-	}
-	return dates;
+	const today = new Date(getDateKey(timezone));
+	const monday = today.getUTCDate() - ((today.getUTCDay() + 6) % 7);
+	return WEEKDAY_SHORT.map((_, index) => {
+		const date = new Date(today);
+		date.setUTCDate(monday + index);
+		return date.toISOString().slice(0, 10);
+	});
 }
 
 export type PracticeDay = {

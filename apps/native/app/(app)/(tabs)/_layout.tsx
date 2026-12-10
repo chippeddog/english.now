@@ -1,22 +1,51 @@
-import { Tabs } from "expo-router";
-import { GlassTabBar } from "@/components/glass-tab-bar";
-import { useThemeColors } from "@/lib/theme";
+import { NativeTabs } from "expo-router/native-tabs";
+import { DynamicColorIOS, Platform } from "react-native";
+import { PALETTE, useThemeColors } from "@/lib/theme";
 
 export default function TabsLayout() {
 	const colors = useThemeColors();
+	const tint =
+		Platform.OS === "ios"
+			? DynamicColorIOS({
+					light: PALETTE.light.accent,
+					dark: PALETTE.dark.accent,
+				})
+			: colors.accent;
 
 	return (
-		<Tabs
-			tabBar={(props) => <GlassTabBar {...props} />}
-			screenOptions={{
-				headerShown: false,
-				sceneStyle: { backgroundColor: colors.canvas },
-			}}
+		<NativeTabs
+			tintColor={tint}
+			backgroundColor={colors.surface}
+			labelVisibilityMode="labeled"
 		>
-			<Tabs.Screen name="index" options={{ title: "Practice" }} />
-			<Tabs.Screen name="progress" options={{ title: "Progress" }} />
-			<Tabs.Screen name="vocabulary" options={{ title: "Vocabulary" }} />
-			<Tabs.Screen name="profile" options={{ title: "Profile" }} />
-		</Tabs>
+			<NativeTabs.Trigger name="index">
+				<NativeTabs.Trigger.Label>Practice</NativeTabs.Trigger.Label>
+				<NativeTabs.Trigger.Icon
+					sf={{ default: "mic", selected: "mic.fill" }}
+					md="mic"
+				/>
+			</NativeTabs.Trigger>
+			<NativeTabs.Trigger name="progress">
+				<NativeTabs.Trigger.Label>Progress</NativeTabs.Trigger.Label>
+				<NativeTabs.Trigger.Icon
+					sf={{ default: "chart.bar", selected: "chart.bar.fill" }}
+					md="bar_chart"
+				/>
+			</NativeTabs.Trigger>
+			<NativeTabs.Trigger name="vocabulary">
+				<NativeTabs.Trigger.Label>Vocabulary</NativeTabs.Trigger.Label>
+				<NativeTabs.Trigger.Icon
+					sf={{ default: "book", selected: "book.fill" }}
+					md="menu_book"
+				/>
+			</NativeTabs.Trigger>
+			<NativeTabs.Trigger name="profile">
+				<NativeTabs.Trigger.Label>Profile</NativeTabs.Trigger.Label>
+				<NativeTabs.Trigger.Icon
+					sf={{ default: "person", selected: "person.fill" }}
+					md="person"
+				/>
+			</NativeTabs.Trigger>
+		</NativeTabs>
 	);
 }

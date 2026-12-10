@@ -13,8 +13,7 @@ const apiKey = Platform.select({
 	ios: iosKey?.startsWith("appl_") ? iosKey : undefined,
 	android: androidKey?.startsWith("goog_") ? androidKey : undefined,
 });
-const usesTestStore =
-	Platform.OS !== "web" && __DEV__ && !!testKey?.startsWith("test_");
+const usesTestStore = __DEV__ && !!testKey?.startsWith("test_");
 const sdkKey = usesTestStore ? testKey : apiKey;
 const entitlementId = process.env.EXPO_PUBLIC_REVENUECAT_ENTITLEMENT;
 

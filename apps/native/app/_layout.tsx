@@ -6,13 +6,7 @@ import * as SystemUI from "expo-system-ui";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
 import React, { useEffect } from "react";
-import {
-	ActivityIndicator,
-	Platform,
-	Pressable,
-	Text,
-	View,
-} from "react-native";
+import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { setAndroidNavigationBar } from "@/lib/android-navigation-bar";
 import { restoreAppearancePreference } from "@/lib/appearance";
@@ -54,9 +48,6 @@ export default function RootLayout() {
 	}, []);
 
 	useEffect(() => {
-		if (Platform.OS === "web") {
-			document.documentElement.classList.add("bg-canvas");
-		}
 		setAndroidNavigationBar(colorScheme);
 		SystemUI.setBackgroundColorAsync(PALETTE[colorScheme].canvas).catch(
 			() => {},

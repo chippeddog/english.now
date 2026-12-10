@@ -5,14 +5,8 @@ const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1"]);
 // The Android emulator reaches the host machine's loopback through this alias.
 const ANDROID_EMULATOR_HOST = "10.0.2.2";
 
-// A physical device can't reach the dev machine through a loopback URL, so in development
-// native builds swap it for the host Metro is served from. Web uses the page's own host so the
-// SameSite=Lax session cookie stays same-site (e.g. a page on a LAN IP calling localhost is cross-site).
+// A physical device reaches local development services through Metro's host.
 function getDevHost() {
-	if (Platform.OS === "web") {
-		return typeof window === "undefined" ? undefined : window.location.hostname;
-	}
-
 	const hostUri =
 		Constants.expoConfig?.hostUri ??
 		Constants.expoGoConfig?.debuggerHost ??

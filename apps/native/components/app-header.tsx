@@ -6,7 +6,7 @@ import type React from "react";
 import { Pressable, Text, View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
 import { cardShadow } from "@/lib/card-shadow";
-import { getDeviceTimezone, getTodayIndex, getWeekDates } from "@/lib/date";
+import { getDateKey, getDeviceTimezone } from "@/lib/date";
 import { canUseLiquidGlass } from "@/lib/glass";
 import { COLORS, useThemeColors } from "@/lib/theme";
 import { trpc } from "@/lib/trpc";
@@ -114,7 +114,7 @@ function DailyGoalTimer({
 	const { data: practiceTime } = useQuery(
 		trpc.profile.getDailyPracticeTime.queryOptions({ timezone }),
 	);
-	const today = getWeekDates(timezone)[getTodayIndex(timezone)];
+	const today = getDateKey(timezone);
 	const todayMinutes = Math.floor(
 		(practiceTime?.find((day) => day.date === today)?.seconds ?? 0) / 60,
 	);
@@ -174,8 +174,8 @@ export function AppHeader() {
 					</HeaderCapsule>
 				)}
 				<HeaderCapsule
-					onPress={() => router.navigate("/progress")}
-					accessibilityLabel={`${streak} day streak`}
+					onPress={() => router.push("/streak")}
+					accessibilityLabel={`${streak} day streak. View streak details`}
 				>
 					<Ionicons
 						name={streak > 0 ? "flame" : "flame-outline"}

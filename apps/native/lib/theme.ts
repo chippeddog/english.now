@@ -20,7 +20,7 @@ export const PALETTE = {
 		lime: "#4D7C0F",
 	},
 	dark: {
-		canvas: "#0F1522",
+		canvas: "#000",
 		surface: "#1A2130",
 		subtle: "#242C3D",
 		ink: "#F1F4F9",
@@ -82,11 +82,7 @@ export const CEFR_BADGE: Record<
 	},
 };
 
-export const SERIF_FONT = Platform.select({
-	ios: "Georgia",
-	android: "serif",
-	default: "Georgia, 'Times New Roman', serif",
-});
+export const SERIF_FONT = Platform.OS === "ios" ? "Georgia" : "serif";
 
 export const panelShadow: ViewStyle = {
 	shadowColor: "#172033",

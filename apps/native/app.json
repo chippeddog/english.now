@@ -3,11 +3,11 @@
 		"name": "english.now",
 		"slug": "english.now",
 		"version": "1.0.0",
+		"platforms": ["ios", "android"],
 		"orientation": "portrait",
 		"icon": "./assets/images/icon.png",
 		"scheme": "englishnow",
 		"userInterfaceStyle": "automatic",
-		"newArchEnabled": true,
 		"ios": {
 			"supportsTablet": true,
 			"bundleIdentifier": "now.english.app",
@@ -19,13 +19,8 @@
 				"foregroundImage": "./assets/images/android-icon-foreground.png",
 				"monochromeImage": "./assets/images/android-icon-monochrome.png"
 			},
-			"edgeToEdgeEnabled": true,
 			"predictiveBackGestureEnabled": false,
 			"package": "now.english.app"
-		},
-		"web": {
-			"output": "static",
-			"favicon": "./assets/images/favicon.png"
 		},
 		"plugins": [
 			"expo-router",
@@ -45,6 +40,7 @@
 			"expo-status-bar",
 			"expo-web-browser",
 			"expo-apple-authentication",
+			["expo-notifications", { "enableRemoteNotifications": false }],
 			[
 				"expo-image-picker",
 				{

@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { Stack } from "expo-router";
 import { useEffect } from "react";
+import { Platform } from "react-native";
 import { useThemeColors } from "@/lib/theme";
 import { trpc } from "@/lib/trpc";
 
@@ -22,6 +23,38 @@ export default function AppLayout() {
 	return (
 		<Stack screenOptions={{ headerShown: false }}>
 			<Stack.Screen name="(tabs)" />
+			<Stack.Screen
+				name="streak"
+				options={{
+					presentation: "formSheet",
+					sheetAllowedDetents: "fitToContents",
+					sheetGrabberVisible: true,
+					sheetCornerRadius: 32,
+					contentStyle: {
+						backgroundColor:
+							Platform.OS === "ios" ? "transparent" : colors.surface,
+					},
+				}}
+			/>
+			<Stack.Screen
+				name="streak-calendar"
+				options={{
+					presentation: "formSheet",
+					sheetAllowedDetents: [1],
+					sheetGrabberVisible: true,
+					sheetCornerRadius: 32,
+					contentStyle: { backgroundColor: colors.surface },
+				}}
+			/>
+			<Stack.Screen
+				name="daily-reminder"
+				options={{
+					presentation: "formSheet",
+					sheetAllowedDetents: "fitToContents",
+					sheetGrabberVisible: true,
+					contentStyle: { backgroundColor: colors.surface },
+				}}
+			/>
 			<Stack.Screen
 				name="upgrade"
 				options={{ presentation: "fullScreenModal" }}

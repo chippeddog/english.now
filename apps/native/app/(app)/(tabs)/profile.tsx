@@ -1,5 +1,4 @@
+import { withLazyTab } from "@/components/with-lazy-tab";
 import { Profile } from "@/screens/profile";
 
-export default function ProfileScreen() {
-	return <Profile />;
-}
+export default withLazyTab(Profile);

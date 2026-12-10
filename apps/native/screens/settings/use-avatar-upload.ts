@@ -1,6 +1,5 @@
 import * as ImagePicker from "expo-image-picker";
 import { useState } from "react";
-import { Platform } from "react-native";
 import { apiFetch } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import { showMessage } from "@/lib/toast";
@@ -12,11 +11,7 @@ async function uploadAvatar(asset: ImagePicker.ImagePickerAsset) {
 	const type = asset.mimeType ?? "image/jpeg";
 	const name = asset.fileName ?? `avatar.${type.split("/")[1] ?? "jpg"}`;
 
-	if (Platform.OS === "web" && asset.file) {
-		formData.append("file", asset.file);
-	} else {
-		formData.append("file", { uri: asset.uri, name, type } as unknown as Blob);
-	}
+	formData.append("file", { uri: asset.uri, name, type } as unknown as Blob);
 
 	const response = await apiFetch("/api/upload/avatar", {
 		method: "POST",
