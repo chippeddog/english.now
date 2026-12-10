@@ -12,7 +12,9 @@ build
 .env
 .env*.local
 
-# IDEs and editors
+# IDEs, editors, and local agent tooling
+.cursor
+.codex
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
