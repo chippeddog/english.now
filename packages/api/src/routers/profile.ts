@@ -10,26 +10,26 @@ import {
 import { getTimeZoneUpdate } from "../services/profile-timezone";
 import {
 	getCurrentSubscription,
-	getSubscriptionSummary,
+	getSubscriptionSummaryForUser,
 } from "../services/subscription";
 
 export const profileRouter = router({
 	get: protectedProcedure.query(async ({ ctx }) => {
-		const [profile, sub] = await Promise.all([
+		const [profile, subscription] = await Promise.all([
 			db
 				.select()
 				.from(userProfile)
 				.where(eq(userProfile.userId, ctx.session.user.id))
 				.limit(1)
 				.then(([result]) => result ?? null),
-			getCurrentSubscription(ctx.session.user.id),
+			getSubscriptionSummaryForUser(ctx.session.user.id),
 		]);
 
 		if (!profile) return null;
 
 		return {
 			...profile,
-			subscription: getSubscriptionSummary(sub),
+			subscription,
 		};
 	}),
 	getStreakData: protectedProcedure.query(async ({ ctx }) => {
@@ -90,6 +90,9 @@ export const profileRouter = router({
 		}),
 	getSubscription: protectedProcedure.query(async ({ ctx }) => {
 		return getCurrentSubscription(ctx.session.user.id);
+	}),
+	getBillingStatus: protectedProcedure.query(async ({ ctx }) => {
+		return getSubscriptionSummaryForUser(ctx.session.user.id);
 	}),
 	getUsageLimits: protectedProcedure.query(async ({ ctx }) => {
 		const [practice, lessons, vocabulary] = await Promise.all([

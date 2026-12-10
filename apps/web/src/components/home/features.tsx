@@ -3,723 +3,865 @@ import { Link } from "@tanstack/react-router";
 import {
 	ArrowUpRightIcon,
 	Bookmark,
-	CheckIcon,
-	ClockIcon,
-	Flag,
-	FlagIcon,
-	Lightbulb,
-	Lock,
+	BookOpenText,
+	Check,
+	ChevronDown,
+	Drama,
+	Languages,
+	Layers,
 	Mic,
-	PlayIcon,
-	Settings,
-	SquareDashedMousePointer,
-	TextSelect,
-	Trash2,
+	PhoneCall,
+	PhoneOff,
+	Sparkles,
+	SpellCheck2,
+	Video,
 	Volume2,
+	X,
 } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { GrammarIcon } from "../icons/grammar";
-import { ReviewIcon } from "../icons/review";
-import { SpeakingIcon } from "../icons/speaking";
-import { VocabularyIcon } from "../icons/vocabulary";
-import { Button } from "../ui/button";
 
-function PracticeSpeakingDemo() {
+const lifted =
+	"shadow-[0_0_0_1px_rgba(23,32,51,0.06),0_10px_10px_-5px_rgba(23,32,51,0.04),0_20px_25px_-5px_rgba(23,32,51,0.05),0_20px_32px_-12px_rgba(23,32,51,0.06)]";
+
+const cardTitle =
+	"whitespace-pre-line text-balance font-semibold text-[1.75rem] leading-[1.08] tracking-[-0.03em] md:text-[2rem]";
+
+const TUTORS = [
+	{
+		id: "jack",
+		name: "Jack",
+		tagline: "Casual everyday chat",
+		rotate: -7,
+		offset: 22,
+	},
+	{
+		id: "emma",
+		name: "Emma",
+		tagline: "Warm and encouraging",
+		rotate: -2,
+		offset: 0,
+	},
+	{
+		id: "priya",
+		name: "Priya",
+		tagline: "Patient and clear",
+		rotate: 3,
+		offset: 6,
+	},
+	{
+		id: "leo",
+		name: "Leo",
+		tagline: "Work and interview coach",
+		rotate: 8,
+		offset: 26,
+	},
+] as const;
+
+const SELECTED_TUTOR = "emma";
+
+const SCENARIO_ROWS = [
+	[
+		"☕ Ordering coffee",
+		"💼 Job interview",
+		"🏨 Hotel check-in",
+		"🩺 Doctor's visit",
+		"🛫 At the airport",
+	],
+	[
+		"🤝 Small talk at work",
+		"💸 Asking for a raise",
+		"🏠 Renting a flat",
+		"🍝 Dinner with friends",
+		"📞 Calling customer support",
+	],
+	[
+		"🎤 Giving a presentation",
+		"🛍️ Returning an item",
+		"🗺️ Asking for directions",
+		"🧑‍💻 Daily stand-up",
+		"🎉 Meeting new people",
+	],
+] as const;
+
+function tutorImage(id: string) {
+	return `/images/home/tutor-${id}.jpg`;
+}
+
+function FadeUp({
+	children,
+	className,
+	delay = 0,
+}: {
+	children: ReactNode;
+	className?: string;
+	delay?: number;
+}) {
+	const reduceMotion = useReducedMotion();
 	return (
-		<div className="relative flex h-full w-full gap-4">
+		<motion.div
+			className={className}
+			initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+			whileInView={{ opacity: 1, y: 0 }}
+			viewport={{ once: true, amount: 0.5 }}
+			transition={{ delay, duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
+		>
+			{children}
+		</motion.div>
+	);
+}
+
+function LiveBars({
+	className,
+	barClassName,
+	count = 5,
+}: {
+	className?: string;
+	barClassName?: string;
+	count?: number;
+}) {
+	const reduceMotion = useReducedMotion();
+	return (
+		<span className={cn("flex h-4 items-center gap-[3px]", className)}>
+			{Array.from({ length: count }, (_, index) => (
+				<motion.span
+					// biome-ignore lint/suspicious/noArrayIndexKey: static decorative bars
+					key={index}
+					className={cn("h-full w-[3px] rounded-full bg-white", barClassName)}
+					initial={{ scaleY: 0.45 }}
+					animate={reduceMotion ? undefined : { scaleY: [0.35, 1, 0.5, 0.85] }}
+					transition={{
+						duration: 1 + index * 0.17,
+						repeat: Number.POSITIVE_INFINITY,
+						repeatType: "mirror",
+						ease: "easeInOut",
+					}}
+				/>
+			))}
+		</span>
+	);
+}
+
+function StatusBar({ dark = false }: { dark?: boolean }) {
+	const tone = dark ? "bg-white" : "bg-[#0B0F17]";
+	return (
+		<div
+			className={cn(
+				"relative z-20 flex h-10 items-center justify-between px-6 pt-1 font-semibold text-[12px]",
+				dark ? "text-white" : "text-[#0B0F17]",
+			)}
+		>
+			<span>9:41</span>
+			<span className="flex items-center gap-1.5">
+				<span className="flex items-end gap-[1.5px]">
+					{[4, 6, 8, 10].map((height) => (
+						<span
+							key={height}
+							className={cn("w-[3px] rounded-[1px]", tone)}
+							style={{ height }}
+						/>
+					))}
+				</span>
+				<span
+					className={cn(
+						"relative h-[10px] w-[21px] rounded-[3px] border p-[1.5px]",
+						dark ? "border-white/60" : "border-[#0B0F17]/50",
+					)}
+				>
+					<span className={cn("block h-full w-[75%] rounded-[1.5px]", tone)} />
+				</span>
+			</span>
+		</div>
+	);
+}
+
+function Phone({
+	children,
+	className,
+	dark = false,
+}: {
+	children: ReactNode;
+	className?: string;
+	dark?: boolean;
+}) {
+	return (
+		<div
+			className={cn(
+				"relative rounded-[46px] bg-[#0B0F17] p-[7px] shadow-[0_40px_80px_-32px_rgba(23,32,51,0.5),inset_0_0_0_1.5px_rgba(255,255,255,0.1)]",
+				className,
+			)}
+		>
 			<div
-				className="relative flex flex-1 flex-col overflow-hidden rounded-2xl bg-white"
-				style={{
-					boxShadow:
-						"0 0 0 1px rgba(0,0,0,.05),0 10px 10px -5px rgba(0,0,0,.04),0 20px 25px -5px rgba(0,0,0,.04),0 20px 32px -12px rgba(0,0,0,.04)",
-				}}
+				className={cn(
+					"relative h-full overflow-hidden rounded-[39px]",
+					dark ? "bg-black" : "bg-white",
+				)}
 			>
-				<div className="flex items-center gap-2 border-border/50 border-b px-3 py-2.5">
-					<div className="flex w-full items-center justify-between gap-2">
-						<div className="flex items-center gap-2">
-							<div className="relative size-7 overflow-hidden rounded-lg border border-[#C6F64D] bg-[radial-gradient(100%_100%_at_50%_0%,#EFFF9B_0%,#D8FF76_60%,#C6F64D_100%)]">
-								<img
-									className="absolute right-0 bottom-[-4px] left-0 mx-auto h-full w-full object-contain"
-									src="/logo.svg"
-									alt=""
-									width={32}
-									height={32}
-								/>
-							</div>
-							<span className="font-semibold text-sm">Conversation</span>
-						</div>
-						<div className="flex items-center gap-2">
-							<Button
-								variant="outline"
-								size="icon"
-								className="size-7 rounded-lg"
-							>
-								<FlagIcon className="size-3.5" />
-							</Button>
-							<Button
-								variant="outline"
-								size="icon"
-								className="size-7 rounded-lg"
-							>
-								<Settings className="size-3.5" />
-							</Button>
-						</div>
-					</div>
-				</div>
+				<span className="-translate-x-1/2 absolute top-2.5 left-1/2 z-30 h-[24px] w-[78px] rounded-full bg-black" />
+				{children}
+			</div>
+		</div>
+	);
+}
 
-				<div className="space-y-4 p-4 px-4 pb-0">
-					{/* AI Message */}
-					<div className="max-w-full select-none md:max-w-[80%]">
-						<div
-							className="max-w-[90%] rounded-2xl rounded-tl-md bg-white px-3.5 py-2.5 text-sm"
-							style={{
-								boxShadow:
-									"0 0 0 1px #0000000f,0 1px 1px #00000010,inset 0 1px #fff,inset 0 -1px 1px #fff3,inset 0 1px 4px 1px #fff3,inset 0 -2px 1px 1px #0000000f,inset 0 20px 20px #00000002",
-							}}
-						>
-							<p className="text-neutral-900 text-xs leading-relaxed">
-								Let's practice ordering at a restaurant. <br />
-								What would you say to the waiter?
-							</p>
-							<div className="mt-1 flex items-center gap-1.5">
-								<Button
-									variant="outline"
-									size="sm"
-									className="size-6 rounded-lg text-xs"
-								>
-									<PlayIcon fill="currentColor" className="size-2" />
-								</Button>
-								<Button
-									variant="outline"
-									size="sm"
-									className="size-6 rounded-lg text-xs"
-								>
-									<svg
-										className="size-2.5"
-										xmlns="http://www.w3.org/2000/svg"
-										viewBox="0 0 20 20"
-										width="1em"
-										aria-hidden="true"
-									>
-										<path
-											d="m6.25 6.013.675 1.8h-1.35zm1.86 1.443c.777-1.022 1.896-1.762 3.28-2.147C10.576 3.534 8.76 2.5 6.25 2.5 2.778 2.5.625 4.475.625 7.656c0 1.622.563 2.928 1.572 3.819L.625 13.047l.469.703a5.6 5.6 0 0 0 3.378-1.134 7.8 7.8 0 0 0 1.778.197c.256 0 .503-.016.747-.035a7.7 7.7 0 0 1-.122-1.372c0-.853.134-1.634.381-2.344h-2.15l-.35.938H3.437l1.876-5h1.875zm5.64 4.206c.31-.28.575-.621.75-1.037h-1.497c.175.416.44.756.75 1.037zm4.053 3.563 1.572 1.572-.469.703a5.6 5.6 0 0 1-3.378-1.134 7.8 7.8 0 0 1-1.778.197c-3.472 0-5.625-1.975-5.625-5.157S10.278 6.25 13.75 6.25s5.625 1.975 5.625 5.156c0 1.622-.562 2.928-1.572 3.819m-1.24-5.85h-2.188v-.937h-1.25v.937h-2.187v1.25h.778a4.4 4.4 0 0 0 1.006 1.725c-.863.425-1.681.544-1.681.544l.437 1.172a6.3 6.3 0 0 0 2.269-.87 6.3 6.3 0 0 0 2.269.87l.437-1.172s-.819-.119-1.681-.544a4.3 4.3 0 0 0 1.006-1.725h.778v-1.25z"
-											fill="currentColor"
-										/>
-									</svg>
-								</Button>
-							</div>
-						</div>
-					</div>
+function Mistake({ children }: { children: ReactNode }) {
+	return (
+		<span className="underline decoration-[#F43F5E] decoration-wavy underline-offset-[3px]">
+			{children}
+		</span>
+	);
+}
 
-					<div className="ml-auto max-w-[90%] select-none md:max-w-[70%]">
-						<div
-							className="rounded-2xl rounded-tr-md bg-radial from-[#EFFF9B] to-[#D8FF76] px-3.5 py-2.5 text-xs"
-							style={{
-								boxShadow:
-									"0 0 0 1px #0000000f,0 1px 1px #00000010,inset 0 1px #fff,inset 0 -1px 1px #fff3,inset 0 1px 4px 1px #fff3,inset 0 -2px 1px 1px #0000000f,inset 0 20px 20px #00000002",
-							}}
-						>
-							I would like to order the pasta, please.
-						</div>
-					</div>
+// ---------------------------------------------------------------------------
+// Practice freely: a learner mid-sentence, with live captions
+// ---------------------------------------------------------------------------
 
-					<div className="max-w-[16%] select-none md:max-w-[13%]">
-						<div
-							className="rounded-2xl rounded-tl-md bg-white px-3.5 py-2.5 text-sm"
-							style={{
-								boxShadow:
-									"0 0 0 1px #0000000f,0 1px 1px #00000010,inset 0 1px #fff,inset 0 -1px 1px #fff3,inset 0 1px 4px 1px #fff3,inset 0 -2px 1px 1px #0000000f,inset 0 20px 20px #00000002",
-							}}
-						>
-							<div className="flex gap-1 py-1">
-								<span className="size-1 animate-bounce rounded-full bg-neutral-600 opacity-60" />
-								<span
-									className="size-1 animate-bounce rounded-full bg-neutral-600 opacity-60"
-									style={{ animationDelay: "0.1s" }}
-								/>
-								<span
-									className="size-1 animate-bounce rounded-full bg-neutral-600 opacity-60"
-									style={{ animationDelay: "0.2s" }}
-								/>
-							</div>
-						</div>
-					</div>
+function PracticeFreelyCard({ title }: { title: string }) {
+	return (
+		<article className="relative h-[480px] overflow-hidden rounded-[28px] bg-[#1C1B22] md:h-[580px] lg:col-span-5">
+			<img
+				src="/images/home/practice.jpg"
+				alt=""
+				width={675}
+				height={900}
+				loading="lazy"
+				decoding="async"
+				className="absolute inset-0 size-full object-cover object-[50%_30%]"
+			/>
+			<div
+				aria-hidden="true"
+				className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,15,23,0.6)_0%,rgba(11,15,23,0)_34%,rgba(11,15,23,0)_52%,rgba(11,15,23,0.75)_100%)]"
+			/>
+			<h3 className={cn(cardTitle, "relative max-w-[14ch] p-7 text-white")}>
+				{title}
+			</h3>
+			<div
+				aria-hidden="true"
+				className="absolute inset-x-5 bottom-5 flex select-none flex-col items-start gap-2 md:inset-x-7 md:bottom-7"
+			>
+				<FadeUp className="flex items-center gap-2 rounded-full bg-black/35 py-1.5 pr-3 pl-2 text-[12px] text-white backdrop-blur-md">
+					<span className="flex size-5 items-center justify-center rounded-full bg-[#28A4FE]">
+						<Mic className="size-3" />
+					</span>
+					Listening
+					<LiveBars className="h-3" />
+				</FadeUp>
+				<FadeUp
+					delay={0.15}
+					className="max-w-[92%] rounded-[20px] rounded-bl-md bg-white/15 px-4 py-2.5 text-[15px] text-white leading-snug ring-1 ring-white/25 backdrop-blur-md"
+				>
+					Could I book a table for two at eight, please?
+				</FadeUp>
+				<FadeUp
+					delay={0.35}
+					className="flex items-center gap-1.5 rounded-full bg-white py-1 pr-3 pl-1 font-medium text-[#172033] text-[12px]"
+				>
+					<span className="flex size-5 items-center justify-center rounded-full bg-emerald-500 text-white">
+						<Check className="size-3" strokeWidth={3} />
+					</span>
+					Sounds natural
+				</FadeUp>
+			</div>
+		</article>
+	);
+}
 
-					<div
-						className="sticky inset-x-0 mx-auto flex w-fit justify-center overflow-hidden rounded-t-2xl border bg-white p-1.5 transition-all duration-75 ease-in dark:from-surface dark:to-transparent"
-						style={{
-							boxShadow:
-								"rgba(162, 166, 171, 0.2) 0px 0px 0px 0px inset, rgba(162, 166, 171, 0.2) 0px 0px 8px 2px inset",
-						}}
-					>
-						<div className="flex items-center gap-1">
-							<Button
-								type="button"
-								variant="ghost"
-								className="size-7 rounded-lg"
-								size="sm"
-							>
-								<SquareDashedMousePointer className="size-3.5" />
-							</Button>
-							<Button
-								type="button"
-								variant="ghost"
-								className="size-7 rounded-lg"
-								size="sm"
-							>
-								<Lightbulb className="size-3.5" />
-							</Button>
-							<Button
-								type="button"
-								size="sm"
+// ---------------------------------------------------------------------------
+// Pronunciation: read a sentence aloud, get a score for every word
+// ---------------------------------------------------------------------------
+
+const PRONUNCIATION_SCORES = [
+	{ label: "Accuracy", value: 78, tone: "bg-emerald-500" },
+	{ label: "Fluency", value: 82, tone: "bg-emerald-500" },
+	{ label: "Completeness", value: 91, tone: "bg-emerald-500" },
+	{ label: "Rhythm", value: 69, tone: "bg-amber-400" },
+] as const;
+
+function PronunciationCard({
+	title,
+	description,
+}: {
+	title: string;
+	description: string;
+}) {
+	return (
+		<article className="relative h-[640px] overflow-hidden rounded-[28px] bg-[#F5F7FA] ring-1 ring-[rgba(23,32,51,0.06)] md:h-[580px] lg:col-span-7">
+			<div className="relative z-10 max-w-[22rem] p-7 md:max-w-[calc(100%-300px)]">
+				<h3 className={cn(cardTitle, "text-[#172033]")}>{title}</h3>
+				<p className="mt-3 text-[#5B6478] text-[15px] leading-[1.55]">
+					{description}
+				</p>
+			</div>
+
+			<div aria-hidden="true" className="select-none">
+				<Phone className="-translate-x-1/2 md:-translate-x-0 absolute top-[250px] left-1/2 h-[560px] w-[256px] md:top-10 md:right-6 md:left-auto">
+					<StatusBar />
+					<div className="flex items-center justify-between px-5 pt-2">
+						<X className="size-4 text-[#5B6478]" />
+						<span className="font-semibold text-[#172033] text-[13px]">
+							Read aloud
+						</span>
+						<span className="text-[#5B6478] text-[11px] tabular-nums">3/8</span>
+					</div>
+					<div className="mt-3 flex gap-1 px-5">
+						{[0, 1, 2, 3, 4, 5, 6, 7].map((step) => (
+							<span
+								key={step}
 								className={cn(
-									"flex size-8 items-center justify-center rounded-lg border border-[#C6F64D] bg-radial from-[#EFFF9B] to-[#D8FF76]",
+									"h-1 flex-1 rounded-full",
+									step < 3 ? "bg-[#28A4FE]" : "bg-[#EEF1F5]",
+								)}
+							/>
+						))}
+					</div>
+					<div className="px-5 pt-7">
+						<p className="font-semibold text-[22px] leading-[1.2] tracking-[-0.01em]">
+							<span className="text-emerald-600">I worked there for six </span>
+							<span className="text-amber-500">months</span>
+						</p>
+						<p className="mt-2 text-[#5B6478] text-[13px]">
+							Trabajé allí durante seis meses
+						</p>
+						<div className="mt-3 flex gap-1.5">
+							<span className="flex size-8 items-center justify-center rounded-full bg-[#F5F7FA] text-[#172033]">
+								<Volume2 className="size-4" />
+							</span>
+							<span className="flex size-8 items-center justify-center rounded-full bg-[#F5F7FA] text-[#172033]">
+								<Bookmark className="size-4" />
+							</span>
+						</div>
+					</div>
+					<div className="mt-8 flex flex-col items-center gap-3">
+						<span className="relative flex size-16 items-center justify-center rounded-full bg-linear-to-t from-[#1D92FB] to-[#28A4FE] text-white shadow-[0_10px_24px_-8px_rgba(29,146,251,0.7)]">
+							<span className="absolute inset-0 animate-ping rounded-full bg-[#28A4FE]/30 [animation-duration:2s]" />
+							<Mic className="relative size-6" />
+						</span>
+						<span className="text-[#5B6478] text-[11px]">Tap to try again</span>
+					</div>
+				</Phone>
+
+				<FadeUp
+					delay={0.15}
+					className={cn(
+						"absolute right-4 bottom-5 left-4 z-10 rounded-3xl bg-white p-4 md:right-auto md:bottom-7 md:left-7 md:w-[292px]",
+						lifted,
+					)}
+				>
+					<p className="font-semibold text-[#172033] text-[15px]">
+						Pronunciation
+					</p>
+					<div className="relative mt-5 mb-4 h-2.5 rounded-full bg-[linear-gradient(90deg,#F43F5E_0%,#F59E0B_42%,#84CC16_70%,#16A34A_100%)]">
+						<span className="-translate-x-1/2 -translate-y-1/2 absolute top-1/2 left-[82%] flex size-10 items-center justify-center rounded-full bg-white font-semibold text-[#172033] text-[14px] shadow-[0_4px_12px_rgba(23,32,51,0.15)] ring-[3px] ring-emerald-500">
+							82
+						</span>
+					</div>
+					<div className="hidden grid-cols-2 gap-x-4 gap-y-3 md:grid">
+						{PRONUNCIATION_SCORES.map((score) => (
+							<div key={score.label}>
+								<p className="text-[#5B6478] text-[11px]">{score.label}</p>
+								<p className="font-semibold text-[#172033] text-[15px] tabular-nums">
+									{score.value}
+								</p>
+								<div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#EEF1F5]">
+									<div
+										className={cn("h-full rounded-full", score.tone)}
+										style={{ width: `${score.value}%` }}
+									/>
+								</div>
+							</div>
+						))}
+					</div>
+					<div className="-mx-4 mt-4 flex items-center gap-2.5 border-[rgba(23,32,51,0.08)] border-t px-4 pt-3">
+						<img
+							src={tutorImage("priya")}
+							alt=""
+							width={32}
+							height={32}
+							loading="lazy"
+							className="size-8 shrink-0 rounded-full object-cover object-top"
+						/>
+						<p className="text-[#172033] text-[12.5px] leading-snug">
+							Hold the “th” in <b>months</b> a little longer.
+						</p>
+					</div>
+				</FadeUp>
+			</div>
+		</article>
+	);
+}
+
+// ---------------------------------------------------------------------------
+// All skills: a video chat with Emma and a voice call with Priya
+// ---------------------------------------------------------------------------
+
+function SkillsCard({
+	title,
+	description,
+	chips,
+}: {
+	title: string;
+	description: string;
+	chips: { label: string; icon: typeof Mic }[];
+}) {
+	return (
+		<article className="relative h-[760px] overflow-hidden rounded-[28px] bg-white ring-1 ring-[rgba(23,32,51,0.08)] md:h-[740px] lg:col-span-12 lg:h-[560px]">
+			<div
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_80%_100%,rgba(40,164,254,0.14)_0%,rgba(40,164,254,0)_100%)]"
+			/>
+			<div className="relative z-10 flex flex-col p-7 md:p-10 lg:h-full lg:max-w-[400px] xl:max-w-[440px]">
+				<h3
+					className={cn(
+						cardTitle,
+						"text-[#172033] md:text-[2.25rem] lg:text-[2.5rem]",
+					)}
+				>
+					{title}
+				</h3>
+				<div className="lg:mt-auto">
+					<p className="mt-4 text-[#5B6478] text-[15px] leading-[1.6] md:text-base">
+						{description}
+					</p>
+					<ul className="mt-5 flex flex-wrap gap-2">
+						{chips.map((chip) => (
+							<li
+								key={chip.label}
+								className="flex items-center gap-1.5 rounded-full bg-[#F5F7FA] px-3 py-1.5 font-medium text-[#172033] text-[13px] ring-1 ring-[rgba(23,32,51,0.06)]"
+							>
+								<chip.icon className="size-3.5 text-[#1D92FB]" />
+								{chip.label}
+							</li>
+						))}
+					</ul>
+				</div>
+			</div>
+
+			<div
+				aria-hidden="true"
+				className="-translate-x-1/2 lg:-translate-x-0 absolute top-[380px] left-1/2 flex select-none gap-6 md:top-[350px] lg:top-12 lg:right-12 lg:left-auto"
+			>
+				<Phone className="h-[560px] w-[256px]">
+					<StatusBar />
+					<div className="flex items-center justify-between px-4 pt-1 pb-2.5">
+						<X className="size-4 text-[#5B6478]" />
+						<span className="flex items-center gap-0.5 font-semibold text-[#172033] text-[13px]">
+							Emma
+							<ChevronDown className="size-3.5 text-[#5B6478]" />
+						</span>
+						<span className="w-4" />
+					</div>
+					<div className="relative mx-3 h-[170px] overflow-hidden rounded-[20px] bg-[#C5E0FF]">
+						<img
+							src={tutorImage("emma")}
+							alt=""
+							width={675}
+							height={900}
+							loading="lazy"
+							decoding="async"
+							className="size-full object-cover object-[50%_18%]"
+						/>
+						<span className="absolute top-2.5 left-2.5 flex items-center gap-1 rounded-full bg-black/35 px-2 py-0.5 font-medium text-[10px] text-white backdrop-blur">
+							<span className="size-1.5 animate-pulse rounded-full bg-emerald-400" />
+							Live
+						</span>
+						<span className="absolute right-2.5 bottom-2.5 flex gap-1.5">
+							<span className="flex size-7 items-center justify-center rounded-full bg-white/80 text-[#172033] backdrop-blur">
+								<Volume2 className="size-3.5" />
+							</span>
+							<span className="flex size-7 items-center justify-center rounded-full bg-white/80 text-[#172033] backdrop-blur">
+								<Video className="size-3.5" />
+							</span>
+						</span>
+					</div>
+					<div className="flex flex-col gap-2 px-3 pt-3">
+						<div className="max-w-[88%] rounded-[18px] rounded-tl-md bg-[#F2F4F7] px-3 py-2">
+							<p className="text-[#172033] text-[12.5px] leading-snug">
+								Hi! I'm Emma, your English tutor. What would you like to
+								practice today?
+							</p>
+							<span className="mt-1.5 flex gap-2 text-[#5B6478]">
+								<Volume2 className="size-3.5" />
+								<Languages className="size-3.5" />
+							</span>
+						</div>
+						<p className="ml-auto max-w-[80%] rounded-[18px] rounded-br-md bg-[#007AFF] px-3 py-2 text-[12.5px] text-white leading-snug">
+							Small talk for work, please!
+						</p>
+						<div className="max-w-[88%] rounded-[18px] rounded-tl-md bg-[#F2F4F7] px-3 py-2">
+							<p className="text-[#172033] text-[12.5px] leading-snug">
+								Great choice. Imagine we just met at the coffee machine…
+							</p>
+						</div>
+					</div>
+				</Phone>
+
+				<Phone dark className="mt-14 hidden h-[560px] w-[256px] md:block">
+					<img
+						src={tutorImage("priya")}
+						alt=""
+						width={675}
+						height={900}
+						loading="lazy"
+						decoding="async"
+						className="absolute inset-0 size-full object-cover object-[50%_20%]"
+					/>
+					<div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.35)_0%,rgba(0,0,0,0)_22%,rgba(0,0,0,0)_45%,rgba(0,0,0,0.82)_100%)]" />
+					<StatusBar dark />
+					<div className="relative z-10 mt-2 text-center text-white">
+						<p className="font-semibold text-[15px]">Priya</p>
+						<p className="text-[11px] text-white/75 tabular-nums">02:14</p>
+					</div>
+					<div className="absolute inset-x-0 bottom-24 z-10 flex flex-col items-center px-5 text-center text-white">
+						<p className="font-medium text-[15px] leading-snug">
+							Take your time. Tell me about your weekend.
+						</p>
+						<p className="mt-4 font-semibold text-[10px] text-white/60 tracking-[0.2em]">
+							LISTENING
+						</p>
+						<div className="mt-3 flex items-center gap-4">
+							<span className="flex size-12 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/25 backdrop-blur-md">
+								<LiveBars className="h-4" />
+							</span>
+							<span className="flex size-12 items-center justify-center rounded-full bg-[#FF3B30]">
+								<PhoneOff className="size-5" />
+							</span>
+						</div>
+					</div>
+				</Phone>
+			</div>
+		</article>
+	);
+}
+
+// ---------------------------------------------------------------------------
+// Tutors: four personalities to choose from
+// ---------------------------------------------------------------------------
+
+function TutorsCard({
+	title,
+	description,
+}: {
+	title: string;
+	description: string;
+}) {
+	return (
+		<article className="relative h-[480px] overflow-hidden rounded-[28px] bg-[#F5F7FA] ring-1 ring-[rgba(23,32,51,0.06)] lg:col-span-7">
+			<div className="relative z-10 p-7">
+				<h3 className={cn(cardTitle, "max-w-[18ch] text-[#172033]")}>
+					{title}
+				</h3>
+				<p className="mt-3 text-[#5B6478] text-[15px] leading-[1.55]">
+					{description}
+				</p>
+			</div>
+			<div
+				aria-hidden="true"
+				className="absolute inset-x-0 bottom-8 flex select-none justify-center px-4"
+			>
+				{TUTORS.map((tutor, index) => {
+					const selected = tutor.id === SELECTED_TUTOR;
+					return (
+						<div
+							key={tutor.id}
+							className={cn(
+								"-mx-2 md:-mx-1 hover:-translate-y-2 w-[112px] shrink-0 transition-transform duration-300 ease-out sm:w-[136px] md:w-[140px] xl:w-[150px]",
+								selected ? "z-20" : "z-10",
+								index === TUTORS.length - 1 && "hidden sm:block",
+							)}
+							style={{ rotate: `${tutor.rotate}deg`, marginTop: tutor.offset }}
+						>
+							<div
+								className={cn(
+									"relative rounded-[24px] bg-white p-1.5",
+									lifted,
+									selected && "ring-2 ring-[#28A4FE]",
 								)}
 							>
-								<Mic className="size-3.5 text-lime-900" />
-							</Button>
-							<Button
-								type="button"
-								variant="ghost"
-								className="size-7 rounded-lg"
-								size="sm"
-							>
-								<Trash2 className="size-3.5" />
-							</Button>
-							<Button
-								type="button"
-								variant="ghost"
-								className="size-7 rounded-lg"
-								size="sm"
-							>
-								<TextSelect className="size-3.5" />
-							</Button>
-						</div>
-					</div>
-				</div>
-			</div>
-
-			<div
-				className="relative hidden w-[180px] self-stretch rounded-2xl bg-white p-4 pt-3 md:block"
-				style={{
-					boxShadow:
-						"0 0 0 1px rgba(0,0,0,.05),0 10px 10px -5px rgba(0,0,0,.04),0 20px 25px -5px rgba(0,0,0,.04),0 20px 32px -12px rgba(0,0,0,.04)",
-				}}
-			>
-				<div className="relative mb-0.5 flex items-center gap-1.5">
-					<span className="font-semibold text-xs">Feedback</span>{" "}
-					<span className="rounded-md bg-radial from-[#EFFF9B] to-[#D8FF76] px-1.5 py-[1.5px] font-medium text-[11px] text-black normal-case tracking-normal">
-						AI
-					</span>
-				</div>
-
-				<div className="mt-3 flex flex-col gap-2.5">
-					<hr className="my-1.5 border-neutral-200 border-dashed" />
-				</div>
-			</div>
-		</div>
-	);
-}
-
-function ReviewMistakesDemo() {
-	const mistakes = [
-		{
-			id: "mistake1",
-			original: "I goed to school",
-			corrected: "I went to school",
-			type: "Past tense",
-		},
-		{
-			id: "mistake2",
-			original: "She don't like it",
-			corrected: "She doesn't like it",
-			type: "Subject-verb",
-		},
-		{
-			id: "mistake3",
-			original: "She don't like it",
-			corrected: "She doesn't like it",
-			type: "Subject-verb",
-		},
-	];
-
-	const renderCorrectedSentence = (mistake: (typeof mistakes)[number]) => {
-		// In a real app, this would dynamically render based on original/corrected
-		return (
-			<p className="text-xs leading-relaxed">
-				I am so grateful to you{" "}
-				<span className="font-medium text-lime-600">
-					{mistake.corrected || "for knocking"}
-				</span>{" "}
-				<span className="text-rose-400 line-through">
-					{mistake.original || "that you knocked"}
-				</span>{" "}
-				me down with <span className="text-rose-400 line-through">our</span>{" "}
-				<span className="font-medium text-lime-600">your</span> car.
-			</p>
-		);
-	};
-
-	return (
-		<div
-			className="flex h-full w-full flex-col gap-2.5 rounded-t-2xl bg-white p-4"
-			style={{
-				boxShadow:
-					"0 0 0 1px rgba(0,0,0,.05),0 10px 10px -5px rgba(0,0,0,.04),0 20px 25px -5px rgba(0,0,0,.04),0 20px 32px -12px rgba(0,0,0,.04)",
-			}}
-		>
-			<div className="mb-1 flex items-center justify-between">
-				<h2 className="font-semibold text-sm">Review Mistakes</h2>
-				<span className="text-muted-foreground text-xs">3/5 corrected</span>
-			</div>
-
-			{mistakes.map((mistake) => (
-				<div
-					key={mistake.id}
-					className="rounded-xl border border-neutral-100 bg-white p-3"
-				>
-					{/* Header */}
-					<div className="mb-3 flex items-center gap-2 text-[11px] text-muted-foreground">
-						<span>Correct the Sentence</span>
-						<span>|</span>
-						<span>Correctness</span>
-					</div>
-
-					{/* Correction display */}
-					<div className="mb-4 flex items-start justify-between gap-4">
-						{renderCorrectedSentence(mistakes[0])}
-						<div className="flex shrink-0 gap-1">
-							{/* <Button variant="ghost" size="icon" className="size-6">
-								<Volume2 className="size-3" />
-							</Button> */}
-							<Button variant="ghost" size="icon" className="size-6">
-								<Bookmark className="size-3" />
-							</Button>
-						</div>
-					</div>
-
-					{/* Actions */}
-					<div className="flex items-center gap-2">
-						<Button
-							size="sm"
-							className="group flex h-7 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-[#C6F64D] bg-[radial-gradient(100%_100%_at_50%_0%,#EFFF9B_0%,#D8FF76_60%,#C6F64D_100%)] px-2 py-1 font-medium text-lime-900 text-xs italic shadow-none transition duration-150 ease-in-out will-change-transform hover:bg-lime-700/10 hover:brightness-95 focus:shadow-none focus:outline-none focus-visible:shadow-none"
-						>
-							<Mic className="size-3" />
-							Practice
-						</Button>
-						<Button
-							size="sm"
-							variant="outline"
-							className="h-7 rounded-lg text-xs"
-						>
-							Skip
-						</Button>
-						<Button
-							variant="ghost"
-							size="icon"
-							className="ml-auto size-6 text-xs"
-						>
-							<Flag className="size-3" />
-						</Button>
-					</div>
-				</div>
-			))}
-		</div>
-	);
-}
-
-function VocabularyDemo() {
-	const words = [
-		{
-			word: "Eloquent",
-			phonetic: "/ˈeləkwənt/",
-			definition: "Fluent or persuasive in speaking",
-			example: '"She gave an eloquent speech."',
-			mastery: 85,
-		},
-		{
-			word: "Resilient",
-			phonetic: "/rɪˈzɪliənt/",
-			definition: "Able to recover quickly from difficulties",
-			example: '"He remained resilient through hardships."',
-			mastery: 60,
-		},
-		{
-			word: "Ubiquitous",
-			phonetic: "/juːˈbɪkwɪtəs/",
-			definition: "Present, appearing, or found everywhere",
-			example: '"Smartphones are now ubiquitous."',
-			mastery: 30,
-		},
-	];
-
-	return (
-		<div
-			className="flex w-full select-none flex-col gap-2.5 rounded-t-2xl bg-white p-4"
-			style={{
-				boxShadow:
-					"0 0 0 1px rgba(0,0,0,.05),0 10px 10px -5px rgba(0,0,0,.04),0 20px 25px -5px rgba(0,0,0,.04),0 20px 32px -12px rgba(0,0,0,.04)",
-			}}
-		>
-			<div className="mb-1 flex items-center justify-between">
-				<h2 className="font-semibold text-sm">Today's Words</h2>
-				<span className="text-muted-foreground text-xs">3/5 learned</span>
-			</div>
-			{words.map((item) => (
-				<div
-					key={item.word}
-					className="flex items-center gap-2 rounded-xl border border-neutral-100 bg-white p-3.5"
-				>
-					<button
-						type="button"
-						className={cn(
-							"flex size-8 shrink-0 items-center justify-center rounded-lg text-primary transition-colors hover:bg-neutral-100",
-						)}
-					>
-						<Volume2 className="size-4" />
-					</button>
-					<div>
-						<div className="mb-1 flex items-center justify-between">
-							<div className="flex items-baseline gap-2">
-								<span className="font-bold text-neutral-800 text-xs">
-									{item.word}
-								</span>
-								<span className="text-[11px] text-neutral-400">
-									{item.phonetic}
-								</span>
-							</div>
-						</div>
-						<p className="mb-1 text-neutral-600 text-xs">{item.example}</p>
-					</div>
-				</div>
-			))}
-		</div>
-	);
-}
-
-function PersonalizedLessonsDemo() {
-	const lessons = [
-		{
-			id: 1,
-			title: "Greetings & Introductions",
-			level: "Beginner",
-			progress: 100,
-			status: "completed" as const,
-		},
-		{
-			id: 3,
-			title: "Job Interview Basics",
-			level: "Intermediate",
-			progress: 45,
-			status: "current" as const,
-		},
-		{
-			id: 4,
-			title: "Business Email Writing",
-			level: "Intermediate",
-			progress: 0,
-			status: "locked" as const,
-		},
-		// {
-		// 	id: 5,
-		// 	title: "Business Email Writing",
-		// 	level: "Intermediate",
-		// 	progress: 0,
-		// 	status: "locked" as const,
-		// },
-	];
-
-	return (
-		<div className="relative flex h-full w-full select-none gap-4">
-			<div className="flex flex-1 flex-col gap-3">
-				<div
-					className="overflow-hidden rounded-2xl bg-white"
-					style={{
-						boxShadow:
-							"0 0 0 1px rgba(0,0,0,.05),0 10px 10px -5px rgba(0,0,0,.04),0 20px 25px -5px rgba(0,0,0,.04),0 20px 32px -12px rgba(0,0,0,.04)",
-					}}
-				>
-					<div className="p-4 pt-3">
-						<div className="flex items-start gap-0">
-							{/* Left track: circle + dashed line + lesson icons */}
-							<div className="relative flex w-9.5 shrink-0 flex-col items-center gap-4">
-								{/* Circular progress */}
-								<div className="relative flex size-9.5 items-center justify-center">
-									<svg
-										className="size-9.5"
-										viewBox="0 0 56 56"
-										aria-hidden="true"
-									>
-										<title>Level progress</title>
-										<circle
-											cx="28"
-											cy="28"
-											r="24"
-											fill="none"
-											stroke="currentColor"
-											strokeWidth="4"
-											className="text-neutral-100"
-										/>
-										<circle
-											cx="28"
-											cy="28"
-											r="24"
-											fill="none"
-											stroke="currentColor"
-											strokeWidth="4"
-											strokeLinecap="round"
-											strokeDasharray={`${(50 / 100) * 150.8} 150.8`}
-											transform="rotate(-90 28 28)"
-											className="text-lime-500"
-										/>
-									</svg>
-									<span className="absolute font-bold text-[10px]">50%</span>
-								</div>
-								{/* Vertical dashed line from circle down through lessons */}
-								<div
-									className="-translate-x-1/2 absolute top-9.5 bottom-0 left-1/2 w-px border-neutral-200 border-l border-dashed"
-									aria-hidden="true"
+								<img
+									src={tutorImage(tutor.id)}
+									alt=""
+									width={675}
+									height={900}
+									loading="lazy"
+									decoding="async"
+									className="aspect-[4/5] w-full rounded-[18px] object-cover object-top"
 								/>
-								{/* Lesson icons stacked on the line */}
-								{lessons.map((lesson) => (
-									<div
-										key={lesson.id}
-										className="relative z-10 flex size-9.5 shrink-0 items-center justify-center"
-									>
-										<div
-											className={cn(
-												"flex size-6 items-center justify-center rounded-full border",
-												lesson.status === "completed"
-													? "border-lime-400 bg-lime-200 text-lime-600"
-													: lesson.status === "current"
-														? "border border-amber-400 bg-amber-200 text-amber-600"
-														: "bg-neutral-100 text-neutral-400",
-											)}
-										>
-											{lesson.status === "completed" ? (
-												<CheckIcon className="size-3.5 stroke-[2.5]" />
-											) : lesson.status === "current" ? (
-												<ClockIcon className="size-3.5" />
-											) : (
-												<Lock className="size-3" />
-											)}
-										</div>
-									</div>
-								))}
-							</div>
-							<div className="flex min-w-0 flex-1 flex-col pl-3">
-								<div>
-									<h2 className="font-semibold text-sm">
-										Greetings and Introductions
-									</h2>
-									<p className="text-muted-foreground text-xs">
-										Reach 50% to get{" "}
-										<span className="font-semibold text-foreground">A2</span>
+								{selected ? (
+									<span className="absolute top-3 right-3 flex size-6 items-center justify-center rounded-full bg-linear-to-t from-[#1D92FB] to-[#28A4FE] text-white shadow">
+										<Check className="size-3.5" strokeWidth={3} />
+									</span>
+								) : null}
+								<div className="px-1.5 pt-2 pb-1">
+									<p className="font-semibold text-[#172033] text-[13px]">
+										{tutor.name}
+									</p>
+									<p className="truncate text-[#5B6478] text-[11px]">
+										{tutor.tagline}
 									</p>
 								</div>
-								<div className="mt-4 flex flex-col gap-4">
-									{lessons.map((lesson) => (
-										<div
-											key={lesson.id}
-											className={cn(
-												"flex h-9.5 items-center gap-2",
-												lesson.status === "current"
-													? "border-neutral-100 bg-white"
-													: lesson.status === "completed"
-														? "border-neutral-100 bg-white/70"
-														: "border-neutral-100 bg-neutral-50/50 opacity-60",
-											)}
-										>
-											<span
-												className={cn(
-													"font-medium text-xs",
-													lesson.status === "locked"
-														? "text-neutral-400"
-														: "text-neutral-800",
-												)}
-											>
-												{lesson.title}
-											</span>
-										</div>
-									))}
-								</div>
 							</div>
 						</div>
-					</div>
-				</div>
-				<div
-					className="overflow-hidden rounded-2xl bg-neutral-50"
-					style={{
-						boxShadow:
-							"rgba(162, 166, 171, 0.15) 0px 0px 0px 0px inset, rgba(162, 166, 171, 0.15) 0px 0px 6px 2px inset",
-					}}
-				>
-					<div className="flex items-center justify-between p-4 py-3">
-						<div className="flex items-center gap-3">
-							<div className="flex size-8 items-center justify-center rounded-full bg-neutral-100 text-neutral-400">
-								<Lock className="size-3" />
-							</div>
-							<div className="flex flex-col gap-1">
-								<h3 className="font-bold font-lyon text-muted-foreground text-sm">
-									General English
-								</h3>
-								<p className="text-muted-foreground text-xs">
-									Complete previous units to unlock
-								</p>
-							</div>
-						</div>
-					</div>
-				</div>
+					);
+				})}
 			</div>
-			<div className="flex flex-col gap-2.5">
-				<div
-					className="relative hidden w-[180px] rounded-2xl bg-white p-4 pt-3 md:block"
-					style={{
-						boxShadow:
-							"0 0 0 1px rgba(0,0,0,.05),0 10px 10px -5px rgba(0,0,0,.04),0 20px 25px -5px rgba(0,0,0,.04),0 20px 32px -12px rgba(0,0,0,.04)",
-					}}
+		</article>
+	);
+}
+
+// ---------------------------------------------------------------------------
+// Mistakes: a correction with a better version and the reason
+// ---------------------------------------------------------------------------
+
+function MistakesCard({ title }: { title: string }) {
+	return (
+		<article className="relative h-[480px] overflow-hidden rounded-[28px] bg-[radial-gradient(120%_90%_at_0%_0%,#5BBEFF_0%,#1D92FB_45%,#0A64D6_100%)] lg:col-span-5">
+			<h3
+				className={cn(cardTitle, "relative z-10 max-w-[14ch] p-7 text-white")}
+			>
+				{title}
+			</h3>
+			<div
+				aria-hidden="true"
+				className="-bottom-6 absolute inset-x-5 top-[132px] select-none rounded-t-[28px] bg-[#0B4FA8]/35 p-4 pt-3 ring-1 ring-white/20 backdrop-blur-sm md:inset-x-7"
+			>
+				<span className="mx-auto block h-1 w-10 rounded-full bg-white/35" />
+				<p
+					className={cn(
+						"mt-4 ml-auto w-[90%] rotate-[-1.5deg] rounded-[18px] rounded-br-md bg-white px-3.5 py-2.5 text-[#172033] text-[13.5px] leading-snug",
+						lifted,
+					)}
 				>
-					<h3 className="mb-1 font-semibold text-sm">Beginner A1</h3>
-					<p className="text-muted-foreground text-xs">
-						Reach 50% to get{" "}
-						<span className="font-semibold text-foreground">A2</span>
+					I hope so! Sometimes I feel <Mistake>nervus</Mistake> when speaking,
+					so I want to practice more.
+				</p>
+				<FadeUp delay={0.1} className="mt-5">
+					<p className="flex items-center gap-2 font-semibold text-[16px] text-white">
+						<span className="flex size-5 items-center justify-center rounded-full bg-emerald-400 text-[#0B3B1F]">
+							<Check className="size-3" strokeWidth={3} />
+						</span>
+						Better to say
 					</p>
-					<div className="mt-3 mb-1 flex items-baseline gap-1">
-						<span className="font-bold text-xl">4</span>
-						<span className="text-muted-foreground text-xs">/ 94 lessons</span>
+					<p className="mt-1 pl-7 text-[13.5px] text-white/85 leading-snug">
+						I hope so! Sometimes I feel{" "}
+						<span className="font-semibold text-white">nervous</span> when
+						speaking, so I want to practice more.
+					</p>
+				</FadeUp>
+				<FadeUp delay={0.3} className="mt-4">
+					<p className="flex items-center gap-2 font-semibold text-[16px] text-white">
+						<span className="flex size-5 items-center justify-center rounded-full bg-amber-300 font-bold text-[#5A3A00] text-[12px]">
+							?
+						</span>
+						Why
+					</p>
+					<p className="mt-1 pl-7 text-[13.5px] text-white/75 leading-snug">
+						“Nervus” is a misspelling. The word you need is “nervous”.
+					</p>
+				</FadeUp>
+			</div>
+		</article>
+	);
+}
+
+// ---------------------------------------------------------------------------
+// Learning path: a course built for the learner's goal and level
+// ---------------------------------------------------------------------------
+
+function PathCard({ title }: { title: string }) {
+	return (
+		<article className="relative h-[440px] overflow-hidden rounded-[28px] bg-[#F5F7FA] ring-1 ring-[rgba(23,32,51,0.06)] lg:col-span-5">
+			<div
+				aria-hidden="true"
+				className="absolute inset-x-5 top-6 select-none md:inset-x-7"
+			>
+				<div className="absolute inset-x-8 top-0 h-[180px] rounded-[26px] bg-[#DCE7F7]" />
+				<div className="absolute inset-x-4 top-2.5 h-[180px] rounded-[26px] bg-[#C4D6F2]" />
+				<div className="relative mt-6 overflow-hidden rounded-[26px] bg-[linear-gradient(135deg,#172033_0%,#1E3A8A_62%,#1D92FB_130%)] p-5 text-white shadow-[0_24px_48px_-20px_rgba(23,32,51,0.6)]">
+					<div className="flex items-start justify-between gap-3">
+						<div>
+							<p className="font-semibold text-[10px] text-white/55 tracking-[0.18em]">
+								COURSE
+							</p>
+							<p className="mt-1.5 font-semibold text-[22px] leading-tight tracking-[-0.01em]">
+								Workplace English
+							</p>
+						</div>
+						<span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-[28px] ring-1 ring-white/15">
+							💼
+						</span>
 					</div>
-					<div className="mb-1 h-1.5 w-full overflow-hidden rounded-full bg-neutral-100">
-						<div className="h-full w-[2%] rounded-full bg-neutral-800" />
+					<div className="mt-3 flex gap-1.5">
+						<span className="rounded-md bg-white/10 px-2 py-0.5 font-medium text-[11px]">
+							12 lessons
+						</span>
+						<span className="rounded-md bg-white/10 px-2 py-0.5 font-medium text-[11px]">
+							B1
+						</span>
+					</div>
+					<p className="mt-3 text-[13px] text-white/70 leading-snug">
+						Meetings, emails, and small talk at work.
+					</p>
+					<div className="mt-4 flex items-center gap-3">
+						<div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/15">
+							<div className="h-full w-[42%] rounded-full bg-[#28A4FE]" />
+						</div>
+						<span className="text-[11px] text-white/70 tabular-nums">
+							5 of 12
+						</span>
 					</div>
 				</div>
 			</div>
+			<h3
+				className={cn(
+					cardTitle,
+					"absolute right-7 bottom-7 left-7 max-w-[16ch] text-[#172033]",
+				)}
+			>
+				{title}
+			</h3>
+		</article>
+	);
+}
+
+// ---------------------------------------------------------------------------
+// Scenarios: role-plays drifting past, for any situation
+// ---------------------------------------------------------------------------
+
+function MarqueeRow({
+	items,
+	reverse = false,
+	duration,
+}: {
+	items: readonly string[];
+	reverse?: boolean;
+	duration: number;
+}) {
+	const reduceMotion = useReducedMotion();
+	return (
+		<div className="flex overflow-hidden">
+			<motion.div
+				className="flex shrink-0"
+				animate={
+					reduceMotion
+						? undefined
+						: { x: reverse ? ["-50%", "0%"] : ["0%", "-50%"] }
+				}
+				transition={{
+					duration,
+					ease: "linear",
+					repeat: Number.POSITIVE_INFINITY,
+				}}
+			>
+				{[...items, ...items].map((item, index) => (
+					<span
+						// biome-ignore lint/suspicious/noArrayIndexKey: the row is duplicated for a seamless loop
+						key={index}
+						className="mr-2.5 inline-flex items-center whitespace-nowrap rounded-2xl bg-white/[0.06] px-3.5 py-2.5 text-[14px] text-white/90 ring-1 ring-white/10"
+					>
+						{item}
+					</span>
+				))}
+			</motion.div>
 		</div>
+	);
+}
+
+function ScenariosCard({ eyebrow, title }: { eyebrow: string; title: string }) {
+	return (
+		<article className="relative h-[440px] overflow-hidden rounded-[28px] bg-[#0E1524] lg:col-span-7">
+			<div
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_100%_0%,rgba(40,164,254,0.22)_0%,rgba(40,164,254,0)_100%)]"
+			/>
+			<p className="relative p-7 font-semibold text-[#5BBEFF] text-[11px] tracking-[0.2em]">
+				{eyebrow.toUpperCase()}
+			</p>
+			<div
+				aria-hidden="true"
+				className="absolute inset-x-0 top-[76px] flex select-none flex-col gap-2.5 [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]"
+			>
+				<MarqueeRow items={SCENARIO_ROWS[0]} duration={38} />
+				<MarqueeRow items={SCENARIO_ROWS[1]} duration={46} reverse />
+				<MarqueeRow items={SCENARIO_ROWS[2]} duration={42} />
+				<div className="mt-1 flex justify-center gap-2.5">
+					<span className="inline-flex items-center gap-1.5 rounded-2xl bg-linear-to-t from-[#1D92FB] to-[#28A4FE] px-3.5 py-2.5 font-medium text-[14px] text-white shadow-[inset_0_1px_4px_0_rgba(255,255,255,0.4)]">
+						<Sparkles className="size-4" />
+						Your own topic
+					</span>
+					<span className="inline-flex items-center gap-1.5 rounded-2xl bg-white/[0.06] px-3.5 py-2.5 text-[14px] text-white/90 ring-1 ring-white/10">
+						<BookOpenText className="size-4" />
+						Mini-class
+					</span>
+				</div>
+			</div>
+			<h3
+				className={cn(
+					cardTitle,
+					"absolute right-7 bottom-7 left-7 max-w-[18ch] text-white",
+				)}
+			>
+				{title}
+			</h3>
+		</article>
 	);
 }
 
 export function Features() {
 	const { t } = useTranslation("home");
-	const _features = [
-		{
-			id: "grammar",
-			icon: SpeakingIcon,
-			title: t("features.items.speaking"),
-			demo: PracticeSpeakingDemo,
-		},
-		{
-			id: "mistakes",
-			icon: ReviewIcon,
-			title: t("features.items.mistakes"),
-			demo: ReviewMistakesDemo,
-		},
-		{
-			id: "feedback",
-			icon: VocabularyIcon,
-			title: t("features.items.vocabulary"),
-			demo: VocabularyDemo,
-		},
-		{
-			id: "lessons",
-			icon: GrammarIcon,
-			title: t("features.items.lessons"),
-			demo: PersonalizedLessonsDemo,
-		},
+
+	const skillChips = [
+		{ label: t("features.cards.skills.chips.roleplays"), icon: Drama },
+		{ label: t("features.cards.skills.chips.calls"), icon: PhoneCall },
+		{ label: t("features.cards.skills.chips.pronunciation"), icon: Mic },
+		{ label: t("features.cards.skills.chips.grammar"), icon: SpellCheck2 },
+		{ label: t("features.cards.skills.chips.vocabulary"), icon: Layers },
+		{ label: t("features.cards.skills.chips.miniClasses"), icon: BookOpenText },
 	];
 
 	return (
-		<div className="relative mx-auto md:mt-24">
-			<div>
-				<div className="mb-10 md:mb-14">
-					<h2 className="mb-4 text-center font-bold font-geist-serif text-4xl tracking-tight md:text-5xl">
-						{t("features.title")}
-						<br />
-						{t("features.titleLine2")}
-					</h2>
-					<p className="flex items-center justify-center gap-2 text-balance text-muted-foreground text-sm md:max-w-boundary-sm md:text-lg">
-						{t("features.learnMore")}{" "}
-						<Link
-							to="/product"
-							className="flex items-center gap-1 text-lime-700 underline transition-all duration-300 hover:text-lime-700/80"
-						>
-							{t("features.learnMoreLink")}{" "}
-							<ArrowUpRightIcon className="size-5" />
-						</Link>
+		<section className="relative mx-auto md:mt-24">
+			<div className="mb-10 grid md:mb-14 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end">
+				<h2 className="max-w-[20ch] text-balance font-geist-serif font-normal text-[#172033] text-[clamp(2.25rem,4.6vw,3.5rem)] leading-[1.05] tracking-[-0.035em] dark:text-white">
+					{t("features.title")}{" "}
+					<span className="text-[#5B6478]">{t("features.titleLine2")}</span>
+				</h2>
+				<div className="md:pb-1.5">
+					<p className="max-w-[44ch] text-[#5B6478] text-lg leading-[1.55]">
+						{t("features.subtitle")}
 					</p>
-				</div>
-				<div className="-mx-4 flex gap-4 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
-					{_features.map((feature, _i) => (
-						<div
-							className={cn(
-								"relative h-full min-h-[400px] w-[85vw] shrink-0 overflow-hidden rounded-3xl border border-border/50 md:w-auto md:shrink",
-								feature.id === "grammar" || feature.id === "lessons"
-									? "md:col-span-2"
-									: "md:col-span-1",
-							)}
-							key={feature.id}
-						>
-							<div
-								className="absolute inset-1 h-full w-full rounded-tl-[1.25rem] px-6 py-6 pt-4 pl-4"
-								style={{
-									background:
-										"radial-gradient(92.09% 124.47% at 50% 99.24%, rgba(245, 245, 245, 0.80) 58.91%, rgba(245, 245, 245, 0.40) 100%)",
-									boxShadow:
-										"1.899px 1.77px 8.174px 0 rgba(255, 255, 255, 0.13) inset, 1.007px 0.939px 4.087px 0 rgba(255, 255, 255, 0.13) inset",
-									mixBlendMode: "plus-lighter",
-								}}
-							>
-								<div className={cn("z-10 mb-3.5 flex items-center gap-2")}>
-									<feature.icon className="size-6.5" />
-									<h2 className="font-bold font-lyon text-[1.30rem]">
-										{feature.title}
-									</h2>
-								</div>
-
-								<div key={feature.id} className="relative z-10 flex items-end">
-									<feature.demo />
-								</div>
-								{/* <div className="absolute bottom-0 left-0 w-full">
-								<svg
-									className="absolute bottom-0 left-0 w-full text-[#DCFF6F] blur-[70px]"
-									viewBox="0 0 1920 600"
-									xmlns="http://www.w3.org/2000/svg"
-									preserveAspectRatio="none"
-									aria-hidden="true"
-								>
-									<path
-										d="M0,600 C200,100 800,0 1000,400 C1200,100 1600,200 1920,600 L1920,600 L0,600 Z"
-										fill="currentColor"
-									/>
-								</svg>
-								<svg
-									className="md:-bottom-[10rem] absolute bottom-0 left-0 w-full text-lime-400 blur-[60px] md:left-[-4rem]"
-									viewBox="0 0 1920 600"
-									xmlns="http://www.w3.org/2000/svg"
-									preserveAspectRatio="none"
-									aria-hidden="true"
-								>
-									<path
-										d="M0,600 C200,100 800,0 1000,400 C1200,100 1600,200 1920,600 L1920,600 L0,600 Z"
-										fill="currentColor"
-									/>
-								</svg>
-								<svg
-									className="-bottom-[2rem] md:-bottom-[12rem] absolute left-0 w-full text-[#D8FF76] blur-[60px]"
-									viewBox="0 0 1920 600"
-									xmlns="http://www.w3.org/2000/svg"
-									preserveAspectRatio="none"
-									aria-hidden="true"
-								>
-									<path
-										d="M0,500 C200,200 600,100 960,300 C1300,100 1600,0 1920,400 L1920,600 L0,600 Z"
-										fill="currentColor"
-									/>
-								</svg>
-							</div> */}
-							</div>
-						</div>
-					))}
+					<Link
+						to="/product"
+						className="mt-4 inline-flex items-center gap-1 rounded-sm font-medium text-[#007AFF] underline-offset-4 transition-colors hover:text-[#007AFF]/80 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/40"
+					>
+						{t("features.learnMoreLink")}
+						<ArrowUpRightIcon className="size-4" />
+					</Link>
 				</div>
 			</div>
-		</div>
+
+			<div className="grid gap-4 lg:grid-cols-12">
+				<PracticeFreelyCard title={t("features.cards.freely")} />
+				<PronunciationCard
+					title={t("features.cards.pronunciation.title")}
+					description={t("features.cards.pronunciation.description")}
+				/>
+				<SkillsCard
+					title={t("features.cards.skills.title")}
+					description={t("features.cards.skills.description")}
+					chips={skillChips}
+				/>
+				{/* <TutorsCard
+					title={t("features.cards.tutors.title")}
+					description={t("features.cards.tutors.description")}
+				/>
+				<MistakesCard title={t("features.cards.mistakes")} />
+				<PathCard title={t("features.cards.path")} />
+				<ScenariosCard
+					eyebrow={t("features.cards.scenarios.eyebrow")}
+					title={t("features.cards.scenarios.title")}
+				/> */}
+			</div>
+		</section>
 	);
 }

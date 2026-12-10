@@ -8,7 +8,6 @@ import Svg, { Circle } from "react-native-svg";
 import { cardShadow } from "@/lib/card-shadow";
 import { getDeviceTimezone, getTodayIndex, getWeekDates } from "@/lib/date";
 import { canUseLiquidGlass } from "@/lib/glass";
-import { openOnWeb } from "@/lib/open-on-web";
 import { COLORS, useThemeColors } from "@/lib/theme";
 import { trpc } from "@/lib/trpc";
 
@@ -165,7 +164,7 @@ export function AppHeader() {
 					</View>
 				) : (
 					<HeaderCapsule
-						onPress={() => openOnWeb("/pricing")}
+						onPress={() => router.push("/upgrade")}
 						accessibilityLabel="Upgrade to Pro"
 						tintColor="#007AFF"
 						fallbackClassName="bg-[#007AFF]"

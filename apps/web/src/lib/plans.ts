@@ -1,12 +1,14 @@
 const PADDLE_PRICE_IDS = {
 	monthly:
-		import.meta.env.VITE_PADDLE_ENVIRONMENT === "production"
-			? (import.meta.env.VITE_PADDLE_PRICE_MONTHLY ?? "")
-			: "pri_01kh1nvx0wzte3e2eh167dmpn1",
+		import.meta.env.VITE_PADDLE_PRICE_MONTHLY ||
+		(import.meta.env.VITE_PADDLE_ENVIRONMENT === "production"
+			? ""
+			: "pri_01kh1nvx0wzte3e2eh167dmpn1"),
 	yearly:
-		import.meta.env.VITE_PADDLE_ENVIRONMENT === "production"
-			? (import.meta.env.VITE_PADDLE_PRICE_YEARLY ?? "")
-			: "pri_01kh1nxwx4xjmzas0fgwkvjb1k",
+		import.meta.env.VITE_PADDLE_PRICE_YEARLY ||
+		(import.meta.env.VITE_PADDLE_ENVIRONMENT === "production"
+			? ""
+			: "pri_01kh1nxwx4xjmzas0fgwkvjb1k"),
 } as const;
 
 const _plans = [

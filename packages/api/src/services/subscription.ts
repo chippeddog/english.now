@@ -1,10 +1,21 @@
-import { db, desc, eq, sql, subscription } from "@english.now/db";
-import { capabilities } from "@english.now/env/server";
+import {
+	and,
+	db,
+	desc,
+	eq,
+	revenueCatSubscription,
+	sql,
+	subscription,
+} from "@english.now/db";
+import { capabilities, env } from "@english.now/env/server";
 
 export type SubscriptionRecord = typeof subscription.$inferSelect;
+export type NativeSubscriptionRecord =
+	typeof revenueCatSubscription.$inferSelect;
 
 export type SubscriptionSummary = {
 	status: string | null;
+	provider: "paddle" | "app_store" | "play_store" | "test_store" | null;
 	isPro: boolean;
 	plan: "free" | "pro";
 	currentPeriodEnd: Date | null;
@@ -14,17 +25,34 @@ export type SubscriptionSummary = {
 export function getSubscriptionSummary(
 	sub: SubscriptionRecord | null,
 	billingEnabled: boolean = capabilities.billing,
+	native: NativeSubscriptionRecord | null = null,
+	now = Date.now(),
 ): SubscriptionSummary {
-	const status = sub?.status ?? null;
+	const paddleIsPro = sub?.status === "active" || sub?.status === "trialing";
+	const nativeIsPro =
+		!!native?.accessUntil && native.accessUntil.getTime() > now;
+	const useNative = nativeIsPro && !paddleIsPro;
 	// Self-hosted instances without billing give every learner full access.
-	const isPro = !billingEnabled || status === "active" || status === "trialing";
+	const isPro = !billingEnabled || paddleIsPro || nativeIsPro;
+	const nativeStore = native?.store;
 
 	return {
-		status,
+		status: useNative ? native.status : (sub?.status ?? null),
+		provider:
+			useNative &&
+			(nativeStore === "app_store" ||
+				nativeStore === "play_store" ||
+				nativeStore === "test_store")
+				? nativeStore
+				: sub
+					? "paddle"
+					: null,
 		isPro,
 		plan: isPro ? "pro" : "free",
-		currentPeriodEnd: sub?.currentPeriodEnd ?? null,
-		canceledAt: sub?.canceledAt ?? null,
+		currentPeriodEnd: useNative
+			? native.currentPeriodEnd
+			: (sub?.currentPeriodEnd ?? null),
+		canceledAt: useNative ? null : (sub?.canceledAt ?? null),
 	};
 }
 
@@ -50,6 +78,26 @@ export async function getCurrentSubscription(userId: string) {
 }
 
 export async function getSubscriptionSummaryForUser(userId: string) {
-	const currentSubscription = await getCurrentSubscription(userId);
-	return getSubscriptionSummary(currentSubscription);
+	const [currentSubscription, [native]] = await Promise.all([
+		getCurrentSubscription(userId),
+		capabilities.revenueCat
+			? db
+					.select()
+					.from(revenueCatSubscription)
+					.where(
+						and(
+							eq(revenueCatSubscription.userId, userId),
+							eq(
+								revenueCatSubscription.environment,
+								env.REVENUECAT_ENVIRONMENT,
+							),
+						),
+					)
+			: [],
+	]);
+	return getSubscriptionSummary(
+		currentSubscription,
+		capabilities.billing,
+		native,
+	);
 }

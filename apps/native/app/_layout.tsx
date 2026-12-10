@@ -1,11 +1,5 @@
-import {
-	DarkTheme,
-	DefaultTheme,
-	type Theme,
-	ThemeProvider,
-} from "@react-navigation/native";
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
-import { Stack } from "expo-router";
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
@@ -23,11 +17,12 @@ import { useColorScheme } from "@/hooks/use-color-scheme";
 import { setAndroidNavigationBar } from "@/lib/android-navigation-bar";
 import { restoreAppearancePreference } from "@/lib/appearance";
 import { authClient } from "@/lib/auth-client";
+import { useRevenueCatAccount } from "@/lib/revenuecat";
 import { signOut } from "@/lib/social-auth";
 import { PALETTE } from "@/lib/theme";
 import { queryClient, trpc } from "@/lib/trpc";
 
-function navigationTheme(scheme: "light" | "dark"): Theme {
+function navigationTheme(scheme: "light" | "dark"): typeof DefaultTheme {
 	const base = scheme === "dark" ? DarkTheme : DefaultTheme;
 	const colors = PALETTE[scheme];
 	return {
@@ -96,6 +91,7 @@ function RootNavigator() {
 	}, [isSessionPending]);
 
 	const isSignedIn = !!session?.user;
+	useRevenueCatAccount(session?.user.id ?? null);
 
 	const profileQuery = useQuery({
 		...trpc.profile.get.queryOptions(),

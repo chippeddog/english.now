@@ -24,6 +24,7 @@ import filesRoutes from "./routes/files";
 import paddleRoutes from "./routes/paddle";
 import profileRoutes from "./routes/profile";
 import pronunciationRoutes from "./routes/pronunciation";
+import revenueCatRoutes from "./routes/revenuecat";
 import uploadRoutes from "./routes/upload";
 import { handleDeepgramProxy } from "./services/deepgram-stream";
 import { getQueue } from "./utils/queue";
@@ -137,6 +138,7 @@ app.route("/api/upload", uploadRoutes);
 
 // Paddle webhook routes (no auth required — Paddle calls directly)
 app.route("/api/paddle", paddleRoutes);
+app.route("/api/revenuecat", revenueCatRoutes);
 
 // Local file storage, used when R2 is not configured
 if (storage.kind === "local") {

@@ -1,12 +1,20 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "@tanstack/react-query";
+import { useRouter } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { useState } from "react";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import {
+	ActivityIndicator,
+	Linking,
+	Pressable,
+	Text,
+	View,
+} from "react-native";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { FieldLabel, SectionHeader } from "@/components/ui/section-header";
 import { apiFetch } from "@/lib/api";
 import type { RouterOutputs } from "@/lib/api-types";
+import { useNativeBillingAvailable } from "@/lib/revenuecat";
 import { useThemeColors } from "@/lib/theme";
 import { showMessage } from "@/lib/toast";
 import { trpc } from "@/lib/trpc";
@@ -26,14 +34,17 @@ const USAGE_ITEMS: { key: LimitKey; label: string }[] = [
 	{ key: "vocabularyReviews", label: "Vocabulary reviews" },
 ];
 
-function PlanLabel({ status }: { status: string | null | undefined }) {
-	if (status === "active" || status === "trialing") {
+function PlanLabel({
+	status,
+	isPro,
+}: {
+	status: string | null | undefined;
+	isPro: boolean;
+}) {
+	if (isPro) {
 		return (
 			<Text className="font-medium text-base text-ink">
-				Pro{" "}
-				<Text className="text-lime-700 italic dark:text-lime-400">
-					({status === "trialing" ? "Trial" : "Active"})
-				</Text>
+				Pro{status === "trialing" ? " (Trial)" : ""}
 			</Text>
 		);
 	}
@@ -56,8 +67,10 @@ function PlanLabel({ status }: { status: string | null | undefined }) {
 }
 
 export function BillingSection() {
+	const router = useRouter();
+	const nativeBilling = useNativeBillingAvailable();
 	const { data: subscription, isLoading: isLoadingSubscription } = useQuery(
-		trpc.profile.getSubscription.queryOptions(),
+		trpc.profile.getBillingStatus.queryOptions(),
 	);
 	const { data: limits, isLoading: isLoadingLimits } = useQuery(
 		trpc.profile.getUsageLimits.queryOptions(),
@@ -66,11 +79,21 @@ export function BillingSection() {
 	const [isOpeningPortal, setIsOpeningPortal] = useState(false);
 
 	const status = subscription?.status;
-	const isActive = status === "active" || status === "trialing";
+	const provider = subscription?.provider;
+	const managementUrl =
+		provider === "app_store"
+			? "https://apps.apple.com/account/subscriptions"
+			: provider === "play_store"
+				? "https://play.google.com/store/account/subscriptions"
+				: null;
 
 	const openPortal = async () => {
 		setIsOpeningPortal(true);
 		try {
+			if (managementUrl) {
+				await Linking.openURL(managementUrl);
+				return;
+			}
 			const response = await apiFetch("/api/paddle/customer-portal", {
 				method: "POST",
 			});
@@ -103,13 +126,22 @@ export function BillingSection() {
 				{isLoadingSubscription ? (
 					<ActivityIndicator className="self-start" />
 				) : (
-					<PlanLabel status={status} />
+					<PlanLabel status={status} isPro={subscription?.isPro === true} />
 				)}
+				{subscription && !subscription.isPro && nativeBilling ? (
+					<Pressable
+						onPress={() => router.push("/upgrade")}
+						accessibilityRole="button"
+						className="mt-3 self-start rounded-full bg-[#2458D3] px-5 py-3 active:opacity-80"
+					>
+						<Text className="font-semibold text-white">View Pro plans</Text>
+					</Pressable>
+				) : null}
 			</View>
 
-			{isActive && subscription?.currentPeriodEnd ? (
+			{subscription?.isPro && subscription.currentPeriodEnd ? (
 				<View>
-					<FieldLabel label="Next billing date" />
+					<FieldLabel label="Current period ends" />
 					<Text className="font-medium text-base text-ink">
 						{new Date(subscription.currentPeriodEnd).toLocaleDateString(
 							"en-US",
@@ -119,11 +151,14 @@ export function BillingSection() {
 				</View>
 			) : null}
 
-			{subscription && status !== "canceled" ? (
+			{managementUrl || (provider === "paddle" && status !== "canceled") ? (
 				<View>
 					<Text className="mb-2 text-ink-muted text-sm">
-						To manage your subscription, update payment details, or cancel, open
-						your customer portal.
+						{provider === "app_store"
+							? "Billed through the App Store."
+							: provider === "play_store"
+								? "Billed through Google Play."
+								: "Billed through Paddle."}
 					</Text>
 					<Pressable
 						onPress={openPortal}

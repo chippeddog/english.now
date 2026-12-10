@@ -323,6 +323,20 @@
 			"when": 1795965850889,
 			"tag": "0045_better_auth_1_7_indexes",
 			"breakpoints": true
+		},
+		{
+			"idx": 46,
+			"version": "7",
+			"when": 1796752412575,
+			"tag": "0046_revenuecat_subscription",
+			"breakpoints": true
+		},
+		{
+			"idx": 47,
+			"version": "7",
+			"when": 1796754380161,
+			"tag": "0047_revenuecat_grace_period",
+			"breakpoints": true
 		}
 	]
 }

@@ -83,7 +83,6 @@ export default function ContinueLearning({
 				className,
 			)}
 		>
-			<LogoMark className="-z-10 sm:-right-6 sm:-bottom-8 pointer-events-none absolute top-3 right-3 size-14 sm:top-auto sm:size-44 sm:opacity-90 md:size-52" />
 			<div
 				aria-hidden="true"
 				className="-z-10 pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.14),inset_0_0_0_1px_rgba(65,147,255,0.22)]"

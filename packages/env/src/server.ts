@@ -59,10 +59,21 @@ export const env = createEnv({
 		EMAIL_FROM: z.email().default("noreply@english.now"),
 		CONTACT_INBOX_EMAIL: z.email().default("hello@english.now"),
 
-		// Paddle payments. Without it, every user gets unlimited access.
+		// Web billing.
 		PADDLE_API_KEY: z.string().optional(),
 		PADDLE_WEBHOOK_SECRET: z.string().optional(),
 		PADDLE_ENVIRONMENT: z.enum(["sandbox", "production"]).default("sandbox"),
+		PADDLE_PRICE_MONTHLY: z.string().optional(),
+		PADDLE_PRICE_YEARLY: z.string().optional(),
+
+		// Native billing. Keep the API key and webhook secret server-side.
+		REVENUECAT_API_KEY: z.string().startsWith("sk_").optional(),
+		REVENUECAT_PROJECT_ID: z.string().optional(),
+		REVENUECAT_ENTITLEMENT_ID: z.string().optional(),
+		REVENUECAT_WEBHOOK_SECRET: z.string().optional(),
+		REVENUECAT_ENVIRONMENT: z
+			.enum(["sandbox", "production"])
+			.default("production"),
 
 		// Monitoring
 		SENTRY_DSN: z.url().optional(),
@@ -74,6 +85,14 @@ export const env = createEnv({
 	emptyStringAsUndefined: true,
 });
 
+const paddle = !!(env.PADDLE_API_KEY && env.PADDLE_WEBHOOK_SECRET);
+const revenueCat = !!(
+	env.REVENUECAT_API_KEY &&
+	env.REVENUECAT_PROJECT_ID &&
+	env.REVENUECAT_ENTITLEMENT_ID &&
+	env.REVENUECAT_WEBHOOK_SECRET
+);
+
 export const capabilities = {
 	googleAuth: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
 	appleAuth: !!(env.APPLE_CLIENT_ID && env.APPLE_CLIENT_SECRET),
@@ -82,7 +101,9 @@ export const capabilities = {
 		env.AUTOSEND_RESET_PASSWORD_TEMPLATE_ID &&
 		env.AUTOSEND_VERIFY_EMAIL_TEMPLATE_ID
 	),
-	billing: !!(env.PADDLE_API_KEY && env.PADDLE_WEBHOOK_SECRET),
+	billing: paddle || revenueCat,
+	paddle,
+	revenueCat,
 	pronunciationAssessment: !!(env.AZURE_SPEECH_KEY && env.AZURE_SPEECH_REGION),
 	deepgram: !!env.DEEPGRAM_API_KEY,
 	objectStorage: !!(

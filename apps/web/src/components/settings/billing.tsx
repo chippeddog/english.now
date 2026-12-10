@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { useCapabilities } from "@/hooks/use-capabilities";
 import { useTRPC } from "@/utils/trpc";
 
 export const Billing = () => {
@@ -14,8 +15,22 @@ export const Billing = () => {
 	const trpc = useTRPC();
 	const { openDialog } = useUpgradeDialog();
 	const { data: subscriptionData } = useQuery(
-		trpc.profile.getSubscription.queryOptions(),
+		trpc.profile.getBillingStatus.queryOptions(),
 	);
+	const { paddle } = useCapabilities();
+	const provider = subscriptionData?.provider;
+	const storeSettings =
+		provider === "app_store"
+			? {
+					name: "App Store",
+					url: "https://apps.apple.com/account/subscriptions",
+				}
+			: provider === "play_store"
+				? {
+						name: "Google Play",
+						url: "https://play.google.com/store/account/subscriptions",
+					}
+				: null;
 	const [isOpeningPortal, setIsOpeningPortal] = useState(false);
 	const handleOpenCustomerPortal = async () => {
 		setIsOpeningPortal(true);
@@ -35,7 +50,7 @@ export const Billing = () => {
 				);
 			}
 
-			window.open(data.url, "_blank");
+			window.location.assign(data.url);
 		} catch (error) {
 			toast.error(
 				error instanceof Error
@@ -52,14 +67,16 @@ export const Billing = () => {
 			<span className="text-muted-foreground">
 				{t("settings.billingSection.free")}
 			</span>
-			<Button
-				type="button"
-				variant="link"
-				className="h-auto gap-0.5 p-0 font-medium text-lime-700 italic underline hover:text-lime-800"
-				onClick={() => openDialog()}
-			>
-				({t("settings.billingSection.getPro")})
-			</Button>
+			{paddle ? (
+				<Button
+					type="button"
+					variant="link"
+					className="h-auto gap-0.5 p-0 font-medium text-lime-700 italic underline hover:text-lime-800"
+					onClick={() => openDialog()}
+				>
+					({t("settings.billingSection.getPro")})
+				</Button>
+			) : null}
 		</span>
 	);
 
@@ -72,7 +89,7 @@ export const Billing = () => {
 					{subscriptionData
 						? (() => {
 								const status = subscriptionData.status;
-								if (status === "active" || status === "trialing") {
+								if (subscriptionData.isPro) {
 									return (
 										<span className="inline-flex items-center gap-1.5">
 											{/* <span className="size-2 rounded-full bg-green-500" /> */}
@@ -115,43 +132,58 @@ export const Billing = () => {
 				</p>
 			</div>
 
-			{subscriptionData?.currentPeriodEnd &&
-				(subscriptionData.status === "active" ||
-					subscriptionData.status === "trialing") && (
-					<div>
-						<Label>{t("settings.billingSection.nextBillingDate")}</Label>
-						<p className="mt-1 font-medium">
-							{new Date(subscriptionData.currentPeriodEnd).toLocaleDateString(
-								i18n.resolvedLanguage || i18n.language || "en-US",
-								{
-									year: "numeric",
-									month: "long",
-									day: "numeric",
-								},
-							)}
-						</p>
-					</div>
-				)}
-
-			{subscriptionData && subscriptionData.status !== "canceled" && (
+			{subscriptionData?.currentPeriodEnd && subscriptionData.isPro && (
 				<div>
-					<p className="flex gap-1.5 text-sm">
-						{t("settings.billingSection.manageDescription")}{" "}
-						<Button
-							type="button"
-							variant="link"
-							onClick={() => void handleOpenCustomerPortal()}
-							disabled={isOpeningPortal}
-							className="m-0 h-auto cursor-pointer items-center gap-1 p-0! font-medium text-lime-700 hover:text-lime-800 hover:no-underline"
-						>
-							{isOpeningPortal
-								? t("settings.billingSection.customerPortalLoading")
-								: t("settings.billingSection.customerPortal")}
-							<ArrowUpRight className="size-4" />
-						</Button>
+					<Label>{t("settings.billingSection.nextBillingDate")}</Label>
+					<p className="mt-1 font-medium">
+						{new Date(subscriptionData.currentPeriodEnd).toLocaleDateString(
+							i18n.resolvedLanguage || i18n.language || "en-US",
+							{
+								year: "numeric",
+								month: "long",
+								day: "numeric",
+							},
+						)}
 					</p>
 				</div>
 			)}
+
+			{storeSettings && (
+				<a
+					href={storeSettings.url}
+					target="_blank"
+					rel="noopener noreferrer"
+					className="inline-flex items-center gap-1 text-lime-700 text-sm hover:underline"
+				>
+					{t("settings.billingSection.manageInStore", {
+						store: storeSettings.name,
+						defaultValue: "Manage in {{store}}",
+					})}
+					<ArrowUpRight className="size-4" />
+				</a>
+			)}
+
+			{paddle &&
+				provider === "paddle" &&
+				subscriptionData?.status !== "canceled" && (
+					<div>
+						<p className="flex gap-1.5 text-sm">
+							{t("settings.billingSection.manageDescription")}{" "}
+							<Button
+								type="button"
+								variant="link"
+								onClick={() => void handleOpenCustomerPortal()}
+								disabled={isOpeningPortal}
+								className="m-0 h-auto cursor-pointer items-center gap-1 p-0! font-medium text-lime-700 hover:text-lime-800 hover:no-underline"
+							>
+								{isOpeningPortal
+									? t("settings.billingSection.customerPortalLoading")
+									: t("settings.billingSection.customerPortal")}
+								<ArrowUpRight className="size-4" />
+							</Button>
+						</p>
+					</div>
+				)}
 		</div>
 	);
 };

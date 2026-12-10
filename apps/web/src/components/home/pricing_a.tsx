@@ -26,7 +26,7 @@ export function Pricing() {
 
 		await openCheckout({
 			priceId: plan.paddlePriceId,
-			userId: session.user.id,
+
 			email: session.user.email,
 		}).finally(() => {
 			setIsLoading(false);

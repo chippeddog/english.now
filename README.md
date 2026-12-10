@@ -55,7 +55,8 @@ The server prints the enabled integrations on startup, for example `[capabilitie
 | Deepgram | `DEEPGRAM_API_KEY` | Speech-to-text and text-to-speech use OpenAI; live read-aloud transcription is off |
 | Azure Speech | `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` | Pronunciation practice is hidden; conversation reviews skip pronunciation scores |
 | Cloudflare R2 | `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_PUBLIC_URL` | Audio and avatars are stored on local disk (`LOCAL_STORAGE_DIR`) and served from `/files` |
-| Paddle billing | `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET` (+ `VITE_PADDLE_*` in the web app) | Billing UI is hidden and every learner gets unlimited access |
+| Paddle web billing | `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET`, `PADDLE_PRICE_*` (+ `VITE_PADDLE_*` in the web app) | Web checkout is unavailable |
+| RevenueCat native billing | `REVENUECAT_*` on the API and `EXPO_PUBLIC_REVENUECAT_*` in Expo | In-app checkout is unavailable |
 | Langfuse | `LANGFUSE_*` | No LLM tracing |
 | Sentry | `SENTRY_DSN`, `VITE_SENTRY_DSN` | No error reporting |
 
@@ -103,7 +104,17 @@ packages/
    - `NODE_ENV=production`
    - R2 (or keep a persistent volume for `LOCAL_STORAGE_DIR`)
 3. Deploy the web app to Cloudflare Workers: copy `apps/web/wrangler.example.jsonc` to `wrangler.jsonc`, set `VITE_SERVER_URL` and `VITE_APP_URL`, then run `pnpm -F web deploy`.
-4. For billing, configure Paddle on both the server and the web app, and point the Paddle webhook to `https://<api>/api/paddle/webhook`.
+4. Configure billing as described below. With both providers disabled, every learner has unlimited access.
+
+## Billing
+
+The API combines Paddle and RevenueCat access using the same signed-in account ID. A qualifying purchase from either provider enables Pro on web and mobile.
+
+**Paddle web checkout.** Set matching monthly and yearly price IDs in the API (`PADDLE_PRICE_MONTHLY` and `PADDLE_PRICE_YEARLY`) and web (`VITE_PADDLE_PRICE_MONTHLY` and `VITE_PADDLE_PRICE_YEARLY`). The API and web environment must match. Sandbox uses a `test_` client token and sandbox price IDs. Production uses a `live_` client token and production price IDs. Give the API key permission to create transactions and customer portal sessions. Point Paddle subscription notifications at `https://<api>/api/paddle/webhook`. Deploy the API and web checkout together so new Paddle subscriptions carry the server's verified account binding. Subscriptions already linked in the database continue to sync. Checkouts opened before this change that have yet to link a subscription should be completed before deploying or reopened afterward.
+
+**RevenueCat native checkout.** The hosted project is `proj1ef9604b` and the Pro entitlement's API ID is `entla193b3fb0f`. The Expo app uses the entitlement's lookup key (`english․now Pro`, with `․` as the separator). Connect the App Store and Play Store credentials for `now.english.app`, import the actual subscription products, and attach each product to the Pro entitlement and its package in the current offering. The app reads the packages, localized prices, and confirmed free trials from the SDK. [Expo setup](https://www.revenuecat.com/docs/getting-started/installation/expo), [custom paywalls](https://www.revenuecat.com/docs/paywalls/custom-paywalls-index)
+
+Apply the migrations before enabling native billing. Create a RevenueCat v2 API key with `customer_information:subscriptions:read` and set it on the API. In RevenueCat, point the webhook at `https://<api>/api/revenuecat/webhook` and set its Authorization header to `Bearer <REVENUECAT_WEBHOOK_SECRET>`. Include billing issues, renewals, expirations, and transfers. Use `REVENUECAT_ENVIRONMENT=production` for the live API and `sandbox` for the API that handles test purchases. Set the corresponding public SDK keys in Expo. A development build with a Test Store key requires an API configured for `sandbox`. [API keys](https://www.revenuecat.com/docs/projects/authentication), [webhooks](https://www.revenuecat.com/docs/integrations/webhooks)
 
 ## Development
 

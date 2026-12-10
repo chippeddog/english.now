@@ -23,6 +23,10 @@ export default function AppLayout() {
 		<Stack screenOptions={{ headerShown: false }}>
 			<Stack.Screen name="(tabs)" />
 			<Stack.Screen
+				name="upgrade"
+				options={{ presentation: "fullScreenModal" }}
+			/>
+			<Stack.Screen
 				name="daily-goal"
 				options={{
 					presentation: "formSheet",

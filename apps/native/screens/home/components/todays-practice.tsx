@@ -1,10 +1,12 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { Panel, PanelHeader } from "@/components/ui/panel";
 import { Skeleton } from "@/components/ui/skeleton";
 import { openOnWeb } from "@/lib/open-on-web";
+import { useNativeBillingAvailable } from "@/lib/revenuecat";
 import { COLORS, SKILL_TINT, useThemeColors } from "@/lib/theme";
 import { showMessage } from "@/lib/toast";
 import { queryClient, trpc } from "@/lib/trpc";
@@ -60,13 +62,6 @@ function isFreeLimitError(error: unknown) {
 	);
 }
 
-function showUpgradeMessage() {
-	showMessage(
-		"Upgrade to unlock",
-		"You've used today's free practice. Upgrade on english.now to keep practicing.",
-	);
-}
-
 function invalidatePlans() {
 	queryClient.invalidateQueries({
 		queryKey: trpc.practice.getHomeTodayPlan.queryKey(),
@@ -77,7 +72,20 @@ function invalidatePlans() {
 }
 
 export function TodaysPractice() {
+	const router = useRouter();
+	const billingAvailable = useNativeBillingAvailable();
 	const [startingId, setStartingId] = useState<string | null>(null);
+
+	function showUpgradeMessage() {
+		if (billingAvailable) {
+			router.push("/upgrade");
+			return;
+		}
+		showMessage(
+			"Free practice limit reached",
+			"You’ve used your free practice for now.",
+		);
+	}
 
 	const { data, isLoading } = useQuery({
 		...trpc.practice.getHomeTodayPlan.queryOptions(),

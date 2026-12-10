@@ -10,14 +10,64 @@
   "features": {
     "title": "English learning is broken.",
     "titleLine2": "We are here to fix it for you",
-    "learnMore": "Want to more about our features?",
+    "subtitle": "Lessons, conversations, feedback, and review in one daily plan. What you learn turns into something you say.",
+    "learnMore": "Want to know more about our features?",
     "learnMoreLink": "Learn more",
     "items": {
       "speaking": "Practice conversation",
       "mistakes": "Review mistakes",
       "vocabulary": "Vocabulary",
       "lessons": "Personalized lessons"
+    },
+    "cards": {
+      "freely": "Practice freely.\nNo judgement, ever.",
+      "pronunciation": {
+        "title": "Hear the difference. Fix your pronunciation.",
+        "description": "Read a sentence out loud and get a score for every word, with a tip for each sound you miss."
+      },
+      "skills": {
+        "title": "Speaking, listening, grammar, vocabulary. Taught properly.",
+        "description": "Role-plays and voice calls with an AI tutor, plus the lessons and exercises that make new English stick.",
+        "chips": {
+          "roleplays": "Role-plays",
+          "calls": "Voice calls",
+          "pronunciation": "Pronunciation",
+          "grammar": "Grammar",
+          "vocabulary": "Vocabulary",
+          "miniClasses": "Mini-classes"
+        }
+      },
+      "tutors": {
+        "title": "Pick a tutor who fits your mood.",
+        "description": "Four voices and personalities. Switch any time."
+      },
+      "mistakes": "Learn from your mistakes.",
+      "path": "Structured paths for your goal and level.",
+      "scenarios": {
+        "eyebrow": "Role-plays and topics",
+        "title": "Practice any situation.\nYour job, your life."
+      }
     }
+  },
+  "howItWorks": {
+    "eyebrow": "How it works",
+    "title": "Everything you need, one tap away.",
+    "subtitle": "Swipe through the tools you'll use in every session.",
+    "previous": "Previous",
+    "next": "Next",
+    "steps": {
+      "mic": "Tap the mic and talk",
+      "translate": "Translate and save words",
+      "check": "Get every answer checked",
+      "hint": "Stuck? Ask for a hint",
+      "review": "Review after each session",
+      "call": "Call a tutor any time",
+      "remember": "Words come back on time"
+    }
+  },
+  "socialProof": {
+    "title": "Loved by learners in {{countries}} countries.",
+    "subtitle": "Average rating from {{reviews}} learners"
   },
   "compare": {
     "title": "Private-tutor in your pocket for 50x cheaper than a real one",

@@ -3,7 +3,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Check, Loader2, X } from "lucide-react";
 import { useState } from "react";
-import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { openCheckout } from "@/lib/paddle";
 import { useTRPC } from "@/utils/trpc";
@@ -168,12 +167,8 @@ export default function Upgrade() {
 										priceId: isAnnual
 											? PADDLE_PRICE_IDS.yearly
 											: PADDLE_PRICE_IDS.monthly,
-										userId: session.user.id,
+
 										email: session.user.email,
-										onSuccess: (data) => {
-											console.log(data);
-											toast.success("Subscription successful");
-										},
 									}).finally(() => {
 										setIsLoading(false);
 									});

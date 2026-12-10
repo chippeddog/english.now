@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
 	getSubscriptionSummary,
+	type NativeSubscriptionRecord,
 	type SubscriptionRecord,
 } from "./subscription";
 
@@ -38,5 +39,33 @@ describe("getSubscriptionSummary", () => {
 			isPro: true,
 			plan: "pro",
 		});
+	});
+
+	it("preserves access when either billing provider still covers the account", () => {
+		const native: NativeSubscriptionRecord = {
+			userId: "user",
+			environment: "production",
+			store: "app_store",
+			status: "trialing",
+			currentPeriodEnd: new Date(2_000),
+			accessUntil: new Date(2_000),
+			graceTransactionId: null,
+			gracePeriodEnd: null,
+			syncedAt: new Date(1_000),
+		};
+		expect(
+			getSubscriptionSummary(sub("canceled"), true, native, 1_500),
+		).toMatchObject({
+			isPro: true,
+			provider: "app_store",
+			status: "trialing",
+		});
+		expect(
+			getSubscriptionSummary(sub("active"), true, native, 2_000),
+		).toMatchObject({
+			isPro: true,
+			provider: "paddle",
+		});
+		expect(getSubscriptionSummary(null, true, native, 2_000).isPro).toBe(false);
 	});
 });

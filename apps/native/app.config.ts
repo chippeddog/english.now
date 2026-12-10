@@ -1,4 +1,5 @@
 import type { ConfigContext, ExpoConfig } from "expo/config";
+import { AndroidConfig, withAndroidManifest } from "expo/config-plugins";
 
 function getGoogleIosUrlScheme() {
 	const iosClientId = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID;
@@ -18,20 +19,30 @@ export default ({ config }: ConfigContext): ExpoConfig => {
 		);
 	}
 
-	return {
-		...config,
-		name: config.name ?? "english.now",
-		slug: config.slug ?? "english.now",
-		plugins: [
-			...(config.plugins ?? []),
-			...(iosUrlScheme
-				? [
-						["@react-native-google-signin/google-signin", { iosUrlScheme }] as [
-							string,
-							{ iosUrlScheme: string },
-						],
-					]
-				: []),
-		],
-	};
+	return withAndroidManifest(
+		{
+			...config,
+			name: config.name ?? "english.now",
+			slug: config.slug ?? "english.now",
+			plugins: [
+				...(config.plugins ?? []),
+				...(iosUrlScheme
+					? [
+							[
+								"@react-native-google-signin/google-signin",
+								{ iosUrlScheme },
+							] as [string, { iosUrlScheme: string }],
+						]
+					: []),
+			],
+		},
+		(config) => {
+			// Google Play payment verification can briefly switch to a banking app.
+			const activity = AndroidConfig.Manifest.getMainActivityOrThrow(
+				config.modResults,
+			);
+			activity.$["android:launchMode"] = "singleTop";
+			return config;
+		},
+	);
 };

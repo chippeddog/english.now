@@ -1,12 +1,16 @@
 import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import { Pressable, Text, View } from "react-native";
-import { openOnWeb } from "@/lib/open-on-web";
+import { useNativeBillingAvailable } from "@/lib/revenuecat";
 import { liftedShadow } from "@/lib/theme";
 
 export function UpgradeBanner() {
+	const router = useRouter();
+	const available = useNativeBillingAvailable();
+	if (!available) return null;
 	return (
 		<Pressable
-			onPress={() => openOnWeb("/pricing")}
+			onPress={() => router.push("/upgrade")}
 			accessibilityRole="button"
 			accessibilityLabel="Upgrade to Pro"
 			className="overflow-hidden rounded-3xl bg-[#007AFF] px-5 py-4 active:opacity-90"

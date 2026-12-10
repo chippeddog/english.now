@@ -11,6 +11,7 @@ import {
 	useState,
 } from "react";
 import { toast } from "sonner";
+import { useCapabilities } from "@/hooks/use-capabilities";
 import { authClient } from "@/lib/auth-client";
 import { getPricePreviews, openCheckout } from "@/lib/paddle";
 import _plans from "@/lib/plans";
@@ -69,18 +70,23 @@ export function useUpgradeDialog() {
 
 export function UpgradeDialogProvider({ children }: { children: ReactNode }) {
 	const posthog = usePostHog();
+	const { paddle } = useCapabilities();
 	const [open, setOpen] = useState(false);
 	const value = useMemo(
 		() => ({
 			open,
 			openDialog: () => {
+				if (!paddle) {
+					toast.info("Web checkout is unavailable.");
+					return;
+				}
 				posthog.capture("upgrade_dialog_opened");
 				setOpen(true);
 			},
 			closeDialog: () => setOpen(false),
 			setOpen,
 		}),
-		[open, posthog],
+		[open, paddle, posthog],
 	);
 
 	return (
@@ -279,13 +285,8 @@ export default function UpgradeDialog({
 							setIsLoading(true);
 							await openCheckout({
 								priceId: selected.paddlePriceId,
-								userId: session.user.id,
-								email: session.user.email,
 
-								onSuccess: (data) => {
-									console.log(data);
-									toast.success("Subscription successful");
-								},
+								email: session.user.email,
 							}).finally(() => {
 								setIsLoading(false);
 							});

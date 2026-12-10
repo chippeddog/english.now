@@ -1,6 +1,10 @@
-import { getCurrentSubscription } from "@english.now/api/services/subscription";
+import { createHmac, timingSafeEqual } from "node:crypto";
+import {
+	getCurrentSubscription,
+	getSubscriptionSummaryForUser,
+} from "@english.now/api/services/subscription";
 import { auth } from "@english.now/auth";
-import { db, sql, subscription } from "@english.now/db";
+import { db, eq, sql, subscription } from "@english.now/db";
 import { capabilities, env } from "@english.now/env/server";
 import {
 	Environment,
@@ -11,11 +15,16 @@ import {
 } from "@paddle/paddle-node-sdk";
 import * as Sentry from "@sentry/node";
 import { Hono } from "hono";
+import { z } from "zod";
+import { jsonBodyLimit } from "@/middleware/body-limit";
+import { rateLimit } from "@/middleware/rate-limit";
 
-const paddleRoutes = new Hono();
+const paddleRoutes = new Hono<{
+	Variables: { session: typeof auth.$Infer.Session };
+}>();
 
 const paddle =
-	capabilities.billing && env.PADDLE_API_KEY
+	capabilities.paddle && env.PADDLE_API_KEY
 		? new Paddle(env.PADDLE_API_KEY, {
 				environment:
 					env.PADDLE_ENVIRONMENT === "production"
@@ -30,6 +39,74 @@ paddleRoutes.use("*", async (c, next) => {
 	}
 	return next();
 });
+
+const allowedPrices =
+	env.PADDLE_ENVIRONMENT === "production"
+		? [env.PADDLE_PRICE_MONTHLY, env.PADDLE_PRICE_YEARLY]
+		: [
+				env.PADDLE_PRICE_MONTHLY ?? "pri_01kh1nvx0wzte3e2eh167dmpn1",
+				env.PADDLE_PRICE_YEARLY ?? "pri_01kh1nxwx4xjmzas0fgwkvjb1k",
+			];
+
+function signCheckout(userId: string, priceId: string) {
+	return createHmac("sha256", env.BETTER_AUTH_SECRET)
+		.update(
+			JSON.stringify([
+				"paddle-checkout",
+				env.PADDLE_ENVIRONMENT,
+				userId,
+				priceId,
+			]),
+		)
+		.digest("hex");
+}
+
+const checkoutInput = z.object({
+	environment: z.enum(["sandbox", "production"]),
+	priceId: z
+		.string()
+		.regex(/^pri_[a-z0-9]+$/)
+		.max(64),
+});
+
+paddleRoutes.post(
+	"/checkout",
+	jsonBodyLimit,
+	async (c, next) => {
+		const session = await auth.api.getSession({ headers: c.req.raw.headers });
+		if (!session) return c.json({ error: "Unauthorized" }, 401);
+		c.set("session", session);
+		return next();
+	},
+	rateLimit({ max: 8, windowMs: 60_000 }),
+	async (c) => {
+		if (!paddle) return c.json({ error: "Billing is not configured" }, 404);
+		const parsed = checkoutInput.safeParse(
+			await c.req.json().catch(() => null),
+		);
+		if (!parsed.success)
+			return c.json({ error: "Invalid checkout request" }, 400);
+		if (parsed.data.environment !== env.PADDLE_ENVIRONMENT) {
+			return c.json(
+				{ error: "Checkout environment does not match the billing server" },
+				409,
+			);
+		}
+		if (!allowedPrices.includes(parsed.data.priceId)) {
+			return c.json({ error: "This plan is unavailable" }, 400);
+		}
+		const { priceId } = parsed.data;
+		const { id: userId } = c.get("session").user;
+		const summary = await getSubscriptionSummaryForUser(userId);
+		if (summary.isPro)
+			return c.json({ error: "Your account already has Pro access" }, 409);
+		const transaction = await paddle.transactions.create({
+			items: [{ priceId, quantity: 1 }],
+			customData: { userId, checkoutSignature: signCheckout(userId, priceId) },
+		});
+		return c.json({ transactionId: transaction.id });
+	},
+);
 
 paddleRoutes.post("/customer-portal", async (c) => {
 	if (!paddle) return c.json({ error: "Billing is not configured" }, 404);
@@ -87,7 +164,7 @@ const SUBSCRIPTION_EVENTS = new Set<string>([
  * table accordingly. The webhook secret is used to verify the signature
  * of each incoming request.
  */
-paddleRoutes.post("/webhook", async (c) => {
+paddleRoutes.post("/webhook", jsonBodyLimit, async (c) => {
 	if (!paddle || !env.PADDLE_WEBHOOK_SECRET) {
 		return c.json({ error: "Billing is not configured" }, 404);
 	}
@@ -138,9 +215,29 @@ async function upsertSubscription(
 	data: SubscriptionNotification,
 	occurredAt: Date,
 ) {
-	const userId = (data.customData as Record<string, string> | null)?.userId;
+	const priceId = data.items?.[0]?.price?.id ?? null;
+	const [existing] = await db
+		.select({ userId: subscription.userId })
+		.from(subscription)
+		.where(eq(subscription.paddleSubscriptionId, data.id))
+		.limit(1);
+	const customData = data.customData as Record<string, unknown> | null;
+	const candidate = customData?.userId;
+	const signature = customData?.checkoutSignature;
+	const verifiedUserId =
+		typeof candidate === "string" &&
+		priceId &&
+		typeof signature === "string" &&
+		/^[a-f0-9]{64}$/.test(signature) &&
+		timingSafeEqual(
+			Buffer.from(signature, "hex"),
+			Buffer.from(signCheckout(candidate, priceId), "hex"),
+		)
+			? candidate
+			: null;
+	const userId = existing?.userId ?? verifiedUserId;
 	if (!userId) {
-		const message = `[Paddle Webhook] No userId in customData for subscription ${data.id}`;
+		const message = `[Paddle Webhook] No verified account binding for subscription ${data.id}`;
 		console.error(message);
 		Sentry.captureMessage(message, {
 			level: "error",
@@ -149,7 +246,6 @@ async function upsertSubscription(
 		return;
 	}
 
-	const priceId = data.items?.[0]?.price?.id ?? null;
 	const periodStart = data.currentBillingPeriod?.startsAt
 		? new Date(data.currentBillingPeriod.startsAt)
 		: null;
@@ -184,7 +280,7 @@ async function upsertSubscription(
 				paddleEventOccurredAt: occurredAt,
 				updatedAt: now,
 			},
-			setWhere: sql`${subscription.paddleEventOccurredAt} is null or ${subscription.paddleEventOccurredAt} <= ${occurredAt.toISOString()}::timestamp`,
+			setWhere: sql`${subscription.paddleEventOccurredAt} is null or ${subscription.paddleEventOccurredAt} < ${occurredAt.toISOString()}::timestamp`,
 		})
 		.returning({ id: subscription.id });
 

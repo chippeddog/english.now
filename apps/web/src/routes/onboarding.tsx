@@ -323,12 +323,12 @@ function OnboardingPage() {
 
 			// Paid plan (Monthly/Yearly): open Paddle checkout
 			if (plan?.paddlePriceId && session?.user) {
-				await openCheckout({
+				const opened = await openCheckout({
 					priceId: plan.paddlePriceId,
-					userId: session.user.id,
+
 					email: session.user.email,
 				});
-				return;
+				if (opened) return;
 			}
 
 			// Free plan: continue to content generation

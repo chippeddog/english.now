@@ -48,7 +48,7 @@ export function usePlanCheckout(billingPeriod: BillingPeriod) {
 		try {
 			await openCheckout({
 				priceId,
-				userId: session.user.id,
+
 				email: session.user.email,
 			});
 		} finally {
