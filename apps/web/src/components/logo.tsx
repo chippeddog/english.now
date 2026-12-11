@@ -21,7 +21,7 @@ export function LogoMark({ className }: LogoMarkProps) {
 	const id = (name: string) => `${uid}-${name}`;
 
 	return (
-		<div className={cn("logo-mark relative size-9", className)}>
+		<div className={cn("logo-mark relative size-8.5", className)}>
 			<svg
 				aria-hidden="true"
 				xmlns="http://www.w3.org/2000/svg"

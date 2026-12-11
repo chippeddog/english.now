@@ -38,7 +38,7 @@ function HomeComponent() {
 			<Hero />
 			<hr className="my-16 border-border/50 border-t md:my-24" />
 			<Features />
-			<HowItWorks />
+			{/* <HowItWorks /> */}
 			<SocialProof />
 			{/* <FeaturesA /> */}
 			{/* <UseCases /> */}

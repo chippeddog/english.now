@@ -1,5 +1,5 @@
 import { useTranslation } from "@english.now/i18n";
-import { ArrowRight, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
@@ -16,16 +16,7 @@ type Testimonial = {
 	tone: string;
 };
 
-const CEFR_BADGE: Record<Cefr, string> = {
-	A1: "bg-emerald-50 text-emerald-700",
-	A2: "bg-teal-50 text-teal-700",
-	B1: "bg-blue-50 text-blue-700",
-	B2: "bg-indigo-50 text-indigo-700",
-	C1: "bg-purple-50 text-purple-700",
-	C2: "bg-rose-50 text-rose-700",
-};
-
-const RATING = { score: "4.8", reviews: "2,400+", countries: "120+" };
+const RATING = { score: "4.8", reviews: "2,400+", countries: "20+" };
 
 const TESTIMONIALS: readonly Testimonial[] = [
 	{
@@ -264,39 +255,13 @@ export function SocialProof() {
 
 	return (
 		<section className="relative mx-[calc(50%-50vw)] mt-20 border-[rgba(23,32,51,0.06)] py-16 md:mt-28 md:py-24">
-			<div className="mx-auto grid max-w-6xl gap-6 px-4 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-12">
-				<h2 className="max-w-[18ch] text-balance font-geist-serif font-normal text-[#172033] text-[clamp(2.25rem,4.6vw,3.5rem)] leading-[1.05] tracking-[-0.035em]">
+			<div className="mx-auto grid max-w-6xl gap-6 px-4 md:items-end md:gap-12">
+				<h2 className="text-balance text-center font-geist-serif font-normal text-[#172033] text-[clamp(2.25rem,4.6vw,3.5rem)] leading-[1.05] tracking-[-0.035em]">
 					{t("socialProof.title", { countries: RATING.countries })}
 				</h2>
-				<div className="flex items-center gap-4 md:pb-1.5">
-					<span aria-hidden="true" className="-space-x-2.5 flex shrink-0">
-						{TESTIMONIALS.slice(0, 4).map((testimonial) => (
-							<span
-								key={testimonial.name}
-								className={cn(
-									"flex size-10 items-center justify-center rounded-full font-semibold text-[#172033] text-[12px] ring-[#F5F7FA] ring-[3px]",
-									testimonial.tone,
-								)}
-							>
-								{initials(testimonial.name)}
-							</span>
-						))}
-					</span>
-					<div>
-						<p className="flex items-center gap-2">
-							<span className="font-semibold text-[#172033] text-[1.75rem] tabular-nums leading-none tracking-[-0.02em]">
-								{RATING.score}
-							</span>
-							<Stars rating={5} />
-						</p>
-						<p className="mt-1 text-[#5B6478] text-sm">
-							{t("socialProof.subtitle", { reviews: RATING.reviews })}
-						</p>
-					</div>
-				</div>
 			</div>
 
-			<div className="mt-10 flex flex-col gap-4 [mask-image:linear-gradient(90deg,transparent,black_7%,black_93%,transparent)] md:mt-14">
+			<div className="mask-[linear-gradient(90deg,transparent,black_7%,black_93%,transparent)] mt-10 flex flex-col gap-4 md:mt-14">
 				<MarqueeRow items={ROWS[0]} duration="80s" />
 				<MarqueeRow items={ROWS[1]} duration="90s" reverse />
 			</div>

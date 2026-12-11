@@ -1,63 +1,91 @@
 import { useTranslation } from "@english.now/i18n";
-import { ArrowRight, MessageCircle, Target, Trophy } from "lucide-react";
-import { Button } from "../ui/button";
+import {
+	ArrowRight,
+	AudioWaveform,
+	Clock,
+	MessageCircle,
+	Target,
+} from "lucide-react";
+import { LogoMark } from "@/components/logo";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { OPTION_CARD_SHADOW } from "./onboarding-data";
 
-export default function WelcomeStep({ onNext }: { onNext: () => void }) {
+export default function WelcomeStep({
+	onNext,
+	firstName,
+}: {
+	onNext: () => void;
+	firstName?: string | null;
+}) {
 	const { t } = useTranslation("onboarding");
-	const { t: tCommon } = useTranslation("common");
-	return (
-		<div className="flex flex-1 flex-col items-center justify-center px-4 py-12">
-			<div className="mx-auto w-full max-w-md text-center">
-				<div className="mb-6 flex items-center justify-center">
-					<div className="relative size-20 overflow-hidden rounded-4xl border border-[#C6F64D] bg-[radial-gradient(100%_100%_at_50%_0%,#EFFF9B_0%,#D8FF76_60%,#C6F64D_100%)]">
-						<img
-							className="absolute bottom-[-15px] h-full w-full object-contain"
-							src="/logo-404.svg"
-							alt="English Now Logo"
-							width={62}
-							height={62}
-						/>
-					</div>
-				</div>
 
-				<h1 className="mb-4 font-bold font-lyon text-4xl tracking-tight md:text-5xl">
+	const pillars = [
+		{
+			icon: MessageCircle,
+			tint: "bg-[#C5E0FF]",
+			iconColor: "text-[#0F3D75]",
+			label: t("welcome.features.conversations"),
+		},
+		{
+			icon: Target,
+			tint: "bg-[#E3D4FF]",
+			iconColor: "text-[#462683]",
+			label: t("welcome.features.personalizedPath"),
+		},
+		{
+			icon: AudioWaveform,
+			tint: "bg-[#FFD0B5]",
+			iconColor: "text-[#7A3010]",
+			label: t("welcome.features.trackProgress"),
+		},
+	];
+
+	return (
+		<div className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center px-4 py-10 sm:px-6 lg:py-14">
+			<div className="w-full text-center">
+				<h1 className="font-geist-serif font-normal text-[#16152a] text-[2.5rem] leading-[1.08] tracking-[-0.04em] sm:text-[3rem]">
 					{t("welcome.title")}
 				</h1>
 
-				<p className="mb-8 text-muted-foreground md:text-lg">
-					{t("welcome.subtitle")}
-				</p>
-
-				<div className="mb-8 space-y-3 text-left">
-					{[
-						{ icon: MessageCircle, text: t("welcome.features.conversations") },
-						{ icon: Target, text: t("welcome.features.personalizedPath") },
-						{ icon: Trophy, text: t("welcome.features.trackProgress") },
-					].map((feature) => (
-						<div
-							key={feature.text}
-							className="group flex items-center gap-3 rounded-2xl bg-white p-3 transition-all duration-300 hover:bg-neutral-50"
-							style={{
-								boxShadow:
-									"0 0 0 1px rgba(0,0,0,.05),0 10px 10px -5px rgba(0,0,0,.04),0 20px 25px -5px rgba(0,0,0,.04),0 20px 32px -12px rgba(0,0,0,.04)",
-							}}
+				<ul className="mt-8 space-y-2.5 text-left">
+					{pillars.map((pillar) => (
+						<li
+							key={pillar.label}
+							className={cn(
+								"flex items-center gap-3.5 rounded-2xl bg-white px-4 py-3.5",
+								OPTION_CARD_SHADOW,
+							)}
 						>
-							<div className="flex size-10 items-center justify-center rounded-xl border border-[#C6F64D] bg-radial from-[#EFFF9B] to-[#D8FF76]">
-								<feature.icon className="size-5 text-lime-700" />
-							</div>
-							<span className="font-medium">{feature.text}</span>
-						</div>
+							<span
+								className={cn(
+									"flex size-9 shrink-0 items-center justify-center rounded-xl",
+									pillar.tint,
+								)}
+							>
+								<pillar.icon className={cn("size-4", pillar.iconColor)} />
+							</span>
+							<span className="font-medium text-[#172033] text-[15px]">
+								{pillar.label}
+							</span>
+						</li>
 					))}
+				</ul>
+
+				<div className="mt-8 flex flex-col items-center gap-3">
+					<Button
+						size="lg"
+						variant="gradientBlue"
+						className="h-12 w-full cursor-pointer rounded-xl px-7 font-medium text-[15px]"
+						onClick={onNext}
+					>
+						{t("welcome.cta")}
+					</Button>
+					<span className="flex items-center gap-1.5 text-[#5B6478] text-xs">
+						<Clock className="size-3.5" />
+						{t("welcome.estimate")}
+					</span>
 				</div>
-				<Button
-					size="lg"
-					variant="progress"
-					className="h-14 w-full rounded-2xl text-base"
-					onClick={onNext}
-				>
-					{tCommon("actions.getStarted")}
-					<ArrowRight className="size-5" />
-				</Button>
 			</div>
 		</div>
 	);

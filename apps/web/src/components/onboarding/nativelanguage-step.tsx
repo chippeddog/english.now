@@ -1,120 +1,146 @@
-import { useTranslation } from "@english.now/i18n";
-import { ArrowRight, Check } from "lucide-react";
-import { useState } from "react";
+import { getPreferredLanguage, useTranslation } from "@english.now/i18n";
+import { Check, Search, X } from "lucide-react";
+import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
-import { Button } from "../ui/button";
-
-const LANGUAGES = [
-	{ id: "uk", name: "Ukrainian", flag: "🇺🇦" },
-	{ id: "en", name: "English", flag: "🇬🇧" },
-	{ id: "fr", name: "French", flag: "🇫🇷" },
-	{ id: "es", name: "Spanish", flag: "🇪🇸" },
-	{ id: "de", name: "German", flag: "🇩🇪" },
-	{ id: "pt", name: "Portuguese", flag: "🇵🇹" },
-	{ id: "it", name: "Italian", flag: "🇮🇹" },
-	{ id: "pl", name: "Polish", flag: "🇵🇱" },
-	{ id: "ja", name: "Japanese", flag: "🇯🇵" },
-	{ id: "ko", name: "Korean", flag: "🇰🇷" },
-	{ id: "zh", name: "Chinese", flag: "🇨🇳" },
-	{ id: "ar", name: "Arabic", flag: "🇸🇦" },
-	{ id: "hi", name: "Hindi", flag: "🇮🇳" },
-	{ id: "tr", name: "Turkish", flag: "🇹🇷" },
-];
+import { LanguageFlag } from "./language-flag";
+import { LANGUAGES, OPTION_CARD_SHADOW } from "./onboarding-data";
 
 export default function NativeLanguageStep({
 	selected,
 	onSelect,
-	onNext,
-	canProceed,
 }: {
 	selected: string;
 	onSelect: (id: string) => void;
-	onNext: () => void;
-	canProceed: boolean;
 }) {
 	const [search, setSearch] = useState("");
 	const { t } = useTranslation("onboarding");
-	const { t: tCommon } = useTranslation("common");
-	const filtered = LANGUAGES.filter((lang) =>
-		lang.name.toLowerCase().includes(search.toLowerCase()),
-	);
+
+	const suggestedLangId = useMemo(() => {
+		const preferred = getPreferredLanguage();
+		return LANGUAGES.some((lang) => lang.id === preferred) ? preferred : null;
+	}, []);
+
+	const orderedLanguages = useMemo(() => {
+		const query = search.trim().toLowerCase();
+		const list = LANGUAGES.filter(
+			(lang) =>
+				!query ||
+				lang.name.toLowerCase().includes(query) ||
+				lang.nativeName.toLowerCase().includes(query) ||
+				lang.id.toLowerCase() === query,
+		);
+
+		if (query || !suggestedLangId) return list;
+
+		return [...list].sort((a, b) => {
+			if (a.id === suggestedLangId) return -1;
+			if (b.id === suggestedLangId) return 1;
+			return 0;
+		});
+	}, [search, suggestedLangId]);
 
 	return (
-		<div className="flex flex-1 flex-col px-4 py-8">
-			<div className="mx-auto w-full max-w-lg">
-				<div className="mb-8 text-center">
-					<h1 className="mb-4 font-bold font-lyon text-4xl tracking-tight md:text-5xl">
-						{t("nativeLanguage.title")}
-					</h1>
-					<p className="text-muted-foreground md:text-lg">
-						{t("nativeLanguage.subtitle")}
-					</p>
-				</div>
-
-				<div className="mb-4">
-					<input
-						type="text"
-						placeholder={t("nativeLanguage.searchPlaceholder")}
-						value={search}
-						onChange={(e) => setSearch(e.target.value)}
-						className="w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-lime-400 focus:ring-2 focus:ring-lime-100"
-					/>
-				</div>
-
-				<div className="grid grid-cols-2 gap-3">
-					{filtered.map((lang) => {
-						const isSelected = selected === lang.id;
-						return (
-							<button
-								key={lang.id}
-								type="button"
-								onClick={() => onSelect(lang.id)}
-								className={cn(
-									"relative flex items-center gap-2.5 rounded-2xl border-2 p-4 text-left transition-all",
-									isSelected
-										? "border-lime-500 bg-lime-50"
-										: "border-transparent bg-white hover:bg-neutral-50",
-								)}
-								style={
-									!isSelected
-										? {
-												boxShadow:
-													"0 0 0 1px rgba(0,0,0,.05),0 2px 4px rgba(0,0,0,.04)",
-											}
-										: undefined
-								}
-							>
-								{isSelected && (
-									<div className="absolute top-3 right-3 flex size-5 items-center justify-center rounded-full bg-lime-500">
-										<Check className="size-3 text-white" />
-									</div>
-								)}
-								<span className="text-2xl">{lang.flag}</span>
-								<span className="font-semibold">{lang.name}</span>
-							</button>
-						);
-					})}
-				</div>
-
-				{filtered.length === 0 && (
-					<p className="mt-4 text-center text-muted-foreground text-sm">
-						{t("nativeLanguage.noLanguagesFound")}
-					</p>
-				)}
-
-				<div className="mt-8">
-					<Button
-						size="lg"
-						variant="progress"
-						className="h-14 w-full rounded-2xl text-base"
-						disabled={!canProceed}
-						onClick={onNext}
-					>
-						{tCommon("actions.continue")}
-						<ArrowRight className="size-5" />
-					</Button>
-				</div>
+		<div className="flex flex-col">
+			<div className="mb-7 text-center">
+				<h1 className="font-geist-serif font-normal leading-[1.12] tracking-[-0.035em]">
+					{t("nativeLanguage.title")}
+				</h1>
 			</div>
+
+			<div className="relative mb-4">
+				<Search
+					aria-hidden="true"
+					className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3.5 size-4 text-[#5B6478]"
+				/>
+				<input
+					type="text"
+					placeholder={t("nativeLanguage.searchPlaceholder")}
+					value={search}
+					onChange={(e) => setSearch(e.target.value)}
+					className="h-11 w-full rounded-xl border border-[rgba(23,32,51,0.12)] bg-white pr-9 pl-10 text-[#172033] text-sm outline-none transition-all placeholder:text-[#8892A4] focus:border-[#28A4FE] focus:ring-3 focus:ring-[#28A4FE]/15"
+				/>
+				{search ? (
+					<button
+						type="button"
+						onClick={() => setSearch("")}
+						aria-label={t("nativeLanguage.clearSearch")}
+						className="-translate-y-1/2 absolute top-1/2 right-2.5 flex size-6 cursor-pointer items-center justify-center rounded-md text-[#5B6478] hover:bg-neutral-100 hover:text-[#172033]"
+					>
+						<X className="size-3.5" />
+					</button>
+				) : null}
+			</div>
+
+			<fieldset className="flex flex-col gap-2.5">
+				<legend className="sr-only">{t("nativeLanguage.title")}</legend>
+				{orderedLanguages.map((lang) => {
+					const isSelected = selected === lang.id;
+					const isSuggested =
+						!search.trim() && suggestedLangId === lang.id && !isSelected;
+
+					return (
+						<button
+							key={lang.id}
+							type="button"
+							aria-pressed={isSelected}
+							onClick={() => onSelect(lang.id)}
+							className={cn(
+								"group relative flex cursor-pointer items-center gap-3 rounded-2xl border px-3.5 py-3 text-left transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28A4FE]/60 active:scale-[0.99]",
+								isSelected
+									? "border-[#28A4FE] bg-[#EEF7FF]/80 shadow-[0_0_0_1px_#28A4FE]"
+									: cn(
+											"border-transparent bg-white hover:bg-[#FAFBFD]",
+											OPTION_CARD_SHADOW,
+										),
+							)}
+						>
+							<LanguageFlag code={lang.id} className="size-9" />
+							<div className="min-w-0 flex-1">
+								<div className="flex items-center gap-1.5">
+									<span className="truncate font-semibold text-[#172033] text-sm">
+										{lang.name}
+									</span>
+									{isSuggested ? (
+										<span className="rounded-md bg-[#EEF7FF] px-1.5 py-0.5 font-medium text-[#0062CC] text-[10px]">
+											{t("nativeLanguage.suggested")}
+										</span>
+									) : null}
+								</div>
+								<span className="block truncate text-[#5B6478] text-xs">
+									{lang.nativeName}
+								</span>
+							</div>
+							<span
+								className={cn(
+									"flex size-5 shrink-0 items-center justify-center rounded-full border transition-all",
+									isSelected
+										? "border-[#1D92FB] bg-[#1D92FB] text-white"
+										: "border-[rgba(23,32,51,0.18)] bg-white group-hover:border-[rgba(23,32,51,0.3)]",
+								)}
+							>
+								{isSelected ? (
+									<Check className="size-3" strokeWidth={3} />
+								) : null}
+							</span>
+						</button>
+					);
+				})}
+			</fieldset>
+
+			{orderedLanguages.length === 0 ? (
+				<div className="mt-4 rounded-2xl border border-[rgba(23,32,51,0.12)] border-dashed bg-white/70 px-4 py-8 text-center">
+					<p className="text-[#5B6478] text-sm">
+						{t("nativeLanguage.noLanguagesFound", { query: search })}
+					</p>
+					<button
+						type="button"
+						onClick={() => setSearch("")}
+						className="mt-2 cursor-pointer font-medium text-[#0062CC] text-xs hover:underline"
+					>
+						{t("nativeLanguage.clearSearch")}
+					</button>
+				</div>
+			) : null}
 		</div>
 	);
 }

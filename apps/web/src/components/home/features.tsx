@@ -176,6 +176,10 @@ function StatusBar({ dark = false }: { dark?: boolean }) {
 	);
 }
 
+/**
+ * iPhone 17 Pro frame with live content behind its transparent screen.
+ * Screen insets and corner radius are measured from the 1350×2760 frame PNG.
+ */
 function Phone({
 	children,
 	className,
@@ -187,20 +191,27 @@ function Phone({
 }) {
 	return (
 		<div
-			className={cn(
-				"relative rounded-[46px] bg-[#0B0F17] p-[7px] shadow-[0_40px_80px_-32px_rgba(23,32,51,0.5),inset_0_0_0_1.5px_rgba(255,255,255,0.1)]",
-				className,
-			)}
+			className={cn("relative isolate aspect-[1350/2760] shrink-0", className)}
 		>
 			<div
 				className={cn(
-					"relative h-full overflow-hidden rounded-[39px]",
+					"absolute z-0 overflow-hidden rounded-[15.7%/7.2%] shadow-[0_24px_48px_-12px_rgba(23,32,51,0.22)]",
 					dark ? "bg-black" : "bg-white",
 				)}
+				style={{ left: "5.2%", right: "5.2%", top: "2.4%", bottom: "2.4%" }}
 			>
-				<span className="-translate-x-1/2 absolute top-2.5 left-1/2 z-30 h-[24px] w-[78px] rounded-full bg-black" />
 				{children}
 			</div>
+			<img
+				src="/iphone-17-pro-silver.png"
+				alt=""
+				width={1350}
+				height={2760}
+				loading="lazy"
+				decoding="async"
+				draggable={false}
+				className="pointer-events-none relative z-10 size-full select-none"
+			/>
 		</div>
 	);
 }
@@ -295,7 +306,7 @@ function PronunciationCard({
 			</div>
 
 			<div aria-hidden="true" className="select-none">
-				<Phone className="-translate-x-1/2 md:-translate-x-0 absolute top-[250px] left-1/2 h-[560px] w-[256px] md:top-10 md:right-6 md:left-auto">
+				<Phone className="-translate-x-1/2 md:-translate-x-0 absolute top-[250px] left-1/2 w-[268px] md:top-10 md:right-6 md:left-auto">
 					<StatusBar />
 					<div className="flex items-center justify-between px-5 pt-2">
 						<X className="size-4 text-[#5B6478]" />
@@ -441,7 +452,7 @@ function SkillsCard({
 				aria-hidden="true"
 				className="-translate-x-1/2 lg:-translate-x-0 absolute top-[380px] left-1/2 flex select-none gap-6 md:top-[350px] lg:top-12 lg:right-12 lg:left-auto"
 			>
-				<Phone className="h-[560px] w-[256px]">
+				<Phone className="w-[268px]">
 					<StatusBar />
 					<div className="flex items-center justify-between px-4 pt-1 pb-2.5">
 						<X className="size-4 text-[#5B6478]" />
@@ -496,7 +507,7 @@ function SkillsCard({
 					</div>
 				</Phone>
 
-				<Phone dark className="mt-14 hidden h-[560px] w-[256px] md:block">
+				<Phone dark className="mt-14 hidden w-[268px] md:block">
 					<img
 						src={tutorImage("priya")}
 						alt=""

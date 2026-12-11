@@ -2,7 +2,7 @@ import { Trans, useTranslation } from "@english.now/i18n";
 import { Link } from "@tanstack/react-router";
 import { Check, Flame, Heart, Mic, Play, Plus, Volume2 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { type ReactNode, useEffect, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 
@@ -669,25 +669,71 @@ function Floating({
 	const reduceMotion = useReducedMotion();
 
 	return (
-		<motion.div
-			className={cn(
-				"absolute max-xl:scale-[0.76] xl:[@media(max-height:820px)]:scale-[0.82]",
-				className,
-			)}
-			initial={
-				reduceMotion
-					? false
-					: { opacity: 0, transform: "translate3d(0, 16px, 0)" }
-			}
-			animate={{ opacity: 1, transform: "translate3d(0, 0px, 0)" }}
-			transition={{
-				delay: 0.3 + index * 0.08,
-				duration: 0.7,
-				ease: [0.2, 0.8, 0.2, 1],
-			}}
+		<div className={cn("absolute", className)}>
+			<motion.div
+				initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+				animate={{ opacity: 1, y: 0 }}
+				transition={{
+					delay: 0.25 + index * 0.08,
+					duration: 0.7,
+					ease: [0.2, 0.8, 0.2, 1],
+				}}
+			>
+				<div style={{ transform: `rotate(${rotate}deg)` }}>{children}</div>
+			</motion.div>
+		</div>
+	);
+}
+
+const desktopScale =
+	"scale-[0.68] [@media(max-height:700px)]:scale-[0.62] xl:scale-100 xl:[@media(max-height:820px)]:scale-[0.82] xl:[@media(max-height:720px)]:scale-[0.74]";
+
+const tabletScale = "scale-[0.7]";
+
+function MarqueeTrack() {
+	return (
+		<div className="flex shrink-0 items-start gap-6 pr-6">
+			<div className="-rotate-2 mt-8 shrink-0">
+				<CafeThread />
+			</div>
+			<div className="mt-0 shrink-0 rotate-[1.5deg]">
+				<VoiceThread />
+			</div>
+			<div className="-rotate-[1.5deg] mt-12 shrink-0">
+				<WordCard />
+			</div>
+			<div className="mt-4 shrink-0 rotate-2">
+				<LessonCard />
+			</div>
+			<div className="-rotate-2 mt-8 shrink-0">
+				<PronunciationCard />
+			</div>
+			<div className="mt-2 shrink-0 rotate-[1.5deg]">
+				<GrammarCard />
+			</div>
+		</div>
+	);
+}
+
+function MobileMarquee() {
+	return (
+		<div
+			aria-hidden="true"
+			className="-mx-4 pointer-events-none mt-8 w-[calc(100%+2rem)] select-none overflow-hidden py-6 sm:mt-10 md:hidden"
 		>
-			<div style={{ transform: `rotate(${rotate}deg)` }}>{children}</div>
-		</motion.div>
+			<div
+				className="flex w-max animate-marquee will-change-transform motion-reduce:animate-none"
+				style={
+					{
+						"--marquee-duration": "38s",
+						animationDelay: "-4.5s",
+					} as CSSProperties
+				}
+			>
+				<MarqueeTrack />
+				<MarqueeTrack />
+			</div>
+		</div>
 	);
 }
 
@@ -697,70 +743,116 @@ export default function Hero() {
 
 	return (
 		<section className="relative">
+			{/* Desktop (lg+): full constellation orbiting around the centered copy */}
 			<div
 				aria-hidden="true"
-				className="-translate-x-1/2 -translate-y-1/2 pointer-events-none absolute top-1/2 left-1/2 hidden h-full max-h-[920px] w-[min(1200px,calc(100vw-2rem))] select-none lg:block"
+				className="-translate-x-1/2 -translate-y-1/2 pointer-events-none absolute top-1/2 left-1/2 hidden h-full max-h-[920px] w-[min(1240px,calc(100vw-2rem))] select-none lg:block"
 			>
 				<Floating
 					index={0}
 					rotate={-2}
-					className="top-11 left-0 origin-top-left"
+					className={cn("top-6 left-0 origin-top-left xl:top-10", desktopScale)}
 				>
 					<CafeThread />
 				</Floating>
 				<Floating
 					index={1}
-					className="top-10 left-[calc(50%-150px)] origin-top [@media(max-height:700px)]:hidden"
+					className={cn(
+						"-translate-x-1/2 top-5 left-1/2 origin-top xl:top-9 [@media(max-height:680px)]:hidden",
+						desktopScale,
+					)}
 				>
 					<WordCard />
 				</Floating>
 				<Floating
 					index={2}
 					rotate={2}
-					className="top-11 right-0 origin-top-right"
+					className={cn(
+						"top-6 right-0 origin-top-right xl:top-10",
+						desktopScale,
+					)}
 				>
 					<PronunciationCard />
 				</Floating>
 				<Floating
 					index={3}
 					rotate={1.5}
-					className="bottom-32 left-[2%] origin-bottom-left"
+					className={cn(
+						"bottom-16 left-[1%] origin-bottom-left xl:bottom-28 xl:left-[2%]",
+						desktopScale,
+					)}
 				>
 					<GrammarCard />
 				</Floating>
 				<Floating
 					index={4}
-					className="bottom-10 left-[calc(50%-140px)] origin-bottom [@media(max-height:700px)]:hidden"
+					className={cn(
+						"-translate-x-1/2 bottom-5 left-1/2 origin-bottom xl:bottom-9 [@media(max-height:680px)]:hidden",
+						desktopScale,
+					)}
 				>
 					<LessonCard />
 				</Floating>
 				<Floating
 					index={5}
 					rotate={-2}
-					className="right-[1%] bottom-30 origin-bottom-right"
+					className={cn(
+						"right-[1%] bottom-14 origin-bottom-right xl:bottom-26",
+						desktopScale,
+					)}
 				>
 					<VoiceThread />
 				</Floating>
 			</div>
 
-			<div className="relative z-10 flex min-h-[calc(100svh-61px)] items-center justify-center py-10 md:min-h-[calc(100svh-77px)] lg:min-h-[max(520px,calc(100svh-77px))]">
+			<div className="relative z-10 flex flex-col items-center pt-10 pb-2 sm:pt-14 md:min-h-[min(calc(100svh-77px),960px)] md:justify-between md:gap-6 md:py-11 lg:min-h-[max(560px,calc(100svh-77px))] lg:justify-center lg:gap-0 lg:py-10">
+				{/* Tablet (md only): top floating cluster above the headline */}
+				<div
+					aria-hidden="true"
+					className="pointer-events-none relative hidden h-[200px] w-[min(100%,760px)] select-none md:block lg:hidden"
+				>
+					<Floating
+						index={0}
+						rotate={-2.5}
+						className={cn("top-4 left-0 origin-top-left", tabletScale)}
+					>
+						<CafeThread />
+					</Floating>
+					<Floating
+						index={1}
+						className={cn(
+							"-translate-x-1/2 top-1 left-1/2 origin-top",
+							tabletScale,
+						)}
+					>
+						<WordCard />
+					</Floating>
+					<Floating
+						index={2}
+						rotate={2}
+						className={cn("top-4 right-0 origin-top-right", tabletScale)}
+					>
+						<PronunciationCard />
+					</Floating>
+				</div>
+
 				<motion.div
 					className="mx-auto flex w-full flex-col items-center text-center"
 					initial={reduceMotion ? false : { opacity: 0, y: 12 }}
 					animate={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
 				>
-					<h1 className="pb-2 font-geist-serif text-[#16152a] text-[clamp(2.5rem,min(5.4vw,8.5svh),4.25rem)] leading-[1.20] tracking-[-0.055em] dark:text-white">
+					<h1 className="pb-2 font-geist-serif text-[#16152a] text-[clamp(2.55rem,10.5vw,3.5rem)] leading-[1.08] tracking-[-0.055em] sm:text-[clamp(2.9rem,7vw,3.75rem)] md:text-[clamp(2.75rem,5.4vw,3.6rem)] md:leading-[1.15] lg:text-[clamp(2.5rem,min(4.7vw,8svh),4.25rem)] lg:leading-[1.20] dark:text-white">
 						<Trans components={{ br: <br className="hidden sm:inline" /> }}>
 							{t("hero.title")}
 						</Trans>
 					</h1>
 
-					<p className="mx-auto mt-4 max-w-2xl text-muted-foreground leading-relaxed md:text-lg">
+					<p className="mx-auto mt-4 max-w-[34ch] text-[16px] text-muted-foreground leading-relaxed sm:max-w-xl sm:text-lg lg:max-w-lg xl:max-w-2xl">
 						{t("hero.subtitle")}
 					</p>
 
-					<div className="mt-8 flex items-center justify-center gap-2.5">
+					<div className="mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:mt-8">
 						<Button
 							size="lg"
 							asChild
@@ -777,21 +869,42 @@ export default function Hero() {
 							<Link to="/book-a-demo">Book a demo</Link>
 						</Button>
 					</div>
-					<p className="mt-4 text-[13px] text-muted-foreground">
+					{/* <p className="mt-3.5 text-[13px] text-muted-foreground sm:mt-4">
 						{t("hero.noCard")}
-					</p>
+					</p> */}
 				</motion.div>
-			</div>
 
-			<div
-				aria-hidden="true"
-				className="pointer-events-none flex select-none flex-col items-center gap-6 lg:hidden"
-			>
-				<div className="-rotate-1">
-					<CafeThread />
-				</div>
-				<div className="rotate-1">
-					<LessonCard />
+				{/* Phone (< md): full-size staggered floating blocks in a smooth marquee */}
+				<MobileMarquee />
+
+				{/* Tablet (md only): bottom floating cluster below the CTA */}
+				<div
+					aria-hidden="true"
+					className="pointer-events-none relative hidden h-[220px] w-[min(100%,760px)] select-none md:block lg:hidden"
+				>
+					<Floating
+						index={3}
+						rotate={1.5}
+						className={cn("top-4 left-0 origin-top-left", tabletScale)}
+					>
+						<GrammarCard />
+					</Floating>
+					<Floating
+						index={4}
+						className={cn(
+							"-translate-x-1/2 top-10 left-1/2 origin-top",
+							tabletScale,
+						)}
+					>
+						<LessonCard />
+					</Floating>
+					<Floating
+						index={5}
+						rotate={-2.5}
+						className={cn("top-2 right-0 origin-top-right", tabletScale)}
+					>
+						<VoiceThread />
+					</Floating>
 				</div>
 			</div>
 		</section>

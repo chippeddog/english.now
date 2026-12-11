@@ -1,117 +1,174 @@
-import { useTranslation } from "@english.now/i18n";
-import { ArrowRight, Check } from "lucide-react";
+import { Check, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "../ui/button";
+import { OPTION_CARD_SHADOW } from "./onboarding-data";
+
+export type SelectionOption = {
+	id: string;
+	name: string;
+	description: string;
+	/** Level variant: CEFR tag + bar strength (1..5) */
+	cefr?: string;
+	cefrBadgeClass?: string;
+	levelBars?: number;
+	/** Goal variant: tinted Lucide icon */
+	IconComponent?: LucideIcon;
+	tintClass?: string;
+	iconClass?: string;
+	/** Time variant: short badge + meta tag */
+	shortLabel?: string;
+	meta?: string;
+	badge?: string;
+};
 
 export default function SelectionStep({
 	title,
-	subtitle,
 	options,
 	selected,
 	onSelect,
-	onNext,
-	canProceed,
+	columns = 1,
 }: {
 	title: string;
-	subtitle: string;
-	options: Array<{
-		id: string;
-		name: string;
-		description: string;
-		icon?: string;
-		IconComponent?: React.ComponentType<{ className?: string }>;
-	}>;
+	options: SelectionOption[];
 	selected: string;
 	onSelect: (id: string) => void;
-	onNext: () => void;
-	canProceed: boolean;
+	columns?: 1 | 2;
 }) {
-	const { t } = useTranslation("common");
 	return (
-		<div className="flex flex-1 flex-col px-4 py-8">
-			<div className="mx-auto w-full max-w-lg">
-				<div className="mb-8 text-center">
-					<h1 className="mb-4 font-bold font-lyon text-4xl tracking-tight md:text-5xl">
-						{title}
-					</h1>
-					<p className="text-muted-foreground md:text-lg">{subtitle}</p>
-				</div>
+		<div className="flex flex-col">
+			<div className="mb-7 text-center">
+				<h1 className="font-geist-serif font-normal text-[#16152a] text-[2rem] leading-[1.12] tracking-[-0.035em] sm:text-[2.5rem]">
+					{title}
+				</h1>
+			</div>
 
-				<div className="space-y-3">
-					{options.map((option) => {
-						const isSelected = selected === option.id;
-						return (
-							<button
-								key={option.id}
-								type="button"
-								onClick={() => onSelect(option.id)}
-								className={cn(
-									"flex w-full items-center gap-4 rounded-2xl border-2 p-4 text-left transition-all",
-									isSelected
-										? "border-lime-400 bg-lime-50"
-										: "border-transparent bg-white hover:bg-neutral-50",
-								)}
-								style={
-									!isSelected
-										? {
-												boxShadow:
-													"0 0 0 1px rgba(0,0,0,.05),0 2px 4px rgba(0,0,0,.04)",
-											}
-										: undefined
-								}
-							>
-								<div
-									className={cn(
-										"flex size-12 shrink-0 items-center justify-center rounded-2xl text-2xl",
-										isSelected
-											? "bg-radial from-[#EFFF9B] to-[#D8FF76]"
-											: "bg-neutral-100",
-									)}
-								>
-									{option.icon ? (
-										option.icon
-									) : option.IconComponent ? (
-										<option.IconComponent
-											className={cn(
-												"size-6",
-												isSelected ? "text-lime-700" : "text-neutral-600",
-											)}
-										/>
+			<fieldset
+				className={cn(
+					columns === 2
+						? "grid grid-cols-1 gap-2.5 sm:grid-cols-2"
+						: "space-y-2.5",
+				)}
+			>
+				<legend className="sr-only">{title}</legend>
+				{options.map((option) => {
+					const isSelected = selected === option.id;
+
+					return (
+						<button
+							key={option.id}
+							type="button"
+							aria-pressed={isSelected}
+							onClick={() => onSelect(option.id)}
+							className={cn(
+								"group flex w-full cursor-pointer items-center gap-3.5 rounded-2xl border p-4 text-left transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28A4FE]/60 active:scale-[0.995]",
+								isSelected
+									? "border-[#28A4FE] bg-[#EEF7FF]/80 shadow-[0_0_0_1px_#28A4FE]"
+									: cn(
+											"border-transparent bg-white hover:bg-[#FAFBFD]",
+											OPTION_CARD_SHADOW,
+										),
+							)}
+						>
+							{/* Left visual indicator */}
+							{option.cefr ? (
+								<div className="flex shrink-0 flex-col items-center gap-1.5">
+									<span
+										className={cn(
+											"inline-flex h-8 w-11 items-center justify-center rounded-xl font-semibold text-xs tracking-wide",
+											option.cefrBadgeClass ?? "bg-neutral-100 text-[#172033]",
+										)}
+									>
+										{option.cefr}
+									</span>
+									{typeof option.levelBars === "number" ? (
+										<span
+											aria-hidden="true"
+											className="flex items-end gap-[2.5px]"
+										>
+											{[1, 2, 3, 4, 5].map((bar) => (
+												<span
+													key={bar}
+													className={cn(
+														"w-[3px] rounded-full transition-colors",
+														bar <= (option.levelBars ?? 0)
+															? isSelected
+																? "bg-[#1D92FB]"
+																: "bg-[#172033]"
+															: "bg-[rgba(23,32,51,0.14)]",
+													)}
+													style={{ height: 4 + bar * 2 }}
+												/>
+											))}
+										</span>
 									) : null}
 								</div>
-								<div className="flex-1">
-									<h3 className="font-semibold">{option.name}</h3>
-									<p className="text-muted-foreground text-sm">
-										{option.description}
-									</p>
-								</div>
+							) : option.IconComponent ? (
 								<div
 									className={cn(
-										"flex size-6 items-center justify-center rounded-full border-2 transition-all",
+										"flex size-11 shrink-0 items-center justify-center rounded-xl transition-colors",
 										isSelected
-											? "border-lime-500 bg-lime-500"
-											: "border-neutral-300",
+											? "bg-[#1D92FB] text-white"
+											: cn(
+													option.tintClass ?? "bg-[#F5F7FA]",
+													option.iconClass ?? "text-[#172033]",
+												),
 									)}
 								>
-									{isSelected && <Check className="size-4 text-white" />}
+									<option.IconComponent className="size-5" />
 								</div>
-							</button>
-						);
-					})}
-				</div>
-				<div className="mt-8">
-					<Button
-						size="lg"
-						variant="progress"
-						className="h-14 w-full rounded-2xl text-base"
-						disabled={!canProceed}
-						onClick={onNext}
-					>
-						{t("actions.continue")}
-						<ArrowRight className="size-5" />
-					</Button>
-				</div>
-			</div>
+							) : option.shortLabel ? (
+								<div
+									className={cn(
+										"flex h-11 min-w-13 shrink-0 items-center justify-center rounded-xl px-2 font-semibold text-sm tabular-nums transition-colors",
+										isSelected
+											? "bg-[#1D92FB] text-white"
+											: "bg-[#F5F7FA] text-[#172033]",
+									)}
+								>
+									{option.shortLabel}
+								</div>
+							) : null}
+
+							{/* Copy */}
+							<div className="min-w-0 flex-1">
+								<div className="flex flex-wrap items-center gap-2">
+									<span className="font-semibold text-[#172033] text-[15px]">
+										{option.name}
+									</span>
+									{option.badge ? (
+										<span className="rounded-md bg-[#EEF7FF] px-1.5 py-0.5 font-medium text-[#0062CC] text-[11px]">
+											{option.badge}
+										</span>
+									) : null}
+								</div>
+								<p className="mt-0.5 text-[#5B6478] text-[13.5px] leading-snug">
+									{option.description}
+								</p>
+							</div>
+
+							{/* Right meta + radio check */}
+							<div className="flex shrink-0 items-center gap-3">
+								{option.meta ? (
+									<span className="hidden text-[#5B6478] text-xs tabular-nums sm:inline">
+										{option.meta}
+									</span>
+								) : null}
+								<span
+									className={cn(
+										"flex size-5 items-center justify-center rounded-full border transition-all",
+										isSelected
+											? "border-[#1D92FB] bg-[#1D92FB] text-white"
+											: "border-[rgba(23,32,51,0.18)] bg-white group-hover:border-[rgba(23,32,51,0.3)]",
+									)}
+								>
+									{isSelected ? (
+										<Check className="size-3" strokeWidth={3} />
+									) : null}
+								</span>
+							</div>
+						</button>
+					);
+				})}
+			</fieldset>
 		</div>
 	);
 }
