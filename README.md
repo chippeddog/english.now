@@ -158,5 +158,3 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow and [SECURI
 ## License
 
 [MIT](LICENSE)
-
-This repository started from [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack).

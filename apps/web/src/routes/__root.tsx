@@ -173,7 +173,7 @@ function RootDocument() {
 						</UpgradeDialogProvider>
 					</ThemeProvider>
 				</PostHogProvider>
-				<TanStackRouterDevtools position="top-right" />
+				<TanStackRouterDevtools position="bottom-left" />
 				<ReactQueryDevtools position="bottom" buttonPosition="bottom-right" />
 				<Scripts />
 			</body>

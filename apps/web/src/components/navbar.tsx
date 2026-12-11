@@ -87,7 +87,35 @@ export default function Navbar() {
 							{isMobileMenuOpen ? (
 								<X className="size-5" />
 							) : (
-								<Menu className="size-5" />
+								<svg
+									className="size-5"
+									viewBox="0 0 20 20"
+									xmlns="http://www.w3.org/2000/svg"
+									aria-hidden="true"
+								>
+									<line
+										x1="17"
+										y1="7"
+										x2="3"
+										y2="7"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+									/>
+									<line
+										x1="17"
+										y1="13"
+										x2="3"
+										y2="13"
+										fill="none"
+										stroke="currentColor"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+									/>
+								</svg>
 							)}
 						</button>
 					</div>

@@ -88,7 +88,6 @@ export default function SignUpForm() {
 					"0 0 0 1px rgba(0,0,0,.05),0 10px 10px -5px rgba(0,0,0,.04),0 20px 25px -5px rgba(0,0,0,.04),0 20px 32px -12px rgba(0,0,0,.04)",
 			}}
 		>
-			<Logo />
 			<div className="mt-2 mb-6">
 				<h1 className="mb-1 font-bold font-geist-serif text-2xl">
 					{t("auth.createAccountTitle")}

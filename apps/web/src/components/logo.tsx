@@ -1,13 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import type * as React from "react";
+import { useId } from "react";
 import { cn } from "@/lib/utils";
 
-const logoMarkVariants = {
-	lime: "border border-[#C6F64D] bg-[radial-gradient(100%_100%_at_50%_0%,#EFFF9B_0%,#D8FF76_60%,#C6F64D_100%)]",
-	neutral: "border border-border/50 bg-neutral-100",
-} as const;
-
-type LogoMarkVariant = keyof typeof logoMarkVariants;
+type LogoMarkVariant = "lime" | "neutral";
 
 interface LogoMarkProps {
 	className?: string;
@@ -21,399 +17,419 @@ interface LogoProps extends LogoMarkProps {
 }
 
 export function LogoMark({ className }: LogoMarkProps) {
+	const uid = `logo${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+	const id = (name: string) => `${uid}-${name}`;
+
 	return (
-		<div className={cn("relative size-11", className)}>
+		<div className={cn("relative size-9", className)}>
 			<svg
 				aria-hidden="true"
 				xmlns="http://www.w3.org/2000/svg"
-				className="size-full"
+				className="size-full rounded-xl"
 				fill="none"
 				viewBox="0 0 80 80"
 			>
-				<defs id="paint_resources">
+				<defs>
+					<linearGradient
+						id={id("background")}
+						x1="40"
+						y1="0"
+						x2="40"
+						y2="80"
+						gradientUnits="userSpaceOnUse"
+					>
+						<stop stopColor="#28A4FE" />
+						<stop offset="1" stopColor="#1D92FB" />
+					</linearGradient>
 					<radialGradient
-						id="paint1_radial_4032_8319"
+						id={id("backgroundLight")}
 						cx="0"
 						cy="0"
 						r="1"
-						gradientTransform="translate(44 69.19) rotate(90) scale(4.219 24.61)"
+						gradientTransform="translate(31 17) rotate(72) scale(63 57)"
 						gradientUnits="userSpaceOnUse"
 					>
-						<stop stop-color="#041A52" offset="0" />
-						<stop stop-color="#054191" stop-opacity=".74" offset=".526" />
-						<stop stop-color="#1B8AF7" stop-opacity="0" offset="1" />
+						<stop stopColor="#76D9FF" stopOpacity=".32" />
+						<stop offset=".58" stopColor="#50BCFF" stopOpacity=".09" />
+						<stop offset="1" stopColor="#1682EC" stopOpacity=".16" />
 					</radialGradient>
+					<linearGradient
+						id={id("iconRim")}
+						x1="23"
+						y1="0"
+						x2="56"
+						y2="80"
+						gradientUnits="userSpaceOnUse"
+					>
+						<stop stopColor="#B9EDFF" stopOpacity=".65" />
+						<stop offset=".35" stopColor="#7ACFFF" stopOpacity=".12" />
+						<stop offset=".75" stopColor="#116CDA" stopOpacity=".08" />
+						<stop offset="1" stopColor="#106DCE" stopOpacity=".38" />
+					</linearGradient>
 					<radialGradient
-						id="paint2_radial_4032_8319"
+						id={id("body")}
 						cx="0"
 						cy="0"
 						r="1"
 						gradientTransform="translate(49.94 31.61) rotate(107.5) scale(40.22 33.03)"
 						gradientUnits="userSpaceOnUse"
 					>
-						<stop stop-color="#424262" offset="0" />
-						<stop stop-color="#1E1C3A" offset=".362" />
-						<stop stop-color="#181633" offset=".6904" />
-						<stop stop-color="#20264F" offset=".8883" />
-						<stop stop-color="#3479D7" offset="1" />
+						<stop stopColor="#424262" />
+						<stop offset=".362" stopColor="#1E1C3A" />
+						<stop offset=".6904" stopColor="#181633" />
+						<stop offset=".8883" stopColor="#20264F" />
+						<stop offset="1" stopColor="#3479D7" />
+					</radialGradient>
+					<radialGradient
+						id={id("upperSheen")}
+						cx="0"
+						cy="0"
+						r="1"
+						gradientTransform="translate(38 25) rotate(118) scale(19 13)"
+						gradientUnits="userSpaceOnUse"
+					>
+						<stop stopColor="#88A8DF" stopOpacity=".11" />
+						<stop offset="1" stopColor="#6982CF" stopOpacity="0" />
 					</radialGradient>
 					<linearGradient
-						id="paint3_linear_4032_8319"
+						id={id("rightRim")}
 						x1="70.75"
-						x2="66.37"
 						y1="29.11"
+						x2="66.37"
 						y2="31"
 						gradientUnits="userSpaceOnUse"
 					>
-						<stop stop-color="#fff" stop-opacity=".6" offset="0" />
-						<stop stop-color="#4193FF" stop-opacity=".55" offset=".4427" />
-						<stop stop-color="#2458D3" stop-opacity="0" offset="1" />
+						<stop stopColor="#fff" stopOpacity=".6" />
+						<stop offset=".4427" stopColor="#4193FF" stopOpacity=".55" />
+						<stop offset="1" stopColor="#2458D3" stopOpacity="0" />
 					</linearGradient>
 					<linearGradient
-						id="paint4_linear_4032_8319"
+						id={id("topRim")}
 						x1="48.35"
-						x2="43.78"
 						y1="10.03"
+						x2="43.78"
 						y2="11.11"
 						gradientUnits="userSpaceOnUse"
 					>
-						<stop stop-color="#fff" stop-opacity=".6" offset="0" />
-						<stop stop-color="#418BFF" stop-opacity=".55" offset=".4427" />
-						<stop stop-color="#2454D0" stop-opacity="0" offset="1" />
+						<stop stopColor="#fff" stopOpacity=".6" />
+						<stop offset=".4427" stopColor="#418BFF" stopOpacity=".55" />
+						<stop offset="1" stopColor="#2454D0" stopOpacity="0" />
 					</linearGradient>
 					<linearGradient
-						id="paint5_linear_4032_8319"
+						id={id("leftCrownRim")}
 						x1="37.71"
-						x2="34.75"
 						y1="14.24"
+						x2="34.75"
 						y2="11.76"
 						gradientUnits="userSpaceOnUse"
 					>
-						<stop stop-color="#fff" stop-opacity="0" offset="0" />
-						<stop stop-color="#96B0FF" stop-opacity=".6" offset=".4844" />
-						<stop stop-color="#2873E7" stop-opacity="0" offset="1" />
+						<stop stopColor="#fff" stopOpacity="0" />
+						<stop offset=".4844" stopColor="#96B0FF" stopOpacity=".6" />
+						<stop offset="1" stopColor="#2873E7" stopOpacity="0" />
 					</linearGradient>
 					<linearGradient
-						id="paint6_linear_4032_8319"
+						id={id("smallTipRim")}
 						x1="26.56"
-						x2="24.22"
 						y1="26.69"
+						x2="24.22"
 						y2="27.84"
 						gradientUnits="userSpaceOnUse"
 					>
-						<stop stop-color="#fff" stop-opacity="0" offset="0" />
-						<stop stop-color="#5485FF" stop-opacity=".55" offset=".4427" />
-						<stop stop-color="#2657CE" stop-opacity="0" offset="1" />
+						<stop stopColor="#fff" stopOpacity="0" />
+						<stop offset=".4427" stopColor="#5485FF" stopOpacity=".55" />
+						<stop offset="1" stopColor="#2657CE" stopOpacity="0" />
 					</linearGradient>
 					<linearGradient
-						id="paint7_linear_4032_8319"
+						id={id("leftRim")}
 						x1="21.41"
-						x2="18.32"
 						y1="31.65"
+						x2="18.32"
 						y2="30.55"
 						gradientUnits="userSpaceOnUse"
 					>
-						<stop stop-color="#fff" stop-opacity="0" offset="0" />
-						<stop stop-color="#73A0FF" stop-opacity=".55" offset=".4427" />
-						<stop stop-color="#2763D5" stop-opacity="0" offset="1" />
+						<stop stopColor="#fff" stopOpacity="0" />
+						<stop offset=".4427" stopColor="#73A0FF" stopOpacity=".55" />
+						<stop offset="1" stopColor="#2763D5" stopOpacity="0" />
 					</linearGradient>
 					<radialGradient
-						id="paint8_radial_4032_8319"
+						id={id("sideGlint")}
 						cx="0"
 						cy="0"
 						r="1"
-						gradientTransform="translate(22.13 48.47) rotate(78.55) scale(4.316 1.655)"
+						gradientTransform="translate(21.6 46.6) rotate(82) scale(7.2 1.8)"
 						gradientUnits="userSpaceOnUse"
 					>
-						<stop stop-color="#fff" stop-opacity=".35" offset="0" />
-						<stop stop-color="#fff" stop-opacity="0" offset="1" />
+						<stop stopColor="#B6D4FF" stopOpacity=".28" />
+						<stop offset="1" stopColor="#89B9FF" stopOpacity="0" />
 					</radialGradient>
 					<radialGradient
-						id="paint9_radial_4032_8319"
-						cx="0"
-						cy="0"
-						r="1"
-						gradientTransform="translate(49.7 29.65) rotate(127.4) scale(4.249 1.227)"
-						gradientUnits="userSpaceOnUse"
-					>
-						<stop stop-color="#fff" stop-opacity=".25" offset="0" />
-						<stop stop-color="#fff" stop-opacity="0" offset="1" />
-					</radialGradient>
-					<radialGradient
-						id="paint10_radial_4032_8319"
+						id={id("topGlint")}
 						cx="0"
 						cy="0"
 						r="1"
 						gradientTransform="translate(46.93 16.15) rotate(123.7) scale(7.251 2.158)"
 						gradientUnits="userSpaceOnUse"
 					>
-						<stop stop-color="#fff" stop-opacity=".4" offset="0" />
-						<stop stop-color="#fff" stop-opacity="0" offset="1" />
+						<stop stopColor="#fff" stopOpacity=".4" />
+						<stop offset="1" stopColor="#fff" stopOpacity="0" />
 					</radialGradient>
 					<radialGradient
-						id="paint11_radial_4032_8319"
+						id={id("rightGlint")}
 						cx="0"
 						cy="0"
 						r="1"
 						gradientTransform="translate(60.33 23.33) rotate(71.12) scale(7.593 2.884)"
 						gradientUnits="userSpaceOnUse"
 					>
-						<stop stop-color="#fff" stop-opacity=".45" offset="0" />
-						<stop stop-color="#fff" stop-opacity="0" offset="1" />
+						<stop stopColor="#fff" stopOpacity=".45" />
+						<stop offset="1" stopColor="#fff" stopOpacity="0" />
 					</radialGradient>
 					<radialGradient
-						id="paint12_radial_4032_8319"
+						id={id("smallTipGlint")}
 						cx="0"
 						cy="0"
 						r="1"
 						gradientTransform="translate(26.85 30.7) rotate(65.15) scale(4.223 1.606)"
 						gradientUnits="userSpaceOnUse"
 					>
-						<stop stop-color="#fff" stop-opacity=".5" offset="0" />
-						<stop stop-color="#fff" stop-opacity="0" offset="1" />
+						<stop stopColor="#fff" stopOpacity=".5" />
+						<stop offset="1" stopColor="#fff" stopOpacity="0" />
 					</radialGradient>
+					<linearGradient
+						id={id("crownFold")}
+						x1="49.4"
+						y1="23"
+						x2="43"
+						y2="37"
+						gradientUnits="userSpaceOnUse"
+					>
+						<stop stopColor="#7C94C9" stopOpacity="0" />
+						<stop offset=".4" stopColor="#8B9CCB" stopOpacity=".18" />
+						<stop offset="1" stopColor="#545D94" stopOpacity="0" />
+					</linearGradient>
 					<radialGradient
-						id="paint13_radial_4032_8319"
+						id={id("lowerBounce")}
 						cx="0"
 						cy="0"
 						r="1"
-						gradientTransform="translate(33.59 50.6) rotate(90) scale(5.625 6.25)"
+						gradientTransform="translate(42 68.8) rotate(90) scale(9.2 25)"
 						gradientUnits="userSpaceOnUse"
 					>
-						<stop stop-color="#201F3D" offset="0" />
-						<stop stop-color="#201F3D" offset=".6562" />
-						<stop stop-color="#201F3D" stop-opacity="0" offset="1" />
+						<stop stopColor="#4C8FE6" stopOpacity=".24" />
+						<stop offset=".55" stopColor="#3471C4" stopOpacity=".1" />
+						<stop offset="1" stopColor="#3471C4" stopOpacity="0" />
 					</radialGradient>
+					<linearGradient
+						id={id("lowerRim")}
+						x1="29"
+						y1="62"
+						x2="56"
+						y2="71"
+						gradientUnits="userSpaceOnUse"
+					>
+						<stop stopColor="#74B6FF" stopOpacity="0" />
+						<stop offset=".35" stopColor="#84C1FF" stopOpacity=".3" />
+						<stop offset=".72" stopColor="#65A9FC" stopOpacity=".23" />
+						<stop offset="1" stopColor="#4A8BE8" stopOpacity="0" />
+					</linearGradient>
 					<radialGradient
-						id="paint14_radial_4032_8319"
+						id={id("leftSocket")}
 						cx="0"
 						cy="0"
 						r="1"
-						gradientTransform="translate(56.34 50.6) rotate(90) scale(5.625 6.25)"
+						gradientTransform="translate(50 41) scale(6.1 8.4)"
 						gradientUnits="userSpaceOnUse"
 					>
-						<stop stop-color="#201F3D" offset="0" />
-						<stop stop-color="#201F3D" offset=".6562" />
-						<stop stop-color="#201F3D" stop-opacity="0" offset="1" />
+						<stop stopColor="#111027" stopOpacity=".55" />
+						<stop offset=".7" stopColor="#14132D" stopOpacity=".3" />
+						<stop offset="1" stopColor="#201F3D" stopOpacity="0" />
 					</radialGradient>
-
-					<g id="pearl_eye_gradients">
-						<linearGradient
-							id="pearl-left-eye"
-							x1="33.43"
-							y1="46.43"
-							x2="30.26"
-							y2="54.74"
-							gradientUnits="userSpaceOnUse"
-						>
-							<stop offset="0%" stop-color="#D8E5FA" />
-							<stop offset="24%" stop-color="#FFFFFF" />
-							<stop offset="52%" stop-color="#FCFEFF" />
-							<stop offset="80%" stop-color="#E3EDFC" />
-							<stop offset="100%" stop-color="#B5CAEB" />
-						</linearGradient>
-						<linearGradient
-							id="pearl-right-eye"
-							x1="56.83"
-							y1="46.43"
-							x2="60"
-							y2="54.74"
-							gradientUnits="userSpaceOnUse"
-						>
-							<stop offset="0%" stop-color="#D8E5FA" />
-							<stop offset="24%" stop-color="#FFFFFF" />
-							<stop offset="52%" stop-color="#FCFEFF" />
-							<stop offset="80%" stop-color="#E3EDFC" />
-							<stop offset="100%" stop-color="#B5CAEB" />
-						</linearGradient>
-					</g>
+					<radialGradient
+						id={id("rightSocket")}
+						cx="0"
+						cy="0"
+						r="1"
+						gradientTransform="translate(64 41) scale(5.1 8)"
+						gradientUnits="userSpaceOnUse"
+					>
+						<stop stopColor="#111027" stopOpacity=".55" />
+						<stop offset=".7" stopColor="#14132D" stopOpacity=".3" />
+						<stop offset="1" stopColor="#201F3D" stopOpacity="0" />
+					</radialGradient>
+					<linearGradient
+						id={id("pearlLeft")}
+						x1="48.5"
+						y1="34.1"
+						x2="52"
+						y2="47.9"
+						gradientUnits="userSpaceOnUse"
+					>
+						<stop stopColor="#FFFFFF" />
+						<stop offset=".48" stopColor="#FCFEFF" />
+						<stop offset=".82" stopColor="#E9F2FF" />
+						<stop offset="1" stopColor="#C4D6F0" />
+					</linearGradient>
+					<linearGradient
+						id={id("pearlRight")}
+						x1="62.5"
+						y1="34.5"
+						x2="66"
+						y2="47.5"
+						gradientUnits="userSpaceOnUse"
+					>
+						<stop stopColor="#FFFFFF" />
+						<stop offset=".48" stopColor="#FCFEFF" />
+						<stop offset=".82" stopColor="#E9F2FF" />
+						<stop offset="1" stopColor="#C4D6F0" />
+					</linearGradient>
+					<path
+						id={id("iconShape")}
+						d="M27 0h26c9.4 0 14.1 0 18.1 2.4a18 18 0 0 1 6.5 6.5C80 12.9 80 17.6 80 27v26c0 9.4 0 14.1-2.4 18.1a18 18 0 0 1-6.5 6.5C67.1 80 62.4 80 53 80H27c-9.4 0-14.1 0-18.1-2.4a18 18 0 0 1-6.5-6.5C0 67.1 0 62.4 0 53V27c0-9.4 0-14.1 2.4-18.1a18 18 0 0 1 6.5-6.5C12.9 0 17.6 0 27 0Z"
+					/>
+					<path
+						id={id("silhouette")}
+						d="M44.26 70.85c-18.76 0-26.48-12.89-26.48-23.97 0-10.4 4.77-18.49 6.15-19.86.39-.39.78-.4 1.25-.11 1.1.71 2.78 2.7 3.63 3.91 2.3-9.21 10.81-15.98 14.48-20.13.64-.7 1.16-.82 1.84-.28 2.64 2.28 5.32 5.83 6.36 9.19.64 2.14.85 4.77.86 6.26 1.93-3.2 5.19-6.26 6.69-7.02.54-.27.94-.2 1.37.2 3.81 4.01 10.37 15.47 10.37 27.15 0 12.65-8.08 24.66-26.52 24.66Z"
+					/>
+					<clipPath id={id("iconClip")}>
+						<use href={`#${id("iconShape")}`} />
+					</clipPath>
+					<clipPath id={id("bodyClip")}>
+						<use href={`#${id("silhouette")}`} />
+					</clipPath>
 				</defs>
-				<ellipse
-					transform="scale(.9091)"
-					cx="44"
-					cy="69.19"
-					rx="24.61"
-					ry="4.219"
-					fill="url(#paint1_radial_4032_8319)"
-					id="ground_shadow"
-				/>
-				<g id="creature">
-					<path
-						transform="scale(.9091)"
-						d="m44.26 70.85c-18.76 0-26.48-12.89-26.48-23.97 0-10.4 4.77-18.49 6.15-19.86 0.39-0.39 0.78-0.4 1.25-0.11 1.1 0.71 2.78 2.7 3.63 3.91 2.3-9.21 10.81-15.98 14.48-20.13 0.64-0.7 1.16-0.82 1.84-0.28 2.64 2.28 5.32 5.83 6.36 9.19 0.64 2.14 0.85 4.77 0.86 6.26 1.93-3.2 5.19-6.26 6.69-7.02 0.54-0.27 0.94-0.2 1.37 0.2 3.81 4.01 10.37 15.47 10.37 27.15 0 12.65-8.08 24.66-26.52 24.66z"
-						fill="url(#paint2_radial_4032_8319)"
+
+				<g clipPath={`url(#${id("iconClip")})`}>
+					<use
+						href={`#${id("iconShape")}`}
+						fill={`url(#${id("background")})`}
 					/>
-					<path
-						transform="scale(.9091)"
-						d="m59.7 18.72c0.31-0.11 0.64 0.05 0.89 0.3 4.59 4.85 10.16 16.25 10.16 26.88l-1.18 0.29c0-11.57-6.19-23.02-9.87-27.47z"
-						fill="url(#paint3_linear_4032_8319)"
+					<use
+						href={`#${id("iconShape")}`}
+						fill={`url(#${id("backgroundLight")})`}
 					/>
-					<path
-						transform="scale(.9091)"
-						d="m44.06 10.07c0.33-0.12 0.73 0.03 1.04 0.28 3.25 2.79 5.61 6.27 6.46 9.39l-0.76 0.5c-1.29-3.89-4.42-7.86-6.74-10.17z"
-						fill="url(#paint4_linear_4032_8319)"
-					/>
-					<path
-						transform="scale(.9091)"
-						d="m43.69 10.25 0.52 0.33c-4.24 5.77-12.85 12.19-14.96 20.63l-0.5-0.47c1.87-8.85 10.75-15.85 14.94-20.49z"
-						fill="url(#paint5_linear_4032_8319)"
-					/>
-					<path
-						transform="scale(.9091)"
-						d="m24.39 26.74c0.3-0.12 0.68 0.01 0.99 0.22 1.36 1.02 2.81 2.79 3.57 3.99l-0.26 1.86c-1.19-2.26-2.91-4.57-4.3-6.07z"
-						fill="url(#paint6_linear_4032_8319)"
-					/>
-					<path
-						transform="scale(.9091)"
-						d="m24.05 26.98 0.46 0.27c-2.97 5.04-5.91 12.18-5.91 19.63h-0.85c-0.14-9.03 4.05-17.37 6.3-19.9z"
-						fill="url(#paint7_linear_4032_8319)"
-					/>
-					<ellipse
-						transform="scale(.9091)"
-						cx="22.13"
-						cy="48.47"
-						rx="1.523"
-						ry="4.453"
-						fill="url(#paint8_radial_4032_8319)"
-						opacity=".7"
-					/>
-					<ellipse
-						transform="matrix(.7336 .5369 -.5369 .7336 24.63 -21.48)"
-						cx="49.7"
-						cy="29.65"
-						rx="1.216"
-						ry="4.322"
-						fill="url(#paint9_radial_4032_8319)"
-						opacity=".5"
-					/>
-					<path
-						transform="scale(.9091)"
-						d="m44.47 11.15c2.93 2.54 5.11 6 6.04 9.31l-3.09 2.38c-2.25-3.64-3.13-7.94-2.95-11.69z"
-						fill="url(#paint10_radial_4032_8319)"
-						opacity=".6"
-					/>
-					<path
-						transform="scale(.9091)"
-						d="m59.54 19.25c4.48 5.02 7.28 12.26 7.89 18.49l-7.49-0.86c-2.36-5.97-1.79-12.3-0.4-17.63z"
-						fill="url(#paint11_radial_4032_8319)"
-						opacity=".6"
-					/>
-					<path
-						transform="scale(.9091)"
-						d="m24.55 27.27c1.67 1.33 3.58 3.41 4.57 5.29l-1.36 2.88c-1.87-2.52-3-5.6-3.21-8.17z"
-						fill="url(#paint12_radial_4032_8319)"
-						opacity=".6"
-					/>
-					<g id="eyes">
-						<circle
-							transform="scale(.9091)"
-							cx="33.59"
-							cy="50.6"
-							r="6.25"
-							fill="url(#paint13_radial_4032_8319)"
-							fill-opacity=".5"
-						/>
-						<circle
-							transform="scale(.9091)"
-							cx="56.34"
-							cy="50.6"
-							r="6.25"
-							fill="url(#paint14_radial_4032_8319)"
-							fill-opacity=".5"
+
+					<g transform="matrix(1.2943547758261065 -0.6035675308680357 0.6035675308680357 1.2943547758261065 -45.33302294002729 22.6236776465406)">
+						<use href={`#${id("silhouette")}`} fill={`url(#${id("body")})`} />
+						<g clipPath={`url(#${id("bodyClip")})`}>
+							<ellipse
+								cx="38"
+								cy="25"
+								rx="22"
+								ry="22"
+								fill={`url(#${id("upperSheen")})`}
+							/>
+							<ellipse
+								cx="42"
+								cy="65"
+								rx="28"
+								ry="13"
+								fill={`url(#${id("lowerBounce")})`}
+							/>
+							<ellipse
+								cx="21.6"
+								cy="46.6"
+								rx="2.4"
+								ry="8"
+								fill={`url(#${id("sideGlint")})`}
+							/>
+						</g>
+
+						<path
+							d="M59.7 18.72c.31-.11.64.05.89.3 4.59 4.85 10.16 16.25 10.16 26.88l-1.18.29c0-11.57-6.19-23.02-9.87-27.47Z"
+							fill={`url(#${id("rightRim")})`}
 						/>
 						<path
-							transform="scale(.9091)"
-							d="m39.09 51.79-10.44-6.55c-0.4-0.23-0.72-0.09-0.83 0.31-0.17 0.63-0.2 1.39-0.2 2.2 0 4.86 3.57 7.76 6.72 7.76 2.5 0 4.41-1.72 4.91-3.06 0.11-0.26 0.03-0.52-0.16-0.66z"
-							fill="url(#pearl-left-eye)"
-							stroke="#2D2D4F"
-							stroke-width=".25"
-							id="left_eye"
+							d="M44.06 10.07c.33-.12.73.03 1.04.28 3.25 2.79 5.61 6.27 6.46 9.39l-.76.5c-1.29-3.89-4.42-7.86-6.74-10.17Z"
+							fill={`url(#${id("topRim")})`}
 						/>
 						<path
-							transform="scale(.9091)"
-							d="m50.91 51.79 10.54-6.58c0.39-0.24 0.72-0.12 0.82 0.29 0.16 0.65 0.2 1.38 0.2 2.16 0 4.94-3.62 7.85-6.71 7.85-2.55 0-4.48-1.77-5.01-3.06-0.11-0.27-0.03-0.53 0.16-0.66z"
-							fill="url(#pearl-right-eye)"
-							stroke="#2D2D4F"
-							stroke-width=".25"
-							id="right_eye"
+							d="m43.69 10.25.52.33c-4.24 5.77-12.85 12.19-14.96 20.63l-.5-.47c1.87-8.85 10.75-15.85 14.94-20.49Z"
+							fill={`url(#${id("leftCrownRim")})`}
 						/>
-						<g
-							transform="scale(.9091)"
-							fill="none"
-							stroke-linecap="round"
-							id="eye_highlights"
-						>
-							<path
-								d="M29.10 46.08 L38.34 51.88"
-								stroke="#FFFFFF"
-								stroke-width="0.32"
-								opacity="0.85"
+						<path
+							d="M24.39 26.74c.3-.12.68.01.99.22 1.36 1.02 2.81 2.79 3.57 3.99l-.26 1.86c-1.19-2.26-2.91-4.57-4.3-6.07Z"
+							fill={`url(#${id("smallTipRim")})`}
+						/>
+						<path
+							d="m24.05 26.98.46.27c-2.97 5.04-5.91 12.18-5.91 19.63h-.85c-.14-9.03 4.05-17.37 6.3-19.9Z"
+							fill={`url(#${id("leftRim")})`}
+						/>
+						<path
+							d="M44.47 11.15c2.93 2.54 5.11 6 6.04 9.31l-3.09 2.38c-2.25-3.64-3.13-7.94-2.95-11.69Z"
+							fill={`url(#${id("topGlint")})`}
+							opacity=".67"
+						/>
+						<path
+							d="M59.54 19.25c4.48 5.02 7.28 12.26 7.89 18.49l-7.49-.86c-2.36-5.97-1.79-12.3-.4-17.63Z"
+							fill={`url(#${id("rightGlint")})`}
+							opacity=".64"
+						/>
+						<path
+							d="M24.55 27.27c1.67 1.33 3.58 3.41 4.57 5.29l-1.36 2.88c-1.87-2.52-3-5.6-3.21-8.17Z"
+							fill={`url(#${id("smallTipGlint")})`}
+							opacity=".6"
+						/>
+						<path
+							d="M50.9 21.6c.1 4.4-1.5 7.3-4.4 10.2-1.8 1.8-3 3.4-3.6 5.3 2.2-3.5 5.2-4.5 7.5-7.3 1.2-1.5 1.5-2.5 1.7-3.4-.1-1.9-.4-3.5-1.2-4.8Z"
+							fill={`url(#${id("crownFold")})`}
+						/>
+						<path
+							d="M24.7 59.6c4.6 6.5 11.1 9.6 19.6 9.6 9.1 0 15.4-3.1 19.7-8.8"
+							stroke={`url(#${id("lowerRim")})`}
+							strokeWidth=".7"
+							strokeLinecap="round"
+						/>
+
+						<g>
+							<ellipse
+								cx="50"
+								cy="41"
+								rx="6.1"
+								ry="8.4"
+								fill={`url(#${id("leftSocket")})`}
+							/>
+							<ellipse
+								cx="64"
+								cy="41"
+								rx="5.1"
+								ry="8"
+								fill={`url(#${id("rightSocket")})`}
+							/>
+							<ellipse
+								cx="50"
+								cy="41"
+								rx="4.25"
+								ry="6.9"
+								fill={`url(#${id("pearlLeft")})`}
+								stroke="#2D2D4F"
+								strokeWidth=".2"
+							/>
+							<ellipse
+								cx="64"
+								cy="41"
+								rx="3.45"
+								ry="6.5"
+								fill={`url(#${id("pearlRight")})`}
+								stroke="#2D2D4F"
+								strokeWidth=".2"
 							/>
 							<path
-								d="M61.17 46.03 L51.70 51.90"
-								stroke="#FFFFFF"
-								stroke-width="0.32"
-								opacity="0.85"
-							/>
-							<path
-								d="M28.25 46.15 C27.85 49.15 29.14 52.10 31.23 53.68"
-								stroke="#FFFFFF"
-								stroke-width="0.42"
-								opacity="0.8"
-							/>
-							<path
-								d="M61.83 46.15 C62.20 49.15 60.91 52.10 58.82 53.68"
-								stroke="#FFFFFF"
-								stroke-width="0.42"
-								opacity="0.8"
-							/>
-							<path
-								d="M30.50 53.57 C32.95 55.39 36.24 55.26 38.08 52.95"
-								stroke="#829CCA"
-								stroke-width="0.45"
-								opacity="0.38"
-							/>
-							<path
-								d="M59.60 53.57 C57.15 55.39 53.86 55.26 52.02 52.95"
-								stroke="#829CCA"
-								stroke-width="0.45"
-								opacity="0.38"
+								d="M47.05 37.35c.6-1.68 1.6-2.68 2.85-2.78M61.75 37.5c.43-1.45 1.16-2.28 2.1-2.47"
+								stroke="#fff"
+								strokeWidth=".35"
+								strokeLinecap="round"
+								opacity=".8"
 							/>
 						</g>
 					</g>
 				</g>
+				<path
+					d="M27 .5h26c9.3 0 14 0 17.84 2.33a17.5 17.5 0 0 1 6.33 6.33C79.5 13 79.5 17.7 79.5 27v26c0 9.3 0 14-2.33 17.84a17.5 17.5 0 0 1-6.33 6.33C67 79.5 62.3 79.5 53 79.5H27c-9.3 0-14 0-17.84-2.33a17.5 17.5 0 0 1-6.33-6.33C.5 67 .5 62.3 .5 53V27c0-9.3 0-14 2.33-17.84a17.5 17.5 0 0 1 6.33-6.33C13 .5 17.7 .5 27 .5Z"
+					stroke={`url(#${id("iconRim")})`}
+					strokeWidth=".65"
+				/>
 			</svg>
 		</div>
-		// <div
-		// 	className={cn(
-		// 		"relative size-9 overflow-hidden rounded-lg",
-		// 		logoMarkVariants[variant],
-		// 		className,
-		// 	)}
-		// >
-		// 	<svg
-		// 		className="absolute bottom-[-5px] h-full w-full object-contain"
-		// 		width="147"
-		// 		height="182"
-		// 		viewBox="0 0 147 182"
-		// 		fill="none"
-		// 		xmlns="http://www.w3.org/2000/svg"
-		// 		aria-hidden="true"
-		// 	>
-		// 		<path
-		// 			d="M67.334 5.42313C63.3714 11.1355 58.8324 16.7032 48.0974 28.7064C35.129 43.2404 29.7975 51.9897 28.2125 61.0282L27.3479 65.9452L25.4747 62.2575C24.466 60.1605 21.7282 56.5451 19.3507 54.1589C14.3074 48.8804 14.7397 48.5912 9.91253 60.0882C-1.25475 86.6977 -3.12797 114.97 5.01333 135.361C14.3794 158.861 33.1837 174.697 59.1927 181.06C61.6422 181.638 67.334 182 73.9623 182C83.4004 181.928 85.6339 181.711 91.974 179.975C119.496 172.383 139.669 151.269 145.793 123.575C147.018 117.79 147.162 115.187 146.874 104.269C146.297 85.2515 142.767 70.8621 134.121 53.2189C129.871 44.3973 120.649 29.791 115.894 24.3679L113.444 21.5479L110.274 23.6448C105.015 27.1156 98.8905 33.768 96.8012 38.2511L94.8559 42.445L94.4236 37.7449C93.8472 32.2495 92.9827 29.6464 89.6685 23.7171C87.363 19.6679 80.3745 10.557 73.8182 3.18157L71.0804 4.05312e-06L67.334 5.42313ZM43.0541 115.187C50.7632 119.67 57.0312 123.503 57.0312 123.792C57.0312 124.081 56.0946 125.6 54.9419 127.19C52.4202 130.733 48.8899 132.469 44.2789 132.469C37.8667 132.397 33.0396 129.07 29.5093 122.056C27.3479 117.79 26.6995 107.161 28.6447 107.161C28.9329 107.161 35.4172 110.776 43.0541 115.187ZM119.568 111.789C120.288 125.889 107.968 136.518 97.0173 131.312C94.7118 130.227 90.1728 125.238 90.1728 123.792C90.1728 123.069 117.839 107.161 118.631 107.378C119.064 107.522 119.424 109.475 119.568 111.789Z"
-		// 			fill="#190A26"
-		// 		/>
-		// 		<path
-		// 			d="M58 124.268C58 122.549 38.0595 111.381 28.0893 106.012C27.021 105.435 23.8163 125.341 37.7034 131.247C51.5906 137.154 58 126.415 58 124.268Z"
-		// 			fill="white"
-		// 		/>
-		// 		<path
-		// 			d="M89 124.268C89 122.549 108.94 111.381 118.911 106.012C119.979 105.435 123.184 125.341 109.297 131.247C95.4094 137.154 89 126.415 89 124.268Z"
-		// 			fill="white"
-		// 		/>
-		// 	</svg>
-		// </div>
 	);
 }
 
