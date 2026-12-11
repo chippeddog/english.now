@@ -1,5 +1,12 @@
 import type { CourseData, CourseLesson, CourseUnit } from "@/lib/api-types";
 
+export const LESSON_ACTION_LABELS = {
+	start: "Start lesson",
+	resume: "Resume lesson",
+	review: "Review lesson",
+	upgrade: "Unlock with Pro",
+};
+
 export function getCurrentUnit(course: CourseData): CourseUnit | undefined {
 	const units = course.units.filter((unit) => unit.lessons.length > 0);
 	return (
@@ -40,4 +47,19 @@ export function getLessonAction(lesson: CourseLesson) {
 			: null;
 	}
 	return lesson.activeAttemptId ? "resume" : "start";
+}
+
+export function getLessonLockMessage(lesson: CourseLesson) {
+	switch (lesson.lockReason) {
+		case "daily_new_lesson_limit":
+			return "Your next free lesson unlocks tomorrow.";
+		case "free_unit_locked":
+			return "This unit is included with Pro.";
+		case "curriculum_locked":
+			return "Complete the previous unit to unlock this lesson.";
+		default:
+			return lesson.status === "completed" && !lesson.replayAllowed
+				? "Review this lesson with Pro."
+				: null;
+	}
 }

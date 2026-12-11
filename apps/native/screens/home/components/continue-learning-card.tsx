@@ -5,7 +5,13 @@ import { Pressable, Text, View } from "react-native";
 import { Bar, CefrBadge } from "@/components/ui/panel";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { CourseData, CourseLesson, CourseUnit } from "@/lib/api-types";
-import { getCurrentLesson, getCurrentUnit } from "@/lib/course";
+import {
+	getCurrentLesson,
+	getCurrentUnit,
+	getLessonAction,
+	getLessonLockMessage,
+	LESSON_ACTION_LABELS,
+} from "@/lib/course";
 import { openOnWeb } from "@/lib/open-on-web";
 import { COLORS } from "@/lib/theme";
 
@@ -141,13 +147,8 @@ function CurrentLesson({
 	nextLesson: CourseLesson | null;
 }) {
 	const router = useRouter();
-	const isLocked = lesson.status === "locked";
-	const ctaLabel =
-		lesson.status === "completed"
-			? "Review lesson"
-			: lesson.activeAttemptId
-				? "Resume lesson"
-				: "Start lesson";
+	const action = getLessonAction(lesson);
+	const isLocked = !action || action === "upgrade";
 
 	return (
 		<View className="pr-16">
@@ -202,7 +203,8 @@ function CurrentLesson({
 
 			<View className="mt-5 flex-row flex-wrap items-center gap-2">
 				{isLocked ? (
-					lesson.lockReason === "free_unit_locked" ? (
+					action === "upgrade" &&
+					lesson.lockReason !== "daily_new_lesson_limit" ? (
 						<Pressable
 							onPress={() => openOnWeb("/pricing")}
 							accessibilityRole="button"
@@ -214,20 +216,20 @@ function CurrentLesson({
 							</Text>
 						</Pressable>
 					) : (
-						<View className="h-11 flex-row items-center gap-2 rounded-[10px] bg-white/10 px-4">
+						<View className="min-h-11 shrink flex-row items-center gap-2 rounded-[10px] bg-white/10 px-4 py-2">
 							<Ionicons
 								name="lock-closed"
 								size={15}
 								color="rgba(255,255,255,0.8)"
 							/>
-							<Text className="text-sm text-white/80">
-								Next lesson unlocks tomorrow
+							<Text className="shrink text-sm text-white/80">
+								{getLessonLockMessage(lesson)}
 							</Text>
 						</View>
 					)
 				) : (
 					<CardButton
-						label={ctaLabel}
+						label={LESSON_ACTION_LABELS[action]}
 						onPress={() => openOnWeb(`/lesson/${lesson.id}`)}
 					/>
 				)}

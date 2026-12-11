@@ -1,6 +1,12 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useCallback, useEffect, useRef } from "react";
-import { Pressable, ScrollView, type ScrollViewInstance, Text, View } from "react-native";
+import {
+	Pressable,
+	ScrollView,
+	type ScrollViewInstance,
+	Text,
+	View,
+} from "react-native";
 import type { CourseUnit } from "@/lib/api-types";
 import { useThemeColors } from "@/lib/theme";
 
@@ -46,7 +52,7 @@ export function UnitStrip({
 						key={unit.id}
 						accessibilityRole="tab"
 						accessibilityState={{ selected: isSelected }}
-						accessibilityLabel={`Unit ${index + 1}, ${unit.title}, ${unit.progress}% complete`}
+						accessibilityLabel={`Unit ${index + 1}, ${unit.title}, ${unit.progress}% complete${unit.status === "locked" ? ", locked" : ""}`}
 						onPress={() => onSelect(unit)}
 						className="min-h-12 flex-grow justify-center gap-2 py-1 active:opacity-70"
 						style={{ width: UNIT_WIDTH }}

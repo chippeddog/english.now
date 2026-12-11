@@ -3,7 +3,12 @@ import { type ComponentProps, useState } from "react";
 import { Image, Pressable, Text, View } from "react-native";
 import Svg, { Line } from "react-native-svg";
 import type { CourseLesson, CourseUnit } from "@/lib/api-types";
-import { getCurrentLesson, getLessonAction } from "@/lib/course";
+import {
+	getCurrentLesson,
+	getLessonAction,
+	getLessonLockMessage,
+	LESSON_ACTION_LABELS,
+} from "@/lib/course";
 import { useThemeColors } from "@/lib/theme";
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
@@ -15,25 +20,6 @@ const SKILLS: Record<string, { label: string; icon: IconName }> = {
 	speaking: { label: "Speaking", icon: "mic-outline" },
 	writing: { label: "Writing", icon: "pencil-outline" },
 };
-const ACTION_LABELS = {
-	start: "Start lesson",
-	resume: "Resume lesson",
-	review: "Review lesson",
-	upgrade: "Unlock with Pro",
-};
-
-function lockMessage(lesson: CourseLesson) {
-	switch (lesson.lockReason) {
-		case "daily_new_lesson_limit":
-			return "Your next free lesson unlocks tomorrow.";
-		case "free_unit_locked":
-			return "This unit is included with Pro.";
-		case "curriculum_locked":
-			return "Complete the previous unit to unlock this lesson.";
-		default:
-			return null;
-	}
-}
 
 function Waypoint({
 	lesson,
@@ -115,19 +101,23 @@ function FeaturedLesson({
 	const skill = SKILLS[lesson.lessonType];
 	const action = getLessonAction(lesson);
 	const canOpen = action && (action !== "upgrade" || canUpgrade);
-	const message = lockMessage(lesson);
+	const message = getLessonLockMessage(lesson);
 	return (
 		<View
 			className="overflow-hidden rounded-[24px] border border-[#465485] bg-[#222646] px-5 pb-5"
 			style={{
 				backgroundImage:
-					"linear-gradient(145deg, #353461 0%, #26375D 54%, #192640 100%)",
+					"linear-gradient(215deg, #474A7D 0%, #2D365D 44%, #192640 100%)",
 			}}
 		>
 			<View className="min-h-[98px] flex-row items-center justify-between gap-2">
 				<View className="flex-1 items-start gap-1.5 py-3">
 					<Text className="font-semibold text-[#C7CCFF] text-[13px]">
-						Lesson {number}
+						{lesson.status === "locked"
+							? "Locked"
+							: lesson.activeAttemptId
+								? "In progress"
+								: "Up next"}
 					</Text>
 					<View className="flex-row flex-wrap items-center gap-1.5">
 						<Ionicons
@@ -136,7 +126,8 @@ function FeaturedLesson({
 							color="#DCE6FF"
 						/>
 						<Text className="font-medium text-[#E2E9FF] text-[14px]">
-							{skill?.label ?? "Lesson"}
+							Lesson {number}
+							{skill ? ` · ${skill.label}` : ""}
 						</Text>
 					</View>
 				</View>
@@ -144,7 +135,7 @@ function FeaturedLesson({
 					source={require("../../../assets/images/journey-map.png")}
 					resizeMode="contain"
 					accessible={false}
-					className="h-[100px] w-[120px]"
+					className="-mr-3 h-[100px] w-[45%] max-w-44"
 				/>
 			</View>
 			<Text
@@ -168,7 +159,7 @@ function FeaturedLesson({
 					<Pressable
 						onPress={() => onOpen(lesson)}
 						accessibilityRole="button"
-						accessibilityLabel={`${ACTION_LABELS[action]}, ${lesson.title}`}
+						accessibilityLabel={`${LESSON_ACTION_LABELS[action]}, ${lesson.title}`}
 						className="min-h-11 flex-row items-center justify-center gap-2 rounded-full bg-[#DFE7FF] px-5 py-2 active:opacity-80"
 					>
 						<Ionicons
@@ -177,7 +168,7 @@ function FeaturedLesson({
 							color="#223361"
 						/>
 						<Text className="font-bold text-[#223361] text-[15px]">
-							{ACTION_LABELS[action]}
+							{LESSON_ACTION_LABELS[action]}
 						</Text>
 					</Pressable>
 				) : null}
@@ -223,7 +214,9 @@ function LessonRow({ lesson, number, canUpgrade, onOpen }: LessonStepProps) {
 				lesson.title,
 				meta,
 				state,
-				action ? ACTION_LABELS[action] : lockMessage(lesson),
+				canOpen && action
+					? LESSON_ACTION_LABELS[action]
+					: getLessonLockMessage(lesson),
 			]
 				.filter(Boolean)
 				.join(", ")}
@@ -240,7 +233,9 @@ function LessonRow({ lesson, number, canUpgrade, onOpen }: LessonStepProps) {
 				</Text>
 			</View>
 			{action === "upgrade" ? (
-				<Text className="font-semibold text-ink-muted text-xs">Pro</Text>
+				<Text className="font-semibold text-ink-muted text-xs">
+					{lesson.lockReason === "daily_new_lesson_limit" ? "Tomorrow" : "Pro"}
+				</Text>
 			) : canOpen ? (
 				<Ionicons
 					name={action === "resume" ? "play" : "chevron-forward"}
@@ -275,6 +270,7 @@ export function LessonTimeline({
 				<Pressable
 					onPress={() => setShowEarlier(!showEarlier)}
 					accessibilityRole="button"
+					accessibilityLabel={`${firstUnfinished} completed lessons`}
 					accessibilityState={{ expanded: showEarlier }}
 					className="mb-2 min-h-11 flex-row items-center gap-2 active:opacity-70"
 				>
