@@ -6,10 +6,10 @@
   <p>The open-source platform for learning practical English.</p>
 
   <p>
-    <a href="https://english.now"><img src="https://img.shields.io/badge/english.now-1f6feb?style=flat-square" alt="english.now" /></a>
+    <a href="https://english.now"><img src="https://img.shields.io/badge/english.now-2AA3FD?style=flat-square" alt="english.now" /></a>
     <a href="https://github.com/chippeddog/english.now/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/chippeddog/english.now/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/github/license/chippeddog/english.now?style=flat-square" alt="License" /></a>
-    <a href="./CONTRIBUTING.md"><img src="https://img.shields.io/badge/Contributing-Join%20us-1f6feb?style=flat-square" alt="Contributing" /></a>
+    <a href="./CONTRIBUTING.md"><img src="https://img.shields.io/badge/Contributing-Join%20us-2AA3FD?style=flat-square" alt="Contributing" /></a>
   </p>
 
   <p>
@@ -20,8 +20,6 @@
     <a href="#development">Development</a> ·
     <a href="./CONTRIBUTING.md">Contributing</a>
   </p>
-
-  <p><i>⭐ Help more learners find english.now. Star this repo!</i></p>
 </div>
 
 An open-source platform for learning practical English: AI conversation practice, real-time tutor calls, pronunciation feedback, grammar drills, spaced-repetition vocabulary and CEFR-aligned lessons (A1 to C2). It runs as a web app, an API server and an Expo mobile app that share one TypeScript codebase.
