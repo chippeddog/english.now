@@ -214,3 +214,45 @@ body {
 		@apply bg-background text-foreground font-sans antialiased;
 	}
 }
+
+/* Two quick blinks when the pointer enters the logo. */
+.logo-eye {
+	transform-box: fill-box;
+	transform-origin: center;
+	transform: scaleY(1);
+}
+
+.logo-mark:hover .logo-eye,
+a:focus-visible .logo-mark .logo-eye {
+	animation: logo-eye-blink 0.64s linear both;
+}
+
+.logo-mark:hover .logo-eye-lag,
+a:focus-visible .logo-mark .logo-eye-lag {
+	animation-delay: 0.04s;
+}
+
+@keyframes logo-eye-blink {
+	0%,
+	22%,
+	38%,
+	56%,
+	100% {
+		transform: scaleY(1);
+	}
+	9%,
+	15% {
+		transform: scaleY(0.08);
+	}
+	44%,
+	48% {
+		transform: scaleY(0.09);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.logo-mark:hover .logo-eye,
+	a:focus-visible .logo-mark .logo-eye {
+		animation: none;
+	}
+}

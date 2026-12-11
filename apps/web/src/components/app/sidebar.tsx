@@ -268,7 +268,7 @@ export function AppSidebar() {
 		<aside className="sticky top-0 hidden h-dvh w-60 shrink-0 overflow-y-auto border-[rgba(23,32,51,0.08)] border-r bg-white lg:block">
 			<div className="flex h-full flex-col gap-6 px-3 py-5">
 				<div className="px-1.5">
-					<Logo link="/home" className="size-10" />
+					<Logo link="/home" />
 				</div>
 
 				<AccountSwitcher onOpenVoices={() => setVoicesOpen(true)} />

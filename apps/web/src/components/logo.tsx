@@ -21,7 +21,7 @@ export function LogoMark({ className }: LogoMarkProps) {
 	const id = (name: string) => `${uid}-${name}`;
 
 	return (
-		<div className={cn("relative size-9", className)}>
+		<div className={cn("logo-mark relative size-9", className)}>
 			<svg
 				aria-hidden="true"
 				xmlns="http://www.w3.org/2000/svg"
@@ -395,31 +395,42 @@ export function LogoMark({ className }: LogoMarkProps) {
 								ry="8"
 								fill={`url(#${id("rightSocket")})`}
 							/>
-							<ellipse
-								cx="50"
-								cy="41"
-								rx="4.25"
-								ry="6.9"
-								fill={`url(#${id("pearlLeft")})`}
-								stroke="#2D2D4F"
-								strokeWidth=".2"
-							/>
-							<ellipse
-								cx="64"
-								cy="41"
-								rx="3.45"
-								ry="6.5"
-								fill={`url(#${id("pearlRight")})`}
-								stroke="#2D2D4F"
-								strokeWidth=".2"
-							/>
-							<path
-								d="M47.05 37.35c.6-1.68 1.6-2.68 2.85-2.78M61.75 37.5c.43-1.45 1.16-2.28 2.1-2.47"
-								stroke="#fff"
-								strokeWidth=".35"
-								strokeLinecap="round"
-								opacity=".8"
-							/>
+							<g className="logo-eye">
+								<ellipse
+									cx="50"
+									cy="41"
+									rx="4.25"
+									ry="6.9"
+									fill={`url(#${id("pearlLeft")})`}
+									stroke="#2D2D4F"
+									strokeWidth=".2"
+								/>
+								<path
+									d="M47.05 37.35c.6-1.68 1.6-2.68 2.85-2.78"
+									stroke="#fff"
+									strokeWidth=".35"
+									strokeLinecap="round"
+									opacity=".8"
+								/>
+							</g>
+							<g className="logo-eye logo-eye-lag">
+								<ellipse
+									cx="64"
+									cy="41"
+									rx="3.45"
+									ry="6.5"
+									fill={`url(#${id("pearlRight")})`}
+									stroke="#2D2D4F"
+									strokeWidth=".2"
+								/>
+								<path
+									d="M61.75 37.5c.43-1.45 1.16-2.28 2.1-2.47"
+									stroke="#fff"
+									strokeWidth=".35"
+									strokeLinecap="round"
+									opacity=".8"
+								/>
+							</g>
 						</g>
 					</g>
 				</g>
