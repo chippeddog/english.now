@@ -6,8 +6,7 @@
   <p>The open-source platform for learning practical English.</p>
 
   <p>
-    <a href="https://english.now"><img src="https://img.shields.io/badge/english.now-000000?style=flat-square" alt="english.now" /></a>
-    <a href="#quick-start"><img src="https://img.shields.io/badge/Docs-1f6feb?style=flat-square" alt="Docs" /></a>
+    <a href="https://english.now"><img src="https://img.shields.io/badge/english.now-1f6feb?style=flat-square" alt="english.now" /></a>
     <a href="https://github.com/chippeddog/english.now/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/chippeddog/english.now/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/github/license/chippeddog/english.now?style=flat-square" alt="License" /></a>
     <a href="./CONTRIBUTING.md"><img src="https://img.shields.io/badge/Contributing-Join%20us-1f6feb?style=flat-square" alt="Contributing" /></a>
