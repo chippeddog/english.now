@@ -329,6 +329,9 @@
     "copyright": "All rights reserved.",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
-    "cancellation": "Refund Policy"
+    "cancellation": "Refund Policy",
+    "askAbout": "Ask about English Now",
+    "askProvider": "Ask {{provider}}",
+    "askProviderLabel": "Ask {{provider}} about English Now"
   }
 }

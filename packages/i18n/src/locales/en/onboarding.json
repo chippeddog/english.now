@@ -22,6 +22,15 @@
 		"subtitle": "Practice real conversations with AI tutors, refine pronunciation, and build lasting vocabulary — tailored to your goals.",
 		"estimate": "Takes about 1 minute to personalize",
 		"cta": "Personalize my plan",
+		"skip": "Skip intro",
+		"mascotLabel": "Say hi to your English companion",
+		"dialogue": {
+			"stepLabel": "Message {{current}} of {{total}}",
+			"greetWithName": "Hey {{name}}! Look who's here — huge congrats on kicking off your English adventure!",
+			"greetGeneric": "Hey there! Look who's here — huge congrats on kicking off your English adventure!",
+			"journey": "We'll chat out loud <talk />, tune up your accent <mic />, and collect useful words <book /> — zero boring drills!",
+			"encourage": "First, let's craft a plan that actually fits you. Do your best — I'll be cheering every step!"
+		},
 		"features": {
 			"conversations": "AI-powered conversations",
 			"personalizedPath": "Personalized learning path",

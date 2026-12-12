@@ -1,5 +1,6 @@
 import { useTranslation } from "@english.now/i18n";
 import { Link } from "@tanstack/react-router";
+import { AskAiLinks } from "./ask-ai-links";
 import { LanguageSwitcher } from "./language-switcher";
 import { LogoMark } from "./logo";
 
@@ -57,36 +58,36 @@ export default function Footer() {
 
 	return (
 		<footer>
-			<div className="container relative z-10 mx-auto max-w-6xl px-4">
-				<div className="mx-auto grid grid-cols-1 pt-12 md:grid-cols-3">
-					<div className="col-span-1">
+			<div className="container relative z-10 mx-auto max-w-6xl px-4 pt-16 pb-8 md:pt-20 md:pb-10">
+				<div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+					<div className="flex flex-col lg:col-span-5">
 						<div className="mb-5 flex items-center gap-2">
 							<Link to="/" className="flex items-center gap-3">
 								<LogoMark variant="neutral" />
 							</Link>
 						</div>
-						<div className="mb-5 text-muted-foreground text-sm leading-relaxed tracking-tight">
-							<span className="h-auto w-fit font-medium text-[13px] text-muted-foreground leading-[20px] tracking-[0.1px]">
+						<div className="max-w-sm space-y-1.5 text-muted-foreground">
+							<p className="font-medium text-[13px] leading-5 tracking-[0.1px]">
 								{tHome("footer.description")}
-							</span>
-							{/* <p className="mt-1 h-auto w-fit text-[12px] text-muted-foreground leading-[20px] tracking-[0.1px]">
+							</p>
+							<p className="text-muted-foreground/85 text-xs leading-5 tracking-[0.1px]">
 								{tHome("footer.descriptionNote")}
-							</p> */}
+							</p>
 						</div>
-						<LanguageSwitcher />
+						<AskAiLinks className="mt-7" />
 					</div>
-					<div className="col-span-2 md:pl-18">
-						<div className="grid grid-cols-4 md:gap-4">
+					<div className="lg:col-span-7">
+						<div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 sm:gap-x-6 lg:gap-x-8">
 							{navigation.map(({ label, items }) => (
 								<div key={label} className="flex flex-col">
-									<h5 className="mb-2 font-semibold text-xs leading-relaxed tracking-tight md:mb-3 md:text-sm">
+									<h5 className="mb-3.5 font-semibold text-sm leading-none tracking-tight">
 										{label}
 									</h5>
-									<ul className="flex flex-col gap-2 md:gap-3">
+									<ul className="flex flex-col gap-3">
 										{items.map(({ label, to }) => (
 											<li key={to}>
 												<Link
-													className="text-muted-foreground text-xs hover:text-foreground md:text-sm"
+													className="text-muted-foreground text-sm transition-colors hover:text-foreground"
 													to={to}
 												>
 													{label}
@@ -100,8 +101,8 @@ export default function Footer() {
 					</div>
 				</div>
 
-				<div className="mt-8 flex flex-row items-center justify-between border-border/50 border-t py-4">
-					<div className="flex items-center text-center">
+				<div className="mt-14 flex flex-col gap-4 border-border/50 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
+					<div className="flex items-center">
 						<div className="text-muted-foreground text-xs">
 							© {new Date().getFullYear()} English Now.{" "}
 							{tHome("footer.copyright")}{" "}
@@ -128,11 +129,11 @@ export default function Footer() {
 					</div>
 
 					<div className="flex items-center gap-2">
-						{/* <ThemeSwitcher /> */}
-						<div className="flex items-center gap-1 text-muted-foreground text-xs">
+						<LanguageSwitcher />
+						{/* <div className="flex items-center gap-1 text-muted-foreground text-xs">
 							<span>Payments by</span>
 							<img src="/paddle-logo.svg" alt="Paddle" className="size-10" />
-						</div>
+						</div> */}
 					</div>
 				</div>
 			</div>

@@ -256,3 +256,23 @@ a:focus-visible .logo-mark .logo-eye-lag {
 		animation: none;
 	}
 }
+
+.mascot-rim-shimmer {
+	animation: mascot-rim-pulse 4.4s ease-in-out infinite;
+}
+
+@keyframes mascot-rim-pulse {
+	0%,
+	100% {
+		opacity: 0.86;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mascot-rim-shimmer {
+		animation: none;
+	}
+}
