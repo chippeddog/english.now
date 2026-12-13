@@ -1,20 +1,4 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import {
-	ArrowLeft,
-	BarChart3,
-	CreditCard,
-	GraduationCap,
-	LayoutGrid,
-	LifeBuoy,
-	LogOut,
-	type LucideIcon,
-	Menu,
-	Plug,
-	Settings,
-	Users,
-	UsersRound,
-	Zap,
-} from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import Logo from "@/components/logo";
@@ -24,6 +8,21 @@ import {
 	DrawerTitle,
 	DrawerTrigger,
 } from "@/components/ui/drawer";
+import {
+	type AppIcon,
+	ArrowLeftIcon,
+	BarChartIcon,
+	CreditCardIcon,
+	GraduationCapIcon,
+	LayoutGridIcon,
+	LifeBuoyIcon,
+	LogOutIcon,
+	MenuIcon,
+	PlugIcon,
+	SettingsIcon,
+	UsersIcon,
+	ZapIcon,
+} from "@/components/ui/icons";
 import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import { AdminMenu } from "./admin-menu";
@@ -33,13 +32,13 @@ const NAV_LINK_CLASS =
 	"flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[#5B6478] text-sm transition-colors hover:bg-[#F5F7FA] hover:text-[#172033]";
 const NAV_LINK_ACTIVE_CLASS = "bg-[#F5F7FA] font-medium text-[#172033]";
 
-const SOON_ITEMS: ReadonlyArray<{ label: string; icon: LucideIcon }> = [
-	{ label: "Teams", icon: UsersRound },
-	{ label: "Programs", icon: GraduationCap },
-	{ label: "Reports", icon: BarChart3 },
-	{ label: "Integrations", icon: Plug },
-	{ label: "Seats and billing", icon: CreditCard },
-	{ label: "Workspace settings", icon: Settings },
+const SOON_ITEMS: ReadonlyArray<{ label: string; icon: AppIcon }> = [
+	{ label: "Teams", icon: UsersIcon },
+	{ label: "Programs", icon: GraduationCapIcon },
+	{ label: "Reports", icon: BarChartIcon },
+	{ label: "Integrations", icon: PlugIcon },
+	{ label: "Seats and billing", icon: CreditCardIcon },
+	{ label: "Workspace settings", icon: SettingsIcon },
 ];
 
 function BusinessBrand() {
@@ -72,7 +71,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 					className={NAV_LINK_CLASS}
 					activeProps={{ className: NAV_LINK_ACTIVE_CLASS }}
 				>
-					<LayoutGrid className="size-4" />
+					<LayoutGridIcon className="size-[18px]" />
 					Overview
 				</Link>
 				<Link
@@ -81,7 +80,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 					className={NAV_LINK_CLASS}
 					activeProps={{ className: NAV_LINK_ACTIVE_CLASS }}
 				>
-					<Users className="size-4" />
+					<UsersIcon className="size-[18px]" />
 					Members
 				</Link>
 			</nav>
@@ -96,7 +95,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 						aria-disabled="true"
 						className="flex h-9 cursor-default items-center gap-2.5 rounded-lg px-2.5 text-[#5B6478]/60 text-sm"
 					>
-						<item.icon className="size-4" />
+						<item.icon className="size-[18px]" />
 						<span className="flex-1">{item.label}</span>
 						<span className="rounded-md bg-[#F5F7FA] px-1.5 py-0.5 text-[#5B6478] text-[10px] leading-none">
 							Soon
@@ -111,7 +110,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 					className={cn(NAV_LINK_CLASS, "cursor-pointer")}
 					onClick={() => toast.info("Seat upgrades are coming soon")}
 				>
-					<Zap className="size-4" />
+					<ZapIcon className="size-[18px]" />
 					Upgrade seats
 				</button>
 				<a
@@ -119,11 +118,11 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 					className={NAV_LINK_CLASS}
 					onClick={onNavigate}
 				>
-					<LifeBuoy className="size-4" />
+					<LifeBuoyIcon className="size-[18px]" />
 					Help center
 				</a>
 				<Link to="/home" className={NAV_LINK_CLASS} onClick={onNavigate}>
-					<ArrowLeft className="size-4" />
+					<ArrowLeftIcon className="size-[18px]" />
 					Back to English Now
 				</Link>
 				<button
@@ -137,7 +136,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 						})
 					}
 				>
-					<LogOut className="size-4" />
+					<LogOutIcon className="size-[18px]" />
 					Log out
 				</button>
 			</div>
@@ -168,7 +167,7 @@ export function BusinessMobileBar() {
 							aria-label="Open navigation"
 							className="flex size-9 cursor-pointer items-center justify-center rounded-lg text-[#172033] hover:bg-[#F5F7FA]"
 						>
-							<Menu className="size-5" />
+							<MenuIcon className="size-5" />
 						</button>
 					</DrawerTrigger>
 					<DrawerContent className="w-72 overflow-y-auto">

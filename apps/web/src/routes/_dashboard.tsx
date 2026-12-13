@@ -69,7 +69,7 @@ function DashboardLayout() {
 	}
 
 	return (
-		<div className="flex min-h-dvh w-full bg-neutral-50 dark:bg-neutral-900">
+		<div className="flex min-h-dvh w-full">
 			<AppSidebar />
 			<main className="relative flex min-h-dvh min-w-0 flex-1 flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pt-8 lg:pb-0">
 				<AppMobileNav />

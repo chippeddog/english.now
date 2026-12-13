@@ -12,7 +12,17 @@
 		"signOut": "Sign Out",
 		"more": "More",
 		"language": "Language",
+		"plan": {
+			"free": "Free plan",
+			"pro": "Pro plan"
+		},
 		"upgrade": "Upgrade to Pro",
+		"upgradeCard": {
+			"title": "7 days of full access",
+			"subtitle": "Unlimited access",
+			"trialPrice": "$0",
+			"thenPrice": "then {{price}}/month"
+		},
 		"feedback": "Leave feedback"
 	},
 	"home": {
@@ -39,6 +49,11 @@
 			"emptyTitle": "Choose your course",
 			"emptyBody": "Pick a level and get a learning path of short lessons you can finish in a few minutes a day.",
 			"emptyCta": "Browse courses"
+		},
+		"tutor": {
+			"title": "Practice with a tutor",
+			"subtitle": "Talk out loud on a live voice call and get instant feedback on your English.",
+			"chooseTopic": "Choose topic"
 		},
 		"today": {
 			"title": "Today",

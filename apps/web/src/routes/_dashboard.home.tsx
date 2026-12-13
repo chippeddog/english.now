@@ -3,11 +3,10 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import ContinueLearning from "@/components/dashboard/home/continue-learning";
-import PlanUsage from "@/components/dashboard/home/plan-usage";
 import RecentSessions from "@/components/dashboard/home/recent-sessions";
 import ReviewQueue from "@/components/dashboard/home/review-queue";
 import TodayProgress from "@/components/dashboard/home/today-progress";
+import TutorPractice from "@/components/dashboard/home/tutor-practice";
 import DailyPracticeTime from "@/components/dashboard/practice-time";
 import TodaysActivities from "@/components/dashboard/todays-activites";
 import { useTRPC } from "@/utils/trpc";
@@ -50,9 +49,6 @@ function RouteComponent() {
 	);
 	const { data: practiceTimeData, isLoading: isPracticeTimeLoading } = useQuery(
 		trpc.profile.getDailyPracticeTime.queryOptions({ timezone }),
-	);
-	const { data: courseData, isLoading: isCourseLoading } = useQuery(
-		trpc.content.getCourse.queryOptions(),
 	);
 	const firstName = session?.user.name?.split(" ")[0] || "Learner";
 	const dailyGoal = profile?.dailyGoal ?? 5;
@@ -110,7 +106,7 @@ function RouteComponent() {
 			<div className="container relative z-10 mx-auto max-w-5xl px-4 pt-4 pb-16 md:pt-6">
 				<header className="mb-6">
 					<h1
-						className="font-geist-serif text-[#172033] text-[2rem] leading-[1.1] tracking-[-0.03em] md:text-[2.375rem]"
+						className="font-geist-serif text-4xl text-[#172033] leading-[1.1] tracking-[-0.03em]"
 						suppressHydrationWarning
 					>
 						{t(getGreetingKey(timezone), { firstName })}
@@ -118,11 +114,7 @@ function RouteComponent() {
 				</header>
 
 				<div className="grid gap-4 lg:grid-cols-3">
-					<ContinueLearning
-						className="lg:col-span-2"
-						course={courseData ?? null}
-						isLoading={isCourseLoading}
-					/>
+					<TutorPractice className="lg:col-span-2" />
 					<TodayProgress
 						practiceData={practiceTimeData ?? []}
 						dailyGoal={dailyGoal}
@@ -136,9 +128,8 @@ function RouteComponent() {
 					<div className="lg:col-span-2">
 						<TodaysActivities />
 					</div>
-					<div className="flex flex-col gap-4">
+					<div>
 						<ReviewQueue />
-						<PlanUsage />
 					</div>
 
 					<DailyPracticeTime
