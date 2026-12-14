@@ -110,6 +110,36 @@ export const BookOpenIcon = createIcon(
 	),
 );
 
+export const MapIcon = createIcon(
+	"MapIcon",
+	() => (
+		<>
+			<path d="M3 6.5L9 4L15 6.5L21 4V17.5L15 20L9 17.5L3 20V6.5Z" />
+			<path d="M9 4V17.5" />
+			<path d="M15 6.5V20" />
+		</>
+	),
+	() => (
+		<>
+			<path
+				fill="currentColor"
+				stroke="none"
+				d="M2.75 6.95C2.75 6.38 3.1 5.86 3.63 5.65L7.48 4.15C7.94 3.97 8.4 4.31 8.4 4.8V16.65C8.4 17 8.19 17.32 7.86 17.45L4.02 18.95C3.33 19.22 2.75 18.71 2.75 17.97V6.95Z"
+			/>
+			<path
+				fill="currentColor"
+				stroke="none"
+				d="M9.6 4.8C9.6 4.31 10.06 3.97 10.52 4.15L13.86 5.45C14.19 5.58 14.4 5.9 14.4 6.25V18.6C14.4 19.09 13.94 19.43 13.48 19.25L10.14 17.95C9.81 17.82 9.6 17.5 9.6 17.15V4.8Z"
+			/>
+			<path
+				fill="currentColor"
+				stroke="none"
+				d="M15.6 6.25C15.6 5.9 15.81 5.58 16.14 5.45L19.98 3.95C20.67 3.68 21.25 4.19 21.25 4.93V16.45C21.25 17.02 20.9 17.54 20.37 17.75L16.52 19.25C16.06 19.43 15.6 19.09 15.6 18.6V6.25Z"
+			/>
+		</>
+	),
+);
+
 export const BookAIcon = createIcon(
 	"BookAIcon",
 	() => (
@@ -965,6 +995,26 @@ export const LightbulbIcon = createIcon(
 				d="M12 2.5A6.75 6.75 0 0 0 8.5 15.05V16.5A1.5 1.5 0 0 0 10 18H14A1.5 1.5 0 0 0 15.5 16.5V15.05A6.75 6.75 0 0 0 12 2.5Z"
 			/>
 			<path d="M10 21H14" />
+		</>
+	),
+);
+
+export const UserIcon = createIcon(
+	"UserIcon",
+	() => (
+		<>
+			<circle cx="12" cy="8" r="3.75" />
+			<path d="M5 19.5A7 7 0 0 1 19 19.5" />
+		</>
+	),
+	() => (
+		<>
+			<circle cx="12" cy="8" r="4" fill="currentColor" stroke="none" />
+			<path
+				fill="currentColor"
+				stroke="none"
+				d="M4.25 18.75C4.25 15.2 7.5 13.5 12 13.5C16.5 13.5 19.75 15.2 19.75 18.75A1.75 1.75 0 0 1 18 20.5H6A1.75 1.75 0 0 1 4.25 18.75Z"
+			/>
 		</>
 	),
 );

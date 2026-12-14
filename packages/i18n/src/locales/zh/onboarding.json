@@ -7,7 +7,8 @@
     "time": "每日时间",
     "focus": "关注领域",
     "plan": "你的计划",
-    "paywall": "开始"
+    "paywall": "开始",
+    "interests": "兴趣"
   },
   "welcome": {
     "title": "智能学习英语",
@@ -17,13 +18,27 @@
       "conversations": "AI驱动的对话",
       "personalizedPath": "个性化学习路径",
       "trackProgress": "跟踪你的进度"
+    },
+    "greeting": "欢迎, {{name}}",
+    "estimate": "个性化大约需要1分钟",
+    "cta": "个性化我的计划",
+    "skip": "跳过介绍",
+    "mascotLabel": "向你的英语伙伴打招呼",
+    "dialogue": {
+      "stepLabel": "消息 {{current}} 共 {{total}}",
+      "greetWithName": "嘿 {{name}}！看看是谁来了——祝贺你开启英语冒险之旅！",
+      "greetGeneric": "嘿！看看是谁来了——祝贺你开启英语冒险之旅！",
+      "journey": "我们会大声聊天 <talk />，调整你的口音 <mic />，收集有用的词汇 <book />——没有枯燥的练习！",
+      "encourage": "首先，让我们制定一个真正适合你的计划。尽力而为——我会为你每一步加油！"
     }
   },
   "nativeLanguage": {
     "title": "你的母语是什么？",
     "subtitle": "我们将使用此信息来个性化翻译和解释",
     "searchPlaceholder": "搜索语言...",
-    "noLanguagesFound": "未找到语言"
+    "noLanguagesFound": "未找到语言",
+    "clearSearch": "清除搜索",
+    "suggested": "推荐"
   },
   "level": {
     "title": "你的英语水平是什么？",
@@ -113,7 +128,9 @@
         "name": "60+分钟",
         "description": "深入学习"
       }
-    }
+    },
+    "recommended": "推荐",
+    "weeklyFormat": "{{minutes}} 分钟 / 周"
   },
   "focus": {
     "title": "你想专注于什么？",
@@ -123,6 +140,13 @@
       "vocabulary": "词汇",
       "grammar": "语法",
       "pronunciation": "发音"
+    },
+    "selectedCount": "已选择 {{count}}",
+    "descriptions": {
+      "speaking": "实时AI角色扮演和日常对话",
+      "vocabulary": "有用的短语通过间隔重复保存和复习",
+      "grammar": "在上下文中轻松修正，无枯燥的书本练习",
+      "pronunciation": "音素级别的清晰度和自然语调"
     }
   },
   "planSummary": {
@@ -136,7 +160,12 @@
     "all": "所有",
     "minutes": "分钟",
     "projection": "每天{{time}}分钟，你可以在约8周内达到下一个水平",
-    "startLearning": "开始学习"
+    "startLearning": "开始学习",
+    "nativeLanguage": "母语",
+    "interests": "兴趣",
+    "edit": "编辑",
+    "minutesPerDay": "{{time}} 分钟 / 天",
+    "startNow": "建立我的课程"
   },
   "paywall": {
     "title": "释放你的全部潜力",
@@ -162,6 +191,14 @@
       "lifetime": {
         "name": "终身",
         "period": "一次性"
+      },
+      "free": {
+        "name": "免费",
+        "description": "以轻松的节奏体验核心功能。"
+      },
+      "pro": {
+        "name": "专业版",
+        "description": "快速建立真实流利度所需的一切。"
       }
     },
     "features": {
@@ -175,6 +212,36 @@
       "futureUpdates": "所有未来更新",
       "premiumSupport": "高级支持",
       "fullLessons": "完整课程访问"
+    },
+    "savePercent": "节省 {{percent}}%",
+    "getStarted": "继续免费",
+    "monthly": "每月",
+    "yearly": "每年",
+    "billedYearly": "每年收费 {{price}}",
+    "billedMonthly": "每月收费",
+    "freeForever": "永久免费，无需信用卡"
+  },
+  "header": {
+    "stepOf": "步骤 {{current}} 共 {{total}}",
+    "backToPlan": "返回计划",
+    "signOut": "退出"
+  },
+  "interests": {
+    "title": "你喜欢谈论什么？",
+    "subtitle": "选择你喜欢的话题，这样你的练习对话永远不会感觉机械。",
+    "selectedCount": "已选择 {{count}}",
+    "hint": "至少选择一个话题",
+    "options": {
+      "technology": "科技",
+      "travel": "旅行",
+      "music": "音乐",
+      "movies": "电影 & 电视",
+      "food": "美食 & 烹饪",
+      "fitness": "健康 & 健身",
+      "business": "商业",
+      "art": "艺术 & 设计",
+      "gaming": "游戏",
+      "books": "书籍 & 文学"
     }
   }
 }

@@ -7,7 +7,8 @@
     "time": "毎日の時間",
     "focus": "重点分野",
     "plan": "あなたのプラン",
-    "paywall": "始める"
+    "paywall": "始める",
+    "interests": "興味"
   },
   "welcome": {
     "title": "スマートな方法で英語を学ぶ",
@@ -17,13 +18,27 @@
       "conversations": "AIによる会話",
       "personalizedPath": "パーソナライズされた学習経路",
       "trackProgress": "進捗を追跡"
+    },
+    "greeting": "ようこそ、{{name}}さん",
+    "estimate": "パーソナライズに約1分かかります",
+    "cta": "プランをパーソナライズする",
+    "skip": "イントロをスキップ",
+    "mascotLabel": "あなたの英語の仲間に挨拶しましょう",
+    "dialogue": {
+      "stepLabel": "{{total}}のうちのメッセージ{{current}}",
+      "greetWithName": "やあ、{{name}}さん！見てください、ここにいるのは誰でしょう — 英語の冒険を始めたことに大きな祝福を！",
+      "greetGeneric": "やあ！見てください、ここにいるのは誰でしょう — 英語の冒険を始めたことに大きな祝福を！",
+      "journey": "声に出して話し合い<talk />、アクセントを調整<mic />、役立つ単語を集める<book /> — 退屈な練習はゼロ！",
+      "encourage": "まず、あなたにぴったりのプランを作りましょう。最善を尽くしてください — 私が応援します！"
     }
   },
   "nativeLanguage": {
     "title": "あなたの母国語は何ですか？",
     "subtitle": "翻訳や説明をパーソナライズするために使用します",
     "searchPlaceholder": "言語を検索...",
-    "noLanguagesFound": "言語が見つかりません"
+    "noLanguagesFound": "言語が見つかりません",
+    "clearSearch": "検索をクリア",
+    "suggested": "おすすめ"
   },
   "level": {
     "title": "あなたの英語レベルは何ですか？",
@@ -113,7 +128,9 @@
         "name": "60分以上",
         "description": "集中的な学習"
       }
-    }
+    },
+    "recommended": "おすすめ",
+    "weeklyFormat": "週{{minutes}}分"
   },
   "focus": {
     "title": "何に重点を置きたいですか？",
@@ -123,6 +140,13 @@
       "vocabulary": "語彙",
       "grammar": "文法",
       "pronunciation": "発音"
+    },
+    "selectedCount": "{{count}}選択済み",
+    "descriptions": {
+      "speaking": "リアルタイムAIロールプレイと日常会話",
+      "vocabulary": "役立つフレーズを保存し、間隔を空けて復習",
+      "grammar": "退屈な教科書の練習なしで文脈に沿った優しい修正",
+      "pronunciation": "音素レベルの明瞭さと自然なイントネーション"
     }
   },
   "planSummary": {
@@ -136,7 +160,12 @@
     "all": "すべて",
     "minutes": "分",
     "projection": "{{time}}分/日で、約8週間で次のレベルに到達できます",
-    "startLearning": "学習を始める"
+    "startLearning": "学習を始める",
+    "nativeLanguage": "母国語",
+    "interests": "興味",
+    "edit": "編集",
+    "minutesPerDay": "1日{{time}}分",
+    "startNow": "コースを作成する"
   },
   "paywall": {
     "title": "あなたの潜在能力を最大限に引き出す",
@@ -162,6 +191,14 @@
       "lifetime": {
         "name": "生涯",
         "period": "一度"
+      },
+      "free": {
+        "name": "無料",
+        "description": "リラックスしたペースでコア体験を試してください。"
+      },
+      "pro": {
+        "name": "プロ",
+        "description": "本物の流暢さを迅速に構築するために必要なすべて。"
       }
     },
     "features": {
@@ -175,6 +212,36 @@
       "futureUpdates": "すべての将来の更新",
       "premiumSupport": "プレミアムサポート",
       "fullLessons": "レッスン全体へのアクセス"
+    },
+    "savePercent": "{{percent}}%節約",
+    "getStarted": "無料で続ける",
+    "monthly": "月額",
+    "yearly": "年額",
+    "billedYearly": "年額{{price}}で請求",
+    "billedMonthly": "月額で請求",
+    "freeForever": "永遠に無料、カードは不要"
+  },
+  "header": {
+    "stepOf": "{{total}}のうちのステップ{{current}}",
+    "backToPlan": "プランに戻る",
+    "signOut": "サインアウト"
+  },
+  "interests": {
+    "title": "話すのが好きなことは何ですか？",
+    "subtitle": "好きなトピックを選んで、練習会話がロボットのように感じないようにしましょう。",
+    "selectedCount": "{{count}}選択済み",
+    "hint": "少なくとも1つのトピックを選択してください",
+    "options": {
+      "technology": "テクノロジー",
+      "travel": "旅行",
+      "music": "音楽",
+      "movies": "映画 & テレビ",
+      "food": "食べ物 & 料理",
+      "fitness": "健康 & フィットネス",
+      "business": "ビジネス",
+      "art": "アート & デザイン",
+      "gaming": "ゲーム",
+      "books": "本 & 文学"
     }
   }
 }

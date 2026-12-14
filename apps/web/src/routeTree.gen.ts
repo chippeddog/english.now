@@ -28,6 +28,7 @@ import { Route as DashboardGrammar2RouteImport } from './routes/_dashboard.gramm
 import { Route as DashboardHomeRouteImport } from './routes/_dashboard.home'
 import { Route as DashboardLessonsRouteImport } from './routes/_dashboard.lessons'
 import { Route as DashboardPracticeRouteImport } from './routes/_dashboard.practice'
+import { Route as DashboardProfileRouteImport } from './routes/_dashboard.profile'
 import { Route as DashboardProgressRouteImport } from './routes/_dashboard.progress'
 import { Route as DashboardSettingsRouteImport } from './routes/_dashboard.settings'
 import { Route as DashboardVocabularyRouteImport } from './routes/_dashboard.vocabulary'
@@ -154,6 +155,11 @@ const DashboardLessonsRoute = DashboardLessonsRouteImport.update({
 const DashboardPracticeRoute = DashboardPracticeRouteImport.update({
   id: '/practice',
   path: '/practice',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardProfileRoute = DashboardProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardProgressRoute = DashboardProgressRouteImport.update({
@@ -382,6 +388,7 @@ export interface FileRoutesByFullPath {
   '/home': typeof DashboardHomeRoute
   '/lessons': typeof DashboardLessonsRoute
   '/practice': typeof DashboardPracticeRouteWithChildren
+  '/profile': typeof DashboardProfileRoute
   '/progress': typeof DashboardProgressRoute
   '/settings': typeof DashboardSettingsRoute
   '/vocabulary': typeof DashboardVocabularyRoute
@@ -433,6 +440,7 @@ export interface FileRoutesByTo {
   '/home': typeof DashboardHomeRoute
   '/lessons': typeof DashboardLessonsRoute
   '/practice': typeof DashboardPracticeRouteWithChildren
+  '/profile': typeof DashboardProfileRoute
   '/progress': typeof DashboardProgressRoute
   '/settings': typeof DashboardSettingsRoute
   '/vocabulary': typeof DashboardVocabularyRoute
@@ -494,6 +502,7 @@ export interface FileRoutesById {
   '/_dashboard/home': typeof DashboardHomeRoute
   '/_dashboard/lessons': typeof DashboardLessonsRoute
   '/_dashboard/practice': typeof DashboardPracticeRouteWithChildren
+  '/_dashboard/profile': typeof DashboardProfileRoute
   '/_dashboard/progress': typeof DashboardProgressRoute
   '/_dashboard/settings': typeof DashboardSettingsRoute
   '/_dashboard/vocabulary': typeof DashboardVocabularyRoute
@@ -550,6 +559,7 @@ export interface FileRouteTypes {
     | '/home'
     | '/lessons'
     | '/practice'
+    | '/profile'
     | '/progress'
     | '/settings'
     | '/vocabulary'
@@ -601,6 +611,7 @@ export interface FileRouteTypes {
     | '/home'
     | '/lessons'
     | '/practice'
+    | '/profile'
     | '/progress'
     | '/settings'
     | '/vocabulary'
@@ -661,6 +672,7 @@ export interface FileRouteTypes {
     | '/_dashboard/home'
     | '/_dashboard/lessons'
     | '/_dashboard/practice'
+    | '/_dashboard/profile'
     | '/_dashboard/progress'
     | '/_dashboard/settings'
     | '/_dashboard/vocabulary'
@@ -854,6 +866,13 @@ declare module '@tanstack/react-router' {
       path: '/practice'
       fullPath: '/practice'
       preLoaderRoute: typeof DashboardPracticeRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/profile': {
+      id: '/_dashboard/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof DashboardProfileRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/progress': {
@@ -1217,6 +1236,7 @@ interface DashboardRouteChildren {
   DashboardHomeRoute: typeof DashboardHomeRoute
   DashboardLessonsRoute: typeof DashboardLessonsRoute
   DashboardPracticeRoute: typeof DashboardPracticeRouteWithChildren
+  DashboardProfileRoute: typeof DashboardProfileRoute
   DashboardProgressRoute: typeof DashboardProgressRoute
   DashboardSettingsRoute: typeof DashboardSettingsRoute
   DashboardVocabularyRoute: typeof DashboardVocabularyRoute
@@ -1228,6 +1248,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardHomeRoute: DashboardHomeRoute,
   DashboardLessonsRoute: DashboardLessonsRoute,
   DashboardPracticeRoute: DashboardPracticeRouteWithChildren,
+  DashboardProfileRoute: DashboardProfileRoute,
   DashboardProgressRoute: DashboardProgressRoute,
   DashboardSettingsRoute: DashboardSettingsRoute,
   DashboardVocabularyRoute: DashboardVocabularyRoute,

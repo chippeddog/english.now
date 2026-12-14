@@ -1,7 +1,8 @@
 import { useTranslation } from "@english.now/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { MessagesSquare, Mic, PenLine } from "lucide-react";
+import { ChevronRight, MessagesSquare, Mic, PenLine } from "lucide-react";
+import { useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { formatRelativeDate } from "@/utils/date";
@@ -13,6 +14,15 @@ const SESSION_STYLE = {
 	pronunciation: { icon: Mic, tint: SKILL_TINT.pronunciation },
 	grammar: { icon: PenLine, tint: SKILL_TINT.grammar },
 } as const;
+
+type SessionFilter = "all" | "conversation" | "pronunciation" | "grammar";
+
+const FILTERS: SessionFilter[] = [
+	"all",
+	"conversation",
+	"pronunciation",
+	"grammar",
+];
 
 const SKELETON_KEYS = ["s1", "s2", "s3", "s4"] as const;
 
@@ -28,11 +38,23 @@ function scoreClass(score: number) {
 	return "bg-neutral-100 text-neutral-600";
 }
 
-export default function RecentSessions({ className }: { className?: string }) {
+export default function RecentSessions({
+	className,
+	limit = 5,
+	showFilters = false,
+}: {
+	className?: string;
+	limit?: number;
+	showFilters?: boolean;
+}) {
 	const { t } = useTranslation("app");
 	const trpc = useTRPC();
+	const [filter, setFilter] = useState<SessionFilter>("all");
 	const { data, isLoading } = useQuery(
-		trpc.practice.getRecentSessions.queryOptions({ limit: 5, type: "all" }),
+		trpc.practice.getRecentSessions.queryOptions({
+			limit,
+			type: showFilters ? filter : "all",
+		}),
 	);
 	const items = data?.items ?? [];
 
@@ -43,12 +65,46 @@ export default function RecentSessions({ className }: { className?: string }) {
 				action={
 					<Link
 						to="/practice"
-						className="rounded-md font-medium text-[#5B6478] text-xs outline-none hover:text-[#172033] focus-visible:ring-[#007AFF]/40 focus-visible:ring-[3px]"
+						className="rounded-md font-medium text-[#5B6478] text-xs outline-none transition-colors hover:text-[#172033] focus-visible:ring-[#007AFF]/40 focus-visible:ring-[3px]"
 					>
 						{t("home.recent.viewAll")}
 					</Link>
 				}
 			/>
+
+			{showFilters ? (
+				<div
+					role="tablist"
+					aria-label={t("home.recent.title")}
+					className="flex items-center gap-1 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+				>
+					{FILTERS.map((option) => {
+						const isActive = filter === option;
+						const label =
+							option === "all"
+								? t("profile.sessions.all")
+								: t(`home.recent.type.${option}`);
+						return (
+							<button
+								key={option}
+								type="button"
+								role="tab"
+								aria-selected={isActive}
+								onClick={() => setFilter(option)}
+								className={cn(
+									"h-7.5 shrink-0 cursor-pointer rounded-lg px-2.5 font-medium text-xs outline-none transition-colors focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[2px]",
+									isActive
+										? "bg-[#EAF2FF] text-[#2458D3]"
+										: "text-[#5B6478] hover:bg-[#F5F7FA] hover:text-[#172033]",
+								)}
+							>
+								{label}
+							</button>
+						);
+					})}
+				</div>
+			) : null}
+
 			{isLoading ? (
 				<div className={cn("divide-y border-t", RULE)}>
 					{SKELETON_KEYS.map((key) => (
@@ -64,13 +120,23 @@ export default function RecentSessions({ className }: { className?: string }) {
 			) : items.length === 0 ? (
 				<div
 					className={cn(
-						"flex flex-1 flex-col justify-center border-t px-4 py-8",
+						"flex flex-1 flex-col items-start justify-center gap-3 border-t px-4 py-8",
 						RULE,
 					)}
 				>
-					<p className="max-w-[36ch] text-[#5B6478] text-sm leading-[1.5]">
-						{t("home.recent.empty")}
+					<p className="max-w-[38ch] text-[#5B6478] text-sm leading-[1.5]">
+						{showFilters && filter !== "all"
+							? t("profile.sessions.emptyFiltered", {
+									type: t(`home.recent.type.${filter}`).toLowerCase(),
+								})
+							: t("home.recent.empty")}
 					</p>
+					<Link
+						to="/practice"
+						className="inline-flex h-8.5 items-center rounded-xl border border-[rgba(23,32,51,0.1)] bg-white px-3 font-medium text-[#172033] text-xs outline-none transition-colors hover:bg-[#F5F7FA] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[2px]"
+					>
+						{t("profile.sessions.startPractice")}
+					</Link>
 				</div>
 			) : (
 				<ul
@@ -118,10 +184,11 @@ export default function RecentSessions({ className }: { className?: string }) {
 										{t("home.recent.inProgress")}
 									</span>
 								) : null}
+								<ChevronRight className="size-4 shrink-0 text-[#8892A4] transition-transform group-hover:translate-x-0.5 group-hover:text-[#172033] rtl:rotate-180" />
 							</>
 						);
 						const rowClass =
-							"flex items-center gap-3 px-4 py-3 outline-none transition-colors hover:bg-[#F5F7FA] focus-visible:bg-[#F5F7FA]";
+							"group flex items-center gap-3 px-4 py-3 outline-none transition-colors hover:bg-[#F5F7FA] focus-visible:bg-[#F5F7FA]";
 
 						return (
 							<li key={`${session.type}-${session.id}`}>

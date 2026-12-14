@@ -1,7 +1,7 @@
 {
 	"nav": {
-		"home": "홈",
-		"lessons": "레슨",
+		"home": "대시보드",
+		"lessons": "여정",
 		"practice": "연습",
 		"vocabulary": "어휘",
 		"settings": "설정",
@@ -13,11 +13,108 @@
 		"upgrade": "Pro로 업그레이드",
 		"feedback": "피드백 보내기",
 		"menu": "메뉴 열기",
-		"close": "메뉴 닫기"
+		"close": "메뉴 닫기",
+		"plan": {
+			"free": "무료 플랜",
+			"pro": "프로 플랜"
+		},
+		"upgradeCard": {
+			"title": "7일간의 전체 액세스",
+			"subtitle": "무제한 액세스",
+			"trialPrice": "$0",
+			"thenPrice": "그 후 {{price}}/월"
+		}
 	},
 	"home": {
 		"welcomeBack": "다시 오신 것을 환영합니다, {{firstName}}",
-		"subtitle": "훌륭한 작업을 계속하세요! 훌륭한 진전을 이루고 있습니다."
+		"subtitle": "훌륭한 작업을 계속하세요! 훌륭한 진전을 이루고 있습니다.",
+		"greeting": {
+			"morning": "좋은 아침, {{firstName}}",
+			"afternoon": "좋은 오후, {{firstName}}",
+			"evening": "좋은 저녁, {{firstName}}"
+		},
+		"dailyGoal": "일일 목표: {{count}} 분",
+		"continue": {
+			"unit": "단원 {{number}}",
+			"lessonOf": "레슨 {{current}} / {{total}}",
+			"minutes": "{{count}} 분",
+			"unitProgress": "이 단원의 {{percent}}% 완료",
+			"start": "레슨 시작",
+			"resume": "레슨 재개",
+			"review": "레슨 복습",
+			"allLessons": "모든 레슨",
+			"upNext": "다음: {{title}}",
+			"unlockPro": "프로로 잠금 해제",
+			"lockedDaily": "다음 레슨은 내일 잠금 해제됩니다",
+			"emptyTitle": "코스를 선택하세요",
+			"emptyBody": "레벨을 선택하고 하루 몇 분 만에 완료할 수 있는 짧은 레슨의 학습 경로를 얻으세요.",
+			"emptyCta": "코스 둘러보기"
+		},
+		"tutor": {
+			"title": "튜터와 연습하기",
+			"subtitle": "실시간 음성 통화로 크게 말하고 영어에 대한 즉각적인 피드백을 받으세요."
+		},
+		"today": {
+			"title": "오늘",
+			"ofGoal": "{{goal}} 분 중",
+			"goalReached": "일일 목표 달성",
+			"goalLeft_one": "목표 달성까지 {{count}} 분 남음",
+			"goalLeft_other": "목표 달성까지 {{count}} 분 남음",
+			"goalHint": "레슨, 대화, 복습 모두 포함됩니다.",
+			"streak_one": "{{count}}일 연속",
+			"streak_other": "{{count}}일 연속",
+			"noStreak": "오늘 연습하여 연속 기록을 시작하세요",
+			"best_one": "최고: {{count}}일",
+			"best_other": "최고: {{count}}일",
+			"practiced": "연습 완료"
+		},
+		"plan": {
+			"title": "오늘의 계획",
+			"progress": "{{done}} / {{total}} 완료",
+			"minutes_one": "{{count}} 분",
+			"minutes_other": "{{count}} 분",
+			"start": "시작",
+			"resume": "재개",
+			"done": "완료",
+			"pro": "프로",
+			"preparing": "오늘의 계획 준비 중",
+			"failed": "오늘의 계획을 준비할 수 없습니다.",
+			"retry": "다시 시도",
+			"retrying": "준비 중…"
+		},
+		"review": {
+			"title": "복습",
+			"words": "단어",
+			"wordsDue_one": "복습할 단어 {{count}}개",
+			"wordsDue_other": "복습할 단어 {{count}}개",
+			"wordsCaughtUp_one": "모두 완료. {{count}}개 단어 저장됨",
+			"wordsCaughtUp_other": "모두 완료. {{count}}개 단어 저장됨",
+			"wordsEmpty": "저장된 단어가 여기에 표시됩니다",
+			"mistakes": "문법 오류",
+			"mistakesDue_one": "다시 연습할 오류 {{count}}개",
+			"mistakesDue_other": "다시 연습할 오류 {{count}}개",
+			"mistakesEmpty": "지금 복습할 오류가 없습니다",
+			"callDetail": "AI 튜터와 크게 말하기"
+		},
+		"usage": {
+			"title": "당신의 계획",
+			"free": "무료",
+			"practice": "이번 주 연습 세션",
+			"lessons": "오늘의 새로운 레슨",
+			"reviews": "오늘의 단어 복습",
+			"upgrade": "프로로 업그레이드"
+		},
+		"recent": {
+			"title": "최근 세션",
+			"viewAll": "모두 보기",
+			"empty": "완료된 대화, 발음, 문법 세션이 점수와 함께 여기에 표시됩니다.",
+			"inProgress": "진행 중",
+			"type": {
+				"conversation": "대화",
+				"pronunciation": "발음",
+				"grammar": "문법"
+			}
+		}
 	},
 	"streak": {
 		"title": "{{count}}일 연속",
@@ -36,7 +133,16 @@
 	},
 	"practiceTime": {
 		"title": "일일 말하기 시간",
-		"duration": "기간"
+		"duration": "기간",
+		"subtitle": "지난 7일",
+		"thisWeek": "이번 주",
+		"practice": "연습",
+		"goal": "목표",
+		"trendingUp": "상승 중",
+		"trendingDown": "하락 중",
+		"steady": "안정적",
+		"minShort": "분",
+		"secShort": "초"
 	},
 	"lessonsWidget": {
 		"title": "레슨",
@@ -85,7 +191,8 @@
 			"deleteTitle": "항목 삭제",
 			"deleteDescription": "이 항목을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
 			"cancel": "취소",
-			"delete": "삭제"
+			"delete": "삭제",
+			"edit": "편집"
 		}
 	},
 	"settings": {
@@ -341,7 +448,7 @@
 		}
 	},
 	"lessons": {
-		"title": "레슨",
+		"title": "여정",
 		"cefrLabels": {
 			"A1": "초급 A1",
 			"A2": "초등 A2",
@@ -382,5 +489,111 @@
 		"finishLessons": "새로운 자료를 받으려면 이 레슨을 완료하세요.",
 		"module": "모듈 {{number}}",
 		"moduleProgress": "당신은 {{talked}}분 동안 말했습니다. 모듈을 완료하려면 {{remaining}}분 더 말하세요."
+	},
+	"call": {
+		"entryTitle": "튜터에게 전화하기",
+		"entryDescription": "실시간 음성 통화로 말하기 연습",
+		"pickerTitle": "튜터에게 전화하기",
+		"pickerSubtitle": "실시간 음성 통화로 튜터와 크게 말하세요. 전화를 끊으면 영어에 대한 리뷰를 받습니다.",
+		"backToPractice": "연습으로 돌아가기",
+		"chooseTutor": "튜터 선택",
+		"chooseTopic": "무엇에 대해 이야기하고 싶으신가요?",
+		"anyTopic": "아무거나",
+		"callTutor": "{{name}}에게 전화하기",
+		"starting": "통화 시작 중...",
+		"startError": "통화가 시작되지 않았습니다. 잠시 후 다시 시도하세요.",
+		"freeLimitCaption": "무료 플랜 통화는 최대 {{minutes}}분 동안 지속됩니다.",
+		"proLimitCaption": "통화는 최대 {{minutes}}분 동안 지속됩니다.",
+		"headphonesTip": "헤드폰이 가장 깨끗한 소리를 제공합니다.",
+		"phoneCall": "전화 통화",
+		"calling": "통화 중...",
+		"tapToCall": "통화 시작",
+		"startCall": "통화 시작",
+		"youAreSpeaking": "당신이 말하고 있습니다",
+		"listening": "듣고 있습니다",
+		"speaking": "{{name}}이(가) 말하고 있습니다",
+		"muted": "음소거되었습니다",
+		"timeLeft": "{{time}} 남음",
+		"endingSoon": "30초 남았습니다. {{name}}이(가) 통화를 마무리할 것입니다.",
+		"mute": "음소거",
+		"unmute": "음소거 해제",
+		"captions": "자막",
+		"captionsEmpty": "말할 때 자막이 여기에 표시됩니다.",
+		"help": "도와주세요",
+		"end": "종료",
+		"callEnded": "통화 종료",
+		"preparingReview": "리뷰 준비 중...",
+		"callAgain": "다시 전화하기",
+		"endCall": "통화 종료",
+		"seeReview": "리뷰 보기",
+		"errors": {
+			"MIC_DENIED": "마이크가 차단되었습니다. 브라우저 설정에서 마이크 접근을 허용한 후 다시 전화하세요.",
+			"CALL_ENDED": "이 통화는 이미 종료되었습니다.",
+			"TIME_EXPIRED": "이 통화는 시간이 초과되었습니다.",
+			"UNAVAILABLE": "통화를 연결할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요.",
+			"CONNECTION_LOST": "통화가 끊겼습니다. 다시 전화하여 중단된 부분부터 시작하세요."
+		}
+	},
+	"grammar": {
+		"title": "문법",
+		"progress": "연습 진행",
+		"check": "확인",
+		"checking": "확인 중...",
+		"next": "다음",
+		"finishing": "마무리 중...",
+		"finishDrill": "연습 마치기",
+		"starting": "시작 중...",
+		"startPractice": "연습 시작",
+		"answerPlaceholder": "답변을 입력하세요",
+		"reorderPlaceholder": "여기에 문장을 구성하세요",
+		"reset": "초기화",
+		"correct": "정답",
+		"notQuite": "조금 부족합니다",
+		"yourAnswer": "당신의 답변:",
+		"correctAnswer": "정답:",
+		"emptyAnswer": "(비어 있음)",
+		"noItems": "이 세션에 사용할 연습 항목이 없습니다.",
+		"phase": {
+			"controlled": "통제된",
+			"semi": "반통제된",
+			"freer": "자유로운"
+		},
+		"hint": {
+			"show": "힌트 보기",
+			"reveal": "힌트"
+		},
+		"translation": {
+			"show": "번역 보기",
+			"hide": "번역 숨기기"
+		},
+		"diagnose": {
+			"title": "빠른 확인",
+			"subtitle": "연습 전에 이 연습을 조정하기 위한 몇 가지 질문입니다."
+		},
+		"review": {
+			"complete": "연습 완료",
+			"focusNext": "다음에 집중하세요",
+			"bank": "오류 복습",
+			"bankAdded_one": "오류 은행에 {{count}}개 항목이 추가되어 간격 복습을 기다리고 있습니다.",
+			"bankAdded_other": "오류 은행에 {{count}}개 항목이 추가되어 간격 복습을 기다리고 있습니다.",
+			"due_one": "복습 대기 중인 오류 {{count}}개.",
+			"due_other": "복습 대기 중인 오류 {{count}}개.",
+			"backToTopic": "주제로 돌아가기",
+			"practiceAgain": "다시 연습하기",
+			"answers": "당신의 답변",
+			"questionNumber": "질문 {{count}}",
+			"incorrect": "오답",
+			"hintUsed": "힌트 사용"
+		},
+		"startCard": {
+			"title": "추천 경로",
+			"description": "다음 최고의 주제를 열고 문법 연속 기록을 유지하세요.",
+			"descriptionWithTopic": "{{topic}}을(를) 선택하고 현재 레벨에서 계속 빌드하세요."
+		},
+		"signal": "사용 시기",
+		"contrast": {
+			"wrong": "이것이 아님",
+			"right": "이것을 사용"
+		}
 	}
 }

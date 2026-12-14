@@ -8,7 +8,10 @@ import {
 	userProfile,
 } from "@english.now/db";
 import * as schema from "@english.now/db/schema/auth";
-import { sendEmail } from "@english.now/email";
+import {
+	sendResetPasswordEmail,
+	sendVerificationEmail,
+} from "@english.now/email";
 import { capabilities, env } from "@english.now/env/server";
 import { type BetterAuthOptions, betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
@@ -117,26 +120,20 @@ export const auth = betterAuth<BetterAuthOptions>({
 		maxPasswordLength: 128,
 		revokeSessionsOnPasswordReset: true,
 		sendResetPassword: async ({ user, url }) => {
-			void sendEmail({
+			void sendResetPasswordEmail({
 				to: user.email,
-				templateId: env.AUTOSEND_RESET_PASSWORD_TEMPLATE_ID,
-				dynamicData: {
-					url,
-					name: user.name,
-				},
+				name: user.name,
+				url,
 			});
 		},
 	},
 	emailVerification: {
 		autoSignInAfterVerification: true,
 		sendVerificationEmail: async ({ user, url }) => {
-			void sendEmail({
+			void sendVerificationEmail({
 				to: user.email,
-				templateId: env.AUTOSEND_VERIFY_EMAIL_TEMPLATE_ID,
-				dynamicData: {
-					url,
-					name: user.name,
-				},
+				name: user.name,
+				url,
 			});
 		},
 	},

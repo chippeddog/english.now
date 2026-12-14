@@ -17,6 +17,36 @@
       "mistakes": "Przeglądaj błędy",
       "vocabulary": "Słownictwo",
       "lessons": "Spersonalizowane lekcje"
+    },
+    "subtitle": "Lekcje, rozmowy, opinie i przegląd w jednym codziennym planie. To, czego się uczysz, zamienia się w coś, co mówisz.",
+    "cards": {
+      "freely": "Ćwicz swobodnie.\nBez oceniania, nigdy.",
+      "pronunciation": {
+        "title": "Usłysz różnicę. Popraw swoją wymowę.",
+        "description": "Przeczytaj zdanie na głos i otrzymaj ocenę za każde słowo, z wskazówką dla każdego dźwięku, który pominiesz."
+      },
+      "skills": {
+        "title": "Mówienie, słuchanie, gramatyka, słownictwo. Nauczane właściwie.",
+        "description": "Odegranie ról i rozmowy głosowe z AI, plus lekcje i ćwiczenia, które utrwalają nowy angielski.",
+        "chips": {
+          "roleplays": "Odegranie ról",
+          "calls": "Rozmowy głosowe",
+          "pronunciation": "Wymowa",
+          "grammar": "Gramatyka",
+          "vocabulary": "Słownictwo",
+          "miniClasses": "Mini-lekcje"
+        }
+      },
+      "tutors": {
+        "title": "Wybierz nauczyciela, który pasuje do Twojego nastroju.",
+        "description": "Cztery głosy i osobowości. Zmień w każdej chwili."
+      },
+      "mistakes": "Ucz się na swoich błędach.",
+      "path": "Strukturalne ścieżki dla Twojego celu i poziomu.",
+      "scenarios": {
+        "eyebrow": "Odegranie ról i tematy",
+        "title": "Ćwicz każdą sytuację.\nTwoja praca, Twoje życie."
+      }
     }
   },
   "footer": {
@@ -30,7 +60,10 @@
     "copyright": "Wszelkie prawa zastrzeżone.",
     "privacy": "Polityka prywatności",
     "terms": "Warunki korzystania z usługi",
-    "cancellation": "Polityka anulowania"
+    "cancellation": "Polityka anulowania",
+    "askAbout": "Zapytaj o English Now",
+    "askProvider": "Zapytaj {{provider}}",
+    "askProviderLabel": "Zapytaj {{provider}} o English Now"
   },
   "start": {
     "title": "To miało zająć <br/> weekend, nie życie.",
@@ -117,6 +150,31 @@
           "Spersonalizowana ścieżka nauki",
           "Śledzenie postępów i analityka"
         ]
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "Dla uczniów, którzy chcą szybko się poprawić.",
+        "includedLabel": "Wszystko w Darmowym, plus",
+        "features": [
+          "Nieograniczone ćwiczenia AI",
+          "Wszystkie lekcje, A1 do C2",
+          "Pełne opinie i poprawki AI",
+          "Nieograniczone ćwiczenia słownictwa",
+          "Spersonalizowana ścieżka nauki",
+          "20-minutowe rozmowy głosowe AI"
+        ]
+      },
+      "business": {
+        "name": "Biznes",
+        "description": "Dla zespołów, które potrzebują angielskiego w pracy.",
+        "includedLabel": "Wszystko w Pro, plus",
+        "features": [
+          "Panel administracyjny i zarządzanie miejscami",
+          "Raporty postępów zespołu",
+          "Ścieżki nauki specyficzne dla ról",
+          "Centralne rozliczanie i faktury",
+          "Dedykowany menedżer sukcesu"
+        ]
       }
     },
     "pageTitle": "Który plan jest dla Ciebie odpowiedni?",
@@ -149,6 +207,78 @@
           "question": "Czy mój postęp w nauce jest zapisywany, jeśli anuluję?",
           "answer": "Twój postęp jest zawsze zapisywany, nawet jeśli anulujesz lub przejdziesz na darmowy plan. Możesz kontynuować od miejsca, w którym przerwałeś, kiedy tylko zdecydujesz się wrócić."
         }
+      }
+    },
+    "contactSales": "Skontaktuj się ze sprzedażą",
+    "learnMoreBusiness": "Dowiedz się więcej o Biznesie",
+    "billing": {
+      "label": "Okres rozliczeniowy",
+      "monthly": "Miesięcznie",
+      "yearly": "Rocznie",
+      "save": "Oszczędź {{percent}}%"
+    },
+    "customPrice": "Niestandardowa",
+    "priceSuffix": {
+      "forever": "/na zawsze",
+      "month": "/miesiąc"
+    },
+    "billedNote": {
+      "free": "Nie wymaga karty kredytowej",
+      "monthly": "Rozliczane miesięcznie",
+      "yearly": "{{price}} rozliczane rocznie",
+      "custom": "Dostosowane do wielkości i potrzeb Twojego zespołu"
+    },
+    "compare": {
+      "title": "Porównaj plany",
+      "subtitle": "Zobacz dokładnie, co otrzymujesz z każdym planem.",
+      "featureColumn": "Funkcje",
+      "included": "Wliczone",
+      "notIncluded": "Niewliczone",
+      "sections": {
+        "lessons": "Lekcje",
+        "practice": "Ćwiczenia AI",
+        "vocabulary": "Słownictwo",
+        "progress": "Postęp",
+        "team": "Zespół i administracja",
+        "support": "Wsparcie"
+      },
+      "rows": {
+        "lessonAccess": "Dostęp do lekcji",
+        "cefrLevels": "Wszystkie poziomy CEFR (A1 do C2)",
+        "learningPath": "Spersonalizowana ścieżka nauki",
+        "practiceSessions": "Sesje ćwiczeń AI",
+        "conversationLength": "Długość rozmowy AI",
+        "voiceCalls": "Długość rozmów głosowych AI",
+        "pronunciationAttempts": "Próby wymowy na frazę",
+        "feedback": "Opinie i poprawki AI",
+        "vocabAdds": "Nowe słowa dziennie",
+        "vocabReviews": "Karty przeglądowe dziennie",
+        "spacedRepetition": "Powtórki w odstępach",
+        "progressTracking": "Śledzenie postępów",
+        "analytics": "Szczegółowe analizy",
+        "adminDashboard": "Panel administracyjny i zarządzanie miejscami",
+        "teamReports": "Raporty postępów zespołu",
+        "roleTracks": "Ścieżki nauki specyficzne dla ról",
+        "invoiceBilling": "Centralne rozliczanie i faktury",
+        "support": "Wsparcie"
+      },
+      "values": {
+        "unlimited": "Nieograniczone",
+        "allLessons": "Wszystkie lekcje",
+        "freeLessons": "1 jednostka + 1 lekcja/dzień",
+        "threePerWeek": "3 na tydzień",
+        "eightReplies": "Do 8 odpowiedzi",
+        "threeMinutes": "3 minuty",
+        "twentyMinutes": "20 minut",
+        "one": "1",
+        "three": "3",
+        "ten": "10",
+        "fifteen": "15",
+        "preview": "Podgląd",
+        "full": "Pełny",
+        "email": "E-mail",
+        "priorityEmail": "Priorytetowy e-mail",
+        "dedicatedManager": "Dedykowany menedżer"
       }
     }
   },
@@ -206,5 +336,25 @@
         "answer": "Niektóre funkcje są dostępne offline, takie jak przeglądanie zapisanego słownictwa i ukończonych lekcji. Jednak praktyka konwersacji i opinie AI wymagają połączenia z internetem. Pracujemy nad rozszerzeniem możliwości offline w przyszłych aktualizacjach."
       }
     }
+  },
+  "howItWorks": {
+    "eyebrow": "Jak to działa",
+    "title": "Wszystko, czego potrzebujesz, na wyciągnięcie ręki.",
+    "subtitle": "Przesuwaj po narzędziach, których użyjesz w każdej sesji.",
+    "previous": "Poprzednie",
+    "next": "Następne",
+    "steps": {
+      "mic": "Dotknij mikrofonu i mów",
+      "translate": "Tłumacz i zapisuj słowa",
+      "check": "Sprawdź każdą odpowiedź",
+      "hint": "Utknięty? Poproś o wskazówkę",
+      "review": "Przeglądaj po każdej sesji",
+      "call": "Zadzwoń do nauczyciela w każdej chwili",
+      "remember": "Słowa wracają na czas"
+    }
+  },
+  "socialProof": {
+    "title": "Uwielbiane przez uczniów w {{countries}} krajach.",
+    "subtitle": "Średnia ocena od {{reviews}} uczniów"
   }
 }

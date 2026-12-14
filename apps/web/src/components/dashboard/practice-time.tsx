@@ -1,4 +1,5 @@
 import { useTranslation } from "@english.now/i18n";
+import { Link } from "@tanstack/react-router";
 import { Loader, Minus, TrendingDown, TrendingUp } from "lucide-react";
 import { useMemo } from "react";
 import {
@@ -174,12 +175,14 @@ export default function DailyPracticeTime({
 	dailyGoal,
 	timezone,
 	isLoading = false,
+	showSummary = false,
 	className,
 }: {
 	practiceData: { date: string; seconds: number }[];
 	dailyGoal: number;
 	timezone: string;
 	isLoading?: boolean;
+	showSummary?: boolean;
 	className?: string;
 }) {
 	const { i18n, t } = useTranslation("app");
@@ -199,6 +202,18 @@ export default function DailyPracticeTime({
 	const totalWeekMinutes = useMemo(
 		() => weekData.reduce((sum, d) => sum + d.minutes, 0),
 		[weekData],
+	);
+	const todayMinutes = useMemo(
+		() => weekData.find((d) => d.isToday)?.minutes ?? 0,
+		[weekData],
+	);
+	const elapsedDays = useMemo(
+		() => weekData.filter((d) => !d.isFuture),
+		[weekData],
+	);
+	const goalMetDays = useMemo(
+		() => elapsedDays.filter((d) => d.minutes >= goalMinutes).length,
+		[elapsedDays, goalMinutes],
 	);
 	const maxMinutes = useMemo(
 		() => Math.max(goalMinutes, ...weekData.map((d) => d.minutes)),
@@ -400,26 +415,69 @@ export default function DailyPracticeTime({
 						</ComposedChart>
 					</ChartContainer>
 
-					{/* <div className="mt-2 flex items-center gap-5 text-[11px] text-neutral-500">
-						<div className="flex items-center gap-1.5">
-							<span
-								className="inline-block h-[2px] w-4 rounded-full"
-								style={{ backgroundColor: LINE_STROKE }}
-							/>
-							<span>{t("practiceTime.practice")}</span>
+					{showSummary ? (
+						<div className="mt-4 flex flex-col gap-3 border-[rgba(23,32,51,0.08)] border-t pt-3.5 sm:flex-row sm:items-center sm:justify-between">
+							<div className="grid grid-cols-3 gap-4 sm:flex sm:items-center sm:gap-6">
+								<div>
+									<p className="text-[#5B6478] text-xs">
+										{t("profile.speakingTime.today")}
+									</p>
+									<p className="mt-0.5 font-semibold text-[#172033] text-sm tabular-nums">
+										{formatMinutes(todayMinutes, t)}
+									</p>
+								</div>
+								<div>
+									<p className="text-[#5B6478] text-xs">
+										{t("profile.speakingTime.goalMet")}
+									</p>
+									<p className="mt-0.5 font-semibold text-[#172033] text-sm tabular-nums">
+										{t("profile.speakingTime.goalDaysValue", {
+											met: goalMetDays,
+											total: Math.max(1, elapsedDays.length),
+										})}
+									</p>
+								</div>
+								<div>
+									<p className="text-[#5B6478] text-xs">
+										{t("profile.speakingTime.dailyGoal")}
+									</p>
+									<div className="mt-0.5 flex items-baseline gap-1.5">
+										<p className="font-semibold text-[#172033] text-sm tabular-nums">
+											{goalMinutes} {t("practiceTime.minShort")}
+										</p>
+										<Link
+											to="/settings"
+											search={{ tab: "learning" }}
+											className="font-medium text-[#2458D3] text-xs outline-none hover:underline focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[2px]"
+										>
+											{t("profile.speakingTime.editGoal")}
+										</Link>
+									</div>
+								</div>
+							</div>
+
+							<div className="flex items-center gap-4 text-[#5B6478] text-xs">
+								<div className="flex items-center gap-1.5">
+									<span
+										className="inline-block h-[2px] w-3.5 rounded-full"
+										style={{ backgroundColor: LINE_STROKE }}
+									/>
+									<span>{t("practiceTime.practice")}</span>
+								</div>
+								<div className="flex items-center gap-1.5">
+									<span
+										className="inline-block h-[2px] w-3.5"
+										style={{
+											backgroundImage: `linear-gradient(to right, ${DASHED_STROKE} 50%, transparent 50%)`,
+											backgroundSize: "4px 2px",
+											backgroundRepeat: "repeat-x",
+										}}
+									/>
+									<span>{t("practiceTime.goal")}</span>
+								</div>
+							</div>
 						</div>
-						<div className="flex items-center gap-1.5">
-							<span
-								className="inline-block h-[2px] w-4"
-								style={{
-									backgroundImage: `linear-gradient(to right, ${DASHED_STROKE} 50%, transparent 50%)`,
-									backgroundSize: "4px 2px",
-									backgroundRepeat: "repeat-x",
-								}}
-							/>
-							<span>{t("practiceTime.goal")}</span>
-						</div>
-					</div> */}
+					) : null}
 				</>
 			)}
 		</section>

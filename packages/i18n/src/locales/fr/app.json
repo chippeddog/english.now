@@ -1,7 +1,7 @@
 {
 	"nav": {
-		"home": "Accueil",
-		"lessons": "Leçons",
+		"home": "Tableau de bord",
+		"lessons": "Parcours",
 		"practice": "Pratique",
 		"vocabulary": "Vocabulaire",
 		"settings": "Paramètres",
@@ -13,11 +13,108 @@
 		"upgrade": "Passer à Pro",
 		"feedback": "Donner votre avis",
 		"menu": "Ouvrir le menu",
-		"close": "Fermer le menu"
+		"close": "Fermer le menu",
+		"plan": {
+			"free": "Plan gratuit",
+			"pro": "Plan Pro"
+		},
+		"upgradeCard": {
+			"title": "7 jours d'accès complet",
+			"subtitle": "Accès illimité",
+			"trialPrice": "0 $",
+			"thenPrice": "puis {{price}}/mois"
+		}
 	},
 	"home": {
 		"welcomeBack": "Bon retour, {{firstName}}",
-		"subtitle": "Continuez votre excellent travail ! Vous faites d'excellents progrès."
+		"subtitle": "Continuez votre excellent travail ! Vous faites d'excellents progrès.",
+		"greeting": {
+			"morning": "Bonjour, {{firstName}}",
+			"afternoon": "Bon après-midi, {{firstName}}",
+			"evening": "Bonsoir, {{firstName}}"
+		},
+		"dailyGoal": "Objectif quotidien : {{count}} min",
+		"continue": {
+			"unit": "Unité {{number}}",
+			"lessonOf": "Leçon {{current}} sur {{total}}",
+			"minutes": "{{count}} min",
+			"unitProgress": "{{percent}}% de cette unité terminée",
+			"start": "Commencer la leçon",
+			"resume": "Reprendre la leçon",
+			"review": "Réviser la leçon",
+			"allLessons": "Toutes les leçons",
+			"upNext": "À suivre : {{title}}",
+			"unlockPro": "Débloquer avec Pro",
+			"lockedDaily": "Votre prochaine leçon se débloque demain",
+			"emptyTitle": "Choisissez votre cours",
+			"emptyBody": "Choisissez un niveau et obtenez un parcours d'apprentissage de courtes leçons que vous pouvez terminer en quelques minutes par jour.",
+			"emptyCta": "Parcourir les cours"
+		},
+		"tutor": {
+			"title": "Pratiquer avec un tuteur",
+			"subtitle": "Parlez à haute voix lors d'un appel vocal en direct et recevez des commentaires instantanés sur votre anglais."
+		},
+		"today": {
+			"title": "Aujourd'hui",
+			"ofGoal": "sur {{goal}} min",
+			"goalReached": "Objectif quotidien atteint",
+			"goalLeft_one": "{{count}} minute pour atteindre votre objectif",
+			"goalLeft_other": "{{count}} minutes pour atteindre votre objectif",
+			"goalHint": "Les leçons, les conversations et les révisions comptent tous.",
+			"streak_one": "Série de {{count}} jour",
+			"streak_other": "Série de {{count}} jours",
+			"noStreak": "Pratiquez aujourd'hui pour commencer une série",
+			"best_one": "Meilleur : {{count}} jour",
+			"best_other": "Meilleur : {{count}} jours",
+			"practiced": "Pratiqué"
+		},
+		"plan": {
+			"title": "Plan du jour",
+			"progress": "{{done}} sur {{total}} terminés",
+			"minutes_one": "{{count}} min",
+			"minutes_other": "{{count}} min",
+			"start": "Commencer",
+			"resume": "Reprendre",
+			"done": "Terminé",
+			"pro": "Pro",
+			"preparing": "Préparation du plan du jour",
+			"failed": "Le plan du jour n'a pas pu être préparé.",
+			"retry": "Réessayer",
+			"retrying": "Préparation…"
+		},
+		"review": {
+			"title": "Révision",
+			"words": "Mots",
+			"wordsDue_one": "{{count}} mot à réviser",
+			"wordsDue_other": "{{count}} mots à réviser",
+			"wordsCaughtUp_one": "Tout est à jour. {{count}} mot enregistré",
+			"wordsCaughtUp_other": "Tout est à jour. {{count}} mots enregistrés",
+			"wordsEmpty": "Les mots enregistrés apparaissent ici",
+			"mistakes": "Erreurs de grammaire",
+			"mistakesDue_one": "{{count}} erreur à pratiquer à nouveau",
+			"mistakesDue_other": "{{count}} erreurs à pratiquer à nouveau",
+			"mistakesEmpty": "Aucune erreur à réviser pour le moment",
+			"callDetail": "Parlez à haute voix avec un tuteur IA"
+		},
+		"usage": {
+			"title": "Votre plan",
+			"free": "Gratuit",
+			"practice": "Sessions de pratique cette semaine",
+			"lessons": "Nouvelles leçons aujourd'hui",
+			"reviews": "Révisions de mots aujourd'hui",
+			"upgrade": "Passer à Pro"
+		},
+		"recent": {
+			"title": "Sessions récentes",
+			"viewAll": "Voir tout",
+			"empty": "Les conversations terminées, les sessions de prononciation et de grammaire apparaissent ici avec leurs scores.",
+			"inProgress": "En cours",
+			"type": {
+				"conversation": "Conversation",
+				"pronunciation": "Prononciation",
+				"grammar": "Grammaire"
+			}
+		}
 	},
 	"streak": {
 		"title": "Série de {{count}} jours",
@@ -36,7 +133,16 @@
 	},
 	"practiceTime": {
 		"title": "Temps de parole quotidien",
-		"duration": "Durée"
+		"duration": "Durée",
+		"subtitle": "Les 7 derniers jours",
+		"thisWeek": "cette semaine",
+		"practice": "Pratique",
+		"goal": "Objectif",
+		"trendingUp": "Tendance à la hausse",
+		"trendingDown": "Tendance à la baisse",
+		"steady": "Stable",
+		"minShort": "min",
+		"secShort": "sec"
 	},
 	"lessonsWidget": {
 		"title": "Leçons",
@@ -85,7 +191,8 @@
 			"deleteTitle": "Supprimer l'article",
 			"deleteDescription": "Êtes-vous sûr de vouloir supprimer cet article ? Cette action ne peut pas être annulée.",
 			"cancel": "Annuler",
-			"delete": "Supprimer"
+			"delete": "Supprimer",
+			"edit": "Modifier"
 		}
 	},
 	"settings": {
@@ -341,7 +448,7 @@
 		}
 	},
 	"lessons": {
-		"title": "Leçons",
+		"title": "Parcours",
 		"cefrLabels": {
 			"A1": "Débutant A1",
 			"A2": "Élémentaire A2",
@@ -382,5 +489,111 @@
 		"finishLessons": "Terminez ces leçons pour recevoir de nouveaux matériaux.",
 		"module": "Module {{number}}",
 		"moduleProgress": "Vous avez parlé {{talked}} minutes. Parlez encore {{remaining}} minutes pour compléter le module."
+	},
+	"call": {
+		"entryTitle": "Appeler un tuteur",
+		"entryDescription": "Pratiquez la parole lors d'un appel vocal en direct",
+		"pickerTitle": "Appeler un tuteur",
+		"pickerSubtitle": "Parlez à haute voix avec un tuteur lors d'un appel vocal en temps réel. Lorsque vous raccrochez, vous recevez une révision de votre anglais.",
+		"backToPractice": "Retour à la pratique",
+		"chooseTutor": "Choisissez votre tuteur",
+		"chooseTopic": "De quoi voulez-vous parler ?",
+		"anyTopic": "N'importe quoi",
+		"callTutor": "Appeler {{name}}",
+		"starting": "Démarrage de l'appel...",
+		"startError": "L'appel n'a pas démarré. Réessayez dans un moment.",
+		"freeLimitCaption": "Les appels du plan gratuit durent jusqu'à {{minutes}} minutes.",
+		"proLimitCaption": "Les appels durent jusqu'à {{minutes}} minutes.",
+		"headphonesTip": "Les écouteurs offrent le son le plus clair.",
+		"phoneCall": "Appel téléphonique",
+		"calling": "Appel en cours...",
+		"tapToCall": "Démarrer l'appel",
+		"startCall": "Démarrer l'appel",
+		"youAreSpeaking": "Vous parlez",
+		"listening": "Écoute",
+		"speaking": "{{name}} parle",
+		"muted": "Vous êtes en sourdine",
+		"timeLeft": "{{time}} restant",
+		"endingSoon": "30 secondes restantes. {{name}} va conclure l'appel.",
+		"mute": "Sourdine",
+		"unmute": "Réactiver le son",
+		"captions": "Sous-titres",
+		"captionsEmpty": "Les sous-titres apparaissent ici au fur et à mesure que vous parlez.",
+		"help": "Aidez-moi",
+		"end": "Fin",
+		"callEnded": "Appel terminé",
+		"preparingReview": "Préparation de votre révision...",
+		"callAgain": "Appeler à nouveau",
+		"endCall": "Terminer l'appel",
+		"seeReview": "Voir votre révision",
+		"errors": {
+			"MIC_DENIED": "Le microphone est bloqué. Autorisez l'accès au microphone dans les paramètres de votre navigateur, puis appelez à nouveau.",
+			"CALL_ENDED": "Cet appel est déjà terminé.",
+			"TIME_EXPIRED": "Cet appel a expiré.",
+			"UNAVAILABLE": "L'appel n'a pas pu se connecter. Vérifiez votre connexion Internet et réessayez.",
+			"CONNECTION_LOST": "L'appel a été interrompu. Rappelez pour reprendre là où vous vous êtes arrêté."
+		}
+	},
+	"grammar": {
+		"title": "Grammaire",
+		"progress": "Progression de l'exercice",
+		"check": "Vérifier",
+		"checking": "Vérification...",
+		"next": "Suivant",
+		"finishing": "Finalisation...",
+		"finishDrill": "Terminer l'exercice",
+		"starting": "Démarrage...",
+		"startPractice": "Commencer la pratique",
+		"answerPlaceholder": "Tapez votre réponse",
+		"reorderPlaceholder": "Construisez la phrase ici",
+		"reset": "Réinitialiser",
+		"correct": "Correct",
+		"notQuite": "Pas tout à fait",
+		"yourAnswer": "Votre réponse :",
+		"correctAnswer": "Réponse correcte :",
+		"emptyAnswer": "(vide)",
+		"noItems": "Aucun élément d'exercice disponible pour cette session.",
+		"phase": {
+			"controlled": "Contrôlé",
+			"semi": "Semi-contrôlé",
+			"freer": "Plus libre"
+		},
+		"hint": {
+			"show": "Montrer l'indice",
+			"reveal": "Indice"
+		},
+		"translation": {
+			"show": "Montrer la traduction",
+			"hide": "Cacher la traduction"
+		},
+		"diagnose": {
+			"title": "Vérification rapide",
+			"subtitle": "Quelques questions pour ajuster cet exercice avant la pratique."
+		},
+		"review": {
+			"complete": "Exercice terminé",
+			"focusNext": "Concentrez-vous la prochaine fois",
+			"bank": "Réviser les erreurs",
+			"bankAdded_one": "{{count}} élément a été ajouté à votre banque d'erreurs pour une révision espacée.",
+			"bankAdded_other": "{{count}} éléments ont été ajoutés à votre banque d'erreurs pour une révision espacée.",
+			"due_one": "{{count}} erreur en attente de révision.",
+			"due_other": "{{count}} erreurs en attente de révision.",
+			"backToTopic": "Retour au sujet",
+			"practiceAgain": "Pratiquer à nouveau",
+			"answers": "Vos réponses",
+			"questionNumber": "Question {{count}}",
+			"incorrect": "Incorrect",
+			"hintUsed": "Indice utilisé"
+		},
+		"startCard": {
+			"title": "Parcours recommandé",
+			"description": "Ouvrez le prochain meilleur sujet et continuez votre série de grammaire.",
+			"descriptionWithTopic": "Reprenez avec {{topic}} et continuez à progresser à partir de votre niveau actuel."
+		},
+		"signal": "Quand l'utiliser",
+		"contrast": {
+			"wrong": "Pas ceci",
+			"right": "Utilisez ceci"
+		}
 	}
 }

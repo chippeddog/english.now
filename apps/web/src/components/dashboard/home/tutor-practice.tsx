@@ -110,7 +110,7 @@ export default function TutorPractice({ className }: { className?: string }) {
 		<section
 			style={LIQUID_GLASS_CARD}
 			className={cn(
-				"relative isolate flex min-h-[248px] flex-col overflow-hidden rounded-2xl p-6 text-[#172033] backdrop-blur-2xl backdrop-saturate-180 md:p-7",
+				"relative isolate flex min-h-[200px] flex-col overflow-hidden rounded-2xl p-6 text-[#172033] backdrop-blur-2xl backdrop-saturate-180 md:p-7",
 				className,
 			)}
 		>
@@ -160,14 +160,6 @@ export default function TutorPractice({ className }: { className?: string }) {
 										: t("call.startCall")}
 							</span>
 						</button>
-
-						<Link
-							to="/practice/call"
-							style={LIQUID_CLEAR_PILL}
-							className="inline-flex h-10.5 items-center justify-center rounded-full px-4 font-medium text-[#172033] text-sm outline-none backdrop-blur-xl backdrop-saturate-180 transition-all duration-150 hover:brightness-[1.03] focus-visible:ring-[#007AFF]/40 focus-visible:ring-[3px] active:scale-[0.97]"
-						>
-							{t("home.tutor.chooseTopic")}
-						</Link>
 					</div>
 				</div>
 

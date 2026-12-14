@@ -1,40 +1,116 @@
-import { useTranslation } from "@english.now/i18n";
-import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { Brain, Loader, LogOutIcon, SettingsIcon, Zap } from "lucide-react";
-import { useEffect, useState } from "react";
-import { Billing } from "@/components/settings/billing";
-import { Personalization } from "@/components/settings/personalization";
-import { Profile } from "@/components/settings/profile";
-import { Progress } from "@/components/ui/progress";
+import {
+	changeLanguage,
+	getCurrentLanguage,
+	languageNames,
+	type SupportedLanguage,
+	supportedLanguages,
+	useTranslation,
+} from "@english.now/i18n";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { MapPin } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { toast } from "sonner";
+import { FeedbackDialog } from "@/components/app/feedback-dialog";
+import { CefrBadge } from "@/components/dashboard/home/shared";
+import VoicesDialog from "@/components/dashboard/voices-dialog";
+import {
+	FOCUS_AREAS,
+	GOALS,
+	INTERESTS,
+	LANGUAGES,
+	LEVELS,
+} from "@/components/onboarding/onboarding-data";
+import { PlanSheet, UsageSheet } from "@/components/settings/billing-sheet";
+import {
+	DeleteAccountDialog,
+	ProfileSheet,
+} from "@/components/settings/profile-sheet";
+import {
+	OptionPickerSheet,
+	type PickerOption,
+	SettingsGroup,
+	SettingsRow,
+} from "@/components/settings/settings-primitives";
+import {
+	BarChartIcon,
+	BookmarkIcon,
+	ChevronRightIcon,
+	ClockIcon,
+	CreditCardIcon,
+	GlobeIcon,
+	GraduationCapIcon,
+	HeadphonesIcon,
+	LanguagesIcon,
+	LifeBuoyIcon,
+	LogOutIcon,
+	MessagePlusIcon,
+	TargetIcon,
+	TrashIcon,
+	ZapIcon,
+} from "@/components/ui/icons";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useCapabilities } from "@/hooks/use-capabilities";
 import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import { createTitle, PAGE_TITLE } from "@/utils/title";
 import { useTRPC } from "@/utils/trpc";
+import { VOICE_OPTIONS } from "@/utils/voice";
 
 const VALID_TABS = ["profile", "learning", "billing"] as const;
 type SettingsTab = (typeof VALID_TABS)[number];
 
-type DailyLimitSummary = {
-	isPro: boolean;
-	limit: number | null;
-	used: number;
-	remaining: number | null;
-	hasAccess: boolean;
-	reason: "pro" | "free_available" | "free_limit_reached";
-	latestResourceId: string | null;
-};
+type ActiveSheet =
+	| "profile"
+	| "plan"
+	| "usage"
+	| "level"
+	| "dailyGoal"
+	| "goal"
+	| "focusAreas"
+	| "interests"
+	| "nativeLanguage"
+	| "uiLanguage"
+	| "timezone"
+	| null;
 
-type PracticeUsageLimits = {
-	isPro: boolean;
-	conversation: DailyLimitSummary;
-	pronunciation: DailyLimitSummary;
-	grammar: DailyLimitSummary;
-	lessonStarts: DailyLimitSummary;
-	vocabularyAdds: DailyLimitSummary;
-	vocabularyReviews: DailyLimitSummary;
-};
+const DAILY_GOALS = [
+	{
+		minutes: 5,
+		labelKey: "settings.personalizationSection.dailyGoals.casual",
+	},
+	{
+		minutes: 10,
+		labelKey: "settings.personalizationSection.dailyGoals.steady",
+	},
+	{
+		minutes: 15,
+		labelKey: "settings.personalizationSection.dailyGoals.serious",
+	},
+	{
+		minutes: 20,
+		labelKey: "settings.personalizationSection.dailyGoals.intensive",
+	},
+] as const;
+
+const TIMEZONE_OPTIONS =
+	typeof Intl.supportedValuesOf === "function"
+		? Intl.supportedValuesOf("timeZone")
+		: ["UTC"];
+
+function getInitials(name?: string | null) {
+	return (name ?? "?")
+		.split(" ")
+		.map((part) => part[0])
+		.filter(Boolean)
+		.slice(0, 2)
+		.join("")
+		.toUpperCase();
+}
+
+function formatTimezoneShort(tz: string) {
+	return tz.split("/").pop()?.replaceAll("_", " ") ?? tz;
+}
 
 export const Route = createFileRoute("/_dashboard/settings")({
 	validateSearch: (search: Record<string, unknown>): { tab?: SettingsTab } => {
@@ -59,279 +135,689 @@ export const Route = createFileRoute("/_dashboard/settings")({
 function RouteComponent() {
 	const navigate = useNavigate();
 	const trpc = useTRPC();
-	const { t } = useTranslation("app");
+	const queryClient = useQueryClient();
+	const { i18n, t } = useTranslation(["app", "onboarding"]);
 	const { tab } = Route.useSearch();
 	const capabilities = useCapabilities();
-	const { data: usageLimits, isLoading: isLoadingUsageLimits } = useQuery(
-		trpc.profile.getUsageLimits.queryOptions(),
-	);
 
-	const [activeTab, setActiveTab] = useState<SettingsTab>(
-		() => tab ?? "profile",
+	const { data: session, isPending: isSessionPending } =
+		authClient.useSession();
+	const { data: profile, isLoading: isProfileLoading } = useQuery(
+		trpc.profile.get.queryOptions(),
+	);
+	const { data: billingStatus } = useQuery({
+		...trpc.profile.getBillingStatus.queryOptions(),
+		enabled: capabilities.billing,
+	});
+	const { data: usageLimits, isLoading: isLoadingUsageLimits } = useQuery({
+		...trpc.profile.getUsageLimits.queryOptions(),
+		enabled: capabilities.billing,
+	});
+
+	const [activeSheet, setActiveSheet] = useState<ActiveSheet>(null);
+	const [voicesOpen, setVoicesOpen] = useState(false);
+	const [feedbackOpen, setFeedbackOpen] = useState(false);
+	const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+	const [isSigningOut, setIsSigningOut] = useState(false);
+	const [detectedTimezone, setDetectedTimezone] = useState("UTC");
+	const [uiLanguage, setUiLanguage] = useState<SupportedLanguage>(
+		getCurrentLanguage(),
 	);
 
 	useEffect(() => {
-		setActiveTab(tab ?? "profile");
+		setDetectedTimezone(
+			Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
+		);
+	}, []);
+
+	useEffect(() => {
+		const handleLanguageChanged = (lng: string) => {
+			setUiLanguage(lng as SupportedLanguage);
+		};
+		i18n.on("languageChanged", handleLanguageChanged);
+		return () => i18n.off("languageChanged", handleLanguageChanged);
+	}, [i18n]);
+
+	useEffect(() => {
+		if (!tab) return;
+		const sectionId =
+			tab === "learning"
+				? "settings-learning"
+				: tab === "billing"
+					? "settings-billing"
+					: "settings-profile";
+		const el = document.getElementById(sectionId);
+		if (el) {
+			el.scrollIntoView({ behavior: "smooth", block: "start" });
+		}
 	}, [tab]);
 
-	const handleTabChange = (value: SettingsTab) => {
-		setActiveTab(value);
-		if (value === "profile") {
-			navigate({ to: "/settings", replace: true });
-		} else {
-			navigate({ to: "/settings", search: { tab: value }, replace: true });
-		}
+	const languageFormatter = useMemo(
+		() =>
+			typeof Intl.DisplayNames === "function"
+				? new Intl.DisplayNames(
+						[i18n.resolvedLanguage || i18n.language || "en"],
+						{ type: "language" },
+					)
+				: null,
+		[i18n.language, i18n.resolvedLanguage],
+	);
+
+	const updateProfileMutation = useMutation(
+		trpc.profile.updateProfile.mutationOptions({
+			onSuccess: async (_data, variables) => {
+				await queryClient.invalidateQueries({
+					queryKey: trpc.profile.get.queryKey(),
+				});
+				if (variables.timezone !== undefined) {
+					toast.success(t("app:settings.profile.toasts.timezoneUpdated"));
+				} else {
+					toast.success(
+						t("app:settings.personalizationSection.toasts.updated"),
+					);
+				}
+			},
+			onError: (error, variables) => {
+				if (variables.timezone !== undefined) {
+					toast.error(
+						error.message ||
+							t("app:settings.profile.toasts.timezoneUpdateError"),
+					);
+				} else {
+					toast.error(
+						t("app:settings.personalizationSection.toasts.updateError"),
+					);
+				}
+			},
+		}),
+	);
+
+	const user = session?.user;
+	const isPro = billingStatus?.isPro ?? profile?.subscription.isPro ?? false;
+	const billingState = billingStatus?.status;
+	const planValue = isPro
+		? billingState === "trialing"
+			? `${t("app:settings.billingSection.pro")} (${t("app:settings.billingSection.statuses.trial")})`
+			: t("app:settings.billingSection.pro")
+		: billingState === "paused"
+			? `${t("app:settings.billingSection.pro")} (${t("app:settings.billingSection.statuses.paused")})`
+			: billingState === "past_due"
+				? `${t("app:settings.billingSection.pro")} (${t("app:settings.billingSection.statuses.pastDue")})`
+				: t("app:settings.billingSection.free");
+
+	const levelInfo = LEVELS.find((item) => item.id === profile?.level);
+	const goalInfo = GOALS.find((item) => item.id === profile?.goal);
+	const nativeLangInfo = LANGUAGES.find(
+		(item) => item.id === profile?.nativeLanguage,
+	);
+	const dailyGoalMinutes = profile?.dailyGoal ?? 15;
+	const focusAreas = profile?.focusAreas ?? [];
+	const interests = profile?.interests ?? [];
+	const currentTimezone = profile?.timezone || detectedTimezone;
+	const currentVoice = VOICE_OPTIONS.find(
+		(voice) => voice.id === profile?.voiceModel,
+	);
+
+	const nativeLanguageName = profile?.nativeLanguage
+		? (languageFormatter?.of(profile.nativeLanguage) ??
+			nativeLangInfo?.name ??
+			profile.nativeLanguage.toUpperCase())
+		: t("app:settings.common.notSet");
+
+	const levelOptions: PickerOption[] = useMemo(
+		() =>
+			LEVELS.map((level) => ({
+				id: level.id,
+				label: t(`onboarding:level.options.${level.id}.name` as never),
+				description: t(
+					`onboarding:level.options.${level.id}.description` as never,
+				),
+				leading: <CefrBadge level={level.cefr} />,
+			})),
+		[t],
+	);
+
+	const dailyGoalOptions: PickerOption[] = useMemo(
+		() =>
+			DAILY_GOALS.map((goal) => ({
+				id: String(goal.minutes),
+				label: t("app:settings.personalizationSection.dailyGoals.short", {
+					minutes: goal.minutes,
+				}),
+				description: t(`app:${goal.labelKey}` as never),
+			})),
+		[t],
+	);
+
+	const goalOptions: PickerOption[] = useMemo(
+		() =>
+			GOALS.map((goal) => {
+				const Icon = goal.icon;
+				return {
+					id: goal.id,
+					label: t(
+						`app:settings.personalizationSection.goals.${goal.id}` as never,
+					),
+					leading: (
+						<span
+							className={cn(
+								"flex size-8 items-center justify-center rounded-lg",
+								goal.tintClass,
+							)}
+						>
+							<Icon className={cn("size-4", goal.iconClass)} />
+						</span>
+					),
+				};
+			}),
+		[t],
+	);
+
+	const focusAreaOptions: PickerOption[] = useMemo(
+		() =>
+			FOCUS_AREAS.map((area) => {
+				const Icon = area.icon;
+				return {
+					id: area.id,
+					label: t(
+						`app:settings.personalizationSection.focusAreas.${area.id}` as never,
+					),
+					leading: (
+						<span
+							className={cn(
+								"flex size-8 items-center justify-center rounded-lg",
+								area.tintClass,
+							)}
+						>
+							<Icon className={cn("size-4", area.iconClass)} />
+						</span>
+					),
+				};
+			}),
+		[t],
+	);
+
+	const interestOptions: PickerOption[] = useMemo(
+		() =>
+			INTERESTS.map((interest) => {
+				const Icon = interest.icon;
+				return {
+					id: interest.id,
+					label: t(
+						`app:settings.personalizationSection.interests.${interest.id}` as never,
+					),
+					leading: (
+						<span className="flex size-8 items-center justify-center rounded-lg bg-[#F5F7FA] text-[#5B6478]">
+							<Icon className="size-4" />
+						</span>
+					),
+				};
+			}),
+		[t],
+	);
+
+	const nativeLanguageOptions: PickerOption[] = useMemo(
+		() =>
+			LANGUAGES.map((lang) => ({
+				id: lang.id,
+				label: languageFormatter?.of(lang.id) ?? lang.name,
+				description: lang.nativeName,
+				keywords: `${lang.name} ${lang.nativeName} ${lang.id}`,
+				leading: (
+					<span aria-hidden="true" className="text-lg leading-none">
+						{lang.flag}
+					</span>
+				),
+			})),
+		[languageFormatter],
+	);
+
+	const uiLanguageOptions: PickerOption[] = useMemo(
+		() =>
+			supportedLanguages.map((code) => ({
+				id: code,
+				label: languageNames[code],
+				keywords: `${code} ${languageFormatter?.of(code) ?? ""}`,
+			})),
+		[languageFormatter],
+	);
+
+	const timezoneOptions: PickerOption[] = useMemo(
+		() =>
+			TIMEZONE_OPTIONS.map((tz) => {
+				const parts = tz.split("/");
+				const city = parts.pop()?.replaceAll("_", " ") ?? tz;
+				const region = parts.join(" / ").replaceAll("_", " ");
+				return {
+					id: tz,
+					label: city,
+					description: region || undefined,
+					keywords: tz.replaceAll("_", " "),
+				};
+			}),
+		[],
+	);
+
+	const handleSignOut = () => {
+		setIsSigningOut(true);
+		authClient.signOut({
+			fetchOptions: {
+				onSuccess: () => {
+					navigate({ to: "/" });
+				},
+				onError: () => {
+					setIsSigningOut(false);
+				},
+			},
+		});
 	};
 
-	const TABS = [
-		{
-			label: t("settings.account"),
-			value: "profile",
-			icon: SettingsIcon,
-		},
-		{
-			label: t("settings.personalization"),
-			value: "learning",
-			icon: Brain,
-		},
-		...(capabilities.billing
-			? [
-					{
-						label: t("settings.billing"),
-						value: "billing",
-						icon: Zap,
-					},
-				]
-			: []),
-	];
-
-	const tabButtonClass = (isActive: boolean, fullWidth: boolean) =>
-		cn(
-			"flex h-[34px] shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-2.5 font-medium text-muted-foreground text-sm italic transition-all",
-			fullWidth && "md:w-full",
-			isActive && "bg-background text-foreground shadow-sm",
-		);
+	const formatSelectionCount = (count: number) =>
+		count === 0
+			? t("app:settings.common.none")
+			: t("app:settings.common.selectedCount", { count });
 
 	return (
-		<div className="container relative z-10 mx-auto max-w-5xl px-4 pb-6 md:pb-0">
-			{/* Mobile / tablet: sticky tab strip (sidebar is lg+ only) */}
-			<div className="-mx-4 sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-10 mb-4 border-border/50 border-b bg-neutral-50/95 px-4 py-3 backdrop-blur-md lg:hidden dark:bg-neutral-900/95">
-				<h1 className="mb-5 font-bold font-lyon text-3xl tracking-tight md:mb-3 md:text-3xl">
-					{t("settings.title")}
+		<div className="mx-auto w-full max-w-xl px-4 pt-4 pb-16 md:pt-6">
+			<header className="mb-5">
+				<h1 className="font-geist-serif text-3xl text-[#172033] leading-[1.1] tracking-[-0.03em] sm:text-4xl">
+					{t("app:settings.title")}
 				</h1>
-				<div className="-mx-1 flex gap-1 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-					{TABS.map((tabItem) => (
-						<button
-							key={tabItem.value}
-							type="button"
-							disabled={activeTab === tabItem.value}
-							className={tabButtonClass(activeTab === tabItem.value, false)}
-							onClick={() => handleTabChange(tabItem.value as SettingsTab)}
-						>
-							{/* {tabItem.icon && <tabItem.icon className="size-4 shrink-0" />} */}
-							<span className="whitespace-nowrap">{tabItem.label}</span>
-						</button>
-					))}
-					<button
-						type="button"
-						className="flex h-[34px] shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-2.5 font-medium text-muted-foreground text-sm italic transition-all hover:text-foreground"
-						onClick={() => {
-							authClient.signOut({
-								fetchOptions: {
-									onSuccess: () => {
-										navigate({
-											to: "/",
-										});
-									},
-								},
-							});
-						}}
-					>
-						<LogOutIcon className="size-4 shrink-0" />
-						<span className="whitespace-nowrap">{t("settings.signOut")}</span>
-					</button>
-				</div>
-			</div>
+			</header>
 
-			{/* min-h fills the viewport below the layout's top padding so border-r spans full height on desktop */}
-			<div className="flex w-full flex-col lg:min-h-[calc(100dvh-2rem)] lg:flex-row lg:items-stretch">
-				<aside className="hidden flex-col border-border/50 border-r pt-6 pr-5 lg:flex lg:w-[25%] lg:shrink-0 lg:self-stretch">
-					<div className="mb-6 flex flex-col gap-1">
-						<h1 className="font-bold font-lyon text-3xl tracking-tight md:text-3xl">
-							{t("settings.title")}
-						</h1>
-					</div>
-					<nav className="flex w-full flex-col gap-0.5">
-						{TABS.map((tabItem) => (
-							<button
-								key={tabItem.value}
-								type="button"
-								disabled={activeTab === tabItem.value}
-								className={tabButtonClass(activeTab === tabItem.value, true)}
-								onClick={() => handleTabChange(tabItem.value as SettingsTab)}
-							>
-								{/* {tabItem.icon && <tabItem.icon className="size-4 shrink-0" />} */}
-								<span className="whitespace-nowrap">{tabItem.label}</span>
-							</button>
-						))}
+			<div className="flex flex-col gap-6">
+				{/* Account Profile Card */}
+				<SettingsGroup id="settings-profile">
+					{isSessionPending ? (
+						<div className="flex items-center gap-3.5 px-4 py-3.5">
+							<Skeleton className="size-11 shrink-0 rounded-full" />
+							<div className="flex-1 space-y-2">
+								<Skeleton className="h-4 w-36 rounded-md" />
+								<Skeleton className="h-3.5 w-48 rounded-md" />
+							</div>
+						</div>
+					) : (
 						<button
 							type="button"
-							className="mt-4 flex h-[34px] w-full cursor-pointer items-center gap-1.5 rounded-xl px-2.5 font-medium text-muted-foreground text-sm italic transition-all hover:text-foreground"
-							onClick={() => {
-								authClient.signOut({
-									fetchOptions: {
-										onSuccess: () => {
-											navigate({
-												to: "/",
-											});
-										},
-									},
-								});
-							}}
+							onClick={() => setActiveSheet("profile")}
+							className="group flex w-full cursor-pointer touch-manipulation items-center gap-3.5 px-4 py-3.5 text-left transition-colors [-webkit-tap-highlight-color:transparent] hover:bg-[#F5F7FA] focus-visible:bg-[#F5F7FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28A4FE]/40 focus-visible:ring-inset active:bg-[#EEF2F7]"
 						>
-							<LogOutIcon className="size-4 shrink-0" />
-							<span className="whitespace-nowrap">{t("settings.signOut")}</span>
+							{user?.image ? (
+								<img
+									src={user.image}
+									alt={user.name || t("app:settings.profile.avatarAlt")}
+									className="size-11 shrink-0 rounded-full object-cover ring-1 ring-[rgba(23,32,51,0.08)]"
+								/>
+							) : (
+								<div
+									aria-hidden="true"
+									className="flex size-11 shrink-0 select-none items-center justify-center rounded-full border border-[rgba(23,32,51,0.1)] bg-[#F5F7FA] font-semibold text-[#172033] text-sm"
+								>
+									{getInitials(user?.name)}
+								</div>
+							)}
+							<div className="min-w-0 flex-1">
+								<div className="truncate font-semibold text-[#172033] text-[15px] leading-snug">
+									{user?.name || "Learner"}
+								</div>
+								{user?.email ? (
+									<div className="mt-0.5 truncate text-[#5B6478] text-[13px] leading-snug">
+										{user.email}
+									</div>
+								) : null}
+							</div>
+							<ChevronRightIcon className="size-4 shrink-0 text-[#8892A4] transition-transform duration-150 group-hover:translate-x-0.5" />
 						</button>
-					</nav>
-				</aside>
-
-				<div className="lg:-mr-8 block min-h-0 w-full flex-1 md:pt-6 md:pl-6 lg:min-h-full lg:min-w-0 lg:overflow-y-auto">
-					<section hidden={activeTab !== "profile"}>
-						<Profile />
-					</section>
-					<section hidden={activeTab !== "learning"}>
-						<Personalization />
-					</section>
-					<section hidden={activeTab !== "billing" || !capabilities.billing}>
-						<Billing />
-						<hr className="my-5 border-border/50" />
-						<PracticeLimitsCard
-							isLoading={isLoadingUsageLimits}
-							limits={usageLimits}
-						/>
-					</section>
-				</div>
-			</div>
-		</div>
-	);
-}
-
-function PracticeLimitsCard({
-	isLoading,
-	limits,
-}: {
-	isLoading: boolean;
-	limits: PracticeUsageLimits | undefined;
-}) {
-	const items: Array<{
-		key: keyof Omit<PracticeUsageLimits, "isPro">;
-		label: string;
-	}> = [
-		{
-			key: "conversation",
-			label: "AI practice",
-		},
-		{
-			key: "lessonStarts",
-			label: "New lessons",
-		},
-		{
-			key: "vocabularyAdds",
-			label: "Vocabulary adds",
-		},
-		{
-			key: "vocabularyReviews",
-			label: "Vocabulary reviews",
-		},
-	];
-
-	return (
-		<div>
-			<div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-				<div>
-					<h2 className="font-semibold">Usage</h2>
-				</div>
-			</div>
-
-			{isLoading ? (
-				<div className="flex items-center gap-2 py-6 text-muted-foreground text-sm">
-					<Loader className="size-4 animate-spin" />
-					Loading usage limits...
-				</div>
-			) : !limits ? (
-				<p className="py-6 text-muted-foreground text-sm">
-					Unable to load usage limits right now.
-				</p>
-			) : (
-				<div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-2">
-					{items.map((item) => (
-						<LimitProgressItem
-							key={item.key}
-							label={item.label}
-							limit={limits[item.key]}
-						/>
-					))}
-				</div>
-			)}
-		</div>
-	);
-}
-
-function LimitProgressItem({
-	label,
-	limit,
-}: {
-	label: string;
-	limit: DailyLimitSummary;
-}) {
-	const progressValue =
-		limit.limit == null || limit.remaining == null
-			? 100
-			: Math.max(0, Math.min(100, (limit.remaining / limit.limit) * 100));
-
-	const badgeLabel =
-		limit.limit == null || limit.remaining == null
-			? "Unlimited"
-			: `${limit.remaining}/${limit.limit} left`;
-
-	const detailText =
-		limit.limit == null || limit.remaining == null
-			? "Unlimited access on your current plan."
-			: limit.remaining === 0
-				? `You used all ${limit.limit} for this period.`
-				: `${limit.used} used, ${limit.remaining} left.`;
-
-	return (
-		<div>
-			<div className="mb-3 flex items-start justify-between gap-3">
-				<div className="min-w-0">
-					<p className="font-medium text-sm">{label}</p>
-				</div>
-				<span
-					className={cn(
-						"shrink-0 rounded-full px-2.5 py-1 font-medium text-xs",
-						limit.limit == null || limit.remaining == null
-							? "bg-lime-500/10 text-lime-700 dark:text-lime-400"
-							: limit.remaining === 0
-								? "bg-amber-500/10 text-amber-700 dark:text-amber-400"
-								: "bg-primary/10 text-primary",
 					)}
+				</SettingsGroup>
+
+				{/* Plan & Usage */}
+				{capabilities.billing ? (
+					<SettingsGroup
+						id="settings-billing"
+						title={t("app:settings.sections.plan")}
+					>
+						<SettingsRow
+							icon={<CreditCardIcon className="size-[19px]" />}
+							label={t("app:settings.rows.plan")}
+							value={planValue}
+							onClick={() => setActiveSheet("plan")}
+						/>
+						<SettingsRow
+							icon={<BarChartIcon className="size-[19px]" />}
+							label={t("app:settings.rows.usage")}
+							value={
+								isPro ? t("app:settings.billingSection.unlimited") : undefined
+							}
+							onClick={() => setActiveSheet("usage")}
+						/>
+					</SettingsGroup>
+				) : null}
+
+				{/* Learning */}
+				<SettingsGroup
+					id="settings-learning"
+					title={t("app:settings.sections.learning")}
 				>
-					{badgeLabel}
-				</span>
+					<SettingsRow
+						icon={<GraduationCapIcon className="size-[19px]" />}
+						label={t("app:settings.rows.englishLevel")}
+						valueLeading={
+							levelInfo ? (
+								<CefrBadge level={levelInfo.cefr} className="h-5 px-1.5" />
+							) : null
+						}
+						value={
+							isProfileLoading
+								? undefined
+								: levelInfo
+									? t(`onboarding:level.options.${levelInfo.id}.name` as never)
+									: t("app:settings.common.notSet")
+						}
+						onClick={() => setActiveSheet("level")}
+					/>
+					<SettingsRow
+						icon={<ClockIcon className="size-[19px]" />}
+						label={t("app:settings.rows.dailyStudyTime")}
+						value={
+							isProfileLoading
+								? undefined
+								: t("app:settings.personalizationSection.dailyGoals.short", {
+										minutes: dailyGoalMinutes,
+									})
+						}
+						onClick={() => setActiveSheet("dailyGoal")}
+					/>
+					<SettingsRow
+						icon={<TargetIcon className="size-[19px]" />}
+						label={t("app:settings.rows.learningGoal")}
+						value={
+							isProfileLoading
+								? undefined
+								: goalInfo
+									? t(
+											`app:settings.personalizationSection.goals.${goalInfo.id}` as never,
+										)
+									: t("app:settings.common.notSet")
+						}
+						onClick={() => setActiveSheet("goal")}
+					/>
+					<SettingsRow
+						icon={<ZapIcon className="size-[19px]" />}
+						label={t("app:settings.rows.focusAreas")}
+						value={
+							isProfileLoading
+								? undefined
+								: formatSelectionCount(focusAreas.length)
+						}
+						onClick={() => setActiveSheet("focusAreas")}
+					/>
+					<SettingsRow
+						icon={<BookmarkIcon className="size-[19px]" />}
+						label={t("app:settings.rows.interests")}
+						value={
+							isProfileLoading
+								? undefined
+								: formatSelectionCount(interests.length)
+						}
+						onClick={() => setActiveSheet("interests")}
+					/>
+					<SettingsRow
+						icon={<GlobeIcon className="size-[19px]" />}
+						label={t("app:settings.rows.nativeLanguage")}
+						valueLeading={
+							nativeLangInfo ? (
+								<span aria-hidden="true" className="text-base leading-none">
+									{nativeLangInfo.flag}
+								</span>
+							) : null
+						}
+						value={
+							isProfileLoading ? undefined : (
+								<span className="capitalize">{nativeLanguageName}</span>
+							)
+						}
+						onClick={() => setActiveSheet("nativeLanguage")}
+					/>
+				</SettingsGroup>
+
+				{/* App */}
+				<SettingsGroup title={t("app:settings.sections.app")}>
+					<SettingsRow
+						icon={<LanguagesIcon className="size-[19px]" />}
+						label={t("app:settings.rows.language")}
+						value={languageNames[uiLanguage]}
+						onClick={() => setActiveSheet("uiLanguage")}
+					/>
+					<SettingsRow
+						icon={<HeadphonesIcon className="size-[19px]" />}
+						label={t("app:settings.rows.aiVoice")}
+						valueLeading={
+							currentVoice ? (
+								<span aria-hidden="true" className="text-base leading-none">
+									{currentVoice.flag}
+								</span>
+							) : null
+						}
+						value={currentVoice?.name}
+						onClick={() => setVoicesOpen(true)}
+					/>
+					<SettingsRow
+						icon={<MapPin className="size-[18px]" />}
+						label={t("app:settings.rows.timezone")}
+						value={
+							isProfileLoading
+								? undefined
+								: formatTimezoneShort(currentTimezone)
+						}
+						onClick={() => setActiveSheet("timezone")}
+					/>
+				</SettingsGroup>
+
+				{/* Support */}
+				<SettingsGroup title={t("app:settings.sections.support")}>
+					<SettingsRow
+						icon={<MessagePlusIcon className="size-[19px]" />}
+						label={t("app:settings.rows.feedback")}
+						onClick={() => setFeedbackOpen(true)}
+					/>
+					<SettingsRow
+						icon={<LifeBuoyIcon className="size-[19px]" />}
+						label={t("app:settings.rows.contactSupport")}
+						onClick={() => navigate({ to: "/contact" })}
+					/>
+				</SettingsGroup>
+
+				{/* Sign out & Delete */}
+				<SettingsGroup>
+					<SettingsRow
+						icon={<LogOutIcon className="size-[19px]" />}
+						label={t("app:settings.signOut")}
+						onClick={handleSignOut}
+						isLoading={isSigningOut}
+						showChevron={false}
+					/>
+					<SettingsRow
+						icon={<TrashIcon className="size-[19px]" />}
+						label={t("app:settings.rows.deleteAccount")}
+						onClick={() => setDeleteDialogOpen(true)}
+						destructive
+						showChevron={false}
+					/>
+				</SettingsGroup>
+
+				{/* Legal footer */}
+				<footer className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1 text-[#8892A4] text-xs">
+					<Link
+						to="/privacy"
+						className="transition-colors hover:text-[#172033]"
+					>
+						{t("app:settings.footer.privacyPolicy")}
+					</Link>
+					<Link to="/terms" className="transition-colors hover:text-[#172033]">
+						{t("app:settings.footer.termsOfService")}
+					</Link>
+					<Link to="/refund" className="transition-colors hover:text-[#172033]">
+						{t("app:settings.footer.refundPolicy")}
+					</Link>
+				</footer>
 			</div>
-			<Progress
-				value={progressValue}
-				className={cn(
-					"h-1.5 bg-muted",
-					limit.limit == null || limit.remaining == null
-						? "*:bg-lime-500"
-						: limit.remaining === 0
-							? "*:bg-amber-500"
-							: "*:bg-primary",
-				)}
+
+			{/* Profile & Account Sheets */}
+			<ProfileSheet
+				open={activeSheet === "profile"}
+				onOpenChange={(open) => setActiveSheet(open ? "profile" : null)}
 			/>
-			<p className="mt-2 text-muted-foreground text-xs">{detailText}</p>
+			<DeleteAccountDialog
+				open={deleteDialogOpen}
+				onOpenChange={setDeleteDialogOpen}
+			/>
+
+			{/* Plan & Usage Sheets */}
+			{capabilities.billing ? (
+				<>
+					<PlanSheet
+						open={activeSheet === "plan"}
+						onOpenChange={(open) => setActiveSheet(open ? "plan" : null)}
+					/>
+					<UsageSheet
+						open={activeSheet === "usage"}
+						onOpenChange={(open) => setActiveSheet(open ? "usage" : null)}
+						limits={usageLimits}
+						isLoading={isLoadingUsageLimits}
+					/>
+				</>
+			) : null}
+
+			{/* Learning Pickers */}
+			<OptionPickerSheet
+				open={activeSheet === "level"}
+				onOpenChange={(open) => setActiveSheet(open ? "level" : null)}
+				title={t("app:settings.rows.englishLevel")}
+				options={levelOptions}
+				selected={profile?.level ? [profile.level] : []}
+				onSelectSingle={(level) => updateProfileMutation.mutate({ level })}
+			/>
+
+			<OptionPickerSheet
+				open={activeSheet === "dailyGoal"}
+				onOpenChange={(open) => setActiveSheet(open ? "dailyGoal" : null)}
+				title={t("app:settings.personalizationSection.dailyLearningGoal")}
+				options={dailyGoalOptions}
+				selected={[String(dailyGoalMinutes)]}
+				onSelectSingle={(value) =>
+					updateProfileMutation.mutate({ dailyGoal: Number(value) })
+				}
+			/>
+
+			<OptionPickerSheet
+				open={activeSheet === "goal"}
+				onOpenChange={(open) => setActiveSheet(open ? "goal" : null)}
+				title={t("app:settings.personalizationSection.learningGoal")}
+				options={goalOptions}
+				selected={profile?.goal ? [profile.goal] : []}
+				onSelectSingle={(goal) => updateProfileMutation.mutate({ goal })}
+			/>
+
+			<OptionPickerSheet
+				open={activeSheet === "focusAreas"}
+				onOpenChange={(open) => setActiveSheet(open ? "focusAreas" : null)}
+				title={t("app:settings.personalizationSection.focusAreasLabel")}
+				options={focusAreaOptions}
+				selected={focusAreas}
+				multiple
+				isSaving={updateProfileMutation.isPending}
+				onSaveMultiple={(next) => {
+					if (next.length === 0) {
+						toast.error(
+							t("app:settings.personalizationSection.toasts.focusAreaRequired"),
+						);
+						return;
+					}
+					updateProfileMutation.mutate(
+						{ focusAreas: next },
+						{ onSuccess: () => setActiveSheet(null) },
+					);
+				}}
+			/>
+
+			<OptionPickerSheet
+				open={activeSheet === "interests"}
+				onOpenChange={(open) => setActiveSheet(open ? "interests" : null)}
+				title={t("app:settings.personalizationSection.interestsLabel")}
+				options={interestOptions}
+				selected={interests}
+				multiple
+				isSaving={updateProfileMutation.isPending}
+				onSaveMultiple={(next) => {
+					updateProfileMutation.mutate(
+						{ interests: next },
+						{ onSuccess: () => setActiveSheet(null) },
+					);
+				}}
+			/>
+
+			<OptionPickerSheet
+				open={activeSheet === "nativeLanguage"}
+				onOpenChange={(open) => setActiveSheet(open ? "nativeLanguage" : null)}
+				title={t("app:settings.personalizationSection.nativeLanguage")}
+				options={nativeLanguageOptions}
+				selected={profile?.nativeLanguage ? [profile.nativeLanguage] : []}
+				searchable
+				onSelectSingle={(nativeLanguage) =>
+					updateProfileMutation.mutate({ nativeLanguage })
+				}
+			/>
+
+			{/* App Pickers */}
+			<OptionPickerSheet
+				open={activeSheet === "uiLanguage"}
+				onOpenChange={(open) => setActiveSheet(open ? "uiLanguage" : null)}
+				title={t("app:settings.rows.language")}
+				options={uiLanguageOptions}
+				selected={[uiLanguage]}
+				searchable
+				onSelectSingle={(code) => {
+					changeLanguage(code as SupportedLanguage);
+					setUiLanguage(code as SupportedLanguage);
+				}}
+			/>
+
+			<OptionPickerSheet
+				open={activeSheet === "timezone"}
+				onOpenChange={(open) => setActiveSheet(open ? "timezone" : null)}
+				title={t("app:settings.profile.timezoneLabel")}
+				description={t("app:settings.profile.timezoneDetected", {
+					timezone: detectedTimezone,
+				})}
+				options={timezoneOptions}
+				selected={[currentTimezone]}
+				searchable
+				searchPlaceholder={t("app:settings.profile.searchTimezone")}
+				headerSlot={
+					currentTimezone !== detectedTimezone ? (
+						<button
+							type="button"
+							onClick={() => {
+								updateProfileMutation.mutate({ timezone: detectedTimezone });
+								setActiveSheet(null);
+							}}
+							className="flex w-full cursor-pointer items-center justify-center rounded-xl border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 font-medium text-[#0062CC] text-xs transition-colors hover:bg-[#E1F1FF]"
+						>
+							{t("app:settings.profile.useDetectedTimezone", {
+								timezone: detectedTimezone.replaceAll("_", " "),
+							})}
+						</button>
+					) : null
+				}
+				onSelectSingle={(timezone) =>
+					updateProfileMutation.mutate({ timezone })
+				}
+			/>
+
+			{/* Shared App Dialogs */}
+			<VoicesDialog open={voicesOpen} onOpenChange={setVoicesOpen} />
+			<FeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} />
 		</div>
 	);
 }

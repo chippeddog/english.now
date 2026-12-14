@@ -17,6 +17,36 @@
       "mistakes": "Fehler überprüfen",
       "vocabulary": "Wortschatz",
       "lessons": "Personalisierte Lektionen"
+    },
+    "subtitle": "Lektionen, Gespräche, Feedback und Überprüfung in einem täglichen Plan. Was Sie lernen, wird zu etwas, das Sie sagen.",
+    "cards": {
+      "freely": "Üben Sie frei.\nKeine Bewertung, niemals.",
+      "pronunciation": {
+        "title": "Hören Sie den Unterschied. Verbessern Sie Ihre Aussprache.",
+        "description": "Lesen Sie einen Satz laut vor und erhalten Sie eine Bewertung für jedes Wort, mit einem Tipp für jeden Klang, den Sie verpassen."
+      },
+      "skills": {
+        "title": "Sprechen, Hören, Grammatik, Wortschatz. Richtig gelehrt.",
+        "description": "Rollenspiele und Sprachanrufe mit einem KI-Tutor, plus die Lektionen und Übungen, die neues Englisch festigen.",
+        "chips": {
+          "roleplays": "Rollenspiele",
+          "calls": "Sprachanrufe",
+          "pronunciation": "Aussprache",
+          "grammar": "Grammatik",
+          "vocabulary": "Wortschatz",
+          "miniClasses": "Mini-Kurse"
+        }
+      },
+      "tutors": {
+        "title": "Wählen Sie einen Tutor, der zu Ihrer Stimmung passt.",
+        "description": "Vier Stimmen und Persönlichkeiten. Wechseln Sie jederzeit."
+      },
+      "mistakes": "Lernen Sie aus Ihren Fehlern.",
+      "path": "Strukturierte Wege für Ihr Ziel und Niveau.",
+      "scenarios": {
+        "eyebrow": "Rollenspiele und Themen",
+        "title": "Üben Sie jede Situation.\nIhr Job, Ihr Leben."
+      }
     }
   },
   "footer": {
@@ -30,7 +60,10 @@
     "copyright": "Alle Rechte vorbehalten.",
     "privacy": "Datenschutzrichtlinie",
     "terms": "Nutzungsbedingungen",
-    "cancellation": "Stornierungsbedingungen"
+    "cancellation": "Stornierungsbedingungen",
+    "askAbout": "Fragen Sie nach English Now",
+    "askProvider": "Fragen Sie {{provider}}",
+    "askProviderLabel": "Fragen Sie {{provider}} nach English Now"
   },
   "start": {
     "title": "Es sollte ein Wochenende dauern, nicht ein Leben.",
@@ -117,6 +150,31 @@
           "Personalisierter Lernpfad",
           "Fortschrittsverfolgung und Analysen"
         ]
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "Für Lernende, die schnell Fortschritte machen wollen.",
+        "includedLabel": "Alles in Free, plus",
+        "features": [
+          "Unbegrenzte KI-Übung",
+          "Alle Lektionen, A1 bis C2",
+          "Vollständiges KI-Feedback und Korrekturen",
+          "Unbegrenzte Wortschatzübungen",
+          "Personalisierter Lernweg",
+          "20-minütige KI-Sprachanrufe"
+        ]
+      },
+      "business": {
+        "name": "Business",
+        "description": "Für Teams, die Englisch bei der Arbeit benötigen.",
+        "includedLabel": "Alles in Pro, plus",
+        "features": [
+          "Admin-Dashboard und Sitzplatzverwaltung",
+          "Team-Fortschrittsberichte",
+          "Rollen-spezifische Lernwege",
+          "Zentralisierte Abrechnung und Rechnungen",
+          "Zugewiesener Erfolg-Manager"
+        ]
       }
     },
     "pageTitle": "Welcher Plan ist der richtige für Sie?",
@@ -149,6 +207,78 @@
           "question": "Wird mein Lernfortschritt gespeichert, wenn ich kündige?",
           "answer": "Ihr Fortschritt wird immer gespeichert, auch wenn Sie kündigen oder zum kostenlosen Plan wechseln. Sie können dort weitermachen, wo Sie aufgehört haben, wann immer Sie sich entscheiden zurückzukommen."
         }
+      }
+    },
+    "contactSales": "Vertrieb kontaktieren",
+    "learnMoreBusiness": "Erfahren Sie mehr über Business",
+    "billing": {
+      "label": "Abrechnungszeitraum",
+      "monthly": "Monatlich",
+      "yearly": "Jährlich",
+      "save": "Sparen Sie {{percent}}%"
+    },
+    "customPrice": "Individuell",
+    "priceSuffix": {
+      "forever": "/für immer",
+      "month": "/Monat"
+    },
+    "billedNote": {
+      "free": "Keine Kreditkarte erforderlich",
+      "monthly": "Monatlich abgerechnet",
+      "yearly": "{{price}} jährlich abgerechnet",
+      "custom": "An die Größe und Bedürfnisse Ihres Teams angepasst"
+    },
+    "compare": {
+      "title": "Pläne vergleichen",
+      "subtitle": "Sehen Sie genau, was Sie mit jedem Plan erhalten.",
+      "featureColumn": "Funktionen",
+      "included": "Inklusive",
+      "notIncluded": "Nicht enthalten",
+      "sections": {
+        "lessons": "Lektionen",
+        "practice": "KI-Übung",
+        "vocabulary": "Wortschatz",
+        "progress": "Fortschritt",
+        "team": "Team und Verwaltung",
+        "support": "Unterstützung"
+      },
+      "rows": {
+        "lessonAccess": "Zugang zu Lektionen",
+        "cefrLevels": "Alle CEFR-Stufen (A1 bis C2)",
+        "learningPath": "Personalisierter Lernweg",
+        "practiceSessions": "KI-Übungssitzungen",
+        "conversationLength": "Länge der KI-Gespräche",
+        "voiceCalls": "Länge der KI-Sprachanrufe",
+        "pronunciationAttempts": "Ausspracheversuche pro Satz",
+        "feedback": "KI-Feedback und Korrekturen",
+        "vocabAdds": "Neue Wörter pro Tag",
+        "vocabReviews": "Überprüfungskarten pro Tag",
+        "spacedRepetition": "Verteiltes Wiederholen",
+        "progressTracking": "Fortschrittsverfolgung",
+        "analytics": "Detaillierte Analysen",
+        "adminDashboard": "Admin-Dashboard und Sitzplatzverwaltung",
+        "teamReports": "Team-Fortschrittsberichte",
+        "roleTracks": "Rollen-spezifische Lernwege",
+        "invoiceBilling": "Zentralisierte Abrechnung und Rechnungen",
+        "support": "Unterstützung"
+      },
+      "values": {
+        "unlimited": "Unbegrenzt",
+        "allLessons": "Alle Lektionen",
+        "freeLessons": "1 Einheit + 1 Lektion/Tag",
+        "threePerWeek": "3 pro Woche",
+        "eightReplies": "Bis zu 8 Antworten",
+        "threeMinutes": "3 Minuten",
+        "twentyMinutes": "20 Minuten",
+        "one": "1",
+        "three": "3",
+        "ten": "10",
+        "fifteen": "15",
+        "preview": "Vorschau",
+        "full": "Vollständig",
+        "email": "E-Mail",
+        "priorityEmail": "Priorisierte E-Mail",
+        "dedicatedManager": "Zugewiesener Manager"
       }
     }
   },
@@ -206,5 +336,25 @@
         "answer": "Einige Funktionen sind offline verfügbar, wie das Überprüfen Ihres gespeicherten Wortschatzes und abgeschlossener Lektionen. Allerdings erfordern Gesprächsübungen und KI-Feedback eine Internetverbindung. Wir arbeiten daran, die Offline-Fähigkeiten in zukünftigen Updates zu erweitern."
       }
     }
+  },
+  "howItWorks": {
+    "eyebrow": "Wie es funktioniert",
+    "title": "Alles, was Sie brauchen, nur einen Fingertipp entfernt.",
+    "subtitle": "Wischen Sie durch die Werkzeuge, die Sie in jeder Sitzung verwenden werden.",
+    "previous": "Vorherige",
+    "next": "Nächste",
+    "steps": {
+      "mic": "Tippen Sie auf das Mikrofon und sprechen Sie",
+      "translate": "Übersetzen und speichern Sie Wörter",
+      "check": "Lassen Sie jede Antwort überprüfen",
+      "hint": "Festgefahren? Fragen Sie nach einem Hinweis",
+      "review": "Überprüfen Sie nach jeder Sitzung",
+      "call": "Rufen Sie jederzeit einen Tutor an",
+      "remember": "Wörter kommen rechtzeitig zurück"
+    }
+  },
+  "socialProof": {
+    "title": "Geliebt von Lernenden in {{countries}} Ländern.",
+    "subtitle": "Durchschnittliche Bewertung von {{reviews}} Lernenden"
   }
 }

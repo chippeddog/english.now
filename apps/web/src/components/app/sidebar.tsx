@@ -8,6 +8,7 @@ import {
 } from "@english.now/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+import { motion, useReducedMotion } from "framer-motion";
 import { type ReactNode, useEffect, useState } from "react";
 import { FeedbackDialog } from "@/components/app/feedback-dialog";
 import Streak from "@/components/app/navbar/streak";
@@ -34,24 +35,29 @@ import {
 import {
 	type AppIcon,
 	BookAIcon,
-	BookOpenIcon,
 	CheckIcon,
 	ChevronRightIcon,
 	ChevronsUpDownIcon,
-	CrownIcon,
-	EllipsisIcon,
 	HeadphonesIcon,
 	HomeIcon,
 	LanguagesIcon,
 	LogOutIcon,
+	MapIcon,
 	MessagePlusIcon,
 	MicIcon,
 	SettingsIcon,
+	UserIcon,
 } from "@/components/ui/icons";
+import {
+	Popover,
+	PopoverContent,
+	PopoverTrigger,
+} from "@/components/ui/popover";
 import { Skeleton } from "@/components/ui/skeleton";
 import { authClient } from "@/lib/auth-client";
 import _plans from "@/lib/plans";
 import { cn } from "@/lib/utils";
+import { getTodayIndex, getWeekDates } from "@/utils/date";
 import { useTRPC } from "@/utils/trpc";
 
 const MONTHLY_PLAN_PRICE = `$${(_plans.find((plan) => plan.key === "monthly")?.price ?? 9.99).toFixed(2)}`;
@@ -64,11 +70,31 @@ const UPGRADE_CARD_SURFACE = {
 } as const;
 
 const NAV_LINK_CLASS =
-	"flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[#5B6478] text-sm transition-colors hover:bg-[#F5F7FA] hover:text-[#172033]";
-const NAV_LINK_ACTIVE_CLASS = "bg-[#F5F7FA] font-medium text-[#172033]";
+	"group relative flex h-10 items-center gap-3 rounded-xl px-3 font-medium text-[#525D73] text-sm outline-none transition-[color,background-color,transform] duration-150 focus-visible:ring-[#28A4FE]/35 focus-visible:ring-[2px] active:scale-[0.985]";
+
+const SIDEBAR_ACTIVE_PILL = {
+	background:
+		"linear-gradient(180deg, rgba(242, 249, 255, 0.96) 0%, rgba(232, 244, 255, 0.92) 100%)",
+	boxShadow:
+		"inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(40, 164, 254, 0.16), 0 2px 6px -2px rgba(29, 146, 251, 0.14)",
+} as const;
 
 const TAB_CLASS =
-	"flex touch-manipulation select-none flex-col items-center justify-center gap-1 font-medium text-[#5B6478] outline-none transition-transform duration-150 [-webkit-tap-highlight-color:transparent] active:scale-[0.92]";
+	"relative flex h-[52px] min-w-0 touch-manipulation select-none flex-col items-center justify-center gap-1 rounded-full text-[#4E596E] outline-none transition-[color,transform] duration-150 [-webkit-tap-highlight-color:transparent] focus-visible:ring-[#1D92FB]/40 focus-visible:ring-[2px] active:scale-[0.94]";
+
+const LIQUID_GLASS_TAB_BAR = {
+	background:
+		"linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(248, 250, 253, 0.62) 52%, rgba(242, 246, 252, 0.72) 100%)",
+	boxShadow:
+		"inset 0 1.5px 1px rgba(255, 255, 255, 0.96), inset 0 -1.5px 1.5px rgba(23, 32, 51, 0.06), inset 1px 0 1px rgba(255, 255, 255, 0.75), inset -1px 0 1px rgba(255, 255, 255, 0.75), 0 0 0 0.5px rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(23, 32, 51, 0.08), 0 16px 36px -10px rgba(23, 32, 51, 0.16), 0 4px 12px -2px rgba(23, 32, 51, 0.08)",
+} as const;
+
+const LIQUID_GLASS_TAB_LENS = {
+	background:
+		"linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 246, 255, 0.84) 100%)",
+	boxShadow:
+		"inset 0 1px 0.5px rgba(255, 255, 255, 1), inset 0 -1px 1px rgba(29, 146, 251, 0.12), 0 2px 6px -1px rgba(23, 32, 51, 0.08), 0 0 0 0.5px rgba(23, 32, 51, 0.05)",
+} as const;
 
 const SHEET_ROW_CLASS =
 	"flex min-h-12 w-full touch-manipulation items-center gap-3 px-4 text-left text-[#172033] text-[15px] transition-colors [-webkit-tap-highlight-color:transparent] active:bg-[#F5F7FA]";
@@ -80,7 +106,7 @@ const PROFILE_MENU_SURFACE_CLASS =
 	"rounded-2xl border border-[rgba(23,32,51,0.09)] bg-white p-1.5 shadow-[0_12px_32px_-8px_rgba(23,32,51,0.12),0_2px_6px_-1px_rgba(23,32,51,0.05)]";
 
 type NavItem = {
-	to: "/home" | "/lessons" | "/practice" | "/vocabulary";
+	to: "/home" | "/lessons" | "/practice" | "/vocabulary" | "/profile";
 	label: string;
 	icon: AppIcon;
 };
@@ -89,9 +115,10 @@ function useNavItems(): NavItem[] {
 	const { t } = useTranslation("app");
 	return [
 		{ to: "/home", label: t("nav.home"), icon: HomeIcon },
-		{ to: "/lessons", label: t("nav.lessons"), icon: BookOpenIcon },
+		{ to: "/lessons", label: t("nav.lessons"), icon: MapIcon },
 		{ to: "/practice", label: t("nav.practice"), icon: MicIcon },
 		{ to: "/vocabulary", label: t("nav.vocabulary"), icon: BookAIcon },
+		{ to: "/profile", label: t("nav.profile"), icon: UserIcon },
 	];
 }
 
@@ -118,11 +145,21 @@ function useStreakData() {
 	const { data: practiceTimeData, isLoading } = useQuery(
 		trpc.profile.getDailyPracticeTime.queryOptions({ timezone }),
 	);
+	const weekDates = getWeekDates(timezone);
+	const todayDate = weekDates[getTodayIndex(timezone)];
+	const todayMinutes = Math.floor(
+		(practiceTimeData?.find((day) => day.date === todayDate)?.seconds ?? 0) /
+			60,
+	);
+	const dailyGoal = profile?.dailyGoal ?? 5;
+
 	return {
 		currentStreak: profile?.currentStreak ?? 0,
 		longestStreak: profile?.longestStreak ?? 0,
 		timezone: profile?.timezone ?? null,
 		activityDates: practiceTimeData?.map((time) => time.date) ?? [],
+		todayMinutes,
+		dailyGoal,
 		isLoading,
 	};
 }
@@ -201,6 +238,126 @@ function UserAvatar({
 	);
 }
 
+function CommitmentRing({
+	progress,
+	size = 18,
+	strokeWidth = 2.4,
+	className,
+}: {
+	progress: number;
+	size?: number;
+	strokeWidth?: number;
+	className?: string;
+}) {
+	const clamped = Math.min(1, Math.max(0, progress));
+	const radius = (size - strokeWidth) / 2;
+	const circumference = 2 * Math.PI * radius;
+
+	return (
+		<svg
+			width={size}
+			height={size}
+			viewBox={`0 0 ${size} ${size}`}
+			aria-hidden="true"
+			className={cn("-rotate-90 shrink-0", className)}
+		>
+			<circle
+				cx={size / 2}
+				cy={size / 2}
+				r={radius}
+				fill="none"
+				stroke="#DCE3EC"
+				strokeWidth={strokeWidth}
+			/>
+			{clamped > 0 ? (
+				<circle
+					cx={size / 2}
+					cy={size / 2}
+					r={radius}
+					fill="none"
+					stroke="#1D92FB"
+					strokeWidth={strokeWidth}
+					strokeLinecap="round"
+					strokeDasharray={circumference}
+					strokeDashoffset={circumference * (1 - clamped)}
+					className="transition-[stroke-dashoffset] duration-500"
+				/>
+			) : null}
+		</svg>
+	);
+}
+
+function DailyGoalStat({
+	todayMinutes,
+	dailyGoal,
+	isLoading,
+}: {
+	todayMinutes: number;
+	dailyGoal: number;
+	isLoading: boolean;
+}) {
+	const { t } = useTranslation("app");
+	const progress = dailyGoal > 0 ? todayMinutes / dailyGoal : 0;
+	const minutesLeft = Math.max(0, dailyGoal - todayMinutes);
+	const isComplete = progress >= 1;
+
+	return (
+		<Popover>
+			<PopoverTrigger asChild>
+				<button
+					type="button"
+					aria-label={t("home.dailyGoal", { count: dailyGoal })}
+					className="flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-sm outline-none transition-colors hover:bg-[#F5F7FA] focus-visible:ring-[#28A4FE]/35 focus-visible:ring-[2px] data-[state=open]:bg-[#F5F7FA]"
+				>
+					<CommitmentRing progress={isLoading ? 0 : progress} />
+					<span
+						className={cn(
+							"font-semibold text-sm tabular-nums leading-none",
+							isComplete
+								? "text-[#1D92FB]"
+								: todayMinutes > 0
+									? "text-[#172033]"
+									: "text-[#5B6478]",
+						)}
+					>
+						{todayMinutes}
+						<span className="font-medium text-[#8892A4]">/{dailyGoal}m</span>
+					</span>
+				</button>
+			</PopoverTrigger>
+			<PopoverContent
+				side="right"
+				align="end"
+				sideOffset={12}
+				className="w-64 rounded-2xl border border-[rgba(23,32,51,0.09)] bg-white p-3.5 shadow-[0_12px_32px_-8px_rgba(23,32,51,0.12),0_2px_6px_-1px_rgba(23,32,51,0.05)]"
+			>
+				<div className="flex items-center gap-3.5">
+					<div className="relative flex size-13 shrink-0 items-center justify-center">
+						<CommitmentRing
+							progress={isLoading ? 0 : progress}
+							size={52}
+							strokeWidth={4.5}
+						/>
+						<span className="absolute font-semibold text-[#172033] text-sm tabular-nums leading-none">
+							{todayMinutes}
+						</span>
+					</div>
+					<div className="min-w-0 flex-1">
+						<p className="font-semibold text-[#172033] text-sm leading-snug">
+							{isComplete
+								? t("home.today.goalReached")
+								: t("home.today.goalLeft", { count: minutesLeft })}
+						</p>
+						<p className="mt-0.5 text-[#5B6478] text-xs leading-snug">
+							{t("home.dailyGoal", { count: dailyGoal })}
+						</p>
+					</div>
+				</div>
+			</PopoverContent>
+		</Popover>
+	);
+}
+
 function UpgradeCard({
 	onUpgrade,
 	className,
@@ -221,6 +378,11 @@ function UpgradeCard({
 			<div
 				aria-hidden="true"
 				className="-z-10 pointer-events-none absolute inset-0 bg-[radial-gradient(80%_75%_at_92%_6%,rgba(40,164,254,0.22)_0%,rgba(40,164,254,0)_72%)]"
+			/>
+			<img
+				src="/logo-upgrade.svg"
+				alt=""
+				className="-top-2 -rotate-10 absolute inset-0 left-[165px] size-18 object-contain"
 			/>
 			<div className="flex items-start justify-between gap-2">
 				<div className="font-semibold text-[#172033] text-[15px] leading-[1.2] tracking-[-0.02em]">
@@ -247,7 +409,13 @@ function UpgradeCard({
 	);
 }
 
-function AccountSwitcher({ onOpenVoices }: { onOpenVoices: () => void }) {
+function AccountSwitcher({
+	onOpenVoices,
+	onOpenFeedback,
+}: {
+	onOpenVoices: () => void;
+	onOpenFeedback: () => void;
+}) {
 	const { t } = useTranslation("app");
 	const { session, isPending, isPro } = useAccount();
 	const [language, selectLanguage] = useLanguage();
@@ -314,6 +482,12 @@ function AccountSwitcher({ onOpenVoices }: { onOpenVoices: () => void }) {
 				<DropdownMenuSeparator className="mx-1 my-1.5 bg-[rgba(23,32,51,0.07)]" />
 				<div className="flex flex-col gap-0.5">
 					<DropdownMenuItem asChild className={PROFILE_MENU_ITEM_CLASS}>
+						<Link to="/profile">
+							<UserIcon className="size-4 text-[#5B6478]" />
+							{t("nav.profile")}
+						</Link>
+					</DropdownMenuItem>
+					<DropdownMenuItem asChild className={PROFILE_MENU_ITEM_CLASS}>
 						<Link to="/settings">
 							<SettingsIcon className="size-4 text-[#5B6478]" />
 							{t("nav.settings")}
@@ -363,6 +537,13 @@ function AccountSwitcher({ onOpenVoices }: { onOpenVoices: () => void }) {
 							))}
 						</DropdownMenuSubContent>
 					</DropdownMenuSub>
+					<DropdownMenuItem
+						onSelect={onOpenFeedback}
+						className={PROFILE_MENU_ITEM_CLASS}
+					>
+						<MessagePlusIcon className="size-4 text-[#5B6478]" />
+						{t("nav.feedback")}
+					</DropdownMenuItem>
 				</div>
 				<DropdownMenuSeparator className="mx-1 my-1.5 bg-[rgba(23,32,51,0.07)]" />
 				<DropdownMenuItem
@@ -379,13 +560,17 @@ function AccountSwitcher({ onOpenVoices }: { onOpenVoices: () => void }) {
 }
 
 export function AppSidebar() {
-	const { t } = useTranslation("app");
 	const navItems = useNavItems();
 	const streak = useStreakData();
+	const reduceMotion = useReducedMotion();
 	const { isPro, isProfilePending } = useAccount();
 	const { openDialog } = useUpgradeDialog();
 	const [voicesOpen, setVoicesOpen] = useState(false);
 	const [feedbackOpen, setFeedbackOpen] = useState(false);
+
+	const pillTransition = reduceMotion
+		? { duration: 0 }
+		: { type: "spring" as const, stiffness: 480, damping: 36, mass: 0.85 };
 
 	return (
 		<aside className="sticky top-0 hidden h-dvh w-60 shrink-0 overflow-y-auto border-[rgba(23,32,51,0.08)] border-r bg-white lg:block">
@@ -394,39 +579,62 @@ export function AppSidebar() {
 					<Logo link="/home" />
 				</div>
 
-				<nav className="flex flex-col gap-0.5">
+				<nav aria-label="Primary" className="flex flex-col gap-1">
 					{navItems.map((item) => (
 						<Link
 							key={item.to}
 							to={item.to}
 							className={NAV_LINK_CLASS}
-							activeProps={{ className: NAV_LINK_ACTIVE_CLASS }}
+							inactiveProps={{
+								className: "hover:bg-[#F5F7FA] hover:text-[#172033]",
+							}}
+							activeProps={{ className: "font-semibold text-[#172033]" }}
 						>
-							<item.icon className="size-[18px]" />
-							{item.label}
+							{({ isActive }) => (
+								<>
+									{isActive ? (
+										<motion.span
+											layoutId="sidebar-nav-pill"
+											transition={pillTransition}
+											style={SIDEBAR_ACTIVE_PILL}
+											aria-hidden="true"
+											className="pointer-events-none absolute inset-0 rounded-xl"
+										/>
+									) : null}
+									<item.icon
+										variant={isActive ? "filled" : "outlined"}
+										className={cn(
+											"relative z-10 size-[19px] transition-colors duration-150",
+											isActive
+												? "text-[#1D92FB]"
+												: "text-[#687387] group-hover:text-[#172033]",
+										)}
+									/>
+									<span className="relative z-10 truncate">{item.label}</span>
+								</>
+							)}
 						</Link>
 					))}
 				</nav>
 
-				<Streak {...streak} variant="row" />
+				<div className="mt-auto flex flex-col gap-2.5">
+					<div className="flex items-center justify-between px-1">
+						<Streak {...streak} variant="stat" />
+						<DailyGoalStat
+							todayMinutes={streak.todayMinutes}
+							dailyGoal={streak.dailyGoal}
+							isLoading={streak.isLoading}
+						/>
+					</div>
 
-				<div className="mt-auto flex flex-col gap-3">
 					{!isProfilePending && !isPro ? (
 						<UpgradeCard onUpgrade={openDialog} />
 					) : null}
 
-					<div className="flex flex-col gap-0.5">
-						<button
-							type="button"
-							className={cn(NAV_LINK_CLASS, "cursor-pointer")}
-							onClick={() => setFeedbackOpen(true)}
-						>
-							<MessagePlusIcon className="size-[18px]" />
-							{t("nav.feedback")}
-						</button>
-					</div>
-
-					<AccountSwitcher onOpenVoices={() => setVoicesOpen(true)} />
+					<AccountSwitcher
+						onOpenVoices={() => setVoicesOpen(true)}
+						onOpenFeedback={() => setFeedbackOpen(true)}
+					/>
 				</div>
 			</div>
 			<VoicesDialog open={voicesOpen} onOpenChange={setVoicesOpen} />
@@ -531,6 +739,11 @@ function AccountSheet({
 
 						<SheetGroup>
 							<SheetRow
+								icon={UserIcon}
+								label={t("nav.profile")}
+								onClick={() => closeThen(() => navigate({ to: "/profile" }))}
+							/>
+							<SheetRow
 								icon={SettingsIcon}
 								label={t("nav.settings")}
 								onClick={() => closeThen(() => navigate({ to: "/settings" }))}
@@ -591,14 +804,26 @@ export function AppMobileNav() {
 	const navItems = useNavItems();
 	const streak = useStreakData();
 	const location = useLocation();
+	const reduceMotion = useReducedMotion();
 	const { session, isPending } = useAccount();
 	const [sheetOpen, setSheetOpen] = useState(false);
 
+	const activeTabKey =
+		navItems.find(
+			(item) =>
+				location.pathname === item.to ||
+				location.pathname.startsWith(`${item.to}/`),
+		)?.to ?? null;
+
+	const lensTransition = reduceMotion
+		? { duration: 0 }
+		: { type: "spring" as const, stiffness: 460, damping: 34, mass: 0.85 };
+
 	return (
 		<>
-			<header className="sticky top-0 z-30 border-[rgba(23,32,51,0.08)] border-b bg-white/85 pt-[env(safe-area-inset-top)] backdrop-blur-xl lg:hidden">
-				<div className="flex h-14 items-center justify-between pr-2 pl-4">
-					<Logo link="/home" className="size-8" />
+			<header className="sticky top-0 z-30 bg-linear-to-b from-35% from-white via-70% via-white/80 to-transparent pt-[env(safe-area-inset-top)] lg:hidden">
+				<div className="flex items-center justify-between py-2.5 pr-2 pl-4">
+					<Logo link="/home" />
 					<div className="flex items-center gap-1">
 						<Streak {...streak} />
 						<button
@@ -622,53 +847,55 @@ export function AppMobileNav() {
 
 			<nav
 				aria-label="Primary"
-				className="fixed inset-x-0 bottom-0 z-40 border-[rgba(23,32,51,0.08)] border-t bg-white/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
+				className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden"
 			>
-				<div className="mx-auto grid h-16 max-w-md grid-cols-5 px-1">
-					{navItems.map((item) => (
-						<Link
-							key={item.to}
-							to={item.to}
-							className={TAB_CLASS}
-							activeProps={{ className: "text-[#172033]" }}
-							onClick={() => {
-								if (location.pathname === item.to) {
-									window.scrollTo({ top: 0, behavior: "smooth" });
-								}
-							}}
-						>
-							{({ isActive }) => (
-								<>
+				<div
+					style={LIQUID_GLASS_TAB_BAR}
+					className="pointer-events-auto relative mx-auto max-w-[400px] overflow-hidden rounded-full p-1.5 backdrop-blur-2xl backdrop-saturate-200"
+				>
+					<div
+						aria-hidden="true"
+						className="pointer-events-none absolute inset-x-3 top-0.5 h-[44%] rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.72)_0%,rgba(255,255,255,0)_100%)]"
+					/>
+					<div className="relative z-10 grid grid-cols-5 items-center">
+						{navItems.map((item) => {
+							const isActive = activeTabKey === item.to;
+							return (
+								<Link
+									key={item.to}
+									to={item.to}
+									className={cn(TAB_CLASS, isActive && "text-[#1D92FB]")}
+									onClick={() => {
+										if (location.pathname === item.to) {
+											window.scrollTo({ top: 0, behavior: "smooth" });
+										}
+									}}
+								>
+									{isActive ? (
+										<motion.span
+											layoutId="mobile-tab-lens"
+											transition={lensTransition}
+											style={LIQUID_GLASS_TAB_LENS}
+											aria-hidden="true"
+											className="pointer-events-none absolute inset-0 rounded-full"
+										/>
+									) : null}
+									<item.icon
+										variant={isActive ? "filled" : "outlined"}
+										className="relative z-10 size-[21px]"
+									/>
 									<span
 										className={cn(
-											"flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-200",
-											isActive && "bg-[#172033]/[0.07]",
+											"relative z-10 max-w-full truncate px-1 text-[10px] leading-none tracking-[-0.01em]",
+											isActive ? "font-semibold" : "font-medium",
 										)}
 									>
-										<item.icon className="size-[22px]" />
-									</span>
-									<span className="text-[10.5px] leading-none">
 										{item.label}
 									</span>
-								</>
-							)}
-						</Link>
-					))}
-					<button
-						type="button"
-						onClick={() => setSheetOpen(true)}
-						className={cn(TAB_CLASS, sheetOpen && "text-[#172033]")}
-					>
-						<span
-							className={cn(
-								"flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-200",
-								sheetOpen && "bg-[#172033]/[0.07]",
-							)}
-						>
-							<EllipsisIcon className="size-[22px]" />
-						</span>
-						<span className="text-[10.5px] leading-none">{t("nav.more")}</span>
-					</button>
+								</Link>
+							);
+						})}
+					</div>
 				</div>
 			</nav>
 

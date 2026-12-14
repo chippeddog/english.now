@@ -17,6 +17,36 @@
       "mistakes": "間違いを見直す",
       "vocabulary": "語彙",
       "lessons": "個別のレッスン"
+    },
+    "subtitle": "レッスン、会話、フィードバック、レビューを1日のプランにまとめました。学んだことが、あなたの言葉になります。",
+    "cards": {
+      "freely": "自由に練習しましょう。\n評価はありません。",
+      "pronunciation": {
+        "title": "違いを聞き分ける。発音を修正する。",
+        "description": "文を声に出して読み上げ、各単語にスコアが付けられ、聞き逃した音に対するヒントが得られます。"
+      },
+      "skills": {
+        "title": "スピーキング、リスニング、文法、語彙。正しく教えます。",
+        "description": "AIチューターとのロールプレイや音声通話、さらに新しい英語を定着させるレッスンと練習問題。",
+        "chips": {
+          "roleplays": "ロールプレイ",
+          "calls": "音声通話",
+          "pronunciation": "発音",
+          "grammar": "文法",
+          "vocabulary": "語彙",
+          "miniClasses": "ミニクラス"
+        }
+      },
+      "tutors": {
+        "title": "気分に合ったチューターを選びましょう。",
+        "description": "4つの声と個性。いつでも切り替え可能。"
+      },
+      "mistakes": "ミスから学びましょう。",
+      "path": "目標とレベルに合わせた構造化された道筋。",
+      "scenarios": {
+        "eyebrow": "ロールプレイとトピック",
+        "title": "どんな状況でも練習。\nあなたの仕事、あなたの生活。"
+      }
     }
   },
   "footer": {
@@ -30,7 +60,10 @@
     "copyright": "全著作権所有。",
     "privacy": "プライバシーポリシー",
     "terms": "利用規約",
-    "cancellation": "キャンセルポリシー"
+    "cancellation": "キャンセルポリシー",
+    "askAbout": "English Nowについて問い合わせる",
+    "askProvider": "{{provider}}に問い合わせる",
+    "askProviderLabel": "{{provider}}にEnglish Nowについて問い合わせる"
   },
   "start": {
     "title": "週末で終わるはずが、人生を変えた。",
@@ -117,6 +150,31 @@
           "パーソナライズされた学習パス",
           "進捗追跡と分析"
         ]
+      },
+      "pro": {
+        "name": "プロ",
+        "description": "早く上達したい学習者向け。",
+        "includedLabel": "無料プランに含まれるすべて、さらに",
+        "features": [
+          "無制限のAI練習",
+          "すべてのレッスン、A1からC2",
+          "フルAIフィードバックと修正",
+          "無制限の語彙練習",
+          "個別学習パス",
+          "20分のAI音声通話"
+        ]
+      },
+      "business": {
+        "name": "ビジネス",
+        "description": "職場で英語が必要なチーム向け。",
+        "includedLabel": "プロプランに含まれるすべて、さらに",
+        "features": [
+          "管理ダッシュボードと席管理",
+          "チームの進捗レポート",
+          "役割別学習パス",
+          "集中請求と請求書",
+          "専任の成功マネージャー"
+        ]
       }
     },
     "pageTitle": "どのプランがあなたに最適ですか？",
@@ -149,6 +207,78 @@
           "question": "キャンセルした場合、学習の進捗は保存されますか？",
           "answer": "進捗は常に保存されます。キャンセルしたり無料プランに切り替えたりしても、戻ってきたときに続きから再開できます。"
         }
+      }
+    },
+    "contactSales": "営業に問い合わせる",
+    "learnMoreBusiness": "ビジネスについて詳しく知る",
+    "billing": {
+      "label": "請求期間",
+      "monthly": "月額",
+      "yearly": "年額",
+      "save": "{{percent}}%節約"
+    },
+    "customPrice": "カスタム",
+    "priceSuffix": {
+      "forever": "/永久",
+      "month": "/月"
+    },
+    "billedNote": {
+      "free": "クレジットカードは不要",
+      "monthly": "月ごとに請求",
+      "yearly": "{{price}} 年間請求",
+      "custom": "チームの規模とニーズに合わせて調整"
+    },
+    "compare": {
+      "title": "プランを比較",
+      "subtitle": "各プランで得られるものを正確に確認。",
+      "featureColumn": "特徴",
+      "included": "含まれる",
+      "notIncluded": "含まれない",
+      "sections": {
+        "lessons": "レッスン",
+        "practice": "AI練習",
+        "vocabulary": "語彙",
+        "progress": "進捗",
+        "team": "チームと管理",
+        "support": "サポート"
+      },
+      "rows": {
+        "lessonAccess": "レッスンアクセス",
+        "cefrLevels": "すべてのCEFRレベル (A1からC2)",
+        "learningPath": "個別学習パス",
+        "practiceSessions": "AI練習セッション",
+        "conversationLength": "AI会話の長さ",
+        "voiceCalls": "AI音声通話の長さ",
+        "pronunciationAttempts": "フレーズごとの発音試行回数",
+        "feedback": "AIフィードバックと修正",
+        "vocabAdds": "1日あたりの新しい単語",
+        "vocabReviews": "1日あたりのレビューカード",
+        "spacedRepetition": "間隔反復",
+        "progressTracking": "進捗追跡",
+        "analytics": "詳細な分析",
+        "adminDashboard": "管理ダッシュボードと席管理",
+        "teamReports": "チームの進捗レポート",
+        "roleTracks": "役割別学習パス",
+        "invoiceBilling": "集中請求と請求書",
+        "support": "サポート"
+      },
+      "values": {
+        "unlimited": "無制限",
+        "allLessons": "すべてのレッスン",
+        "freeLessons": "1ユニット + 1レッスン/日",
+        "threePerWeek": "週3回",
+        "eightReplies": "最大8回の返信",
+        "threeMinutes": "3分",
+        "twentyMinutes": "20分",
+        "one": "1",
+        "three": "3",
+        "ten": "10",
+        "fifteen": "15",
+        "preview": "プレビュー",
+        "full": "フル",
+        "email": "メール",
+        "priorityEmail": "優先メール",
+        "dedicatedManager": "専任マネージャー"
       }
     }
   },
@@ -206,5 +336,25 @@
         "answer": "保存した語彙や完了したレッスンのレビューなど、一部の機能はオフラインで利用可能です。しかし、会話練習やAIフィードバックにはインターネット接続が必要です。将来のアップデートでオフライン機能を拡張する予定です。"
       }
     }
+  },
+  "howItWorks": {
+    "eyebrow": "仕組み",
+    "title": "必要なものがすべて、ワンタップで。",
+    "subtitle": "各セッションで使用するツールをスワイプして確認。",
+    "previous": "前へ",
+    "next": "次へ",
+    "steps": {
+      "mic": "マイクをタップして話す",
+      "translate": "単語を翻訳して保存",
+      "check": "すべての答えを確認",
+      "hint": "詰まったらヒントを求める",
+      "review": "各セッション後にレビュー",
+      "call": "いつでもチューターに電話",
+      "remember": "単語がタイムリーに戻ってくる"
+    }
+  },
+  "socialProof": {
+    "title": "{{countries}}か国の学習者に愛されています。",
+    "subtitle": "{{reviews}}人の学習者からの平均評価"
   }
 }

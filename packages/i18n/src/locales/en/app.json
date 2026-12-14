@@ -1,9 +1,10 @@
 {
 	"nav": {
-		"home": "Home",
-		"lessons": "Lessons",
+		"home": "Dashboard",
+		"lessons": "Journey",
 		"practice": "Practice",
 		"vocabulary": "Vocabulary",
+		"profile": "Profile",
 		"menu": "Open menu",
 		"close": "Close menu",
 		"settings": "Settings",
@@ -52,8 +53,7 @@
 		},
 		"tutor": {
 			"title": "Practice with a tutor",
-			"subtitle": "Talk out loud on a live voice call and get instant feedback on your English.",
-			"chooseTopic": "Choose topic"
+			"subtitle": "Talk out loud on a live voice call and get instant feedback on your English."
 		},
 		"today": {
 			"title": "Today",
@@ -309,10 +309,45 @@
 		"personalization": "Personalization",
 		"billing": "Billing & Subscription",
 		"signOut": "Sign Out",
+		"sections": {
+			"plan": "Plan",
+			"learning": "Learning",
+			"app": "App",
+			"support": "Support"
+		},
+		"rows": {
+			"plan": "Plan",
+			"usage": "Usage",
+			"englishLevel": "English level",
+			"dailyStudyTime": "Daily study time",
+			"learningGoal": "Learning goal",
+			"focusAreas": "Focus areas",
+			"interests": "Interests",
+			"nativeLanguage": "Native language",
+			"language": "Language",
+			"aiVoice": "AI voice",
+			"timezone": "Timezone",
+			"feedback": "Leave feedback",
+			"contactSupport": "Contact support",
+			"deleteAccount": "Delete account"
+		},
+		"footer": {
+			"privacyPolicy": "Privacy Policy",
+			"termsOfService": "Terms of Service",
+			"refundPolicy": "Refund Policy"
+		},
 		"common": {
-			"save": "Save"
+			"save": "Save",
+			"cancel": "Cancel",
+			"notSet": "Not set",
+			"none": "None",
+			"selectedCount": "{{count}} selected",
+			"searchPlaceholder": "Search...",
+			"noResults": "No matches found"
 		},
 		"profile": {
+			"title": "Profile",
+			"description": "Manage your photo and personal details.",
 			"avatarAlt": "Avatar",
 			"avatarHelp": "Click to upload a new avatar",
 			"avatarRequirements": "JPG, PNG or GIF. Max 5MB.",
@@ -322,6 +357,8 @@
 			"emailHelp": "If you need to change your email, please contact support.",
 			"timezoneLabel": "Timezone",
 			"timezoneDetected": "Detected from your browser: {{timezone}}.",
+			"useDetectedTimezone": "Use detected ({{timezone}})",
+			"searchTimezone": "Search timezones...",
 			"deleteTitle": "Delete Account",
 			"deleteDescription": "Permanently delete your account and all data. This action cannot be undone.",
 			"deleteButton": "Delete",
@@ -361,6 +398,7 @@
 			"selectFocusAreas": "Select focus areas...",
 			"dailyGoals": {
 				"option": "{{minutes}} min/day - {{label}}",
+				"short": "{{minutes}} min",
 				"casual": "Casual",
 				"steady": "Steady",
 				"serious": "Serious",
@@ -403,10 +441,26 @@
 			"free": "Free",
 			"getPro": "Get PRO",
 			"pro": "Pro",
+			"unlimited": "Unlimited",
 			"nextBillingDate": "Next billing date",
 			"manageDescription": "To manage your subscription, update payment details, or cancel, open your",
+			"manageInStore": "Manage in {{store}}",
 			"customerPortal": "Paddle customer portal",
 			"customerPortalLoading": "Opening portal...",
+			"usage": {
+				"title": "Usage",
+				"description": "Your remaining limits for the current period.",
+				"loading": "Loading usage limits...",
+				"error": "Unable to load usage limits right now.",
+				"aiPractice": "AI practice",
+				"newLessons": "New lessons",
+				"vocabularyAdds": "Vocabulary adds",
+				"vocabularyReviews": "Vocabulary reviews",
+				"left": "{{remaining}}/{{limit}} left",
+				"unlimitedDetail": "Unlimited access on your current plan.",
+				"exhaustedDetail": "You used all {{limit}} for this period.",
+				"usedDetail": "{{used}} used, {{remaining}} left."
+			},
 			"statuses": {
 				"trial": "Trial",
 				"active": "Active",
@@ -555,7 +609,7 @@
 		}
 	},
 	"lessons": {
-		"title": "Lessons",
+		"title": "Journey",
 		"cefrLabels": {
 			"A1": "Beginner A1",
 			"A2": "Elementary A2",
@@ -596,5 +650,52 @@
 		"finishLessons": "Finish these lessons to receive new material.",
 		"module": "Module {{number}}",
 		"moduleProgress": "You talked {{talked}} minutes. Speak {{remaining}} more minutes to complete module."
+	},
+	"profile": {
+		"title": "Profile",
+		"memberSince": "Member since {{date}}",
+		"settings": "Settings",
+		"plan": {
+			"free": "Free",
+			"pro": "Pro"
+		},
+		"streak": {
+			"title": "Consistency",
+			"dayStreak_one": "{{count}} day streak",
+			"dayStreak_other": "{{count}} day streak",
+			"noStreak": "Start a streak today",
+			"best": "Best {{count}}",
+			"activeDays_one": "{{count}} active day",
+			"activeDays_other": "{{count}} active days",
+			"previousMonth": "Previous month",
+			"nextMonth": "Next month",
+			"noPractice": "No practice",
+			"goalMet": "Goal met",
+			"totalThisMonth": "{{time}} total"
+		},
+		"speakingTime": {
+			"today": "Today",
+			"goalMet": "Goal reached",
+			"goalDaysValue": "{{met}} / {{total}} days",
+			"dailyGoal": "Daily goal",
+			"editGoal": "Edit"
+		},
+		"studyPlan": {
+			"title": "Study plan",
+			"edit": "Edit",
+			"level": "English level",
+			"goal": "Main goal",
+			"dailyTarget": "Daily target",
+			"dailyTargetValue": "{{minutes}} min / day",
+			"nativeLanguage": "Native language",
+			"focusAreas": "Focus areas",
+			"interests": "Interests",
+			"notSet": "Not set"
+		},
+		"sessions": {
+			"all": "All",
+			"emptyFiltered": "No {{type}} sessions yet.",
+			"startPractice": "Start practicing"
+		}
 	}
 }

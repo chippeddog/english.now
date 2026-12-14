@@ -7,7 +7,8 @@
     "time": "Günlük Süre",
     "focus": "Odak Alanları",
     "plan": "Planınız",
-    "paywall": "Başlayın"
+    "paywall": "Başlayın",
+    "interests": "İlgi Alanları"
   },
   "welcome": {
     "title": "İngilizceyi Akıllı Yoldan Öğrenin",
@@ -17,13 +18,27 @@
       "conversations": "Yapay zeka destekli konuşmalar",
       "personalizedPath": "Kişiselleştirilmiş öğrenme yolu",
       "trackProgress": "İlerlemenizi takip edin"
+    },
+    "greeting": "Hoş geldin, {{name}}",
+    "estimate": "Kişiselleştirmek yaklaşık 1 dakika sürer",
+    "cta": "Planımı kişiselleştir",
+    "skip": "Giriş bölümünü atla",
+    "mascotLabel": "İngilizce arkadaşına merhaba de",
+    "dialogue": {
+      "stepLabel": "Mesaj {{current}} / {{total}}",
+      "greetWithName": "Merhaba {{name}}! Kim gelmiş bak — İngilizce macerana başladığın için büyük tebrikler!",
+      "greetGeneric": "Merhaba! Kim gelmiş bak — İngilizce macerana başladığın için büyük tebrikler!",
+      "journey": "Sesli sohbet edeceğiz <talk />, aksanını geliştireceğiz <mic />, ve faydalı kelimeler toplayacağız <book /> — sıkıcı alıştırmalar yok!",
+      "encourage": "Önce, sana gerçekten uygun bir plan oluşturalım. Elinden gelenin en iyisini yap — her adımda seni destekleyeceğim!"
     }
   },
   "nativeLanguage": {
     "title": "Ana diliniz nedir?",
     "subtitle": "Çevirileri ve açıklamaları kişiselleştirmek için bunu kullanacağız",
     "searchPlaceholder": "Dil ara...",
-    "noLanguagesFound": "Dil bulunamadı"
+    "noLanguagesFound": "Dil bulunamadı",
+    "clearSearch": "Aramayı temizle",
+    "suggested": "Önerilen"
   },
   "level": {
     "title": "İngilizce seviyeniz nedir?",
@@ -113,7 +128,9 @@
         "name": "60+ dakika",
         "description": "Yoğun çalışma"
       }
-    }
+    },
+    "recommended": "Önerilen",
+    "weeklyFormat": "{{minutes}} dk / hafta"
   },
   "focus": {
     "title": "Neye odaklanmak istiyorsunuz?",
@@ -123,6 +140,13 @@
       "vocabulary": "Kelime Dağarcığı",
       "grammar": "Dilbilgisi",
       "pronunciation": "Telaffuz"
+    },
+    "selectedCount": "{{count}} seçildi",
+    "descriptions": {
+      "speaking": "Gerçek zamanlı AI rol yapma ve günlük diyaloglar",
+      "vocabulary": "Faydalı ifadeler kaydedilir ve aralıklı tekrar ile gözden geçirilir",
+      "grammar": "Kuru ders kitabı alıştırmaları olmadan nazik bağlam içi düzeltmeler",
+      "pronunciation": "Fonem düzeyinde netlik ve doğal tonlama"
     }
   },
   "planSummary": {
@@ -136,7 +160,12 @@
     "all": "Hepsi",
     "minutes": "dakika",
     "projection": "{{time}} dk/gün ile, ~8 hafta içinde bir sonraki seviyeye ulaşabilirsiniz",
-    "startLearning": "Öğrenmeye Başla"
+    "startLearning": "Öğrenmeye Başla",
+    "nativeLanguage": "Ana Dil",
+    "interests": "İlgi Alanları",
+    "edit": "Düzenle",
+    "minutesPerDay": "{{time}} dk / gün",
+    "startNow": "Kursumu oluştur"
   },
   "paywall": {
     "title": "Tam Potansiyelinizi Açığa Çıkarın",
@@ -162,6 +191,14 @@
       "lifetime": {
         "name": "Ömür Boyu",
         "period": "bir kez"
+      },
+      "free": {
+        "name": "Ücretsiz",
+        "description": "Temel deneyimi rahat bir tempoda deneyin."
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "Gerçek akıcılığı hızla inşa etmek için ihtiyacınız olan her şey."
       }
     },
     "features": {
@@ -175,6 +212,36 @@
       "futureUpdates": "Tüm gelecekteki güncellemeler",
       "premiumSupport": "Premium destek",
       "fullLessons": "Tam ders erişimi"
+    },
+    "savePercent": "%{{percent}} tasarruf et",
+    "getStarted": "Ücretsiz Devam Et",
+    "monthly": "Aylık",
+    "yearly": "Yıllık",
+    "billedYearly": "Yıllık {{price}} faturalandırılır",
+    "billedMonthly": "Aylık faturalandırılır",
+    "freeForever": "Sonsuza kadar ücretsiz, kart gerekmez"
+  },
+  "header": {
+    "stepOf": "Adım {{current}} / {{total}}",
+    "backToPlan": "Plana geri dön",
+    "signOut": "Çıkış yap"
+  },
+  "interests": {
+    "title": "Hangi konular hakkında konuşmayı seversin?",
+    "subtitle": "Sevdiğin konuları seç ki pratik konuşmaların asla yapay hissettirmesin.",
+    "selectedCount": "{{count}} seçildi",
+    "hint": "En az bir konu seç",
+    "options": {
+      "technology": "Teknoloji",
+      "travel": "Seyahat",
+      "music": "Müzik",
+      "movies": "Filmler & TV",
+      "food": "Yemek & Yemek Pişirme",
+      "fitness": "Sağlık & Fitness",
+      "business": "İş",
+      "art": "Sanat & Tasarım",
+      "gaming": "Oyun",
+      "books": "Kitaplar & Edebiyat"
     }
   }
 }

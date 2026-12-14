@@ -17,6 +17,36 @@
       "mistakes": "复习错误",
       "vocabulary": "词汇",
       "lessons": "个性化课程"
+    },
+    "subtitle": "课程、对话、反馈和复习在一个每日计划中。你学到的东西会变成你说的话。",
+    "cards": {
+      "freely": "自由练习。\n永远不被评判。",
+      "pronunciation": {
+        "title": "听出差异。纠正你的发音。",
+        "description": "大声朗读一个句子，并为每个单词获得评分，以及每个遗漏音的提示。"
+      },
+      "skills": {
+        "title": "口语、听力、语法、词汇。正确教授。",
+        "description": "与AI导师进行角色扮演和语音通话，加上让新英语知识牢固的课程和练习。",
+        "chips": {
+          "roleplays": "角色扮演",
+          "calls": "语音通话",
+          "pronunciation": "发音",
+          "grammar": "语法",
+          "vocabulary": "词汇",
+          "miniClasses": "迷你课程"
+        }
+      },
+      "tutors": {
+        "title": "选择适合你心情的导师。",
+        "description": "四种声音和个性。随时切换。"
+      },
+      "mistakes": "从错误中学习。",
+      "path": "为你的目标和水平设计的结构化路径。",
+      "scenarios": {
+        "eyebrow": "角色扮演和话题",
+        "title": "练习任何情况。\n你的工作，你的生活。"
+      }
     }
   },
   "footer": {
@@ -30,7 +60,10 @@
     "copyright": "版权所有。",
     "privacy": "隐私政策",
     "terms": "服务条款",
-    "cancellation": "取消政策"
+    "cancellation": "取消政策",
+    "askAbout": "询问关于English Now",
+    "askProvider": "询问{{provider}}",
+    "askProviderLabel": "询问{{provider}}关于English Now"
   },
   "start": {
     "title": "这本该只花一个周末，而不是一生。",
@@ -117,6 +150,31 @@
           "个性化学习路径",
           "进度跟踪和分析"
         ]
+      },
+      "pro": {
+        "name": "专业版",
+        "description": "适合想要快速提高的学习者。",
+        "includedLabel": "免费版的所有内容，加上",
+        "features": [
+          "无限制的AI练习",
+          "所有课程，A1到C2",
+          "完整的AI反馈和纠正",
+          "无限制的词汇练习",
+          "个性化学习路径",
+          "20分钟的AI语音通话"
+        ]
+      },
+      "business": {
+        "name": "商务版",
+        "description": "适合需要在工作中使用英语的团队。",
+        "includedLabel": "专业版的所有内容，加上",
+        "features": [
+          "管理仪表板和席位管理",
+          "团队进度报告",
+          "角色特定学习路径",
+          "集中计费和发票",
+          "专属成功经理"
+        ]
       }
     },
     "pageTitle": "哪个计划适合您？",
@@ -149,6 +207,78 @@
           "question": "如果我取消，学习进度会保存吗？",
           "answer": "您的进度始终会被保存，即使您取消或切换到免费计划。您可以在决定回来时从中断的地方继续。"
         }
+      }
+    },
+    "contactSales": "联系销售",
+    "learnMoreBusiness": "了解更多关于商务的信息",
+    "billing": {
+      "label": "计费周期",
+      "monthly": "每月",
+      "yearly": "每年",
+      "save": "节省{{percent}}%"
+    },
+    "customPrice": "定制",
+    "priceSuffix": {
+      "forever": "/永久",
+      "month": "/月"
+    },
+    "billedNote": {
+      "free": "无需信用卡",
+      "monthly": "按月计费",
+      "yearly": "{{price}}按年计费",
+      "custom": "根据团队规模和需求量身定制"
+    },
+    "compare": {
+      "title": "比较计划",
+      "subtitle": "查看每个计划的具体内容。",
+      "featureColumn": "功能",
+      "included": "包含",
+      "notIncluded": "不包含",
+      "sections": {
+        "lessons": "课程",
+        "practice": "AI练习",
+        "vocabulary": "词汇",
+        "progress": "进度",
+        "team": "团队和管理",
+        "support": "支持"
+      },
+      "rows": {
+        "lessonAccess": "课程访问",
+        "cefrLevels": "所有CEFR级别（A1到C2）",
+        "learningPath": "个性化学习路径",
+        "practiceSessions": "AI练习课程",
+        "conversationLength": "AI对话长度",
+        "voiceCalls": "AI语音通话长度",
+        "pronunciationAttempts": "每个短语的发音尝试",
+        "feedback": "AI反馈和纠正",
+        "vocabAdds": "每天新单词",
+        "vocabReviews": "每天复习卡片",
+        "spacedRepetition": "间隔重复",
+        "progressTracking": "进度跟踪",
+        "analytics": "详细分析",
+        "adminDashboard": "管理仪表板和席位管理",
+        "teamReports": "团队进度报告",
+        "roleTracks": "角色特定学习路径",
+        "invoiceBilling": "集中计费和发票",
+        "support": "支持"
+      },
+      "values": {
+        "unlimited": "无限制",
+        "allLessons": "所有课程",
+        "freeLessons": "1单元 + 每天1课",
+        "threePerWeek": "每周3次",
+        "eightReplies": "最多8次回复",
+        "threeMinutes": "3分钟",
+        "twentyMinutes": "20分钟",
+        "one": "1",
+        "three": "3",
+        "ten": "10",
+        "fifteen": "15",
+        "preview": "预览",
+        "full": "完整",
+        "email": "电子邮件",
+        "priorityEmail": "优先电子邮件",
+        "dedicatedManager": "专属经理"
       }
     }
   },
@@ -206,5 +336,25 @@
         "answer": "某些功能可以离线使用，例如查看已保存的词汇和已完成的课程。然而，会话练习和 AI 反馈需要网络连接。我们正在努力在未来更新中扩展离线功能。"
       }
     }
+  },
+  "howItWorks": {
+    "eyebrow": "工作原理",
+    "title": "你需要的一切，只需轻触一下。",
+    "subtitle": "滑动查看你在每节课中使用的工具。",
+    "previous": "上一个",
+    "next": "下一个",
+    "steps": {
+      "mic": "点击麦克风并说话",
+      "translate": "翻译并保存单词",
+      "check": "检查每个答案",
+      "hint": "卡住了？请求提示",
+      "review": "每节课后复习",
+      "call": "随时呼叫导师",
+      "remember": "单词按时返回"
+    }
+  },
+  "socialProof": {
+    "title": "受到来自{{countries}}个国家学习者的喜爱。",
+    "subtitle": "来自{{reviews}}名学习者的平均评分"
   }
 }

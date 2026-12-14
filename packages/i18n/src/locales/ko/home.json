@@ -17,6 +17,36 @@
       "mistakes": "실수 검토",
       "vocabulary": "어휘",
       "lessons": "개인 맞춤형 수업"
+    },
+    "subtitle": "하루 계획에 레슨, 대화, 피드백, 복습이 모두 포함됩니다. 배운 것이 말로 이어집니다.",
+    "cards": {
+      "freely": "자유롭게 연습하세요.\n절대 판단하지 않습니다.",
+      "pronunciation": {
+        "title": "차이를 듣고 발음을 교정하세요.",
+        "description": "문장을 소리 내어 읽고 각 단어에 대한 점수를 받으며 놓친 소리에 대한 팁을 제공합니다."
+      },
+      "skills": {
+        "title": "말하기, 듣기, 문법, 어휘. 제대로 가르칩니다.",
+        "description": "AI 튜터와의 역할극 및 음성 통화, 그리고 새로운 영어를 기억하게 하는 레슨과 연습문제.",
+        "chips": {
+          "roleplays": "역할극",
+          "calls": "음성 통화",
+          "pronunciation": "발음",
+          "grammar": "문법",
+          "vocabulary": "어휘",
+          "miniClasses": "미니 클래스"
+        }
+      },
+      "tutors": {
+        "title": "기분에 맞는 튜터를 선택하세요.",
+        "description": "네 가지 목소리와 성격. 언제든지 변경 가능합니다."
+      },
+      "mistakes": "실수에서 배우세요.",
+      "path": "목표와 수준에 맞는 체계적인 경로.",
+      "scenarios": {
+        "eyebrow": "역할극 및 주제",
+        "title": "어떤 상황에서도 연습하세요.\n당신의 직업, 당신의 삶."
+      }
     }
   },
   "footer": {
@@ -30,7 +60,10 @@
     "copyright": "모든 권리 보유.",
     "privacy": "개인정보 보호정책",
     "terms": "서비스 약관",
-    "cancellation": "취소 정책"
+    "cancellation": "취소 정책",
+    "askAbout": "English Now에 대해 문의하기",
+    "askProvider": "{{provider}}에게 문의하기",
+    "askProviderLabel": "{{provider}}에게 English Now에 대해 문의하기"
   },
   "start": {
     "title": "주말에 끝날 일이 <br/> 인생을 걸게 될 줄이야.",
@@ -117,6 +150,31 @@
           "개인 맞춤 학습 경로",
           "진행 상황 추적 및 분석"
         ]
+      },
+      "pro": {
+        "name": "프로",
+        "description": "빠르게 향상하고 싶은 학습자를 위한.",
+        "includedLabel": "무료에 포함된 모든 것, 추가로",
+        "features": [
+          "무제한 AI 연습",
+          "모든 레슨, A1부터 C2까지",
+          "전체 AI 피드백 및 수정",
+          "무제한 어휘 연습",
+          "개인화된 학습 경로",
+          "20분 AI 음성 통화"
+        ]
+      },
+      "business": {
+        "name": "비즈니스",
+        "description": "업무에서 영어가 필요한 팀을 위한.",
+        "includedLabel": "프로에 포함된 모든 것, 추가로",
+        "features": [
+          "관리자 대시보드 및 좌석 관리",
+          "팀 진행 보고서",
+          "역할별 학습 경로",
+          "중앙 집중식 청구 및 송장",
+          "전담 성공 관리자"
+        ]
       }
     },
     "pageTitle": "어떤 요금제가 당신에게 적합한가요?",
@@ -149,6 +207,78 @@
           "question": "취소하면 학습 진행 상황이 저장되나요?",
           "answer": "취소하거나 무료 요금제로 전환해도 진행 상황은 항상 저장됩니다. 다시 돌아오기로 결정할 때 언제든지 이어서 시작할 수 있습니다."
         }
+      }
+    },
+    "contactSales": "영업팀에 문의하기",
+    "learnMoreBusiness": "비즈니스에 대해 더 알아보기",
+    "billing": {
+      "label": "청구 기간",
+      "monthly": "월간",
+      "yearly": "연간",
+      "save": "{{percent}}% 절약"
+    },
+    "customPrice": "맞춤형",
+    "priceSuffix": {
+      "forever": "/영구",
+      "month": "/월"
+    },
+    "billedNote": {
+      "free": "신용카드 필요 없음",
+      "monthly": "월별 청구",
+      "yearly": "{{price}} 연간 청구",
+      "custom": "팀의 규모와 필요에 맞춤"
+    },
+    "compare": {
+      "title": "요금제 비교",
+      "subtitle": "각 요금제에 포함된 내용을 정확히 확인하세요.",
+      "featureColumn": "기능",
+      "included": "포함됨",
+      "notIncluded": "포함되지 않음",
+      "sections": {
+        "lessons": "레슨",
+        "practice": "AI 연습",
+        "vocabulary": "어휘",
+        "progress": "진행 상황",
+        "team": "팀 및 관리자",
+        "support": "지원"
+      },
+      "rows": {
+        "lessonAccess": "레슨 접근",
+        "cefrLevels": "모든 CEFR 레벨 (A1부터 C2까지)",
+        "learningPath": "개인화된 학습 경로",
+        "practiceSessions": "AI 연습 세션",
+        "conversationLength": "AI 대화 길이",
+        "voiceCalls": "AI 음성 통화 길이",
+        "pronunciationAttempts": "구문당 발음 시도 횟수",
+        "feedback": "AI 피드백 및 수정",
+        "vocabAdds": "일일 새로운 단어 수",
+        "vocabReviews": "일일 복습 카드 수",
+        "spacedRepetition": "간격 반복",
+        "progressTracking": "진행 상황 추적",
+        "analytics": "상세 분석",
+        "adminDashboard": "관리자 대시보드 및 좌석 관리",
+        "teamReports": "팀 진행 보고서",
+        "roleTracks": "역할별 학습 경로",
+        "invoiceBilling": "중앙 집중식 청구 및 송장",
+        "support": "지원"
+      },
+      "values": {
+        "unlimited": "무제한",
+        "allLessons": "모든 레슨",
+        "freeLessons": "1 유닛 + 하루 1 레슨",
+        "threePerWeek": "주 3회",
+        "eightReplies": "최대 8회 응답",
+        "threeMinutes": "3분",
+        "twentyMinutes": "20분",
+        "one": "1",
+        "three": "3",
+        "ten": "10",
+        "fifteen": "15",
+        "preview": "미리보기",
+        "full": "전체",
+        "email": "이메일",
+        "priorityEmail": "우선 이메일",
+        "dedicatedManager": "전담 관리자"
       }
     }
   },
@@ -206,5 +336,25 @@
         "answer": "저장된 어휘 및 완료된 수업을 복습하는 등의 일부 기능은 오프라인에서 사용할 수 있습니다. 그러나 대화 연습 및 AI 피드백은 인터넷 연결이 필요합니다. 향후 업데이트에서 오프라인 기능을 확장할 계획입니다."
       }
     }
+  },
+  "howItWorks": {
+    "eyebrow": "작동 방식",
+    "title": "필요한 모든 것이 한 번의 터치로.",
+    "subtitle": "각 세션에서 사용할 도구를 스와이프하세요.",
+    "previous": "이전",
+    "next": "다음",
+    "steps": {
+      "mic": "마이크를 탭하고 말하세요",
+      "translate": "단어를 번역하고 저장하세요",
+      "check": "모든 답변을 확인 받으세요",
+      "hint": "막히셨나요? 힌트를 요청하세요",
+      "review": "각 세션 후 복습하세요",
+      "call": "언제든지 튜터에게 전화하세요",
+      "remember": "단어가 제때 돌아옵니다"
+    }
+  },
+  "socialProof": {
+    "title": "{{countries}}개국의 학습자들이 사랑합니다.",
+    "subtitle": "{{reviews}}명의 학습자로부터의 평균 평점"
   }
 }

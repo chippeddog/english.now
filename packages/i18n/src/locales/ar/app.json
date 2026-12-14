@@ -1,7 +1,7 @@
 {
 	"nav": {
-		"home": "الرئيسية",
-		"lessons": "الدروس",
+		"home": "لوحة التحكم",
+		"lessons": "الرحلة",
 		"practice": "التدريب",
 		"vocabulary": "المفردات",
 		"settings": "الإعدادات",
@@ -13,11 +13,108 @@
 		"upgrade": "الترقية إلى Pro",
 		"feedback": "أرسل ملاحظاتك",
 		"menu": "فتح القائمة",
-		"close": "إغلاق القائمة"
+		"close": "إغلاق القائمة",
+		"plan": {
+			"free": "الخطة المجانية",
+			"pro": "الخطة الاحترافية"
+		},
+		"upgradeCard": {
+			"title": "7 أيام من الوصول الكامل",
+			"subtitle": "وصول غير محدود",
+			"trialPrice": "$0",
+			"thenPrice": "ثم {{price}}/شهر"
+		}
 	},
 	"home": {
 		"welcomeBack": "مرحبًا بعودتك، {{firstName}}",
-		"subtitle": "استمر في العمل الرائع! أنت تحقق تقدمًا ممتازًا."
+		"subtitle": "استمر في العمل الرائع! أنت تحقق تقدمًا ممتازًا.",
+		"greeting": {
+			"morning": "صباح الخير، {{firstName}}",
+			"afternoon": "مساء الخير، {{firstName}}",
+			"evening": "مساء الخير، {{firstName}}"
+		},
+		"dailyGoal": "الهدف اليومي: {{count}} دقيقة",
+		"continue": {
+			"unit": "الوحدة {{number}}",
+			"lessonOf": "الدرس {{current}} من {{total}}",
+			"minutes": "{{count}} دقيقة",
+			"unitProgress": "{{percent}}% من هذه الوحدة تم إنجازه",
+			"start": "ابدأ الدرس",
+			"resume": "استئناف الدرس",
+			"review": "مراجعة الدرس",
+			"allLessons": "جميع الدروس",
+			"upNext": "التالي: {{title}}",
+			"unlockPro": "افتح مع برو",
+			"lockedDaily": "الدرس التالي يفتح غداً",
+			"emptyTitle": "اختر دورتك",
+			"emptyBody": "اختر مستوى واحصل على مسار تعليمي من دروس قصيرة يمكنك إنهاؤها في بضع دقائق يومياً.",
+			"emptyCta": "تصفح الدورات"
+		},
+		"tutor": {
+			"title": "تدرب مع مدرس",
+			"subtitle": "تحدث بصوت عالٍ في مكالمة صوتية مباشرة واحصل على ملاحظات فورية حول لغتك الإنجليزية."
+		},
+		"today": {
+			"title": "اليوم",
+			"ofGoal": "من {{goal}} دقيقة",
+			"goalReached": "تم تحقيق الهدف اليومي",
+			"goalLeft_one": "{{count}} دقيقة لتحقيق هدفك",
+			"goalLeft_other": "{{count}} دقائق لتحقيق هدفك",
+			"goalHint": "الدروس، المحادثات، والمراجعات كلها تحتسب.",
+			"streak_one": "{{count}}-يوم متتالي",
+			"streak_other": "{{count}}-أيام متتالية",
+			"noStreak": "تدرب اليوم لبدء سلسلة متتالية",
+			"best_one": "الأفضل: {{count}} يوم",
+			"best_other": "الأفضل: {{count}} أيام",
+			"practiced": "تم التدرب"
+		},
+		"plan": {
+			"title": "خطة اليوم",
+			"progress": "{{done}} من {{total}} تم إنجازه",
+			"minutes_one": "{{count}} دقيقة",
+			"minutes_other": "{{count}} دقيقة",
+			"start": "ابدأ",
+			"resume": "استئناف",
+			"done": "تم",
+			"pro": "برو",
+			"preparing": "تحضير خطة اليوم",
+			"failed": "لم يتم تحضير خطة اليوم.",
+			"retry": "حاول مرة أخرى",
+			"retrying": "جارٍ التحضير…"
+		},
+		"review": {
+			"title": "مراجعة",
+			"words": "كلمات",
+			"wordsDue_one": "{{count}} كلمة مستحقة للمراجعة",
+			"wordsDue_other": "{{count}} كلمات مستحقة للمراجعة",
+			"wordsCaughtUp_one": "تم اللحاق بكل شيء. {{count}} كلمة محفوظة",
+			"wordsCaughtUp_other": "تم اللحاق بكل شيء. {{count}} كلمات محفوظة",
+			"wordsEmpty": "الكلمات المحفوظة تظهر هنا",
+			"mistakes": "أخطاء نحوية",
+			"mistakesDue_one": "{{count}} خطأ للتدرب مرة أخرى",
+			"mistakesDue_other": "{{count}} أخطاء للتدرب مرة أخرى",
+			"mistakesEmpty": "لا توجد أخطاء للمراجعة حالياً",
+			"callDetail": "تحدث بصوت عالٍ مع مدرس ذكاء اصطناعي"
+		},
+		"usage": {
+			"title": "خطتك",
+			"free": "مجاني",
+			"practice": "جلسات التدريب هذا الأسبوع",
+			"lessons": "دروس جديدة اليوم",
+			"reviews": "مراجعات الكلمات اليوم",
+			"upgrade": "ترقية إلى برو"
+		},
+		"recent": {
+			"title": "الجلسات الأخيرة",
+			"viewAll": "عرض الكل",
+			"empty": "المحادثات المنتهية، النطق، وجلسات النحو تظهر هنا مع نتائجها.",
+			"inProgress": "قيد التقدم",
+			"type": {
+				"conversation": "محادثة",
+				"pronunciation": "نطق",
+				"grammar": "نحو"
+			}
+		}
 	},
 	"streak": {
 		"title": "سلسلة {{count}} يوم",
@@ -36,7 +133,16 @@
 	},
 	"practiceTime": {
 		"title": "وقت التحدث اليومي",
-		"duration": "المدة"
+		"duration": "المدة",
+		"subtitle": "آخر 7 أيام",
+		"thisWeek": "هذا الأسبوع",
+		"practice": "تدريب",
+		"goal": "هدف",
+		"trendingUp": "يتجه للأعلى",
+		"trendingDown": "يتجه للأسفل",
+		"steady": "ثابت",
+		"minShort": "دقيقة",
+		"secShort": "ثانية"
 	},
 	"lessonsWidget": {
 		"title": "الدروس",
@@ -85,7 +191,8 @@
 			"deleteTitle": "حذف العنصر",
 			"deleteDescription": "هل أنت متأكد من أنك تريد حذف هذا العنصر؟ لا يمكن التراجع عن هذا الإجراء.",
 			"cancel": "إلغاء",
-			"delete": "حذف"
+			"delete": "حذف",
+			"edit": "تعديل"
 		}
 	},
 	"settings": {
@@ -341,7 +448,7 @@
 		}
 	},
 	"lessons": {
-		"title": "الدروس",
+		"title": "الرحلة",
 		"cefrLabels": {
 			"A1": "مبتدئ A1",
 			"A2": "أساسي A2",
@@ -382,5 +489,111 @@
 		"finishLessons": "أكمل هذه الدروس لتلقي مواد جديدة.",
 		"module": "الوحدة {{number}}",
 		"moduleProgress": "لقد تحدثت {{talked}} دقيقة. تحدث {{remaining}} دقيقة إضافية لإكمال الوحدة."
+	},
+	"call": {
+		"entryTitle": "اتصل بمدرس",
+		"entryDescription": "تدرب على التحدث في مكالمة صوتية مباشرة",
+		"pickerTitle": "اتصل بمدرس",
+		"pickerSubtitle": "تحدث بصوت عالٍ مع مدرس في مكالمة صوتية في الوقت الحقيقي. عند إنهاء المكالمة، ستحصل على مراجعة للغتك الإنجليزية.",
+		"backToPractice": "العودة إلى التدريب",
+		"chooseTutor": "اختر مدرسك",
+		"chooseTopic": "ما الموضوع الذي تريد التحدث عنه؟",
+		"anyTopic": "أي شيء",
+		"callTutor": "اتصل بـ {{name}}",
+		"starting": "جارٍ بدء المكالمة...",
+		"startError": "لم تبدأ المكالمة. حاول مرة أخرى بعد قليل.",
+		"freeLimitCaption": "المكالمات في الخطة المجانية تستمر حتى {{minutes}} دقيقة.",
+		"proLimitCaption": "المكالمات تستمر حتى {{minutes}} دقيقة.",
+		"headphonesTip": "السماعات تعطي أوضح صوت.",
+		"phoneCall": "مكالمة هاتفية",
+		"calling": "جارٍ الاتصال...",
+		"tapToCall": "ابدأ المكالمة",
+		"startCall": "ابدأ المكالمة",
+		"youAreSpeaking": "أنت تتحدث",
+		"listening": "الاستماع",
+		"speaking": "{{name}} يتحدث",
+		"muted": "أنت مكتوم",
+		"timeLeft": "{{time}} متبقي",
+		"endingSoon": "30 ثانية متبقية. {{name}} سيختتم المكالمة.",
+		"mute": "كتم",
+		"unmute": "إلغاء الكتم",
+		"captions": "التسميات التوضيحية",
+		"captionsEmpty": "التسميات التوضيحية تظهر هنا أثناء حديثك.",
+		"help": "ساعدني",
+		"end": "إنهاء",
+		"callEnded": "انتهت المكالمة",
+		"preparingReview": "جارٍ تحضير مراجعتك...",
+		"callAgain": "اتصل مرة أخرى",
+		"endCall": "إنهاء المكالمة",
+		"seeReview": "شاهد مراجعتك",
+		"errors": {
+			"MIC_DENIED": "الميكروفون محظور. اسمح بالوصول إلى الميكروفون في إعدادات المتصفح، ثم اتصل مرة أخرى.",
+			"CALL_ENDED": "هذه المكالمة انتهت بالفعل.",
+			"TIME_EXPIRED": "انتهى وقت هذه المكالمة.",
+			"UNAVAILABLE": "لم يتمكن الاتصال من الاتصال. تحقق من اتصال الإنترنت وحاول مرة أخرى.",
+			"CONNECTION_LOST": "انقطعت المكالمة. اتصل مرة أخرى للمتابعة من حيث توقفت."
+		}
+	},
+	"grammar": {
+		"title": "النحو",
+		"progress": "تقدم التمرين",
+		"check": "تحقق",
+		"checking": "جارٍ التحقق...",
+		"next": "التالي",
+		"finishing": "جارٍ الانتهاء...",
+		"finishDrill": "إنهاء التمرين",
+		"starting": "جارٍ البدء...",
+		"startPractice": "ابدأ التدريب",
+		"answerPlaceholder": "اكتب إجابتك",
+		"reorderPlaceholder": "كوّن الجملة هنا",
+		"reset": "إعادة تعيين",
+		"correct": "صحيح",
+		"notQuite": "ليس تماماً",
+		"yourAnswer": "إجابتك:",
+		"correctAnswer": "الإجابة الصحيحة:",
+		"emptyAnswer": "(فارغ)",
+		"noItems": "لا توجد عناصر تمرين متاحة لهذه الجلسة.",
+		"phase": {
+			"controlled": "مسيطر عليه",
+			"semi": "شبه مسيطر عليه",
+			"freer": "أكثر حرية"
+		},
+		"hint": {
+			"show": "إظهار تلميح",
+			"reveal": "تلميح"
+		},
+		"translation": {
+			"show": "إظهار الترجمة",
+			"hide": "إخفاء الترجمة"
+		},
+		"diagnose": {
+			"title": "فحص سريع",
+			"subtitle": "بعض الأسئلة لضبط هذا التمرين قبل التدريب."
+		},
+		"review": {
+			"complete": "اكتمل التمرين",
+			"focusNext": "ركز في المرة القادمة",
+			"bank": "مراجعة الأخطاء",
+			"bankAdded_one": "{{count}} عنصر تمت إضافته إلى بنك الأخطاء للمراجعة المتباعدة.",
+			"bankAdded_other": "{{count}} عناصر تمت إضافتها إلى بنك الأخطاء للمراجعة المتباعدة.",
+			"due_one": "{{count}} خطأ مستحق ينتظر المراجعة.",
+			"due_other": "{{count}} أخطاء مستحقة تنتظر المراجعة.",
+			"backToTopic": "العودة إلى الموضوع",
+			"practiceAgain": "تدرب مرة أخرى",
+			"answers": "إجاباتك",
+			"questionNumber": "السؤال {{count}}",
+			"incorrect": "غير صحيح",
+			"hintUsed": "تم استخدام التلميح"
+		},
+		"startCard": {
+			"title": "المسار الموصى به",
+			"description": "افتح الموضوع الأفضل التالي واستمر في سلسلة النحو الخاصة بك.",
+			"descriptionWithTopic": "تابع مع {{topic}} واستمر في البناء من مستواك الحالي."
+		},
+		"signal": "متى تستخدمه",
+		"contrast": {
+			"wrong": "ليس هذا",
+			"right": "استخدم هذا"
+		}
 	}
 }

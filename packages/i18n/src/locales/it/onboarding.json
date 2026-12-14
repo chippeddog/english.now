@@ -7,7 +7,8 @@
     "time": "Tempo Quotidiano",
     "focus": "Aree di Focus",
     "plan": "Il Tuo Piano",
-    "paywall": "Inizia"
+    "paywall": "Inizia",
+    "interests": "Interessi"
   },
   "welcome": {
     "title": "Impara l'Inglese, Nel Modo Intelligente",
@@ -17,13 +18,27 @@
       "conversations": "Conversazioni potenziate dall'AI",
       "personalizedPath": "Percorso di apprendimento personalizzato",
       "trackProgress": "Traccia i tuoi progressi"
+    },
+    "greeting": "Benvenuto, {{name}}",
+    "estimate": "Ci vuole circa 1 minuto per personalizzare",
+    "cta": "Personalizza il mio piano",
+    "skip": "Salta introduzione",
+    "mascotLabel": "Saluta il tuo compagno di inglese",
+    "dialogue": {
+      "stepLabel": "Messaggio {{current}} di {{total}}",
+      "greetWithName": "Ehi {{name}}! Guarda chi c'è — grandi congratulazioni per aver iniziato la tua avventura in inglese!",
+      "greetGeneric": "Ehi! Guarda chi c'è — grandi congratulazioni per aver iniziato la tua avventura in inglese!",
+      "journey": "Parleremo ad alta voce <talk />, miglioreremo il tuo accento <mic />, e raccoglieremo parole utili <book /> — niente esercizi noiosi!",
+      "encourage": "Per prima cosa, creiamo un piano che si adatti davvero a te. Fai del tuo meglio — ti farò il tifo ad ogni passo!"
     }
   },
   "nativeLanguage": {
     "title": "Qual è la tua lingua madre?",
     "subtitle": "Useremo questo per personalizzare traduzioni e spiegazioni",
     "searchPlaceholder": "Cerca lingua...",
-    "noLanguagesFound": "Nessuna lingua trovata"
+    "noLanguagesFound": "Nessuna lingua trovata",
+    "clearSearch": "Cancella ricerca",
+    "suggested": "Suggeriti"
   },
   "level": {
     "title": "Qual è il tuo livello di inglese?",
@@ -113,7 +128,9 @@
         "name": "60+ minuti",
         "description": "Studio intensivo"
       }
-    }
+    },
+    "recommended": "Consigliato",
+    "weeklyFormat": "{{minutes}} min / settimana"
   },
   "focus": {
     "title": "Su cosa vuoi concentrarti?",
@@ -123,6 +140,13 @@
       "vocabulary": "Vocabolario",
       "grammar": "Grammatica",
       "pronunciation": "Pronuncia"
+    },
+    "selectedCount": "{{count}} selezionati",
+    "descriptions": {
+      "speaking": "Simulazioni di ruolo AI in tempo reale e dialoghi quotidiani",
+      "vocabulary": "Frasi utili salvate e riviste con ripetizione dilazionata",
+      "grammar": "Correzioni contestuali leggere senza esercizi di libri di testo noiosi",
+      "pronunciation": "Chiarezza a livello di fonema e intonazione naturale"
     }
   },
   "planSummary": {
@@ -136,7 +160,12 @@
     "all": "Tutti",
     "minutes": "minuti",
     "projection": "Con {{time}} min/giorno, potresti raggiungere il livello successivo in ~8 settimane",
-    "startLearning": "Inizia a Imparare"
+    "startLearning": "Inizia a Imparare",
+    "nativeLanguage": "Lingua Madre",
+    "interests": "Interessi",
+    "edit": "Modifica",
+    "minutesPerDay": "{{time}} min / giorno",
+    "startNow": "Crea il mio corso"
   },
   "paywall": {
     "title": "Sblocca il Tuo Pieno Potenziale",
@@ -162,6 +191,14 @@
       "lifetime": {
         "name": "A Vita",
         "period": "una volta"
+      },
+      "free": {
+        "name": "Gratis",
+        "description": "Prova l'esperienza principale a un ritmo rilassato."
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "Tutto ciò di cui hai bisogno per costruire una vera fluidità rapidamente."
       }
     },
     "features": {
@@ -175,6 +212,36 @@
       "futureUpdates": "Tutti gli aggiornamenti futuri",
       "premiumSupport": "Supporto premium",
       "fullLessons": "Accesso completo alle lezioni"
+    },
+    "savePercent": "Risparmia {{percent}}%",
+    "getStarted": "Continua con Gratis",
+    "monthly": "Mensile",
+    "yearly": "Annuale",
+    "billedYearly": "Fatturato {{price}} annualmente",
+    "billedMonthly": "Fatturato mensilmente",
+    "freeForever": "Gratis per sempre, nessuna carta richiesta"
+  },
+  "header": {
+    "stepOf": "Passo {{current}} di {{total}}",
+    "backToPlan": "Torna al piano",
+    "signOut": "Esci"
+  },
+  "interests": {
+    "title": "Di cosa ti piace parlare?",
+    "subtitle": "Scegli argomenti che ti piacciono così le tue conversazioni di pratica non sembreranno mai robotiche.",
+    "selectedCount": "{{count}} selezionati",
+    "hint": "Scegli almeno un argomento",
+    "options": {
+      "technology": "Tecnologia",
+      "travel": "Viaggi",
+      "music": "Musica",
+      "movies": "Film & TV",
+      "food": "Cibo & Cucina",
+      "fitness": "Salute & Fitness",
+      "business": "Affari",
+      "art": "Arte & Design",
+      "gaming": "Videogiochi",
+      "books": "Libri & Letteratura"
     }
   }
 }

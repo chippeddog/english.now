@@ -1,7 +1,7 @@
 {
 	"nav": {
-		"home": "首页",
-		"lessons": "课程",
+		"home": "仪表盘",
+		"lessons": "学习路径",
 		"practice": "练习",
 		"vocabulary": "词汇",
 		"settings": "设置",
@@ -13,11 +13,108 @@
 		"upgrade": "升级到 Pro",
 		"feedback": "提交反馈",
 		"menu": "打开菜单",
-		"close": "关闭菜单"
+		"close": "关闭菜单",
+		"plan": {
+			"free": "免费计划",
+			"pro": "专业计划"
+		},
+		"upgradeCard": {
+			"title": "7天完整访问",
+			"subtitle": "无限访问",
+			"trialPrice": "$0",
+			"thenPrice": "然后 {{price}}/月"
+		}
 	},
 	"home": {
 		"welcomeBack": "欢迎回来，{{firstName}}",
-		"subtitle": "继续保持出色的工作！你正在取得卓越的进步。"
+		"subtitle": "继续保持出色的工作！你正在取得卓越的进步。",
+		"greeting": {
+			"morning": "早上好, {{firstName}}",
+			"afternoon": "下午好, {{firstName}}",
+			"evening": "晚上好, {{firstName}}"
+		},
+		"dailyGoal": "每日目标: {{count}} 分钟",
+		"continue": {
+			"unit": "单元 {{number}}",
+			"lessonOf": "课程 {{current}} 共 {{total}}",
+			"minutes": "{{count}} 分钟",
+			"unitProgress": "本单元完成 {{percent}}%",
+			"start": "开始课程",
+			"resume": "继续课程",
+			"review": "复习课程",
+			"allLessons": "所有课程",
+			"upNext": "接下来: {{title}}",
+			"unlockPro": "解锁专业版",
+			"lockedDaily": "您的下一课将在明天解锁",
+			"emptyTitle": "选择您的课程",
+			"emptyBody": "选择一个级别，并获得一个每天可以在几分钟内完成的短课程学习路径。",
+			"emptyCta": "浏览课程"
+		},
+		"tutor": {
+			"title": "与导师练习",
+			"subtitle": "在实时语音通话中大声说话，并获得即时的英语反馈。"
+		},
+		"today": {
+			"title": "今天",
+			"ofGoal": "目标 {{goal}} 分钟",
+			"goalReached": "已达到每日目标",
+			"goalLeft_one": "距离目标还差 {{count}} 分钟",
+			"goalLeft_other": "距离目标还差 {{count}} 分钟",
+			"goalHint": "课程、对话和复习都算数。",
+			"streak_one": "{{count}} 天连胜",
+			"streak_other": "{{count}} 天连胜",
+			"noStreak": "今天练习以开始连胜",
+			"best_one": "最佳: {{count}} 天",
+			"best_other": "最佳: {{count}} 天",
+			"practiced": "已练习"
+		},
+		"plan": {
+			"title": "今日计划",
+			"progress": "{{done}} 共 {{total}} 完成",
+			"minutes_one": "{{count}} 分钟",
+			"minutes_other": "{{count}} 分钟",
+			"start": "开始",
+			"resume": "继续",
+			"done": "完成",
+			"pro": "专业版",
+			"preparing": "准备今日计划中",
+			"failed": "无法准备今日计划。",
+			"retry": "重试",
+			"retrying": "准备中…"
+		},
+		"review": {
+			"title": "复习",
+			"words": "单词",
+			"wordsDue_one": "{{count}} 个单词需要复习",
+			"wordsDue_other": "{{count}} 个单词需要复习",
+			"wordsCaughtUp_one": "全部完成。{{count}} 个单词已保存",
+			"wordsCaughtUp_other": "全部完成。{{count}} 个单词已保存",
+			"wordsEmpty": "保存的单词会显示在这里",
+			"mistakes": "语法错误",
+			"mistakesDue_one": "{{count}} 个错误需要再次练习",
+			"mistakesDue_other": "{{count}} 个错误需要再次练习",
+			"mistakesEmpty": "目前没有错误需要复习",
+			"callDetail": "与AI导师大声交谈"
+		},
+		"usage": {
+			"title": "您的计划",
+			"free": "免费",
+			"practice": "本周练习课程",
+			"lessons": "今天的新课程",
+			"reviews": "今天的单词复习",
+			"upgrade": "升级到专业版"
+		},
+		"recent": {
+			"title": "最近的课程",
+			"viewAll": "查看全部",
+			"empty": "已完成的对话、发音和语法课程会在这里显示它们的分数。",
+			"inProgress": "进行中",
+			"type": {
+				"conversation": "对话",
+				"pronunciation": "发音",
+				"grammar": "语法"
+			}
+		}
 	},
 	"streak": {
 		"title": "{{count}} 天连胜",
@@ -36,7 +133,16 @@
 	},
 	"practiceTime": {
 		"title": "每日说话时间",
-		"duration": "时长"
+		"duration": "时长",
+		"subtitle": "最近7天",
+		"thisWeek": "本周",
+		"practice": "练习",
+		"goal": "目标",
+		"trendingUp": "趋势上升",
+		"trendingDown": "趋势下降",
+		"steady": "稳定",
+		"minShort": "分钟",
+		"secShort": "秒"
 	},
 	"lessonsWidget": {
 		"title": "课程",
@@ -85,7 +191,8 @@
 			"deleteTitle": "删除项目",
 			"deleteDescription": "您确定要删除此项目吗？此操作无法撤销。",
 			"cancel": "取消",
-			"delete": "删除"
+			"delete": "删除",
+			"edit": "编辑"
 		}
 	},
 	"settings": {
@@ -341,7 +448,7 @@
 		}
 	},
 	"lessons": {
-		"title": "课程",
+		"title": "学习路径",
 		"cefrLabels": {
 			"A1": "初学者 A1",
 			"A2": "基础 A2",
@@ -382,5 +489,111 @@
 		"finishLessons": "完成这些课程以获得新材料。",
 		"module": "模块 {{number}}",
 		"moduleProgress": "你已说了 {{talked}} 分钟。再说 {{remaining}} 分钟以完成模块。"
+	},
+	"call": {
+		"entryTitle": "呼叫导师",
+		"entryDescription": "在实时语音通话中练习口语",
+		"pickerTitle": "呼叫导师",
+		"pickerSubtitle": "在实时语音通话中与导师大声交谈。挂断后，您将获得英语复习。",
+		"backToPractice": "返回练习",
+		"chooseTutor": "选择您的导师",
+		"chooseTopic": "您想谈论什么？",
+		"anyTopic": "任何话题",
+		"callTutor": "呼叫 {{name}}",
+		"starting": "开始通话...",
+		"startError": "通话未开始。稍后再试。",
+		"freeLimitCaption": "免费计划通话最长 {{minutes}} 分钟。",
+		"proLimitCaption": "通话最长 {{minutes}} 分钟。",
+		"headphonesTip": "耳机提供最清晰的声音。",
+		"phoneCall": "电话通话",
+		"calling": "呼叫中...",
+		"tapToCall": "开始通话",
+		"startCall": "开始通话",
+		"youAreSpeaking": "您正在说话",
+		"listening": "正在听",
+		"speaking": "{{name}} 正在说话",
+		"muted": "您已静音",
+		"timeLeft": "剩余时间 {{time}}",
+		"endingSoon": "剩余30秒。{{name}} 将结束通话。",
+		"mute": "静音",
+		"unmute": "取消静音",
+		"captions": "字幕",
+		"captionsEmpty": "字幕会在您说话时显示在这里。",
+		"help": "帮助我",
+		"end": "结束",
+		"callEnded": "通话已结束",
+		"preparingReview": "准备您的复习...",
+		"callAgain": "再次呼叫",
+		"endCall": "结束通话",
+		"seeReview": "查看您的复习",
+		"errors": {
+			"MIC_DENIED": "麦克风被阻止。在浏览器设置中允许麦克风访问，然后再次呼叫。",
+			"CALL_ENDED": "此通话已结束。",
+			"TIME_EXPIRED": "此通话时间已到。",
+			"UNAVAILABLE": "无法连接通话。检查您的互联网连接并重试。",
+			"CONNECTION_LOST": "通话中断。返回呼叫以继续。"
+		}
+	},
+	"grammar": {
+		"title": "语法",
+		"progress": "练习进度",
+		"check": "检查",
+		"checking": "检查中...",
+		"next": "下一个",
+		"finishing": "完成中...",
+		"finishDrill": "完成练习",
+		"starting": "开始中...",
+		"startPractice": "开始练习",
+		"answerPlaceholder": "输入您的答案",
+		"reorderPlaceholder": "在这里构建句子",
+		"reset": "重置",
+		"correct": "正确",
+		"notQuite": "不太对",
+		"yourAnswer": "您的答案:",
+		"correctAnswer": "正确答案:",
+		"emptyAnswer": "(空)",
+		"noItems": "本次课程没有可用的练习项目。",
+		"phase": {
+			"controlled": "受控",
+			"semi": "半受控",
+			"freer": "更自由"
+		},
+		"hint": {
+			"show": "显示提示",
+			"reveal": "提示"
+		},
+		"translation": {
+			"show": "显示翻译",
+			"hide": "隐藏翻译"
+		},
+		"diagnose": {
+			"title": "快速检查",
+			"subtitle": "在练习前调整此练习的几个问题。"
+		},
+		"review": {
+			"complete": "练习完成",
+			"focusNext": "下次关注",
+			"bank": "复习错误",
+			"bankAdded_one": "{{count}} 个项目已添加到您的错误库中以进行间隔复习。",
+			"bankAdded_other": "{{count}} 个项目已添加到您的错误库中以进行间隔复习。",
+			"due_one": "{{count}} 个待复习的错误。",
+			"due_other": "{{count}} 个待复习的错误。",
+			"backToTopic": "返回主题",
+			"practiceAgain": "再次练习",
+			"answers": "您的答案",
+			"questionNumber": "问题 {{count}}",
+			"incorrect": "不正确",
+			"hintUsed": "使用了提示"
+		},
+		"startCard": {
+			"title": "推荐路径",
+			"description": "打开下一个最佳主题，保持您的语法连胜。",
+			"descriptionWithTopic": "继续 {{topic}}，并从您当前的水平继续构建。"
+		},
+		"signal": "何时使用",
+		"contrast": {
+			"wrong": "不是这个",
+			"right": "用这个"
+		}
 	}
 }

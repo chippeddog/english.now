@@ -1,7 +1,7 @@
 {
 	"nav": {
-		"home": "Ana Sayfa",
-		"lessons": "Dersler",
+		"home": "Panel",
+		"lessons": "Yolculuk",
 		"practice": "Pratik",
 		"vocabulary": "Kelime Bilgisi",
 		"settings": "Ayarlar",
@@ -13,11 +13,108 @@
 		"upgrade": "Pro'ya yükselt",
 		"feedback": "Geri bildirim gönder",
 		"menu": "Menüyü aç",
-		"close": "Menüyü kapat"
+		"close": "Menüyü kapat",
+		"plan": {
+			"free": "Ücretsiz plan",
+			"pro": "Pro plan"
+		},
+		"upgradeCard": {
+			"title": "7 gün tam erişim",
+			"subtitle": "Sınırsız erişim",
+			"trialPrice": "$0",
+			"thenPrice": "sonra {{price}}/ay"
+		}
 	},
 	"home": {
 		"welcomeBack": "Tekrar hoş geldiniz, {{firstName}}",
-		"subtitle": "Harika çalışmaya devam edin! Mükemmel ilerleme kaydediyorsunuz."
+		"subtitle": "Harika çalışmaya devam edin! Mükemmel ilerleme kaydediyorsunuz.",
+		"greeting": {
+			"morning": "Günaydın, {{firstName}}",
+			"afternoon": "Tünaydın, {{firstName}}",
+			"evening": "İyi akşamlar, {{firstName}}"
+		},
+		"dailyGoal": "Günlük hedef: {{count}} dk",
+		"continue": {
+			"unit": "Birim {{number}}",
+			"lessonOf": "Ders {{current}} / {{total}}",
+			"minutes": "{{count}} dk",
+			"unitProgress": "Bu birimin {{percent}}%'si tamamlandı",
+			"start": "Derse başla",
+			"resume": "Derse devam et",
+			"review": "Dersi gözden geçir",
+			"allLessons": "Tüm dersler",
+			"upNext": "Sıradaki: {{title}}",
+			"unlockPro": "Pro ile aç",
+			"lockedDaily": "Bir sonraki dersiniz yarın açılacak",
+			"emptyTitle": "Kursunuzu seçin",
+			"emptyBody": "Bir seviye seçin ve günde birkaç dakikada tamamlayabileceğiniz kısa derslerden oluşan bir öğrenme yolu edinin.",
+			"emptyCta": "Kurslara göz at"
+		},
+		"tutor": {
+			"title": "Bir eğitmenle pratik yapın",
+			"subtitle": "Canlı sesli aramada yüksek sesle konuşun ve İngilizceniz hakkında anında geri bildirim alın."
+		},
+		"today": {
+			"title": "Bugün",
+			"ofGoal": "{{goal}} dk hedefin",
+			"goalReached": "Günlük hedefe ulaşıldı",
+			"goalLeft_one": "Hedefinize ulaşmak için {{count}} dakika kaldı",
+			"goalLeft_other": "Hedefinize ulaşmak için {{count}} dakika kaldı",
+			"goalHint": "Dersler, konuşmalar ve incelemeler hepsi sayılır.",
+			"streak_one": "{{count}} günlük seriniz",
+			"streak_other": "{{count}} günlük seriniz",
+			"noStreak": "Bir seri başlatmak için bugün pratik yapın",
+			"best_one": "En iyi: {{count}} gün",
+			"best_other": "En iyi: {{count}} gün",
+			"practiced": "Pratik yapıldı"
+		},
+		"plan": {
+			"title": "Bugünün planı",
+			"progress": "{{done}} / {{total}} tamamlandı",
+			"minutes_one": "{{count}} dk",
+			"minutes_other": "{{count}} dk",
+			"start": "Başla",
+			"resume": "Devam et",
+			"done": "Tamamlandı",
+			"pro": "Pro",
+			"preparing": "Bugünün planı hazırlanıyor",
+			"failed": "Bugünün planı hazırlanamadı.",
+			"retry": "Tekrar dene",
+			"retrying": "Hazırlanıyor…"
+		},
+		"review": {
+			"title": "Gözden Geçir",
+			"words": "Kelimeler",
+			"wordsDue_one": "{{count}} kelime gözden geçirilmeyi bekliyor",
+			"wordsDue_other": "{{count}} kelime gözden geçirilmeyi bekliyor",
+			"wordsCaughtUp_one": "Hepsi tamamlandı. {{count}} kelime kaydedildi",
+			"wordsCaughtUp_other": "Hepsi tamamlandı. {{count}} kelime kaydedildi",
+			"wordsEmpty": "Kaydedilen kelimeler burada görünür",
+			"mistakes": "Dilbilgisi hataları",
+			"mistakesDue_one": "{{count}} hata tekrar pratik yapılacak",
+			"mistakesDue_other": "{{count}} hata tekrar pratik yapılacak",
+			"mistakesEmpty": "Şu anda gözden geçirilecek hata yok",
+			"callDetail": "Bir AI eğitmeniyle yüksek sesle konuşun"
+		},
+		"usage": {
+			"title": "Planınız",
+			"free": "Ücretsiz",
+			"practice": "Bu hafta pratik oturumları",
+			"lessons": "Bugünün yeni dersleri",
+			"reviews": "Bugünün kelime incelemeleri",
+			"upgrade": "Pro'ya yükselt"
+		},
+		"recent": {
+			"title": "Son oturumlar",
+			"viewAll": "Hepsini gör",
+			"empty": "Tamamlanan konuşmalar, telaffuz ve dilbilgisi oturumları burada skorlarıyla görünür.",
+			"inProgress": "Devam ediyor",
+			"type": {
+				"conversation": "Konuşma",
+				"pronunciation": "Telaffuz",
+				"grammar": "Dilbilgisi"
+			}
+		}
 	},
 	"streak": {
 		"title": "{{count}} günlük seri",
@@ -36,7 +133,16 @@
 	},
 	"practiceTime": {
 		"title": "Günlük konuşma süresi",
-		"duration": "Süre"
+		"duration": "Süre",
+		"subtitle": "Son 7 gün",
+		"thisWeek": "bu hafta",
+		"practice": "Pratik",
+		"goal": "Hedef",
+		"trendingUp": "Yükseliyor",
+		"trendingDown": "Düşüyor",
+		"steady": "Sabit",
+		"minShort": "dk",
+		"secShort": "sn"
 	},
 	"lessonsWidget": {
 		"title": "Dersler",
@@ -85,7 +191,8 @@
 			"deleteTitle": "Öğeyi sil",
 			"deleteDescription": "Bu öğeyi silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
 			"cancel": "İptal",
-			"delete": "Sil"
+			"delete": "Sil",
+			"edit": "Düzenle"
 		}
 	},
 	"settings": {
@@ -341,7 +448,7 @@
 		}
 	},
 	"lessons": {
-		"title": "Dersler",
+		"title": "Yolculuk",
 		"cefrLabels": {
 			"A1": "Başlangıç A1",
 			"A2": "İlkokul A2",
@@ -382,5 +489,111 @@
 		"finishLessons": "Yeni materyal almak için bu dersleri tamamlayın.",
 		"module": "Modül {{number}}",
 		"moduleProgress": "{{talked}} dakika konuştunuz. Modülü tamamlamak için {{remaining}} dakika daha konuşun."
+	},
+	"call": {
+		"entryTitle": "Bir eğitmeni ara",
+		"entryDescription": "Canlı sesli aramada konuşma pratiği yapın",
+		"pickerTitle": "Bir eğitmeni ara",
+		"pickerSubtitle": "Gerçek zamanlı sesli aramada bir eğitmenle yüksek sesle konuşun. Telefonu kapattığınızda, İngilizceniz hakkında bir inceleme alırsınız.",
+		"backToPractice": "Pratiğe geri dön",
+		"chooseTutor": "Eğitmenini seç",
+		"chooseTopic": "Ne hakkında konuşmak istersiniz?",
+		"anyTopic": "Herhangi bir şey",
+		"callTutor": "{{name}}'i ara",
+		"starting": "Arama başlatılıyor...",
+		"startError": "Arama başlamadı. Birazdan tekrar deneyin.",
+		"freeLimitCaption": "Ücretsiz plan aramaları en fazla {{minutes}} dakika sürer.",
+		"proLimitCaption": "Aramalar en fazla {{minutes}} dakika sürer.",
+		"headphonesTip": "Kulaklıklar en net sesi verir.",
+		"phoneCall": "Telefon görüşmesi",
+		"calling": "Aranıyor...",
+		"tapToCall": "Aramayı başlat",
+		"startCall": "Aramayı başlat",
+		"youAreSpeaking": "Konuşuyorsunuz",
+		"listening": "Dinleniyor",
+		"speaking": "{{name}} konuşuyor",
+		"muted": "Sessizsiniz",
+		"timeLeft": "{{time}} kaldı",
+		"endingSoon": "30 saniye kaldı. {{name}} aramayı sonlandıracak.",
+		"mute": "Sessize al",
+		"unmute": "Sesi aç",
+		"captions": "Altyazılar",
+		"captionsEmpty": "Konuşurken altyazılar burada görünür.",
+		"help": "Yardım et",
+		"end": "Bitir",
+		"callEnded": "Arama sona erdi",
+		"preparingReview": "İncelemeniz hazırlanıyor...",
+		"callAgain": "Tekrar ara",
+		"endCall": "Aramayı bitir",
+		"seeReview": "İncelemenizi görün",
+		"errors": {
+			"MIC_DENIED": "Mikrofon engellendi. Tarayıcı ayarlarında mikrofon erişimine izin verin, ardından tekrar arayın.",
+			"CALL_ENDED": "Bu arama zaten sona erdi.",
+			"TIME_EXPIRED": "Bu aramanın süresi doldu.",
+			"UNAVAILABLE": "Arama bağlanamadı. İnternet bağlantınızı kontrol edin ve tekrar deneyin.",
+			"CONNECTION_LOST": "Arama kesildi. Kaldığınız yerden devam etmek için tekrar arayın."
+		}
+	},
+	"grammar": {
+		"title": "Dilbilgisi",
+		"progress": "Alıştırma ilerlemesi",
+		"check": "Kontrol et",
+		"checking": "Kontrol ediliyor...",
+		"next": "Sonraki",
+		"finishing": "Bitiriliyor...",
+		"finishDrill": "Alıştırmayı bitir",
+		"starting": "Başlatılıyor...",
+		"startPractice": "Pratiğe başla",
+		"answerPlaceholder": "Cevabınızı yazın",
+		"reorderPlaceholder": "Cümleyi burada oluşturun",
+		"reset": "Sıfırla",
+		"correct": "Doğru",
+		"notQuite": "Tam değil",
+		"yourAnswer": "Cevabınız:",
+		"correctAnswer": "Doğru cevap:",
+		"emptyAnswer": "(boş)",
+		"noItems": "Bu oturum için alıştırma öğesi yok.",
+		"phase": {
+			"controlled": "Kontrollü",
+			"semi": "Yarı kontrollü",
+			"freer": "Daha serbest"
+		},
+		"hint": {
+			"show": "İpucu göster",
+			"reveal": "İpucu"
+		},
+		"translation": {
+			"show": "Çeviriyi göster",
+			"hide": "Çeviriyi gizle"
+		},
+		"diagnose": {
+			"title": "Hızlı kontrol",
+			"subtitle": "Pratik öncesi bu alıştırmayı ayarlamak için birkaç soru."
+		},
+		"review": {
+			"complete": "Alıştırma tamamlandı",
+			"focusNext": "Bir dahaki sefere odaklan",
+			"bank": "Hataları gözden geçir",
+			"bankAdded_one": "Aralıklı inceleme için hata bankanıza {{count}} öğe eklendi.",
+			"bankAdded_other": "Aralıklı inceleme için hata bankanıza {{count}} öğe eklendi.",
+			"due_one": "{{count}} hatanın gözden geçirilmesi bekleniyor.",
+			"due_other": "{{count}} hatanın gözden geçirilmesi bekleniyor.",
+			"backToTopic": "Konuya geri dön",
+			"practiceAgain": "Tekrar pratik yap",
+			"answers": "Cevaplarınız",
+			"questionNumber": "Soru {{count}}",
+			"incorrect": "Yanlış",
+			"hintUsed": "İpucu kullanıldı"
+		},
+		"startCard": {
+			"title": "Önerilen yol",
+			"description": "Bir sonraki en iyi konuyu açın ve dilbilgisi serinizi devam ettirin.",
+			"descriptionWithTopic": "{{topic}} ile devam edin ve mevcut seviyenizden inşa etmeye devam edin."
+		},
+		"signal": "Ne zaman kullanılır",
+		"contrast": {
+			"wrong": "Bu değil",
+			"right": "Bunu kullan"
+		}
 	}
 }

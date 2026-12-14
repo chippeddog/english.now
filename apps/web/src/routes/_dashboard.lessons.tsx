@@ -1,14 +1,7 @@
+import { useTranslation } from "@english.now/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import {
-	Check,
-	Loader,
-	Lock,
-	Map as MapIcon,
-	Play,
-	Star,
-	X,
-} from "lucide-react";
+import { Check, Loader, Lock, Play, Star, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
 import { LessonDetailDrawer } from "@/components/lessons/lesson-detail-drawer";
@@ -26,6 +19,7 @@ import {
 	DrawerHeader,
 	DrawerTitle,
 } from "@/components/ui/drawer";
+import { MapIcon } from "@/components/ui/icons";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 import type {
@@ -96,6 +90,7 @@ function LearningPathOverview({
 	summary: LevelSummary;
 	units: LessonTreeUnit[];
 }) {
+	const { t } = useTranslation("app");
 	const nextLevel = NEXT_CEFR_LEVEL[summary.level];
 	const remainingMinutes = units.reduce(
 		(total, unit) =>
@@ -115,7 +110,7 @@ function LearningPathOverview({
 			<div className="flex justify-between gap-5 lg:items-end">
 				<div className="min-w-0">
 					<h1 className="font-bold font-lyon text-2xl tracking-tight md:text-3xl">
-						Lessons
+						{t("nav.lessons")}
 					</h1>
 					<p className="mt-3 max-w-2xl text-muted-foreground text-sm leading-6 md:text-base">
 						A guided route from {CEFR_LABELS[summary.level]}{" "}
@@ -274,6 +269,7 @@ function CourseMap({
 }
 
 function RouteComponent() {
+	const { t } = useTranslation("app");
 	const trpc = useTRPC();
 	const navigate = useNavigate();
 	const queryClient = useQueryClient();
@@ -496,7 +492,7 @@ function RouteComponent() {
 						/>
 					) : (
 						<h1 className="font-bold font-lyon text-3xl tracking-tight md:text-3xl">
-							Lessons
+							{t("nav.lessons")}
 						</h1>
 					)}
 				</div>

@@ -119,10 +119,10 @@
     <use href="#iconShape" fill="url(#background)"/>
     <use href="#iconShape" fill="url(#backgroundLight)"/>
 
-    <g id="mascot" transform="matrix(1.4100636726667595 -0.6575234149966394 0.6575234149966394 1.4100636726667595 -55.396559082118074 21.31928433534972)">
+    <g id="mascot" transform="matrix(1.2943547758261065 -0.6035675308680357 0.6035675308680357 1.2943547758261065 -45.33302294002729 22.6236776465406)">
       <use href="#silhouette" fill="url(#body)"/>
-      <g clip-path="url(#bodyClip)">
-        <ellipse cx="38" cy="25" rx="22" ry="22" fill="url(#upperSheen)" transform="matrix(1 0 0 1 1.0180551884052988 0.39480253792566655)"/>
+      <g clip-path="url(#bodyClip)" transform="matrix(1 0 0 1 0 4.440892098500626e-16)">
+        <ellipse cx="38" cy="25" rx="22" ry="22" fill="url(#upperSheen)"/>
         <ellipse cx="42" cy="65" rx="28" ry="13" fill="url(#lowerBounce)"/>
         <ellipse cx="21.6" cy="46.6" rx="2.4" ry="8" fill="url(#sideGlint)"/>
       </g>

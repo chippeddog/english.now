@@ -3,12 +3,11 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import RecentSessions from "@/components/dashboard/home/recent-sessions";
 import ReviewQueue from "@/components/dashboard/home/review-queue";
 import TodayProgress from "@/components/dashboard/home/today-progress";
 import TutorPractice from "@/components/dashboard/home/tutor-practice";
-import DailyPracticeTime from "@/components/dashboard/practice-time";
 import TodaysActivities from "@/components/dashboard/todays-activites";
+import { createTitle, PAGE_TITLE } from "@/utils/title";
 import { useTRPC } from "@/utils/trpc";
 import UpgradeSuccessOverlay from "../components/dashboard/upgrade-success-overlay";
 
@@ -18,6 +17,13 @@ export const Route = createFileRoute("/_dashboard/home")({
 			search.paddle === true || search.paddle === "true" ? true : undefined,
 	}),
 	component: RouteComponent,
+	head: () => ({
+		meta: [
+			{
+				title: createTitle(PAGE_TITLE.dashboard),
+			},
+		],
+	}),
 });
 
 function getGreetingKey(timezone: string) {
@@ -33,11 +39,21 @@ function getGreetingKey(timezone: string) {
 	return "home.greeting.evening";
 }
 
+function formatTodayDate(locale: string, timezone: string) {
+	return new Intl.DateTimeFormat(locale, {
+		weekday: "long",
+		month: "long",
+		day: "numeric",
+		timeZone: timezone,
+	}).format(new Date());
+}
+
 function RouteComponent() {
 	const trpc = useTRPC();
 	const queryClient = useQueryClient();
 	const navigate = useNavigate();
-	const { t } = useTranslation("app");
+	const { t, i18n } = useTranslation("app");
+	const language = i18n.resolvedLanguage || i18n.language || "en";
 	const { session } = Route.useRouteContext();
 	const { paddle } = Route.useSearch();
 	const [showUpgradeSuccess, setShowUpgradeSuccess] = useState(false);
@@ -103,8 +119,14 @@ function RouteComponent() {
 					navigate({ to: "/home", replace: true });
 				}}
 			/>
-			<div className="container relative z-10 mx-auto max-w-5xl px-4 pt-4 pb-16 md:pt-6">
+			<div className="container relative z-10 mx-auto max-w-2xl px-4 pt-4 pb-16 md:pt-6">
 				<header className="mb-6">
+					<p
+						className="mb-1 font-medium text-[#5B6478] text-sm"
+						suppressHydrationWarning
+					>
+						{formatTodayDate(language, timezone)}
+					</p>
 					<h1
 						className="font-geist-serif text-4xl text-[#172033] leading-[1.1] tracking-[-0.03em]"
 						suppressHydrationWarning
@@ -113,9 +135,9 @@ function RouteComponent() {
 					</h1>
 				</header>
 
-				<div className="grid gap-4 lg:grid-cols-3">
-					<TutorPractice className="lg:col-span-2" />
-					<TodayProgress
+				<div className="flex flex-col gap-4">
+					<TutorPractice />
+					{/* <TodayProgress
 						practiceData={practiceTimeData ?? []}
 						dailyGoal={dailyGoal}
 						timezone={timezone}
@@ -123,23 +145,10 @@ function RouteComponent() {
 						longestStreak={profile?.longestStreak ?? 0}
 						activityDates={activityDates ?? []}
 						isLoading={isPracticeTimeLoading || isActivityDatesLoading}
-					/>
+					/> */}
 
-					<div className="lg:col-span-2">
-						<TodaysActivities />
-					</div>
-					<div>
-						<ReviewQueue />
-					</div>
-
-					<DailyPracticeTime
-						className="lg:col-span-2"
-						practiceData={practiceTimeData ?? []}
-						dailyGoal={dailyGoal}
-						timezone={timezone}
-						isLoading={isPracticeTimeLoading}
-					/>
-					<RecentSessions />
+					<ReviewQueue />
+					<TodaysActivities />
 				</div>
 			</div>
 		</>

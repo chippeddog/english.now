@@ -17,6 +17,36 @@
       "mistakes": "Revisar errores",
       "vocabulary": "Vocabulario",
       "lessons": "Lecciones personalizadas"
+    },
+    "subtitle": "Lecciones, conversaciones, retroalimentación y revisión en un plan diario. Lo que aprendes se convierte en algo que dices.",
+    "cards": {
+      "freely": "Practica libremente.\nSin juicios, nunca.",
+      "pronunciation": {
+        "title": "Escucha la diferencia. Corrige tu pronunciación.",
+        "description": "Lee una frase en voz alta y obtén una puntuación por cada palabra, con un consejo para cada sonido que te falte."
+      },
+      "skills": {
+        "title": "Hablar, escuchar, gramática, vocabulario. Enseñado correctamente.",
+        "description": "Juegos de roles y llamadas de voz con un tutor de IA, además de las lecciones y ejercicios que hacen que el nuevo inglés se quede.",
+        "chips": {
+          "roleplays": "Juegos de roles",
+          "calls": "Llamadas de voz",
+          "pronunciation": "Pronunciación",
+          "grammar": "Gramática",
+          "vocabulary": "Vocabulario",
+          "miniClasses": "Mini-clases"
+        }
+      },
+      "tutors": {
+        "title": "Elige un tutor que se adapte a tu estado de ánimo.",
+        "description": "Cuatro voces y personalidades. Cambia en cualquier momento."
+      },
+      "mistakes": "Aprende de tus errores.",
+      "path": "Rutas estructuradas para tu objetivo y nivel.",
+      "scenarios": {
+        "eyebrow": "Juegos de roles y temas",
+        "title": "Practica cualquier situación.\nTu trabajo, tu vida."
+      }
     }
   },
   "footer": {
@@ -30,7 +60,10 @@
     "copyright": "Todos los derechos reservados.",
     "privacy": "Política de Privacidad",
     "terms": "Términos del Servicio",
-    "cancellation": "Política de Cancelación"
+    "cancellation": "Política de Cancelación",
+    "askAbout": "Pregunta sobre English Now",
+    "askProvider": "Pregunta a {{provider}}",
+    "askProviderLabel": "Pregunta a {{provider}} sobre English Now"
   },
   "start": {
     "title": "Se suponía que tomaría <br/> un fin de semana, no una vida.",
@@ -117,6 +150,31 @@
           "Ruta de aprendizaje personalizada",
           "Seguimiento del progreso y análisis"
         ]
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "Para estudiantes que quieren mejorar rápido.",
+        "includedLabel": "Todo en Gratis, más",
+        "features": [
+          "Práctica ilimitada con IA",
+          "Todas las lecciones, A1 a C2",
+          "Retroalimentación y correcciones completas de IA",
+          "Práctica de vocabulario ilimitada",
+          "Ruta de aprendizaje personalizada",
+          "Llamadas de voz con IA de 20 minutos"
+        ]
+      },
+      "business": {
+        "name": "Negocios",
+        "description": "Para equipos que necesitan inglés en el trabajo.",
+        "includedLabel": "Todo en Pro, más",
+        "features": [
+          "Panel de administración y gestión de asientos",
+          "Informes de progreso del equipo",
+          "Rutas de aprendizaje específicas por rol",
+          "Facturación e informes centralizados",
+          "Gerente de éxito dedicado"
+        ]
       }
     },
     "pageTitle": "¿Qué plan es adecuado para ti?",
@@ -149,6 +207,78 @@
           "question": "¿Se guarda mi progreso de aprendizaje si cancelo?",
           "answer": "Tu progreso siempre se guarda, incluso si cancelas o cambias al plan gratuito. Puedes retomar donde lo dejaste cuando decidas volver."
         }
+      }
+    },
+    "contactSales": "Contactar ventas",
+    "learnMoreBusiness": "Aprende más sobre Negocios",
+    "billing": {
+      "label": "Período de facturación",
+      "monthly": "Mensual",
+      "yearly": "Anual",
+      "save": "Ahorra {{percent}}%"
+    },
+    "customPrice": "Personalizado",
+    "priceSuffix": {
+      "forever": "/para siempre",
+      "month": "/mes"
+    },
+    "billedNote": {
+      "free": "No se requiere tarjeta de crédito",
+      "monthly": "Facturado mensualmente",
+      "yearly": "{{price}} facturado anualmente",
+      "custom": "Adaptado al tamaño y necesidades de tu equipo"
+    },
+    "compare": {
+      "title": "Compara planes",
+      "subtitle": "Ve exactamente lo que obtienes con cada plan.",
+      "featureColumn": "Características",
+      "included": "Incluido",
+      "notIncluded": "No incluido",
+      "sections": {
+        "lessons": "Lecciones",
+        "practice": "Práctica con IA",
+        "vocabulary": "Vocabulario",
+        "progress": "Progreso",
+        "team": "Equipo y administración",
+        "support": "Soporte"
+      },
+      "rows": {
+        "lessonAccess": "Acceso a lecciones",
+        "cefrLevels": "Todos los niveles CEFR (A1 a C2)",
+        "learningPath": "Ruta de aprendizaje personalizada",
+        "practiceSessions": "Sesiones de práctica con IA",
+        "conversationLength": "Duración de la conversación con IA",
+        "voiceCalls": "Duración de la llamada de voz con IA",
+        "pronunciationAttempts": "Intentos de pronunciación por frase",
+        "feedback": "Retroalimentación y correcciones de IA",
+        "vocabAdds": "Nuevas palabras por día",
+        "vocabReviews": "Tarjetas de revisión por día",
+        "spacedRepetition": "Repetición espaciada",
+        "progressTracking": "Seguimiento del progreso",
+        "analytics": "Análisis detallado",
+        "adminDashboard": "Panel de administración y gestión de asientos",
+        "teamReports": "Informes de progreso del equipo",
+        "roleTracks": "Rutas de aprendizaje específicas por rol",
+        "invoiceBilling": "Facturación e informes centralizados",
+        "support": "Soporte"
+      },
+      "values": {
+        "unlimited": "Ilimitado",
+        "allLessons": "Todas las lecciones",
+        "freeLessons": "1 unidad + 1 lección/día",
+        "threePerWeek": "3 por semana",
+        "eightReplies": "Hasta 8 respuestas",
+        "threeMinutes": "3 minutos",
+        "twentyMinutes": "20 minutos",
+        "one": "1",
+        "three": "3",
+        "ten": "10",
+        "fifteen": "15",
+        "preview": "Vista previa",
+        "full": "Completo",
+        "email": "Correo electrónico",
+        "priorityEmail": "Correo electrónico prioritario",
+        "dedicatedManager": "Gerente dedicado"
       }
     }
   },
@@ -206,5 +336,25 @@
         "answer": "Algunas funciones están disponibles sin conexión, como revisar tu vocabulario guardado y lecciones completadas. Sin embargo, la práctica de conversación y la retroalimentación de IA requieren una conexión a internet. Estamos trabajando para expandir las capacidades sin conexión en futuras actualizaciones."
       }
     }
+  },
+  "howItWorks": {
+    "eyebrow": "Cómo funciona",
+    "title": "Todo lo que necesitas, a un toque de distancia.",
+    "subtitle": "Desliza por las herramientas que usarás en cada sesión.",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "steps": {
+      "mic": "Toca el micrófono y habla",
+      "translate": "Traduce y guarda palabras",
+      "check": "Revisa cada respuesta",
+      "hint": "¿Atascado? Pide una pista",
+      "review": "Revisa después de cada sesión",
+      "call": "Llama a un tutor en cualquier momento",
+      "remember": "Las palabras regresan a tiempo"
+    }
+  },
+  "socialProof": {
+    "title": "Amado por estudiantes en {{countries}} países.",
+    "subtitle": "Calificación promedio de {{reviews}} estudiantes"
   }
 }

@@ -1,7 +1,7 @@
 {
 	"nav": {
-		"home": "ホーム",
-		"lessons": "レッスン",
+		"home": "ダッシュボード",
+		"lessons": "ジャーニー",
 		"practice": "練習",
 		"vocabulary": "語彙",
 		"settings": "設定",
@@ -13,11 +13,108 @@
 		"upgrade": "Proにアップグレード",
 		"feedback": "フィードバックを送る",
 		"menu": "メニューを開く",
-		"close": "メニューを閉じる"
+		"close": "メニューを閉じる",
+		"plan": {
+			"free": "無料プラン",
+			"pro": "プロプラン"
+		},
+		"upgradeCard": {
+			"title": "7日間のフルアクセス",
+			"subtitle": "無制限アクセス",
+			"trialPrice": "$0",
+			"thenPrice": "その後 {{price}}/月"
+		}
 	},
 	"home": {
 		"welcomeBack": "おかえりなさい、{{firstName}}",
-		"subtitle": "素晴らしい仕事を続けてください！あなたは素晴らしい進歩を遂げています。"
+		"subtitle": "素晴らしい仕事を続けてください！あなたは素晴らしい進歩を遂げています。",
+		"greeting": {
+			"morning": "おはようございます、{{firstName}}",
+			"afternoon": "こんにちは、{{firstName}}",
+			"evening": "こんばんは、{{firstName}}"
+		},
+		"dailyGoal": "今日の目標: {{count}} 分",
+		"continue": {
+			"unit": "ユニット {{number}}",
+			"lessonOf": "レッスン {{current}} / {{total}}",
+			"minutes": "{{count}} 分",
+			"unitProgress": "このユニットの {{percent}}% 完了",
+			"start": "レッスンを開始",
+			"resume": "レッスンを再開",
+			"review": "レッスンを復習",
+			"allLessons": "すべてのレッスン",
+			"upNext": "次のレッスン: {{title}}",
+			"unlockPro": "プロでアンロック",
+			"lockedDaily": "次のレッスンは明日アンロックされます",
+			"emptyTitle": "コースを選択",
+			"emptyBody": "レベルを選んで、1日に数分で終えられる短いレッスンの学習パスを取得しましょう。",
+			"emptyCta": "コースを閲覧"
+		},
+		"tutor": {
+			"title": "チューターと練習",
+			"subtitle": "ライブ音声通話で声に出して話し、英語の即時フィードバックを受け取ります。"
+		},
+		"today": {
+			"title": "今日",
+			"ofGoal": "{{goal}} 分のうち",
+			"goalReached": "今日の目標達成",
+			"goalLeft_one": "目標達成まであと {{count}} 分",
+			"goalLeft_other": "目標達成まであと {{count}} 分",
+			"goalHint": "レッスン、会話、復習はすべてカウントされます。",
+			"streak_one": "{{count}}日連続",
+			"streak_other": "{{count}}日連続",
+			"noStreak": "今日練習して連続記録を始めましょう",
+			"best_one": "最高: {{count}} 日",
+			"best_other": "最高: {{count}} 日",
+			"practiced": "練習済み"
+		},
+		"plan": {
+			"title": "今日のプラン",
+			"progress": "{{done}} / {{total}} 完了",
+			"minutes_one": "{{count}} 分",
+			"minutes_other": "{{count}} 分",
+			"start": "開始",
+			"resume": "再開",
+			"done": "完了",
+			"pro": "プロ",
+			"preparing": "今日のプランを準備中",
+			"failed": "今日のプランを準備できませんでした。",
+			"retry": "再試行",
+			"retrying": "準備中…"
+		},
+		"review": {
+			"title": "復習",
+			"words": "単語",
+			"wordsDue_one": "{{count}} 単語の復習が必要",
+			"wordsDue_other": "{{count}} 単語の復習が必要",
+			"wordsCaughtUp_one": "すべて完了。{{count}} 単語を保存しました",
+			"wordsCaughtUp_other": "すべて完了。{{count}} 単語を保存しました",
+			"wordsEmpty": "保存された単語はここに表示されます",
+			"mistakes": "文法の間違い",
+			"mistakesDue_one": "{{count}} の間違いを再練習",
+			"mistakesDue_other": "{{count}} の間違いを再練習",
+			"mistakesEmpty": "今は復習する間違いはありません",
+			"callDetail": "AIチューターと声に出して話す"
+		},
+		"usage": {
+			"title": "あなたのプラン",
+			"free": "無料",
+			"practice": "今週の練習セッション",
+			"lessons": "今日の新しいレッスン",
+			"reviews": "今日の単語復習",
+			"upgrade": "プロにアップグレード"
+		},
+		"recent": {
+			"title": "最近のセッション",
+			"viewAll": "すべて表示",
+			"empty": "終了した会話、発音、文法セッションはここにスコアと共に表示されます。",
+			"inProgress": "進行中",
+			"type": {
+				"conversation": "会話",
+				"pronunciation": "発音",
+				"grammar": "文法"
+			}
+		}
 	},
 	"streak": {
 		"title": "{{count}}日連続",
@@ -36,7 +133,16 @@
 	},
 	"practiceTime": {
 		"title": "毎日の話す時間",
-		"duration": "期間"
+		"duration": "期間",
+		"subtitle": "過去7日間",
+		"thisWeek": "今週",
+		"practice": "練習",
+		"goal": "目標",
+		"trendingUp": "上昇中",
+		"trendingDown": "下降中",
+		"steady": "安定",
+		"minShort": "分",
+		"secShort": "秒"
 	},
 	"lessonsWidget": {
 		"title": "レッスン",
@@ -85,7 +191,8 @@
 			"deleteTitle": "アイテムを削除",
 			"deleteDescription": "このアイテムを削除してもよろしいですか？この操作は元に戻せません。",
 			"cancel": "キャンセル",
-			"delete": "削除"
+			"delete": "削除",
+			"edit": "編集"
 		}
 	},
 	"settings": {
@@ -341,7 +448,7 @@
 		}
 	},
 	"lessons": {
-		"title": "レッスン",
+		"title": "ジャーニー",
 		"cefrLabels": {
 			"A1": "初心者 A1",
 			"A2": "初級 A2",
@@ -382,5 +489,111 @@
 		"finishLessons": "これらのレッスンを完了して新しい教材を受け取る。",
 		"module": "モジュール{{number}}",
 		"moduleProgress": "あなたは{{talked}}分話しました。モジュールを完了するためにあと{{remaining}}分話してください。"
+	},
+	"call": {
+		"entryTitle": "チューターに電話",
+		"entryDescription": "ライブ音声通話で話す練習",
+		"pickerTitle": "チューターに電話",
+		"pickerSubtitle": "リアルタイム音声通話でチューターと声に出して話します。通話終了後、英語のレビューを受け取ります。",
+		"backToPractice": "練習に戻る",
+		"chooseTutor": "チューターを選択",
+		"chooseTopic": "何について話したいですか？",
+		"anyTopic": "何でも",
+		"callTutor": "{{name}} に電話",
+		"starting": "通話を開始中...",
+		"startError": "通話が開始されませんでした。しばらくしてから再試行してください。",
+		"freeLimitCaption": "無料プランの通話は最大 {{minutes}} 分です。",
+		"proLimitCaption": "通話は最大 {{minutes}} 分です。",
+		"headphonesTip": "ヘッドフォンを使用すると最もクリアな音が得られます。",
+		"phoneCall": "電話",
+		"calling": "発信中...",
+		"tapToCall": "通話を開始",
+		"startCall": "通話を開始",
+		"youAreSpeaking": "あなたが話しています",
+		"listening": "聞いています",
+		"speaking": "{{name}} が話しています",
+		"muted": "ミュートされています",
+		"timeLeft": "残り {{time}}",
+		"endingSoon": "残り30秒。{{name}} が通話を終了します。",
+		"mute": "ミュート",
+		"unmute": "ミュート解除",
+		"captions": "キャプション",
+		"captionsEmpty": "話すとキャプションがここに表示されます。",
+		"help": "助けて",
+		"end": "終了",
+		"callEnded": "通話終了",
+		"preparingReview": "レビューを準備中...",
+		"callAgain": "再度電話",
+		"endCall": "通話を終了",
+		"seeReview": "レビューを見る",
+		"errors": {
+			"MIC_DENIED": "マイクがブロックされています。ブラウザの設定でマイクアクセスを許可し、再度電話してください。",
+			"CALL_ENDED": "この通話はすでに終了しています。",
+			"TIME_EXPIRED": "この通話は時間切れです。",
+			"UNAVAILABLE": "通話を接続できませんでした。インターネット接続を確認して再試行してください。",
+			"CONNECTION_LOST": "通話が切断されました。再度電話して続けてください。"
+		}
+	},
+	"grammar": {
+		"title": "文法",
+		"progress": "ドリルの進捗",
+		"check": "確認",
+		"checking": "確認中...",
+		"next": "次へ",
+		"finishing": "終了中...",
+		"finishDrill": "ドリルを終了",
+		"starting": "開始中...",
+		"startPractice": "練習を開始",
+		"answerPlaceholder": "答えを入力",
+		"reorderPlaceholder": "ここに文を作成",
+		"reset": "リセット",
+		"correct": "正解",
+		"notQuite": "もう少し",
+		"yourAnswer": "あなたの答え:",
+		"correctAnswer": "正しい答え:",
+		"emptyAnswer": "(空)",
+		"noItems": "このセッションにはドリル項目がありません。",
+		"phase": {
+			"controlled": "コントロール",
+			"semi": "セミコントロール",
+			"freer": "フリー"
+		},
+		"hint": {
+			"show": "ヒントを表示",
+			"reveal": "ヒント"
+		},
+		"translation": {
+			"show": "翻訳を表示",
+			"hide": "翻訳を非表示"
+		},
+		"diagnose": {
+			"title": "クイックチェック",
+			"subtitle": "練習前にこのドリルを調整するためのいくつかの質問。"
+		},
+		"review": {
+			"complete": "ドリル完了",
+			"focusNext": "次回に集中",
+			"bank": "間違いを復習",
+			"bankAdded_one": "{{count}} 項目が間違いバンクに追加され、間隔を空けて復習されます。",
+			"bankAdded_other": "{{count}} 項目が間違いバンクに追加され、間隔を空けて復習されます。",
+			"due_one": "復習待ちの{{count}} の間違いがあります。",
+			"due_other": "復習待ちの{{count}} の間違いがあります。",
+			"backToTopic": "トピックに戻る",
+			"practiceAgain": "再度練習",
+			"answers": "あなたの答え",
+			"questionNumber": "質問 {{count}}",
+			"incorrect": "不正解",
+			"hintUsed": "ヒント使用"
+		},
+		"startCard": {
+			"title": "おすすめのパス",
+			"description": "次に最適なトピックを開き、文法の連続記録を続けましょう。",
+			"descriptionWithTopic": "{{topic}} から始めて、現在のレベルから構築を続けましょう。"
+		},
+		"signal": "使用するタイミング",
+		"contrast": {
+			"wrong": "これではない",
+			"right": "これを使用"
+		}
 	}
 }
