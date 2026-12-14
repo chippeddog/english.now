@@ -2,7 +2,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_conversation/conversation/")({
 	beforeLoad: () => {
-		throw redirect({ to: "/practice" });
+		throw redirect({ to: "/home" });
 	},
 	component: () => null,
 });

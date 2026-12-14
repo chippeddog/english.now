@@ -36,7 +36,6 @@ export const PAGE_TITLE = {
 	//Dashboard
 	dashboard: "Dashboard",
 	lessons: "Journey",
-	practice: "Practice",
 	pronunciation: "Pronunciation",
 	vocabulary: "Vocabulary",
 	profile: "Profile",

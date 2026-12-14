@@ -70,9 +70,9 @@ const DETAILS = [
 			"Practice at 6 a.m. or at midnight. There's no tutor's calendar to book and no class to miss.",
 	},
 	{
-		title: "Plans that fit a busy day",
+		title: "Sessions that fit a busy day",
 		description:
-			"Each activity in today's plan shows how long it takes, so you can fit one in between meetings.",
+			"Short lessons, quick chats, and bite-sized reviews make it easy to practice between meetings.",
 	},
 	{
 		title: "Progress saved to your account",
@@ -165,10 +165,10 @@ function ProductPage() {
 					</h1>
 					<div className="md:pb-2">
 						<p className="max-w-[46ch] text-[#5B6478] text-lg leading-[1.55]">
-							English Now puts lessons, AI conversations, voice calls,
-							pronunciation, grammar, and vocabulary into one daily plan. What
-							you learn turns into something you say, and your mistakes come
-							back as practice.
+							English Now brings lessons, AI conversations, voice calls,
+							pronunciation, grammar, and vocabulary into one place. What you
+							learn turns into something you say, and your mistakes come back as
+							practice.
 						</p>
 						<div className="mt-7 flex flex-wrap gap-2.5">
 							<Button
@@ -241,7 +241,7 @@ function ProductPage() {
 							items={[
 								"Short lessons with explanations, examples, and exercises",
 								"New topics open as you finish the ones they build on",
-								"A daily plan that mixes lessons with speaking and review",
+								"Practice speaking, grammar, and review whenever you are ready",
 							]}
 						/>
 					</FeatureRow>

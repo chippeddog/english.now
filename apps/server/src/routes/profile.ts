@@ -1,5 +1,4 @@
 import { timeZoneSchema } from "@english.now/api/lib/timezone";
-import { getDayKey } from "@english.now/api/services/daily-practice-plan";
 import { getTimeZoneUpdate } from "@english.now/api/services/profile-timezone";
 import { auth } from "@english.now/auth";
 import { db, eq, userProfile } from "@english.now/db";
@@ -9,10 +8,7 @@ import { Hono } from "hono";
 import { z } from "zod";
 import { jsonBodyLimit } from "@/middleware/body-limit";
 import { rateLimit } from "@/middleware/rate-limit";
-import {
-	enqueueGenerateDailyPracticePlan,
-	enqueueGenerateLearningPath,
-} from "../jobs";
+import { enqueueGenerateLearningPath } from "../jobs";
 import { getQueue } from "../utils/queue";
 
 type Variables = {
@@ -98,19 +94,11 @@ profile.post(
 			})
 			.where(eq(userProfile.userId, userId));
 
-		const userTimezone = timeZoneUpdate.timezone ?? input.timezone ?? "UTC";
-		const boss = getQueue();
-
-		await Promise.all([
-			// Re-submitting onboarding must not re-run AI generation.
-			existing?.isOnboardingCompleted
-				? Promise.resolve()
-				: enqueueGenerateLearningPath(boss, { userId }),
-			enqueueGenerateDailyPracticePlan(boss, {
-				userId,
-				dayKey: getDayKey(new Date(), userTimezone),
-			}),
-		]);
+		// Re-submitting onboarding must not re-run AI generation.
+		if (!existing?.isOnboardingCompleted) {
+			const boss = getQueue();
+			await enqueueGenerateLearningPath(boss, { userId });
+		}
 
 		return c.json({ success: true });
 	},

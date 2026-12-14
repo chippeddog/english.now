@@ -1,0 +1,1 @@
+DROP TABLE "daily_practice_plan" CASCADE;

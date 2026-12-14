@@ -69,20 +69,6 @@
 			"best_other": "Best: {{count}} days",
 			"practiced": "Practiced"
 		},
-		"plan": {
-			"title": "Today's plan",
-			"progress": "{{done}} of {{total}} done",
-			"minutes_one": "{{count}} min",
-			"minutes_other": "{{count}} min",
-			"start": "Start",
-			"resume": "Resume",
-			"done": "Done",
-			"pro": "Pro",
-			"preparing": "Preparing today's plan",
-			"failed": "Today's plan couldn't be prepared.",
-			"retry": "Try again",
-			"retrying": "Preparing…"
-		},
 		"review": {
 			"title": "Review",
 			"words": "Words",
@@ -123,14 +109,6 @@
 		"longestStreak": "Your longest streak is {{count}} days.",
 		"currentStreakLabel": "Current Streak",
 		"longestStreakLabel": "Longest Streak"
-	},
-	"todaysActivities": {
-		"title": "Today's Activities",
-		"minute_one": "{{count}} minute",
-		"minute_other": "{{count}} minutes",
-		"chat": "Chat",
-		"readAloud": "Read Aloud",
-		"speak": "Speak"
 	},
 	"practiceTime": {
 		"title": "Daily speaking time",

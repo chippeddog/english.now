@@ -1,7 +1,6 @@
 import { transcribeAudio } from "@english.now/api/lib/speech";
 import { getOwnedStorageKey, storage } from "@english.now/api/lib/storage";
 import { buildFallbackConversationSystemPrompt } from "@english.now/api/services/conversation-prompt";
-import { markDailyPracticeActivityCompleted } from "@english.now/api/services/daily-practice-plan";
 import {
 	buildSessionCapAccessSummary,
 	countExpectedAssistantReplies,
@@ -668,12 +667,6 @@ conversation.post("/finish", jsonBodyLimit, requireAuth, async (c) => {
 			})
 			.where(eq(conversationSession.id, sessionId));
 
-		try {
-			await markDailyPracticeActivityCompleted(session.user.id, { sessionId });
-		} catch (error) {
-			console.error("Failed to complete daily conversation activity:", error);
-		}
-
 		return c.json({
 			canGenerateFeedback: false,
 			userMessageCount,
@@ -690,12 +683,6 @@ conversation.post("/finish", jsonBodyLimit, requireAuth, async (c) => {
 			updatedAt: now,
 		})
 		.where(eq(conversationSession.id, sessionId));
-
-	try {
-		await markDailyPracticeActivityCompleted(session.user.id, { sessionId });
-	} catch (error) {
-		console.error("Failed to complete daily conversation activity:", error);
-	}
 
 	const boss = getQueue();
 	await enqueueGenerateConversationFeedback(boss, {

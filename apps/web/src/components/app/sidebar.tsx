@@ -44,7 +44,6 @@ import {
 	LogOutIcon,
 	MapIcon,
 	MessagePlusIcon,
-	MicIcon,
 	SettingsIcon,
 	UserIcon,
 } from "@/components/ui/icons";
@@ -106,7 +105,7 @@ const PROFILE_MENU_SURFACE_CLASS =
 	"rounded-2xl border border-[rgba(23,32,51,0.09)] bg-white p-1.5 shadow-[0_12px_32px_-8px_rgba(23,32,51,0.12),0_2px_6px_-1px_rgba(23,32,51,0.05)]";
 
 type NavItem = {
-	to: "/home" | "/lessons" | "/practice" | "/vocabulary" | "/profile";
+	to: "/home" | "/lessons" | "/vocabulary" | "/profile";
 	label: string;
 	icon: AppIcon;
 };
@@ -116,7 +115,6 @@ function useNavItems(): NavItem[] {
 	return [
 		{ to: "/home", label: t("nav.home"), icon: HomeIcon },
 		{ to: "/lessons", label: t("nav.lessons"), icon: MapIcon },
-		{ to: "/practice", label: t("nav.practice"), icon: MicIcon },
 		{ to: "/vocabulary", label: t("nav.vocabulary"), icon: BookAIcon },
 		{ to: "/profile", label: t("nav.profile"), icon: UserIcon },
 	];
@@ -857,7 +855,7 @@ export function AppMobileNav() {
 						aria-hidden="true"
 						className="pointer-events-none absolute inset-x-3 top-0.5 h-[44%] rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.72)_0%,rgba(255,255,255,0)_100%)]"
 					/>
-					<div className="relative z-10 grid grid-cols-5 items-center">
+					<div className="relative z-10 grid grid-cols-4 items-center">
 						{navItems.map((item) => {
 							const isActive = activeTabKey === item.to;
 							return (

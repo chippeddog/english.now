@@ -13,9 +13,10 @@ import { z } from "zod";
 import { openai } from "../ai/providers";
 import { buildAiTelemetry } from "../ai/telemetry";
 import { protectedProcedure, rateLimitedProcedure, router } from "../index";
+import { getDayKey } from "../lib/timezone";
 import {
 	buildConversationHintSystemPrompt,
-	buildConversationSessionFromActivity,
+	buildConversationSessionFromPayload,
 	buildConversationTranslationSystemPrompt,
 	conversationHintModel,
 	conversationHintPromptKey,
@@ -29,10 +30,6 @@ import {
 } from "../prompts/conversation";
 import { getConversationSessionMeta } from "../services/conversation-mode";
 import { getConversationReviewData } from "../services/conversation-review";
-import {
-	getTodayPracticePlanRecord,
-	markDailyPracticeActivityStarted,
-} from "../services/daily-practice-plan";
 import {
 	consumePracticeSession,
 	getConversationReplyAccessSummary,
@@ -83,14 +80,8 @@ export const conversationRouter = router({
 
 		if (existing[0]) {
 			// Check if suggestions are still fresh (generated today in user's timezone)
-			const formatter = new Intl.DateTimeFormat("en-CA", {
-				timeZone: userTz,
-				year: "numeric",
-				month: "2-digit",
-				day: "2-digit",
-			});
-			const todayInUserTz = formatter.format(new Date());
-			const generatedDateInUserTz = formatter.format(existing[0].generatedAt);
+			const todayInUserTz = getDayKey(new Date(), userTz);
+			const generatedDateInUserTz = getDayKey(existing[0].generatedAt, userTz);
 
 			if (todayInUserTz === generatedDateInUserTz) {
 				return {
@@ -168,45 +159,65 @@ export const conversationRouter = router({
 	start: protectedProcedure
 		.input(
 			z.object({
-				activityId: z.string(),
+				scenario: z.string().trim().min(1).max(200),
+				scenarioType: z.enum(["topic", "roleplay"]),
 			}),
 		)
 		.mutation(async ({ ctx, input }) => {
 			const sessionId = crypto.randomUUID();
 			const userId = ctx.session.user.id;
 
-			const [profile, { plan }] = await Promise.all([
+			const [profile, suggestions] = await Promise.all([
 				db
 					.select()
 					.from(userProfile)
 					.where(eq(userProfile.userId, userId))
 					.limit(1),
-				getTodayPracticePlanRecord(userId),
+				db
+					.select()
+					.from(conversationSuggestion)
+					.where(eq(conversationSuggestion.userId, userId))
+					.limit(1),
 			]);
 
-			if (!plan || plan.status !== "ready") {
-				throw new TRPCError({
-					code: "PRECONDITION_FAILED",
-					message: "TODAY_PLAN_NOT_READY",
-				});
-			}
+			const suggestionRow = suggestions[0];
+			const matchedTopic =
+				input.scenarioType === "topic"
+					? suggestionRow?.topics.find((item) => item.id === input.scenario)
+					: undefined;
+			const matchedRoleplay =
+				input.scenarioType === "roleplay"
+					? suggestionRow?.roleplays.find((item) => item.id === input.scenario)
+					: undefined;
 
-			const activity = plan.activities.find(
-				(item) => item.id === input.activityId && item.type === "conversation",
-			);
+			const payload = matchedRoleplay
+				? {
+						scenario: matchedRoleplay.id,
+						scenarioName: matchedRoleplay.name,
+						scenarioDescription: matchedRoleplay.description,
+						aiRole: matchedRoleplay.aiRole,
+						mode: "roleplay" as const,
+						scenarioType: "roleplay" as const,
+					}
+				: matchedTopic
+					? {
+							scenario: matchedTopic.id,
+							scenarioName: matchedTopic.name,
+							scenarioDescription: matchedTopic.description,
+							mode: "general-conversation" as const,
+							scenarioType: "topic" as const,
+						}
+					: null;
 
-			if (!activity || activity.type !== "conversation") {
+			if (!payload) {
 				throw new TRPCError({
 					code: "NOT_FOUND",
-					message: "PRACTICE_ACTIVITY_NOT_FOUND",
+					message: "CONVERSATION_SCENARIO_NOT_FOUND",
 				});
 			}
 
 			const level = profile[0]?.level ?? "beginner";
-			const sessionConfig = buildConversationSessionFromActivity(
-				activity,
-				level,
-			);
+			const sessionConfig = buildConversationSessionFromPayload(payload, level);
 
 			const { consumed, access } = await consumePracticeSession(
 				userId,
@@ -214,8 +225,7 @@ export const conversationRouter = router({
 				{
 					resourceId: sessionId,
 					metadata: {
-						activityId: activity.id,
-						scenario: activity.payload.scenario,
+						scenario: payload.scenario,
 						mode: sessionConfig.mode,
 					},
 				},
@@ -229,50 +239,40 @@ export const conversationRouter = router({
 				});
 			}
 
-			const newSession = {
-				id: sessionId,
-				userId,
-				scenario: sessionConfig.sessionLabel,
-				mode: sessionConfig.mode,
-				level: level,
-				context: sessionConfig.context,
-				status: "active",
-				createdAt: new Date(),
-				updatedAt: new Date(),
-			};
-
-			await db.insert(conversationSession).values(newSession);
-
 			const messageId = crypto.randomUUID();
-			await db.insert(conversationMessage).values({
-				id: messageId,
-				sessionId,
-				role: "assistant",
-				content: sessionConfig.greeting,
-				createdAt: new Date(),
-			});
+			try {
+				await db.insert(conversationSession).values({
+					id: sessionId,
+					userId,
+					scenario: sessionConfig.sessionLabel,
+					mode: sessionConfig.mode,
+					level,
+					context: sessionConfig.context,
+					status: "active",
+					createdAt: new Date(),
+					updatedAt: new Date(),
+				});
 
-			const markedStarted = await markDailyPracticeActivityStarted(userId, {
-				activityId: activity.id,
-				sessionId,
-			});
-
-			if (!markedStarted) {
+				await db.insert(conversationMessage).values({
+					id: messageId,
+					sessionId,
+					role: "assistant",
+					content: sessionConfig.greeting,
+					createdAt: new Date(),
+				});
+			} catch (error) {
 				await releaseFeatureUsage({
 					userId,
 					feature: "conversation_session",
 					resourceId: sessionId,
 				});
-				throw new TRPCError({
-					code: "NOT_FOUND",
-					message: "PRACTICE_ACTIVITY_NOT_FOUND",
-				});
+				throw error;
 			}
 
 			return {
 				sessionId,
 				scenario: sessionConfig.scenario,
-				level: level,
+				level,
 				initialMessage: {
 					id: messageId,
 					role: "assistant" as const,

@@ -14,7 +14,7 @@ export const Route = createFileRoute("/_dashboard/practice/grammar")({
 		const normalized = location.pathname.replace(/\/+$/, "");
 		if (normalized === "/practice/grammar") {
 			throw redirect({
-				to: "/practice",
+				to: "/home",
 			});
 		}
 

@@ -68,20 +68,6 @@
 			"best_other": "Beste: {{count}} Tage",
 			"practiced": "Geübt"
 		},
-		"plan": {
-			"title": "Heutiger Plan",
-			"progress": "{{done}} von {{total}} abgeschlossen",
-			"minutes_one": "{{count}} Min",
-			"minutes_other": "{{count}} Min",
-			"start": "Starten",
-			"resume": "Fortsetzen",
-			"done": "Erledigt",
-			"pro": "Pro",
-			"preparing": "Heutigen Plan vorbereiten",
-			"failed": "Heutiger Plan konnte nicht vorbereitet werden.",
-			"retry": "Erneut versuchen",
-			"retrying": "Vorbereiten…"
-		},
 		"review": {
 			"title": "Überprüfung",
 			"words": "Wörter",
@@ -122,14 +108,6 @@
 		"longestStreak": "Deine längste Serie beträgt {{count}} Tage.",
 		"currentStreakLabel": "Aktuelle Serie",
 		"longestStreakLabel": "Längste Serie"
-	},
-	"todaysActivities": {
-		"title": "Heutige Aktivitäten",
-		"minute_one": "{{count}} Minute",
-		"minute_other": "{{count}} Minuten",
-		"chat": "Chat",
-		"readAloud": "Laut vorlesen",
-		"speak": "Sprechen"
 	},
 	"practiceTime": {
 		"title": "Tägliche Sprechzeit",

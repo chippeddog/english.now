@@ -32,7 +32,7 @@ function SessionLayout() {
 				<div className="sticky top-0 z-10 border-black/5 border-b bg-white dark:bg-neutral-900">
 					<div className="container relative mx-auto max-w-6xl px-4">
 						<nav className="flex items-center justify-between py-4">
-							<Logo link="/practice" />
+							<Logo link="/home" />
 						</nav>
 					</div>
 				</div>

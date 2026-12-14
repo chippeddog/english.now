@@ -27,7 +27,6 @@ import { Route as DashboardCoursesRouteImport } from './routes/_dashboard.course
 import { Route as DashboardGrammar2RouteImport } from './routes/_dashboard.grammar2'
 import { Route as DashboardHomeRouteImport } from './routes/_dashboard.home'
 import { Route as DashboardLessonsRouteImport } from './routes/_dashboard.lessons'
-import { Route as DashboardPracticeRouteImport } from './routes/_dashboard.practice'
 import { Route as DashboardProfileRouteImport } from './routes/_dashboard.profile'
 import { Route as DashboardProgressRouteImport } from './routes/_dashboard.progress'
 import { Route as DashboardSettingsRouteImport } from './routes/_dashboard.settings'
@@ -150,11 +149,6 @@ const DashboardHomeRoute = DashboardHomeRouteImport.update({
 const DashboardLessonsRoute = DashboardLessonsRouteImport.update({
   id: '/lessons',
   path: '/lessons',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardPracticeRoute = DashboardPracticeRouteImport.update({
-  id: '/practice',
-  path: '/practice',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardProfileRoute = DashboardProfileRouteImport.update({
@@ -306,15 +300,15 @@ const DashboardCoursesCourseIdRoute =
     getParentRoute: () => DashboardCoursesRoute,
   } as any)
 const DashboardPracticeCallRoute = DashboardPracticeCallRouteImport.update({
-  id: '/call',
-  path: '/call',
-  getParentRoute: () => DashboardPracticeRoute,
+  id: '/practice/call',
+  path: '/practice/call',
+  getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardPracticeGrammarRoute =
   DashboardPracticeGrammarRouteImport.update({
-    id: '/grammar',
-    path: '/grammar',
-    getParentRoute: () => DashboardPracticeRoute,
+    id: '/practice/grammar',
+    path: '/practice/grammar',
+    getParentRoute: () => DashboardRoute,
   } as any)
 const GrammarGrammarSessionIdRoute = GrammarGrammarSessionIdRouteImport.update({
   id: '/grammar/$sessionId',
@@ -387,7 +381,6 @@ export interface FileRoutesByFullPath {
   '/grammar2': typeof DashboardGrammar2Route
   '/home': typeof DashboardHomeRoute
   '/lessons': typeof DashboardLessonsRoute
-  '/practice': typeof DashboardPracticeRouteWithChildren
   '/profile': typeof DashboardProfileRoute
   '/progress': typeof DashboardProgressRoute
   '/settings': typeof DashboardSettingsRoute
@@ -439,7 +432,6 @@ export interface FileRoutesByTo {
   '/grammar2': typeof DashboardGrammar2Route
   '/home': typeof DashboardHomeRoute
   '/lessons': typeof DashboardLessonsRoute
-  '/practice': typeof DashboardPracticeRouteWithChildren
   '/profile': typeof DashboardProfileRoute
   '/progress': typeof DashboardProgressRoute
   '/settings': typeof DashboardSettingsRoute
@@ -501,7 +493,6 @@ export interface FileRoutesById {
   '/_dashboard/grammar2': typeof DashboardGrammar2Route
   '/_dashboard/home': typeof DashboardHomeRoute
   '/_dashboard/lessons': typeof DashboardLessonsRoute
-  '/_dashboard/practice': typeof DashboardPracticeRouteWithChildren
   '/_dashboard/profile': typeof DashboardProfileRoute
   '/_dashboard/progress': typeof DashboardProgressRoute
   '/_dashboard/settings': typeof DashboardSettingsRoute
@@ -558,7 +549,6 @@ export interface FileRouteTypes {
     | '/grammar2'
     | '/home'
     | '/lessons'
-    | '/practice'
     | '/profile'
     | '/progress'
     | '/settings'
@@ -610,7 +600,6 @@ export interface FileRouteTypes {
     | '/grammar2'
     | '/home'
     | '/lessons'
-    | '/practice'
     | '/profile'
     | '/progress'
     | '/settings'
@@ -671,7 +660,6 @@ export interface FileRouteTypes {
     | '/_dashboard/grammar2'
     | '/_dashboard/home'
     | '/_dashboard/lessons'
-    | '/_dashboard/practice'
     | '/_dashboard/profile'
     | '/_dashboard/progress'
     | '/_dashboard/settings'
@@ -859,13 +847,6 @@ declare module '@tanstack/react-router' {
       path: '/lessons'
       fullPath: '/lessons'
       preLoaderRoute: typeof DashboardLessonsRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/practice': {
-      id: '/_dashboard/practice'
-      path: '/practice'
-      fullPath: '/practice'
-      preLoaderRoute: typeof DashboardPracticeRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/profile': {
@@ -1073,17 +1054,17 @@ declare module '@tanstack/react-router' {
     }
     '/_dashboard/practice/call': {
       id: '/_dashboard/practice/call'
-      path: '/call'
+      path: '/practice/call'
       fullPath: '/practice/call'
       preLoaderRoute: typeof DashboardPracticeCallRouteImport
-      parentRoute: typeof DashboardPracticeRoute
+      parentRoute: typeof DashboardRoute
     }
     '/_dashboard/practice/grammar': {
       id: '/_dashboard/practice/grammar'
-      path: '/grammar'
+      path: '/practice/grammar'
       fullPath: '/practice/grammar'
       preLoaderRoute: typeof DashboardPracticeGrammarRouteImport
-      parentRoute: typeof DashboardPracticeRoute
+      parentRoute: typeof DashboardRoute
     }
     '/_grammar/grammar/$sessionId': {
       id: '/_grammar/grammar/$sessionId'
@@ -1217,29 +1198,17 @@ const DashboardPracticeGrammarRouteWithChildren =
     DashboardPracticeGrammarRouteChildren,
   )
 
-interface DashboardPracticeRouteChildren {
-  DashboardPracticeCallRoute: typeof DashboardPracticeCallRoute
-  DashboardPracticeGrammarRoute: typeof DashboardPracticeGrammarRouteWithChildren
-}
-
-const DashboardPracticeRouteChildren: DashboardPracticeRouteChildren = {
-  DashboardPracticeCallRoute: DashboardPracticeCallRoute,
-  DashboardPracticeGrammarRoute: DashboardPracticeGrammarRouteWithChildren,
-}
-
-const DashboardPracticeRouteWithChildren =
-  DashboardPracticeRoute._addFileChildren(DashboardPracticeRouteChildren)
-
 interface DashboardRouteChildren {
   DashboardCoursesRoute: typeof DashboardCoursesRouteWithChildren
   DashboardGrammar2Route: typeof DashboardGrammar2Route
   DashboardHomeRoute: typeof DashboardHomeRoute
   DashboardLessonsRoute: typeof DashboardLessonsRoute
-  DashboardPracticeRoute: typeof DashboardPracticeRouteWithChildren
   DashboardProfileRoute: typeof DashboardProfileRoute
   DashboardProgressRoute: typeof DashboardProgressRoute
   DashboardSettingsRoute: typeof DashboardSettingsRoute
   DashboardVocabularyRoute: typeof DashboardVocabularyRoute
+  DashboardPracticeCallRoute: typeof DashboardPracticeCallRoute
+  DashboardPracticeGrammarRoute: typeof DashboardPracticeGrammarRouteWithChildren
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
@@ -1247,11 +1216,12 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardGrammar2Route: DashboardGrammar2Route,
   DashboardHomeRoute: DashboardHomeRoute,
   DashboardLessonsRoute: DashboardLessonsRoute,
-  DashboardPracticeRoute: DashboardPracticeRouteWithChildren,
   DashboardProfileRoute: DashboardProfileRoute,
   DashboardProgressRoute: DashboardProgressRoute,
   DashboardSettingsRoute: DashboardSettingsRoute,
   DashboardVocabularyRoute: DashboardVocabularyRoute,
+  DashboardPracticeCallRoute: DashboardPracticeCallRoute,
+  DashboardPracticeGrammarRoute: DashboardPracticeGrammarRouteWithChildren,
 }
 
 const DashboardRouteWithChildren = DashboardRoute._addFileChildren(

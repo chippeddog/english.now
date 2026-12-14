@@ -1,5 +1,4 @@
 import { storage } from "@english.now/api/lib/storage";
-import { markDailyPracticeActivityCompleted } from "@english.now/api/services/daily-practice-plan";
 import { recordActivity } from "@english.now/api/services/record-activity";
 import { auth } from "@english.now/auth";
 import {
@@ -196,12 +195,6 @@ pronunciation.post(
 			.update(pronunciationSession)
 			.set({ status: "assessing" })
 			.where(eq(pronunciationSession.id, sessionId));
-
-		try {
-			await markDailyPracticeActivityCompleted(session.user.id, { sessionId });
-		} catch (error) {
-			console.error("Failed to complete daily pronunciation activity:", error);
-		}
 
 		recordActivity(session.user.id, "pronunciation", durationSeconds).catch(
 			console.error,

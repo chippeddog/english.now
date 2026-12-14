@@ -1,8 +1,6 @@
-import type {
-	ConversationSessionContext,
-	DailyConversationActivity,
-} from "@english.now/db";
+import type { ConversationSessionContext } from "@english.now/db";
 import {
+	type ConversationActivityPayload,
 	getConversationSessionMeta,
 	normalizeConversationActivityPayload,
 } from "../../services/conversation-mode";
@@ -11,11 +9,11 @@ import {
 	buildConversationSystemPrompt,
 } from "./system";
 
-export function buildConversationSessionFromActivity(
-	activity: DailyConversationActivity,
+export function buildConversationSessionFromPayload(
+	payload: ConversationActivityPayload,
 	level: string,
 ) {
-	const normalized = normalizeConversationActivityPayload(activity.payload);
+	const normalized = normalizeConversationActivityPayload(payload);
 	const contextWithoutPrompt: ConversationSessionContext = {
 		mode: normalized.mode,
 		display: {

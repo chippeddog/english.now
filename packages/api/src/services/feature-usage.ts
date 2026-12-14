@@ -8,7 +8,7 @@ import {
 	sql,
 	userProfile,
 } from "@english.now/db";
-import { getDayKey } from "./daily-practice-plan";
+import { getDayKey } from "../lib/timezone";
 
 export type DbExecutor =
 	| typeof db

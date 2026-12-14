@@ -216,7 +216,7 @@ export function DemoStage({
 }
 
 // ---------------------------------------------------------------------------
-// Hero: the dashboard with today's plan, and a correction arriving in a chat
+// Hero: the dashboard with practice activities, and a correction arriving in a chat
 // ---------------------------------------------------------------------------
 
 const SIDEBAR_ITEMS = [
@@ -227,7 +227,7 @@ const SIDEBAR_ITEMS = [
 	{ label: "Progress", icon: BarChart3 },
 ] as const;
 
-const TODAY_PLAN = [
+const PRACTICE_ACTIVITIES = [
 	{
 		emoji: "☕",
 		title: "Ordering at a café",
@@ -314,7 +314,11 @@ function DashboardSidebar() {
 	);
 }
 
-function TodayPlanCard({ item }: { item: (typeof TODAY_PLAN)[number] }) {
+function PracticeActivityCard({
+	item,
+}: {
+	item: (typeof PRACTICE_ACTIVITIES)[number];
+}) {
 	return (
 		<div
 			className={cn(
@@ -523,7 +527,7 @@ export function HeroProductShot() {
 										Good morning, Ana
 									</p>
 									<p className="text-[#5B6478] text-[13px]">
-										Your plan for today is ready.
+										Ready for your next session.
 									</p>
 								</div>
 								<span className="flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-1 font-medium text-[12px] text-orange-700">
@@ -534,17 +538,17 @@ export function HeroProductShot() {
 
 							<div className="mt-6 flex items-baseline justify-between">
 								<p className="font-semibold text-[#172033] text-[13px]">
-									Today's plan
+									Practice
 								</p>
-								<p className="text-[#5B6478] text-[11px]">1 of 3 done</p>
+								<p className="text-[#5B6478] text-[11px]">Pick any session</p>
 							</div>
 							<div className="mt-2.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-								{TODAY_PLAN.map((item, index) => (
+								{PRACTICE_ACTIVITIES.map((item, index) => (
 									<div
 										key={item.title}
 										className={cn(index === 2 && "hidden sm:block")}
 									>
-										<TodayPlanCard item={item} />
+										<PracticeActivityCard item={item} />
 									</div>
 								))}
 							</div>

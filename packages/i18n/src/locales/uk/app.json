@@ -68,20 +68,6 @@
 			"best_other": "Найкраще: {{count}} днів",
 			"practiced": "Практикувався"
 		},
-		"plan": {
-			"title": "План на сьогодні",
-			"progress": "{{done}} з {{total}} виконано",
-			"minutes_one": "{{count}} хв",
-			"minutes_other": "{{count}} хв",
-			"start": "Почати",
-			"resume": "Продовжити",
-			"done": "Виконано",
-			"pro": "Pro",
-			"preparing": "Підготовка плану на сьогодні",
-			"failed": "Не вдалося підготувати план на сьогодні.",
-			"retry": "Спробувати знову",
-			"retrying": "Підготовка…"
-		},
 		"review": {
 			"title": "Перегляд",
 			"words": "Слова",
@@ -122,14 +108,6 @@
 		"longestStreak": "Ваш найдовший рядок - {{count}} днів.",
 		"currentStreakLabel": "Поточний рядок",
 		"longestStreakLabel": "Найдовший рядок"
-	},
-	"todaysActivities": {
-		"title": "Сьогоднішні заняття",
-		"minute_one": "{{count}} хвилина",
-		"minute_other": "{{count}} хвилин",
-		"chat": "Чат",
-		"readAloud": "Читати вголос",
-		"speak": "Говорити"
 	},
 	"practiceTime": {
 		"title": "Щоденний час розмови",

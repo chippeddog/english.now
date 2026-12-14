@@ -1,9 +1,6 @@
-import { useMutation } from "@tanstack/react-query";
 import { Stack } from "expo-router";
-import { useEffect } from "react";
 import { Platform } from "react-native";
 import { useThemeColors } from "@/lib/theme";
-import { trpc } from "@/lib/trpc";
 
 export const unstable_settings = {
 	anchor: "(tabs)",
@@ -11,14 +8,6 @@ export const unstable_settings = {
 
 export default function AppLayout() {
 	const colors = useThemeColors();
-	const ensureTodayPlan = useMutation(
-		trpc.practice.ensureTodayPlan.mutationOptions({}),
-	);
-	const { mutate } = ensureTodayPlan;
-
-	useEffect(() => {
-		mutate();
-	}, [mutate]);
 
 	return (
 		<Stack screenOptions={{ headerShown: false }}>

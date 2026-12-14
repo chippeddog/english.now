@@ -23,6 +23,15 @@ export function safeTimeZone(timeZone: string | null | undefined): string {
 	return timeZone && isValidTimeZone(timeZone) ? timeZone : "UTC";
 }
 
+export function getDayKey(date: Date, timezone: string): string {
+	return new Intl.DateTimeFormat("en-CA", {
+		timeZone: safeTimeZone(timezone),
+		year: "numeric",
+		month: "2-digit",
+		day: "2-digit",
+	}).format(date);
+}
+
 export type TimeZoneChangeDecision =
 	| { allowed: true; changed: boolean }
 	| { allowed: false; retryAt: Date };

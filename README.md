@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/logo.svg" style="border-radius:30px" alt="" width="80" height="80">
+  <img src="assets/logo.svg" alt="" width="80" height="80">
 
   <h1>english.now</h1>
 
@@ -113,7 +113,7 @@ packages/
 ```
 
 - The web and native apps call the API over tRPC (`/trpc`) with cookie or bearer sessions; streaming chat, audio upload and webhooks use REST routes under `/api`.
-- Background work (feedback generation, daily practice plans, pronunciation scoring) runs in pg-boss queues stored in PostgreSQL, so no extra infrastructure is needed.
+- Background work (feedback generation, learning path setup, pronunciation scoring) runs in pg-boss queues stored in PostgreSQL, so no extra infrastructure is needed.
 - Free-tier limits live in `packages/shared/src/feature-limit-config.ts` and are enforced atomically on the server in `packages/api/src/services/feature-usage.ts`.
 
 ## Self-hosting

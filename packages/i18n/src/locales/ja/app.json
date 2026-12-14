@@ -68,20 +68,6 @@
 			"best_other": "最高: {{count}} 日",
 			"practiced": "練習済み"
 		},
-		"plan": {
-			"title": "今日のプラン",
-			"progress": "{{done}} / {{total}} 完了",
-			"minutes_one": "{{count}} 分",
-			"minutes_other": "{{count}} 分",
-			"start": "開始",
-			"resume": "再開",
-			"done": "完了",
-			"pro": "プロ",
-			"preparing": "今日のプランを準備中",
-			"failed": "今日のプランを準備できませんでした。",
-			"retry": "再試行",
-			"retrying": "準備中…"
-		},
 		"review": {
 			"title": "復習",
 			"words": "単語",
@@ -122,14 +108,6 @@
 		"longestStreak": "最長の連続記録は{{count}}日です。",
 		"currentStreakLabel": "現在の連続記録",
 		"longestStreakLabel": "最長の連続記録"
-	},
-	"todaysActivities": {
-		"title": "今日の活動",
-		"minute_one": "{{count}}分",
-		"minute_other": "{{count}}分",
-		"chat": "チャット",
-		"readAloud": "音読",
-		"speak": "話す"
 	},
 	"practiceTime": {
 		"title": "毎日の話す時間",

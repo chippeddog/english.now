@@ -119,7 +119,7 @@ function GrammarTopicPage() {
 					<Button
 						type="button"
 						variant="outline"
-						onClick={() => navigate({ to: "/practice" })}
+						onClick={() => navigate({ to: "/home" })}
 						className="mb-4 rounded-xl"
 					>
 						<ArrowLeft className="size-4" />
@@ -145,7 +145,7 @@ function GrammarTopicPage() {
 				<Button
 					type="button"
 					variant="outline"
-					onClick={() => navigate({ to: "/practice" })}
+					onClick={() => navigate({ to: "/home" })}
 					className="mb-4 rounded-xl"
 				>
 					<ArrowLeft className="size-4" />

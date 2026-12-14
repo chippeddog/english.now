@@ -68,20 +68,6 @@
 			"best_other": "Najlepsza: {{count}} dni",
 			"practiced": "Ćwiczone"
 		},
-		"plan": {
-			"title": "Plan na dziś",
-			"progress": "{{done}} z {{total}} ukończone",
-			"minutes_one": "{{count}} min",
-			"minutes_other": "{{count}} min",
-			"start": "Rozpocznij",
-			"resume": "Wznów",
-			"done": "Ukończone",
-			"pro": "Pro",
-			"preparing": "Przygotowywanie planu na dziś",
-			"failed": "Nie udało się przygotować planu na dziś.",
-			"retry": "Spróbuj ponownie",
-			"retrying": "Przygotowywanie…"
-		},
 		"review": {
 			"title": "Przegląd",
 			"words": "Słowa",
@@ -122,14 +108,6 @@
 		"longestStreak": "Twoja najdłuższa seria to {{count}} dni.",
 		"currentStreakLabel": "Obecna seria",
 		"longestStreakLabel": "Najdłuższa seria"
-	},
-	"todaysActivities": {
-		"title": "Dzisiejsze aktywności",
-		"minute_one": "{{count}} minuta",
-		"minute_other": "{{count}} minut",
-		"chat": "Czat",
-		"readAloud": "Czytaj na głos",
-		"speak": "Mów"
 	},
 	"practiceTime": {
 		"title": "Codzienny czas mówienia",

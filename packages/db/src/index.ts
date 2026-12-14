@@ -11,7 +11,6 @@ export * from "./schema/auth";
 export * from "./schema/content";
 export * from "./schema/conversation";
 export * from "./schema/curriculum";
-export * from "./schema/daily-practice-plan";
 export * from "./schema/daily-suggestion";
 export * from "./schema/feature-usage";
 export * from "./schema/grammar";

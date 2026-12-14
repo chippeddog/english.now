@@ -68,20 +68,6 @@
 			"best_other": "最佳: {{count}} 天",
 			"practiced": "已练习"
 		},
-		"plan": {
-			"title": "今日计划",
-			"progress": "{{done}} 共 {{total}} 完成",
-			"minutes_one": "{{count}} 分钟",
-			"minutes_other": "{{count}} 分钟",
-			"start": "开始",
-			"resume": "继续",
-			"done": "完成",
-			"pro": "专业版",
-			"preparing": "准备今日计划中",
-			"failed": "无法准备今日计划。",
-			"retry": "重试",
-			"retrying": "准备中…"
-		},
 		"review": {
 			"title": "复习",
 			"words": "单词",
@@ -122,14 +108,6 @@
 		"longestStreak": "你最长的连胜是 {{count}} 天。",
 		"currentStreakLabel": "当前连胜",
 		"longestStreakLabel": "最长连胜"
-	},
-	"todaysActivities": {
-		"title": "今天的活动",
-		"minute_one": "{{count}} 分钟",
-		"minute_other": "{{count}} 分钟",
-		"chat": "聊天",
-		"readAloud": "朗读",
-		"speak": "说话"
 	},
 	"practiceTime": {
 		"title": "每日说话时间",

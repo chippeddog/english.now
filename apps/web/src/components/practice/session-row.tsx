@@ -53,10 +53,10 @@ export default function SessionRow({
 				onClick={() => onOpen(session)}
 				className="flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-3"
 			>
-				<div className="flex items-center gap-2">
+				<div className="flex min-w-0 flex-1 items-center gap-2">
 					<ProgressCircle progress={session.score ?? 0} />
 					<div className="flex min-w-0 flex-1 flex-col items-start">
-						<span className="truncate text-left font-medium text-sm">
+						<span className="w-full truncate text-left font-medium text-sm">
 							{session.title}
 						</span>
 						<span className="text-muted-foreground text-xs capitalize italic">

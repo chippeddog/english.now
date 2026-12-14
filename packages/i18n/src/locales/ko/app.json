@@ -68,20 +68,6 @@
 			"best_other": "최고: {{count}}일",
 			"practiced": "연습 완료"
 		},
-		"plan": {
-			"title": "오늘의 계획",
-			"progress": "{{done}} / {{total}} 완료",
-			"minutes_one": "{{count}} 분",
-			"minutes_other": "{{count}} 분",
-			"start": "시작",
-			"resume": "재개",
-			"done": "완료",
-			"pro": "프로",
-			"preparing": "오늘의 계획 준비 중",
-			"failed": "오늘의 계획을 준비할 수 없습니다.",
-			"retry": "다시 시도",
-			"retrying": "준비 중…"
-		},
 		"review": {
 			"title": "복습",
 			"words": "단어",
@@ -122,14 +108,6 @@
 		"longestStreak": "가장 긴 연속 기록은 {{count}}일입니다.",
 		"currentStreakLabel": "현재 연속 기록",
 		"longestStreakLabel": "가장 긴 연속 기록"
-	},
-	"todaysActivities": {
-		"title": "오늘의 활동",
-		"minute_one": "{{count}} 분",
-		"minute_other": "{{count}} 분",
-		"chat": "채팅",
-		"readAloud": "큰 소리로 읽기",
-		"speak": "말하기"
 	},
 	"practiceTime": {
 		"title": "일일 말하기 시간",

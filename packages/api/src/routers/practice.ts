@@ -17,106 +17,15 @@ import {
 	lt,
 	pronunciationSession,
 } from "@english.now/db";
-import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { protectedProcedure, router } from "../index";
-import {
-	ensureTodayPracticePlan,
-	getHomeActivities,
-	getTodayPracticePlanRecord,
-	markDailyPracticeActivityCompleted,
-	markDailyPracticeActivityStarted,
-} from "../services/daily-practice-plan";
 import { getPracticeAccessSummary } from "../services/feature-gating";
 import { recordActivity } from "../services/record-activity";
 
 export const practiceRouter = router({
-	ensureTodayPlan: protectedProcedure.mutation(async ({ ctx }) => {
-		if (!ctx.enqueueDailyPracticePlan) {
-			throw new Error("Daily practice queue is not configured");
-		}
-
-		const { plan, wasEnqueued } = await ensureTodayPracticePlan(
-			ctx.session.user.id,
-			ctx.enqueueDailyPracticePlan,
-		);
-
-		return {
-			status: plan.status,
-			generatedAt: plan.generatedAt,
-			wasEnqueued,
-		};
+	getAccess: protectedProcedure.query(async ({ ctx }) => {
+		return getPracticeAccessSummary(ctx.session.user.id);
 	}),
-
-	getTodayPlan: protectedProcedure.query(async ({ ctx }) => {
-		const { plan } = await getTodayPracticePlanRecord(ctx.session.user.id);
-		const access = await getPracticeAccessSummary(ctx.session.user.id);
-
-		return {
-			status: plan?.status ?? "missing",
-			activities: plan?.activities ?? [],
-			generatedAt: plan?.generatedAt ?? null,
-			error: plan?.error ?? null,
-			access,
-		};
-	}),
-
-	getHomeTodayPlan: protectedProcedure.query(async ({ ctx }) => {
-		const { plan } = await getTodayPracticePlanRecord(ctx.session.user.id);
-		const access = await getPracticeAccessSummary(ctx.session.user.id);
-
-		return {
-			status: plan?.status ?? "missing",
-			activities: plan ? getHomeActivities(plan) : [],
-			generatedAt: plan?.generatedAt ?? null,
-			error: plan?.error ?? null,
-			access,
-		};
-	}),
-
-	startActivity: protectedProcedure
-		.input(
-			z.object({
-				activityId: z.string(),
-				sessionId: z.string(),
-			}),
-		)
-		.mutation(async ({ ctx, input }) => {
-			const success = await markDailyPracticeActivityStarted(
-				ctx.session.user.id,
-				input,
-			);
-
-			if (!success) {
-				throw new Error("Activity not found");
-			}
-
-			return { success: true };
-		}),
-
-	markActivityDone: protectedProcedure
-		.input(
-			z.object({
-				activityId: z.string(),
-				sessionId: z.string(),
-			}),
-		)
-		.mutation(async ({ ctx, input }) => {
-			// Vocabulary reviews are counted per card in vocabulary.reviewWord/reviewPhrase.
-			const success = await markDailyPracticeActivityCompleted(
-				ctx.session.user.id,
-				input,
-			);
-
-			if (!success) {
-				throw new TRPCError({
-					code: "NOT_FOUND",
-					message: "Activity not found",
-				});
-			}
-
-			return { success: true };
-		}),
 
 	deleteSession: protectedProcedure
 		.input(

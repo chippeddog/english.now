@@ -1,12 +1,27 @@
 import { useTranslation } from "@english.now/i18n";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+	useInfiniteQuery,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import ReviewQueue from "@/components/dashboard/home/review-queue";
-import TodayProgress from "@/components/dashboard/home/today-progress";
 import TutorPractice from "@/components/dashboard/home/tutor-practice";
-import TodaysActivities from "@/components/dashboard/todays-activites";
+import Conversation from "@/components/practice/conversation";
+import DeleteSessionDialog, {
+	type DeleteSessionTarget,
+} from "@/components/practice/delete-session-dialog";
+import Grammar from "@/components/practice/grammar/grammar";
+import Pronunciation from "@/components/practice/pronunciation";
+import RecentSessionsSection, {
+	type RecentSessionsFilter,
+} from "@/components/practice/recent-sessions-section";
+import type { PracticeSessionItem } from "@/components/practice/session-row";
+import { useCapabilities } from "@/hooks/use-capabilities";
+import { cn } from "@/lib/utils";
 import { createTitle, PAGE_TITLE } from "@/utils/title";
 import { useTRPC } from "@/utils/trpc";
 import UpgradeSuccessOverlay from "../components/dashboard/upgrade-success-overlay";
@@ -53,21 +68,75 @@ function RouteComponent() {
 	const queryClient = useQueryClient();
 	const navigate = useNavigate();
 	const { t, i18n } = useTranslation("app");
+	const capabilities = useCapabilities();
 	const language = i18n.resolvedLanguage || i18n.language || "en";
 	const { session } = Route.useRouteContext();
 	const { paddle } = Route.useSearch();
 	const [showUpgradeSuccess, setShowUpgradeSuccess] = useState(false);
+	const [filter, setFilter] = useState<RecentSessionsFilter>("all");
+	const [deleteTarget, setDeleteTarget] = useState<DeleteSessionTarget | null>(
+		null,
+	);
 	const { data: profile } = useQuery(trpc.profile.get.queryOptions());
 	const timezone =
 		profile?.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone;
-	const { data: activityDates, isLoading: isActivityDatesLoading } = useQuery(
-		trpc.profile.getWeeklyActivity.queryOptions({ timezone }),
-	);
-	const { data: practiceTimeData, isLoading: isPracticeTimeLoading } = useQuery(
-		trpc.profile.getDailyPracticeTime.queryOptions({ timezone }),
-	);
 	const firstName = session?.user.name?.split(" ")[0] || "Learner";
-	const dailyGoal = profile?.dailyGoal ?? 5;
+
+	const sessionsQueryOptions =
+		trpc.practice.getRecentSessions.infiniteQueryOptions(
+			{ limit: 10, type: filter },
+			{
+				getNextPageParam: (lastPage) => lastPage.nextCursor,
+			},
+		);
+
+	const {
+		data: sessionsData,
+		isLoading: isSessionsLoading,
+		hasNextPage,
+		fetchNextPage,
+		isFetchingNextPage,
+	} = useInfiniteQuery(sessionsQueryOptions);
+
+	const sessions = sessionsData?.pages.flatMap((page) => page.items) ?? [];
+
+	const deleteSession = useMutation(
+		trpc.practice.deleteSession.mutationOptions({
+			onSuccess: () => {
+				queryClient.invalidateQueries({
+					queryKey: trpc.practice.getRecentSessions.pathKey(),
+				});
+				toast.success(t("practice.deleteSuccess"));
+				setDeleteTarget(null);
+			},
+			onError: () => {
+				toast.error(t("practice.deleteError"));
+			},
+		}),
+	);
+
+	const openSession = (practiceSession: PracticeSessionItem) => {
+		if (practiceSession.type === "conversation") {
+			navigate({
+				to: "/conversation/$sessionId",
+				params: { sessionId: practiceSession.id },
+			});
+		}
+
+		if (practiceSession.type === "pronunciation") {
+			navigate({
+				to: "/pronunciation/$sessionId",
+				params: { sessionId: practiceSession.id },
+			});
+		}
+
+		if (practiceSession.type === "grammar") {
+			navigate({
+				to: "/grammar/$sessionId",
+				params: { sessionId: practiceSession.id },
+			});
+		}
+	};
 
 	useEffect(() => {
 		if (!paddle) return;
@@ -137,20 +206,56 @@ function RouteComponent() {
 
 				<div className="flex flex-col gap-4">
 					<TutorPractice />
-					{/* <TodayProgress
-						practiceData={practiceTimeData ?? []}
-						dailyGoal={dailyGoal}
-						timezone={timezone}
-						currentStreak={profile?.currentStreak ?? 0}
-						longestStreak={profile?.longestStreak ?? 0}
-						activityDates={activityDates ?? []}
-						isLoading={isPracticeTimeLoading || isActivityDatesLoading}
-					/> */}
+
+					<div
+						className={cn(
+							"grid grid-cols-1 gap-3",
+							capabilities.pronunciation ? "sm:grid-cols-3" : "sm:grid-cols-2",
+						)}
+					>
+						<Conversation />
+						<Grammar />
+						{capabilities.pronunciation && <Pronunciation />}
+					</div>
 
 					<ReviewQueue />
-					<TodaysActivities />
+
+					<div className="pt-2">
+						<RecentSessionsSection
+							filter={filter}
+							onFilterChange={setFilter}
+							sessions={sessions}
+							isLoading={isSessionsLoading}
+							hasNextPage={hasNextPage}
+							isFetchingNextPage={isFetchingNextPage}
+							onLoadMore={() => fetchNextPage()}
+							onOpenSession={openSession}
+							onDeleteSession={(practiceSession) => {
+								setDeleteTarget({
+									id: practiceSession.id,
+									type: practiceSession.type,
+									title: practiceSession.title,
+								});
+							}}
+						/>
+					</div>
 				</div>
 			</div>
+			<DeleteSessionDialog
+				target={deleteTarget}
+				isPending={deleteSession.isPending}
+				onOpenChange={(open) => {
+					if (!open) {
+						setDeleteTarget(null);
+					}
+				}}
+				onConfirm={(target) => {
+					deleteSession.mutate({
+						sessionId: target.id,
+						type: target.type,
+					});
+				}}
+			/>
 		</>
 	);
 }

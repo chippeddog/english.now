@@ -16,7 +16,7 @@ import { logger } from "hono/logger";
 import { requestId } from "hono/request-id";
 import { WebSocketServer } from "ws";
 import { ZodError } from "zod";
-import { enqueueGenerateDailyPracticePlan, registerAllWorkers } from "./jobs";
+import { registerAllWorkers } from "./jobs";
 import callRoutes from "./routes/call";
 import contentRoutes from "./routes/content";
 import conversationRoutes from "./routes/conversation";
@@ -101,11 +101,7 @@ app.use(
 	trpcServer({
 		router: appRouter,
 		createContext: (_opts, context) => {
-			return createContext({
-				context,
-				enqueueDailyPracticePlan: (data) =>
-					enqueueGenerateDailyPracticePlan(boss, data),
-			});
+			return createContext({ context });
 		},
 		onError: ({ error, path }) => {
 			if (error.code === "INTERNAL_SERVER_ERROR") {

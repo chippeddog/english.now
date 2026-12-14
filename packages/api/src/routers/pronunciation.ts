@@ -1,4 +1,5 @@
 import type {
+	ParagraphItem,
 	PronunciationSessionSummary,
 	WeakPhoneme,
 	WordResult,
@@ -22,10 +23,6 @@ import { z } from "zod";
 import { protectedProcedure, rateLimitedProcedure, router } from "../index";
 import { profileLevelToCefr } from "../lib/cefr";
 import { getOwnedStorageKey, storage } from "../lib/storage";
-import {
-	getTodayPracticePlanRecord,
-	markDailyPracticeActivityStarted,
-} from "../services/daily-practice-plan";
 import {
 	buildSessionCapAccessSummary,
 	consumePracticeSession,
@@ -51,6 +48,16 @@ function getOwnedAudioKeyOrThrow(userId: string, audioUrl: string) {
 	return key;
 }
 
+const paragraphItemSchema = z.object({
+	text: z.string().trim().min(1).max(3000),
+	topic: z.string().trim().min(1).max(200),
+	icon: z.string().trim().min(1).max(16),
+	cefrLevel: z.enum(["A1", "A2", "B1", "B2", "C1", "C2"]),
+	wordCount: z.number().int().min(1).max(500),
+	focusAreas: z.array(z.string().trim().min(1).max(100)).max(10),
+	tips: z.string().trim().min(1).max(1000),
+});
+
 export const pronunciationRouter = router({
 	generatePreview: rateLimitedProcedure(5, 60_000).mutation(async ({ ctx }) => {
 		const userId = ctx.session.user.id;
@@ -72,52 +79,28 @@ export const pronunciationRouter = router({
 
 	startSession: rateLimitedProcedure(5, 60_000)
 		.input(
-			z.object({
-				activityId: z.string(),
-			}),
+			z
+				.object({
+					paragraph: paragraphItemSchema.optional(),
+				})
+				.optional(),
 		)
 		.mutation(async ({ ctx, input }) => {
 			const userId = ctx.session.user.id;
 
-			const [profile, { plan }] = await Promise.all([
-				db
-					.select()
-					.from(userProfile)
-					.where(eq(userProfile.userId, userId))
-					.limit(1),
-				getTodayPracticePlanRecord(userId),
-			]);
+			const [profile] = await db
+				.select()
+				.from(userProfile)
+				.where(eq(userProfile.userId, userId))
+				.limit(1);
 
-			if (!plan || plan.status !== "ready") {
-				throw new TRPCError({
-					code: "PRECONDITION_FAILED",
-					message: "TODAY_PLAN_NOT_READY",
-				});
-			}
-
-			const activity = plan.activities.find(
-				(item) => item.id === input.activityId && item.type === "pronunciation",
-			);
-
-			if (!activity || activity.type !== "pronunciation") {
-				throw new TRPCError({
-					code: "NOT_FOUND",
-					message: "PRACTICE_ACTIVITY_NOT_FOUND",
-				});
-			}
-
-			const level = profileLevelToCefr(profile[0]?.level);
-			const paragraph = activity.payload.paragraph;
-
+			const level = profileLevelToCefr(profile?.level);
 			const sessionId = crypto.randomUUID();
 
 			const { consumed, access } = await consumePracticeSession(
 				userId,
 				"pronunciation_session",
-				{
-					resourceId: sessionId,
-					metadata: { activityId: activity.id },
-				},
+				{ resourceId: sessionId },
 			);
 
 			if (!consumed) {
@@ -128,31 +111,28 @@ export const pronunciationRouter = router({
 				});
 			}
 
-			await db.insert(pronunciationSession).values({
-				id: sessionId,
-				userId,
-				mode: "read-aloud",
-				level,
-				paragraph,
-				items: [paragraph],
-				status: "active",
-			});
+			let paragraph: ParagraphItem;
+			try {
+				paragraph =
+					input?.paragraph ??
+					(await generateParagraph(level, profile?.interests ?? undefined));
 
-			const markedStarted = await markDailyPracticeActivityStarted(userId, {
-				activityId: activity.id,
-				sessionId,
-			});
-
-			if (!markedStarted) {
+				await db.insert(pronunciationSession).values({
+					id: sessionId,
+					userId,
+					mode: "read-aloud",
+					level,
+					paragraph,
+					items: [paragraph],
+					status: "active",
+				});
+			} catch (error) {
 				await releaseFeatureUsage({
 					userId,
 					feature: "pronunciation_session",
 					resourceId: sessionId,
 				});
-				throw new TRPCError({
-					code: "NOT_FOUND",
-					message: "PRACTICE_ACTIVITY_NOT_FOUND",
-				});
+				throw error;
 			}
 
 			return { sessionId, paragraph, level };

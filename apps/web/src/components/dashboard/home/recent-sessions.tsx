@@ -64,7 +64,7 @@ export default function RecentSessions({
 				title={t("home.recent.title")}
 				action={
 					<Link
-						to="/practice"
+						to="/home"
 						className="rounded-md font-medium text-[#5B6478] text-xs outline-none transition-colors hover:text-[#172033] focus-visible:ring-[#007AFF]/40 focus-visible:ring-[3px]"
 					>
 						{t("home.recent.viewAll")}
@@ -132,7 +132,7 @@ export default function RecentSessions({
 							: t("home.recent.empty")}
 					</p>
 					<Link
-						to="/practice"
+						to="/home"
 						className="inline-flex h-8.5 items-center rounded-xl border border-[rgba(23,32,51,0.1)] bg-white px-3 font-medium text-[#172033] text-xs outline-none transition-colors hover:bg-[#F5F7FA] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[2px]"
 					>
 						{t("profile.sessions.startPractice")}

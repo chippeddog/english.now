@@ -33,7 +33,7 @@ function FeedbackPage() {
 
 	useEffect(() => {
 		if (error) {
-			navigate({ to: "/practice" });
+			navigate({ to: "/home" });
 		}
 	}, [error, navigate]);
 

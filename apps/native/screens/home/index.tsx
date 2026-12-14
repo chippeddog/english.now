@@ -4,7 +4,6 @@ import { useDashboardData } from "@/hooks/use-dashboard-data";
 import { ContinueLearningCard } from "@/screens/home/components/continue-learning-card";
 import { ReviewCard } from "@/screens/home/components/review-card";
 import { TodayCard } from "@/screens/home/components/today-card";
-import { TodaysPractice } from "@/screens/home/components/todays-practice";
 
 export function Home() {
 	const dashboard = useDashboardData();
@@ -29,7 +28,6 @@ export function Home() {
 					activityDates={dashboard.activityDates}
 					isLoading={dashboard.isPracticeTimeLoading}
 				/>
-				<TodaysPractice />
 				<ReviewCard />
 			</View>
 		</TabScreen>

@@ -68,20 +68,6 @@
 			"best_other": "الأفضل: {{count}} أيام",
 			"practiced": "تم التدرب"
 		},
-		"plan": {
-			"title": "خطة اليوم",
-			"progress": "{{done}} من {{total}} تم إنجازه",
-			"minutes_one": "{{count}} دقيقة",
-			"minutes_other": "{{count}} دقيقة",
-			"start": "ابدأ",
-			"resume": "استئناف",
-			"done": "تم",
-			"pro": "برو",
-			"preparing": "تحضير خطة اليوم",
-			"failed": "لم يتم تحضير خطة اليوم.",
-			"retry": "حاول مرة أخرى",
-			"retrying": "جارٍ التحضير…"
-		},
 		"review": {
 			"title": "مراجعة",
 			"words": "كلمات",
@@ -122,14 +108,6 @@
 		"longestStreak": "أطول سلسلة لك هي {{count}} أيام.",
 		"currentStreakLabel": "السلسلة الحالية",
 		"longestStreakLabel": "أطول سلسلة"
-	},
-	"todaysActivities": {
-		"title": "أنشطة اليوم",
-		"minute_one": "{{count}} دقيقة",
-		"minute_other": "{{count}} دقائق",
-		"chat": "دردشة",
-		"readAloud": "القراءة بصوت عالٍ",
-		"speak": "تحدث"
 	},
 	"practiceTime": {
 		"title": "وقت التحدث اليومي",

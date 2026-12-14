@@ -68,20 +68,6 @@
 			"best_other": "Mejor: {{count}} días",
 			"practiced": "Practicado"
 		},
-		"plan": {
-			"title": "Plan de hoy",
-			"progress": "{{done}} de {{total}} completado",
-			"minutes_one": "{{count}} min",
-			"minutes_other": "{{count}} min",
-			"start": "Comenzar",
-			"resume": "Reanudar",
-			"done": "Hecho",
-			"pro": "Pro",
-			"preparing": "Preparando el plan de hoy",
-			"failed": "No se pudo preparar el plan de hoy.",
-			"retry": "Intentar de nuevo",
-			"retrying": "Preparando…"
-		},
 		"review": {
 			"title": "Revisión",
 			"words": "Palabras",
@@ -122,14 +108,6 @@
 		"longestStreak": "Tu racha más larga es de {{count}} días.",
 		"currentStreakLabel": "Racha Actual",
 		"longestStreakLabel": "Racha Más Larga"
-	},
-	"todaysActivities": {
-		"title": "Actividades de Hoy",
-		"minute_one": "{{count}} minuto",
-		"minute_other": "{{count}} minutos",
-		"chat": "Chat",
-		"readAloud": "Leer en Voz Alta",
-		"speak": "Hablar"
 	},
 	"practiceTime": {
 		"title": "Tiempo diario de práctica",

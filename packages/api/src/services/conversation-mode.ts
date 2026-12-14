@@ -6,12 +6,21 @@ import type {
 	ConversationSessionDisplay,
 	ConversationSessionModeConfig,
 	ConversationSessionParticipants,
-	DailyConversationActivity,
 } from "@english.now/db";
 
 export const DEFAULT_CONVERSATION_AI_ROLE = "conversation partner";
 
-type ConversationActivityPayload = DailyConversationActivity["payload"];
+export type ConversationActivityPayload = {
+	scenario: string;
+	scenarioName: string;
+	scenarioDescription: string;
+	aiRole?: string;
+	userRole?: string | null;
+	goals?: string[];
+	mode?: ConversationPracticeMode;
+	modeConfig?: ConversationSessionModeConfig;
+	scenarioType?: ConversationScenarioType;
+};
 
 export type NormalizedConversationActivityPayload = {
 	sourceId: string;

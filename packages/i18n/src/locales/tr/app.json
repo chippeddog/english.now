@@ -68,20 +68,6 @@
 			"best_other": "En iyi: {{count}} gün",
 			"practiced": "Pratik yapıldı"
 		},
-		"plan": {
-			"title": "Bugünün planı",
-			"progress": "{{done}} / {{total}} tamamlandı",
-			"minutes_one": "{{count}} dk",
-			"minutes_other": "{{count}} dk",
-			"start": "Başla",
-			"resume": "Devam et",
-			"done": "Tamamlandı",
-			"pro": "Pro",
-			"preparing": "Bugünün planı hazırlanıyor",
-			"failed": "Bugünün planı hazırlanamadı.",
-			"retry": "Tekrar dene",
-			"retrying": "Hazırlanıyor…"
-		},
 		"review": {
 			"title": "Gözden Geçir",
 			"words": "Kelimeler",
@@ -122,14 +108,6 @@
 		"longestStreak": "En uzun seriniz {{count}} gün.",
 		"currentStreakLabel": "Mevcut Seri",
 		"longestStreakLabel": "En Uzun Seri"
-	},
-	"todaysActivities": {
-		"title": "Bugünün Etkinlikleri",
-		"minute_one": "{{count}} dakika",
-		"minute_other": "{{count}} dakika",
-		"chat": "Sohbet",
-		"readAloud": "Sesli Oku",
-		"speak": "Konuş"
 	},
 	"practiceTime": {
 		"title": "Günlük konuşma süresi",

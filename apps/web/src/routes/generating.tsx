@@ -25,7 +25,7 @@ export const Route = createFileRoute("/generating")({
 const SETUP_STAGES = [
 	"Matching your CEFR starting unit",
 	"Tailoring speaking scenarios to your goals",
-	"Preparing today's practice plan",
+	"Setting up your personalized practice",
 ] as const;
 
 function GeneratingPage() {
@@ -116,7 +116,7 @@ function GeneratingPage() {
 						Setting up your course
 					</h1>
 					<p className="mt-2 text-[#5B6478] text-sm leading-relaxed">
-						We're preparing your personalized lessons and daily speaking plan.
+						We're preparing your personalized lessons and speaking practice.
 					</p>
 				</div>
 

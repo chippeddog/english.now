@@ -10,15 +10,13 @@ import { usePostHog } from "@posthog/react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Headphones, Loader2, Phone } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
 import { cn } from "@/lib/utils";
 import { useTRPC } from "@/utils/trpc";
 import { TutorAvatar } from "./tutor-avatar";
-
-const MAX_TOPICS = 10;
 
 export function TutorPicker() {
 	const { t } = useTranslation("app");
@@ -31,25 +29,13 @@ export function TutorPicker() {
 	const [topic, setTopic] = useState<string | null>(null);
 	const [isStarting, setIsStarting] = useState(false);
 
-	const { data: planData } = useQuery(
-		trpc.practice.getTodayPlan.queryOptions(),
-	);
-	const access = planData?.access ?? null;
+	const { data: access } = useQuery(trpc.practice.getAccess.queryOptions());
 	const isLocked = Boolean(
 		access && !access.isPro && !access.conversation.hasAccess,
 	);
 	const maxMinutes = Math.round(getCallMaxSeconds(access?.isPro ?? false) / 60);
 	const tutor = getCallTutor(tutorId);
-
-	const topics = useMemo(() => {
-		const planTopics = (planData?.activities ?? [])
-			.filter((activity) => activity.type === "conversation")
-			.map((activity) => activity.title);
-		return Array.from(new Set([...planTopics, ...CALL_TOPIC_PRESETS])).slice(
-			0,
-			MAX_TOPICS,
-		);
-	}, [planData?.activities]);
+	const topics = CALL_TOPIC_PRESETS;
 
 	const handleCall = async () => {
 		if (isLocked) {
@@ -81,7 +67,7 @@ export function TutorPicker() {
 				topic,
 			});
 			void queryClient.invalidateQueries({
-				queryKey: trpc.practice.getTodayPlan.queryKey(),
+				queryKey: trpc.practice.getAccess.queryKey(),
 			});
 			navigate({ to: "/call/$sessionId", params: { sessionId } });
 		} catch (error) {

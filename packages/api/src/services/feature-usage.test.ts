@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getDayKey } from "./daily-practice-plan";
+import { getDayKey } from "../lib/timezone";
 import { getWeekDayKeys, isWithinUsageLimit } from "./feature-usage";
 
 describe("getWeekDayKeys", () => {

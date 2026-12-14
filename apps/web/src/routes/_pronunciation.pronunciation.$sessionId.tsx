@@ -214,7 +214,7 @@ function PronunciationSessionPage() {
 
 	useEffect(() => {
 		if (error) {
-			navigate({ to: "/practice" });
+			navigate({ to: "/home" });
 		}
 	}, [error, navigate]);
 
@@ -273,7 +273,7 @@ function PronunciationSessionPage() {
 						<div className="container relative z-10 mx-auto max-w-3xl px-4">
 							<nav className="flex grid-cols-2 items-center justify-between py-5 md:grid-cols-5">
 								<div className="items-center gap-2 md:flex">
-									<Logo link="/practice" onClick={handleLogoClick} />
+									<Logo link="/home" onClick={handleLogoClick} />
 								</div>
 								<div className="flex items-center gap-2">
 									<ReportIssueDialog
@@ -350,7 +350,7 @@ function PronunciationSessionPage() {
 						<div className="container relative z-10 mx-auto max-w-5xl px-4">
 							<nav className="flex grid-cols-2 items-center justify-between py-5 md:grid-cols-5">
 								<div className="items-center gap-2 md:flex">
-									<Logo link="/practice" />
+									<Logo link="/home" />
 								</div>
 								<Link
 									to="/pronunciation"

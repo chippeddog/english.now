@@ -14,12 +14,6 @@ type PracticeAccessSummary = {
 	};
 };
 
-type AiActivity = {
-	id: string;
-	type: "conversation" | "pronunciation";
-	sessionId?: string | null;
-};
-
 export type PracticeGateState = "available" | "resume" | "locked";
 
 export function getPracticeTypeGateState(
@@ -33,26 +27,6 @@ export function getPracticeTypeGateState(
 	}
 
 	if (featureAccess?.latestResourceId) {
-		return "resume";
-	}
-
-	return "locked";
-}
-
-export function getActivityGateState(
-	access: PracticeAccessSummary | null | undefined,
-	activity: AiActivity,
-): PracticeGateState {
-	const featureAccess = access?.[activity.type];
-
-	if (!access || access.isPro || featureAccess?.hasAccess) {
-		return "available";
-	}
-
-	if (
-		activity.sessionId &&
-		activity.sessionId === featureAccess?.latestResourceId
-	) {
 		return "resume";
 	}
 

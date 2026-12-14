@@ -337,6 +337,13 @@
 			"when": 1796754380161,
 			"tag": "0047_revenuecat_grace_period",
 			"breakpoints": true
+		},
+		{
+			"idx": 48,
+			"version": "7",
+			"when": 1797261632629,
+			"tag": "0048_drop_daily_practice_plan",
+			"breakpoints": true
 		}
 	]
 }

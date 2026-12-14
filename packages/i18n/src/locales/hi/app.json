@@ -68,20 +68,6 @@
 			"best_other": "सर्वश्रेष्ठ: {{count}} दिन",
 			"practiced": "अभ्यास किया"
 		},
-		"plan": {
-			"title": "आज की योजना",
-			"progress": "{{done}} का {{total}} पूरा हुआ",
-			"minutes_one": "{{count}} मिनट",
-			"minutes_other": "{{count}} मिनट",
-			"start": "प्रारंभ करें",
-			"resume": "पुनः प्रारंभ करें",
-			"done": "पूरा हुआ",
-			"pro": "प्रो",
-			"preparing": "आज की योजना तैयार कर रहे हैं",
-			"failed": "आज की योजना तैयार नहीं हो सकी।",
-			"retry": "फिर से प्रयास करें",
-			"retrying": "तैयार कर रहे हैं…"
-		},
 		"review": {
 			"title": "समीक्षा",
 			"words": "शब्द",
@@ -122,14 +108,6 @@
 		"longestStreak": "आपकी सबसे लंबी लकीर {{count}} दिन की है।",
 		"currentStreakLabel": "वर्तमान लकीर",
 		"longestStreakLabel": "सबसे लंबी लकीर"
-	},
-	"todaysActivities": {
-		"title": "आज की गतिविधियाँ",
-		"minute_one": "{{count}} मिनट",
-		"minute_other": "{{count}} मिनट",
-		"chat": "चैट",
-		"readAloud": "जोर से पढ़ें",
-		"speak": "बोलें"
 	},
 	"practiceTime": {
 		"title": "दैनिक बोलने का समय",

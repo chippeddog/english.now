@@ -86,7 +86,7 @@ function ConversationPage() {
 
 	useEffect(() => {
 		if (sessionError) {
-			navigate({ to: "/practice" });
+			navigate({ to: "/home" });
 		}
 	}, [sessionError, navigate]);
 
@@ -141,13 +141,13 @@ function ConversationPage() {
 					<div className="container relative z-10 mx-auto max-w-5xl px-4">
 						<nav className="flex grid-cols-2 items-center justify-between py-5 md:grid-cols-5">
 							<div className="items-center gap-2 md:flex">
-								<Logo link="/practice" />
+								<Logo link="/home" />
 							</div>
 							<Button
 								variant="outline"
 								size="icon"
 								className="size-9 cursor-pointer rounded-xl shadow-none md:hidden"
-								onClick={() => navigate({ to: "/practice" })}
+								onClick={() => navigate({ to: "/home" })}
 							>
 								<ArrowLeft className="size-4" strokeWidth={2} />
 							</Button>
@@ -181,7 +181,7 @@ function ConversationPage() {
 					<nav className="flex grid-cols-2 items-center justify-between py-5 md:grid-cols-5">
 						<div className="flex items-center gap-1">
 							<div className="relative inline-flex">
-								<Logo link="/practice" onClick={handleLogoClick} />
+								<Logo link="/home" onClick={handleLogoClick} />
 								{instructions ? (
 									<Popover
 										open={instructionsOpen}

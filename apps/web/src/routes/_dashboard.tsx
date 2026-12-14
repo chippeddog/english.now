@@ -1,16 +1,13 @@
-import { useMutation } from "@tanstack/react-query";
 import {
 	createFileRoute,
 	Outlet,
 	redirect,
 	useRouterState,
 } from "@tanstack/react-router";
-import { useEffect } from "react";
 import { AppMobileNav, AppSidebar } from "@/components/app/sidebar";
 import RouteLoader from "@/components/loader";
 import { getProfile } from "@/functions/get-profile";
 import { getUser } from "@/functions/get-user";
-import { useTRPC } from "@/utils/trpc";
 
 export const Route = createFileRoute("/_dashboard")({
 	beforeLoad: async ({ context }) => {
@@ -40,21 +37,6 @@ function DashboardPending() {
 }
 
 function DashboardLayout() {
-	const trpc = useTRPC();
-	const ensureTodayPlan = useMutation(
-		trpc.practice.ensureTodayPlan.mutationOptions({}),
-	);
-
-	useEffect(() => {
-		if (!ensureTodayPlan.isPending && !ensureTodayPlan.isSuccess) {
-			ensureTodayPlan.mutate();
-		}
-	}, [ensureTodayPlan.isPending, ensureTodayPlan.isSuccess]);
-
-	// const matches = useMatches();
-	// const isSettingsPage = matches.some(
-	// 	(match) => match.pathname === "/settings",
-	// );
 	// Check if we're transitioning to a different layout (like conversation)
 	const isTransitioningAway = useRouterState({
 		select: (s) => {

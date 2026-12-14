@@ -48,10 +48,7 @@ export default function TutorPractice({ className }: { className?: string }) {
 
 	const [isStarting, setIsStarting] = useState(false);
 
-	const { data: planData } = useQuery(
-		trpc.practice.getTodayPlan.queryOptions(),
-	);
-	const access = planData?.access ?? null;
+	const { data: access } = useQuery(trpc.practice.getAccess.queryOptions());
 	const isLocked = Boolean(
 		access && !access.isPro && !access.conversation.hasAccess,
 	);
@@ -89,10 +86,7 @@ export default function TutorPractice({ className }: { className?: string }) {
 				source: "home_hero",
 			});
 			void queryClient.invalidateQueries({
-				queryKey: trpc.practice.getTodayPlan.queryKey(),
-			});
-			void queryClient.invalidateQueries({
-				queryKey: trpc.practice.getHomeTodayPlan.queryKey(),
+				queryKey: trpc.practice.getAccess.queryKey(),
 			});
 			void queryClient.invalidateQueries({
 				queryKey: trpc.profile.getUsageLimits.queryKey(),
@@ -129,7 +123,7 @@ export default function TutorPractice({ className }: { className?: string }) {
 
 			<div className="relative z-10 flex flex-1 items-center justify-between gap-6">
 				<div className="flex min-w-0 max-w-md flex-1 flex-col self-stretch">
-					<h2 className="font-semibold text-[#172033] text-[1.625rem] leading-[1.18] tracking-[-0.024em] md:text-[1.75rem]">
+					<h2 className="font-semibold text-2xl text-[#172033] leading-[1.18] tracking-[-0.024em]">
 						{t("home.tutor.title")}
 					</h2>
 
