@@ -1,357 +1,357 @@
 # english.now design system
 
-The marketing site and app share one idea: **English happens in conversation, in real places.** Every page is built from three things — a place (a scene), a conversation (a thread), and a correction (the moment you get it right). Everything else stays quiet so those three can carry the page.
+One idea runs through both the marketing site and the app: **speak first, fix as you go.** Every screen is built around real spoken English — human tutors on live calls, word-level pronunciation feedback, inline mistake corrections, and short daily practice. Everything around those moments stays quiet on crisp white paper so the product itself carries the page.
 
-References this system draws from:
+What makes it ours:
 
-- Linq-style framed grid: a fixed-width column with hairline rails, two-tone headlines, a phone in front of an atmospheric image, quiet logo strip.
-- AutoSend-style painted scenes: product UI sitting inside a painterly landscape instead of on a flat gradient.
-- Dockset-style floating objects: small, real UI fragments scattered around a centered statement.
-
-What makes it ours: the scenes are places where people actually need English (a café counter, an airport gate, an interview room), and the signature detail is the correction — a wavy rose underline under what you said, resolved by a lime fix from Now.
+- **Sunlit sky blue, deep midnight ink, and white paper.** Cool, clear, iOS-native restraint — warm human photography supplies the warmth, not a cream background.
+- **Living product fragments instead of feature cards.** Real conversations, pronunciation rings, spaced-repetition decks, and iPhone frames show the product working rather than describing it.
+- **Two clear brand characters.** A glossy midnight-indigo mascot (with blinking pearl eyes) for brand moments and onboarding, and photographic tutors (Emma, Jack, Priya, Leo) for speaking practice.
+- **Selective Liquid Glass.** Tactile translucent glass appears only on three signature touchpoints — the dashboard tutor call card, the onboarding mascot bubble, and the mobile floating tab bar. Everywhere else stays flat, crisp, and quiet.
 
 ---
 
-## 1. Color
+## 1. Anti-slop rules
 
-Base palette. Cool and clean, not cream; ink-blue, not tinted black.
+Treat these as hard constraints on every new page, component, and refactor.
+
+### Never use these visual defaults
+
+- **No AI cliché palettes:** no warm cream (`#F4F1EA`) with terracotta/clay, no dark-mode acid green, no purple-to-pink SaaS gradients, and **no legacy lime (`#D8FF76`)** in new UI.
+- **No broadsheet rail grids:** no full-height `border-x` vertical rails boxing the page. Use open white space and clean alignment.
+- **No SaaS card-kit monotony:** never lay out features as identical white boxes with an icon circle, a title, two lines of copy, identical border-radius, and `shadow-md`. Vary container material, scale, and live UI inside each tile.
+- **No template chrome:**
+  - No tracked-out `ALL-CAPS` eyebrows above headings.
+  - No decorative `01 / 02 / 03` markers on unordered grids (use numbers only when order genuinely matters).
+  - No `WORD — fragment` labels or middle-dot meta soup (`A · B · C`) in primary UI; separate items with spacing or distinct pills.
+  - No `→` appended to button or link copy. Use lucide `ArrowUpRight` only on text navigation links and `ArrowRight` only on explicit forward-step onboarding CTAs.
+- **No typographic tells:**
+  - Never color, bold, or italicize a single word inside a headline.
+  - Never put `font-bold` on `font-geist-serif` — Geist Serif ships in weight `400` only, so bolding triggers browser faux-bold.
+  - Never use `italic` on buttons, tabs, or section subheadings.
+  - Never use monospace for UI labels, badges, or marketing stats; use Geist Sans with `tabular-nums`.
+- **No glass or shadow sprawl:** never put Liquid Glass on standard cards, settings groups, modals, or forms. Never use muddy grey `rgba(0,0,0,0.1)` drop shadows; all shadows are tinted with Ink (`rgba(23,32,51,...)`).
+- **No blanket motion:** no fade-and-slide-up on every section, no hover-lift on every card, no decorative floating blobs.
+
+---
+
+## 2. Color
+
+Cool, clear, and light-first. Ink-navy for structure, Sky Blue for brand energy and forward action, pure white for breathing room.
+
+### Core palette
 
 | Name | Hex | Role |
 | --- | --- | --- |
-| Ink | `#172033` | Headlines, primary buttons, body text on light |
-| Slate | `#5B6478` | Second clause of headlines, secondary text |
-| Paper | `#FFFFFF` | Page and panel background |
-| Mist | `#F5F7FA` | Section wash, scene fallbacks, input fills |
-| Now lime | `#D8FF76` | The tutor's identity: Now mark, Now's highlights, success |
-| Signal blue | `#007AFF` | The learner's own messages, and only those |
+| Ink | `#172033` (`#16152A` display) | Headlines, primary marketing buttons, primary body text |
+| Slate | `#5B6478` (`#8892A4` muted) | Second clause of headlines, subtitles, secondary copy, icons |
+| Paper | `#FFFFFF` | Page canvas, cards, sidebar, lifted fragments |
+| Mist | `#F5F7FA` (`#FAFBFD` hover, `#EEF1F5` track) | Recessed bento tiles, secondary fills, progress tracks, hover surfaces |
+| Sky | `#28A4FE` → `#1D92FB` | Brand mark backdrop, forward-action CTAs (`gradientBlue`), active nav icons, progress fills |
+| Night | `#0B111D` (`#0E1524` tiles) | Dark focal surfaces: closing CTA card, live call phone screen, scenario showcase |
 
-Supporting colors:
+### Supporting & semantic colors
 
 | Name | Value | Role |
 | --- | --- | --- |
-| Rule | `rgba(23,32,51,0.08)` | Hairlines, rails, dividers, panel borders |
-| Rule strong | `rgba(23,32,51,0.14)` | Input borders, outline buttons |
-| Lime deep | `#3F6212` (`text-now-deep`) | Text on lime, the "fix" word in corrections |
-| Lime gradient | `radial-gradient(100% 100% at 50% 0%, #EFFF9B 0%, #D8FF76 60%, #C6F64D 100%)` (`bg-now-gradient`) | Now mark, `progress` button, learner wins |
-| Correction rose | `#FB7185` (`rose-400`) | Wavy underline under a mistake. Never a fill, never text color |
+| Cobalt | `#0062CC` (and `#3479D7` progress) | Corrected phrase text, Pro badge text, high-contrast blue accents on light surfaces |
+| Ice | `#EEF7FF` | Selected option/tab fills, inline correction callout fill, Pro badge background |
+| Signal blue | `#007AFF` | Learner chat bubbles, focus rings, text links |
+| Tutor bubble | `#E9E9EB` / `#F2F4F7` | Tutor chat bubbles on light surfaces (with Ink text) |
+| Rule | `rgba(23,32,51,0.08)` | Panel borders, sidebar divider, table rules |
+| Rule subtle | `rgba(23,32,51,0.06)` | Inner list dividers, subtle ring borders |
+| Rule strong | `rgba(23,32,51,0.14)` | Input borders, outline buttons, hover borders |
+| Mistake rose | `#F43F5E` (`#FFB4C0` on blue bubbles) | Wavy underline under a learner's mistake. Never a card fill or body text color |
+| Verified emerald | `#22C55E` / `#16A34A` | Pronunciation score rings, "Sounds natural" check, saved words, live tutor dot |
+| Attention amber | `#F59E0B` / `#FFB020` | Pronunciation words needing work, star ratings |
 
 ### Rules
 
-- **Blue means "you", lime means "Now".** Never use Signal blue for decoration or links, and never put lime on something the learner said. This mapping is the product's grammar; keep it identical in the hero, features, and the app.
-- **Primary actions are Ink**, not lime. Lime CTAs (`<Button variant="progress">`) are reserved for in-app moments of progress: "Continue", "Start lesson", "Claim streak".
-- Lime is never used as large background fill on marketing pages. It appears in small, meaningful doses.
-- Rose only appears as a wavy underline (`decoration-wavy decoration-rose-400 underline-offset-[3px]`). Errors in forms use `destructive`, not rose.
-- Black is `#000` only for device hardware (phone bezels, notch). Everything that looks "black" in UI is Ink.
+- **Ink anchors marketing; Sky Blue drives action.** On the marketing hero and navbar, primary buttons are solid Ink (`bg-primary`). Sky Blue (`variant="gradientBlue"`) is reserved for high-intent momentum: starting a tutor call, advancing onboarding, upgrading to Pro, and the closing CTA.
+- **Blue chat grammar:** Signal blue (`#007AFF`) means **you** (the learner's own spoken or typed bubble). Neutral light (`#E9E9EB` / `#F2F4F7`) means the **tutor**. Never flip this mapping.
+- **Correction grammar:** Rose wavy underline marks the slip; an Ice callout (`bg-[#EEF7FF] border-[#28A4FE]/25`) with Cobalt (`#0062CC`, weight 600) shows the better phrasing. Errors in forms use `destructive`, never rose.
+- **Night is rare:** use `#0B111D` / `#0E1524` sparingly (closing CTA, live voice-call screen, dark scenario bento) lit with a single restrained azure radial glow (`rgba(40,164,254,0.22–0.32)`). Never turn the whole marketing page dark.
+- **Pure `#000` is for device bezels only.** All dark UI text and surfaces use Ink or Night.
 
-### Skill-area tints
+### Skill-area icon tints (in-app only)
 
-Each skill area gets one pastel tint, reused from the avatar faces. Use them for the area's icon chip and soft scene accents only.
+Each practice area keeps one soft pastel tint for its 36px (`size-9 rounded-[10px]`) icon chip on the dashboard and review queue. Never expand these into full card backgrounds.
 
 | Area | Tint | Hex |
 | --- | --- | --- |
-| Conversation | sky | `#C5E0FF` |
-| Pronunciation | peach | `#FFD0B5` |
-| Vocabulary | amber | `#FFE3A3` |
-| Grammar | violet | `#E3D4FF` |
-| Review | mint | `#C8F5C4` |
+| Conversation | Sky | `#C5E0FF` |
+| Pronunciation | Peach | `#FFD0B5` |
+| Vocabulary | Amber | `#FFE3A3` |
+| Grammar | Violet | `#E3D4FF` |
+| Review | Mint | `#C8F5C4` |
 
 ### CEFR badges
 
-Unchanged: A1 emerald, A2 teal, B1 blue, B2 indigo, C1 purple, C2 rose. Badges use the `-50` background and `-700` text of each hue, radius 6px, weight 500, sentence case ("B1", not "LEVEL B1").
+A1 emerald, A2 teal, B1 blue, B2 indigo, C1 purple, C2 rose — using the Tailwind `-50` fill and `-700` text of each hue, `rounded-md` (6px), weight 500–600, sentence case (`"B1"`, never `"LEVEL B1"`).
 
 ---
 
-## 2. Typography
+## 3. Brand characters
+
+The brand uses two distinct visual presences with non-overlapping jobs:
+
+- **The Mascot (`LogoMark` & `Mascot`):** A glossy midnight-indigo figure (`#424262` → `#1E1C3A` → `#181633` → `#3479D7`) with luminous pearl eyes (`#FFFFFF` → `#C4D6F0`). Inside `LogoMark`, it sits in a Sky Blue (`#28A4FE` → `#1D92FB`) squircle and performs a quick double-blink on hover/focus. In onboarding (`WelcomeStep`), the full-body mascot breathes, tracks pointer gaze, and reacts to dialogue beats. Never flatten it into a solid silhouette or pair it with lime.
+- **Human Tutors (`Emma`, `Jack`, `Priya`, `Leo`):** Warm photographic portraits (`/images/home/tutor-*.jpg`), always cropped with `object-cover object-[50%_18%]` or `object-top` so faces stay centered and unobstructed. Tutors carry the human presence in conversations, calls, and pronunciation coaching — replacing abstract illustrations or painted landscapes.
+
+---
+
+## 4. Typography
 
 Two clearly distinct families:
 
-- **Geist Serif** (`font-geist-serif`, self-hosted from `public/fonts/geist-serif`, Latin only) for the hero headline and closing CTA headline only. Weight 400, tight tracking, Ink color. Cyrillic text (Ukrainian) falls back to **Lyon Display**, which is next in the font stack.
-- **Geist Variable** for everything else, with Noto Sans Arabic for RTL.
-
-The serif is rare on purpose; section headlines stay in Geist and use the two-tone treatment below.
+- **Geist Serif** (`font-geist-serif`, self-hosted from `public/fonts/geist-serif`, weight **400 only**) — Editorial warmth for major headlines: marketing hero `h1`, marketing section `h2`s, onboarding question headings, and in-app page greetings (`Good morning, …`, profile name).
+- **Geist Variable** (`font-sans`) — Functional clarity for everything else: bento card titles (`h3`), body paragraphs, UI controls, chat bubbles, navigation, and numbers (`tabular-nums`).
+- **Noto Sans Arabic** (`font-arabic`) — Automatic fallback for Arabic RTL.
 
 ### Scale
 
-Based on the classic typographic scale (12, 14, 16, 18, 21, 24, 36, 48, 60).
-
-| Token | Size / line-height | Weight | Tracking | Use |
+| Role | Size / line-height | Family & weight | Tracking | Use |
 | --- | --- | --- | --- | --- |
-| `display` | 40 → 68px / 1.02 | 400 (Geist Serif) | -0.035em | Hero headline only |
-| `h2` | 36px / 1.12 | 600 | -0.022em | Section headline |
-| `h3` | 21px / 1.3 | 600 | -0.012em | Feature title, panel title |
-| `lead` | 18px / 1.55 | 400 | -0.005em | Hero and section subtitle |
-| `body` | 16px / 1.6 | 400 | 0 | Paragraphs |
-| `ui` | 14px / 1.45 | 500 | 0 | Buttons, nav, labels |
-| `caption` | 12px / 1.4 | 500 | 0 | Timestamps, meta, avatar counts |
+| `hero` | `40 → 68px` / `1.08–1.20` | Geist Serif 400 | `-0.055em` | Marketing hero `h1` |
+| `section` | `36 → 56px` / `1.05` | Geist Serif 400 | `-0.035em` | Marketing section `h2`, closing CTA |
+| `app-title` | `30 → 36px` / `1.10` | Geist Serif 400 | `-0.03em` | Dashboard greeting, profile header, onboarding question |
+| `card-title` | `24 → 32px` / `1.08–1.18` | Geist Sans 600 | `-0.024em` to `-0.03em` | Bento tile `h3`, dashboard hero card |
+| `panel-title` | `15 → 16px` / `1.3` | Geist Sans 600 | `-0.012em` | In-app panel headers, practice cards |
+| `lead` | `16 → 18px` / `1.55` | Geist Sans 400 | `0` | Hero and section subtitles |
+| `body` | `15 → 16px` / `1.6` | Geist Sans 400 | `0` | Paragraphs, quotes, explanations |
+| `ui` | `14px` / `1.4` | Geist Sans 500 | `0` | Buttons, nav items, inputs, list rows |
+| `caption` | `11 → 13px` / `1.35` | Geist Sans 400–500 | `0` | Dates, timestamps, phonetics, counts |
 
 Tailwind recipes:
 
 ```txt
-display  font-geist-serif font-normal text-[clamp(2.5rem,5.4vw,4.25rem)] leading-[1.02] tracking-[-0.035em] text-[#172033]
-h2       font-semibold text-[2.25rem] leading-[1.12] tracking-[-0.022em] text-[#172033]
-h3       font-semibold text-[1.3125rem] leading-[1.3] tracking-[-0.012em]
-lead     text-lg leading-[1.55] text-[#5B6478]
+hero       font-geist-serif font-normal text-[#16152a] text-[clamp(2.5rem,min(4.7vw,8svh),4.25rem)] leading-[1.08] tracking-[-0.055em]
+section    font-geist-serif font-normal text-[#172033] text-[clamp(2.25rem,4.6vw,3.5rem)] leading-[1.05] tracking-[-0.035em]
+app-title  font-geist-serif font-normal text-[#172033] text-4xl leading-[1.1] tracking-[-0.03em]
+card-title font-semibold text-[#172033] text-[1.75rem] leading-[1.08] tracking-[-0.03em] md:text-[2rem]
+lead       text-[#5B6478] text-lg leading-[1.55]
 ```
 
-### The two-tone headline
+### Headline & measure rules
 
-The signature type treatment, from the Linq reference. A headline is **one short claim in Ink, followed by its explanation in Slate**, same size and weight.
-
-```tsx
-<h2 className="max-w-[22ch] font-semibold text-[2.25rem] leading-[1.12] tracking-[-0.022em] text-[#172033]">
-	Just start talking.{" "}
-	<span className="text-[#5B6478]">
-		Now answers like a person, and fixes your English as you go.
-	</span>
-</h2>
-```
-
-Rules:
-
-- Split only at a sentence boundary. The Ink part is a complete sentence; the Slate part is one or more complete sentences.
-- Never color, bold, or italicize a single word or phrase inside a headline.
-- Hero headlines may be one tone only when they are a single short sentence.
-- Max width `22ch` for h2, `18ch` for display. Body copy max `68ch`, lead max `56ch`.
-
-### Avoid
-
-- All-caps labels or tracked-out eyebrows.
-- Monospace for data or labels.
-- Middle-dot meta strings (`A · B · C`); use separate elements with spacing.
-- `→` appended to button or link text. If a link needs an affordance, use a lucide `ArrowUpRight` icon only on external links.
+- **Two-tone headlines:** When a section heading has two clauses, set the first in Ink (`#172033`) and the second in Slate (`#5B6478`), same family, size, and weight (`font-normal` in Geist Serif). Split strictly at a sentence or clause boundary — never accent a single word.
+- **Line lengths:** Display and section headings `18ch–20ch`, bento card titles `14ch–18ch`, subtitles `40ch–44ch`, body paragraphs max `68ch`. Use `text-balance` on headlines.
+- **Numeric alignment:** Always add `tabular-nums` on timers, scores, streaks, prices, and lesson progress (`3/8`, `02:14`, `5 of 12`).
 
 ---
 
-## 3. Layout
+## 5. Layout & surfaces
 
-### The frame
+### Open canvas, calm structure
 
-Content lives in a single centered column, `max-w-5xl` (1024px, matching the navbar), with **two vertical hairline rails** at its edges that run the full page height. Sections are separated by horizontal hairlines that meet the rails, so the page reads as one continuous framed sheet.
-
-```
- ┌──────────────────────────────────────────────┐   ← navbar, rails start here
- │                                              │
- │  section                                     │
- │                                              │
- ├──────────────────────────────────────────────┤   ← section rule meets rails
- │  section                                     │
- ├───────────────────────┬──────────────────────┤   ← split sections share a vertical rule
- │  copy                 │  scene / demo        │
- └───────────────────────┴──────────────────────┘
-```
-
-```tsx
-<div className="mx-auto max-w-5xl border-x border-[rgba(23,32,51,0.08)]">
-	<section className="border-b border-[rgba(23,32,51,0.08)] px-6 py-20 md:px-10 md:py-28">…</section>
-</div>
-```
-
-- Rails are visible from `md` up. On mobile, drop the rails and keep only horizontal rules.
-- Inner horizontal padding: 24px mobile, 40px desktop. Section vertical padding: 80px mobile, 112px desktop.
-- Content is **left-aligned** by default. Centered alignment is used only for the hero and the closing CTA.
-- Inside the frame, scenes and demos may bleed to the rails (no inner padding) — this is how panels feel "set into" the page rather than floating on it.
-
-### Spacing
-
-4px base. Use 4, 8, 12, 16, 24, 32, 48, 64, 80, 112. Headline to lead: 16px. Lead to actions: 32px. Section header to content: 48px.
+- **Navbar:** `max-w-7xl mx-auto px-4`, sticky `bg-white/70 backdrop-blur-md`, 3-column desktop grid (`[1fr_auto_1fr]`) with Logo left, centered links, Sign in (ghost) + Sign up (primary Ink) right.
+- **Marketing pages:** `max-w-6xl mx-auto px-4` on clean white paper. Sections breathe with `mt-20 md:mt-32` vertical rhythm and asymmetric `7fr / 5fr` section headers (`md:items-end`) — headline left, subtitle/action right. Center alignment is reserved for the Hero, Social Proof title, Pricing header, and Closing CTA.
+- **In-app shell (`_dashboard`):**
+  - Desktop (`lg+`): Fixed `w-60` sticky white sidebar (`border-r border-[rgba(23,32,51,0.08)]`) + centered `max-w-2xl mx-auto px-4` primary column for daily focus (dashboard, profile, settings). Use `max-w-5xl` only for dense libraries (vocabulary tables, course catalogs).
+  - Mobile (`< lg`): Floating Liquid Glass pill tab bar pinned above the bottom safe area (`pb-[calc(5.5rem+env(safe-area-inset-bottom))]` on `<main>`).
+- **Onboarding:** Focused single-column stage (`max-w-[440px]` welcome, narrow centered list for selections) with generous top/bottom padding and a single bottom primary CTA.
 
 ### Radius hierarchy
 
-Radius tells you what something is. Don't use one radius for everything.
+Radius encodes hierarchy — do not apply one radius everywhere.
 
-| Radius | Use |
-| --- | --- |
-| 6px | Badges, icon chips, keyboard keys |
-| 10px (`--radius`) | Buttons, inputs, small controls |
-| 16px | Panels, app windows, demo cards |
-| 24px | Scene frames (the painted image containers) |
-| 18px with one 6px corner | Chat bubbles (tail corner toward the speaker) |
-| full | Avatars, the phone notch, status pills |
-
-### Elevation
-
-Three levels only.
-
-| Level | Value | Use |
+| Radius | Class | Use |
 | --- | --- | --- |
-| Flat | `border border-[rgba(23,32,51,0.08)]` | Most panels inside the frame |
-| Lifted | `0 0 0 1px rgba(0,0,0,.05), 0 10px 10px -5px rgba(0,0,0,.04), 0 20px 25px -5px rgba(0,0,0,.04), 0 20px 32px -12px rgba(0,0,0,.04)` | App windows and floating objects over a scene |
-| Device | `0 28px 60px -16px rgba(0,0,0,0.55)` | The phone mock only |
+| `6px` | `rounded-md` | CEFR badges, plan pills, micro-tags |
+| `10px` | `rounded-[10px]` | Standard buttons, inputs, 36px skill icon chips |
+| `12px` | `rounded-xl` | Nav links, large buttons (`size="lg"`), inner callouts, list selections |
+| `16px` | `rounded-2xl` | In-app panels, settings groups, option cards, floating hero fragments |
+| `18px` + `6px` tail | `rounded-[18px] rounded-br-md` / `rounded-bl-md` | Chat bubbles (sharp corner toward the speaker) |
+| `24–28px` | `rounded-3xl` / `rounded-[28px]` | Marketing bento tiles, pricing cards, dark closing CTA, onboarding bubble |
+| `full` | `rounded-full` | Avatars, live badges, billing toggle, mobile tab bar, Liquid Glass call button |
 
-No soft grey drop shadow (`rgba(0,0,0,.1)`) on cards, no gradient washes as decoration.
+### Three elevation & surface tiers
 
----
-
-## 4. Signature patterns
-
-### Scene + thread (the memorable thing)
-
-A painted or photographic place where English is needed, inside a 24px-radius frame, with the product placed on top: the phone mock or an app window showing a real conversation.
-
-```
- ┌───────────────────────────────────────────┐
- │  painted café, soft and slightly blurred   │
- │                       ┌────────────┐       │
- │                       │  9:15      │       │
- │                       │  Cafe order│       │
- │                       │  ○ You're… │       │
- │                       │   I want ● │  ← wavy rose underline
- │                       │  ○ I'd like│  ← lime-deep fix
- │                       └────────────┘       │
- └───────────────────────────────────────────┘
-```
-
-- Scenes depict places, not abstract gradients: café, airport gate, office, train platform, doctor's waiting room, hotel desk. The scene and the thread must match (café scene → "Cafe order" thread).
-- Style: painterly or soft-focus photography, cool daylight palette, low contrast so the UI stays readable. No people's faces in focus.
-- One scene per section at most, and not every section gets one. Use scenes for the hero and at most two feature sections.
-- Images: `object-cover`, served as AVIF/WebP, with a Mist fallback background so the frame never flashes white.
-
-### The correction
-
-The product's core moment, and the only "decorative" highlight in the system.
-
-- The learner's mistake: wavy rose underline, shown only inside the learner's own bubble.
-- Now's fix: the corrected phrase in Lime deep (`text-lime-800`), weight 600. Nothing else in the sentence is styled.
-- Use the existing `RichText` / `Highlight` approach in `components/home/hero.tsx` for consistency.
-
-### Chat bubbles
-
-- Learner: `bg-[#007AFF] text-white`, right-aligned, `rounded-[18px] rounded-br-md`.
-- Now: `bg-[#E9E9EB] text-[#172033]`, left-aligned with the Now mark, `rounded-[18px] rounded-bl-md`, sender name "Now" in caption size above.
-- Copy in demo threads is real and short: realistic phrases a learner at the target CEFR level would say, including realistic mistakes.
-
-### Floating objects
-
-From the Dockset reference. Small, real fragments of the product scattered around a centered statement: a streak counter, a vocabulary card ("pick up — to collect someone"), a pronunciation score ring, a CEFR badge, a 5-minute lesson timer.
-
-- Use this in **one section only** (recommended: the "everything in one app" overview or the closing CTA), never alongside a scene in the same viewport.
-- 5–8 objects, each a working miniature of a real component, Lifted elevation, rotated between -4° and 4°.
-- Objects never overlap the headline's text box. Hide half of them below `md`; hide all below `sm`.
-
-### Section header
-
-A small icon chip identifies the skill area, followed by the two-tone headline.
-
-```tsx
-<div className="flex items-center gap-2 text-sm font-medium text-[#172033]">
-	<span className="flex size-6 items-center justify-center rounded-md bg-[#C5E0FF]">
-		<MessagesSquare className="size-3.5" />
-	</span>
-	Conversations
-</div>
-```
-
-- The label names a real product area (Conversations, Pronunciation, Vocabulary, Grammar, Review) and uses that area's tint. Sentence case.
-- Sections that are not about a product area (FAQ, pricing, testimonials) get no label — just the headline.
-
-### Numbering
-
-Numbered markers only for real sequences: onboarding steps, a lesson's parts, "how it works" when the order matters. Feature grids are never numbered.
-
----
-
-## 5. Components
-
-### Buttons
-
-| Variant | Recipe | Use |
+| Tier | Recipe | Use |
 | --- | --- | --- |
-| Primary | `bg-[#172033] text-white hover:bg-[#172033]/90 rounded-[10px] h-10 px-5` | Main action per view (marketing) |
-| Secondary | `border border-[rgba(23,32,51,0.14)] bg-white text-[#172033] hover:bg-[#F5F7FA]` | "Watch demo", "Log in" |
-| Progress | `<Button variant="progress">` | In-app forward motion only |
-| Logo | `<Button variant="logo">` (`bg-logo-gradient`, the Now mark's navy body) | Branded dark CTAs |
-| Ghost | `hover:bg-[#F5F7FA]` | Nav links, toolbar actions |
+| **1. Quiet panel** | White + `border border-[rgba(23,32,51,0.08)] shadow-[0_1px_2px_rgba(23,32,51,0.04)]`, or Mist `#F5F7FA` + `ring-1 ring-[rgba(23,32,51,0.06)]` | Default in-app cards, practice entries, review queue, settings groups, recessed bento tiles |
+| **2. Lifted fragment** | `shadow-[0_0_0_1px_rgba(23,32,51,0.06),0_10px_10px_-5px_rgba(23,32,51,0.04),0_20px_25px_-5px_rgba(23,32,51,0.05),0_20px_32px_-12px_rgba(23,32,51,0.06)]` | Hero floating UI fragments, floating breakdown callouts over bento tiles, pricing cards |
+| **3. Liquid Glass** | Translucent white-to-ice linear gradient, crisp white inner top specular highlight (`inset 0 1.5px 1px rgba(255,255,255,0.96)`), subtle sky caustic refraction, `backdrop-blur-2xl backdrop-saturate-180` | **Strictly 3 surfaces:** Dashboard `TutorPractice` card, Onboarding `WelcomeStep` speech bubble, Mobile floating `AppMobileNav` pill |
 
-- One primary button per view. Hero: primary + secondary, never two primaries.
-- Under a hero CTA, an optional caption line in Slate states the terms plainly ("Free to start. No card needed."), like Dockset's pricing line.
-- Focus: `focus-visible:ring-[3px] focus-visible:ring-[#007AFF]/40` on every interactive element.
+### Hardware framing
 
-### Inputs
-
-Mist fill, Rule strong border, 10px radius, 40px height. On focus, white fill and a Signal blue ring. An inline "try it" input (like Linq's "Enter your website") works here as "Type a sentence you're unsure about" → Now's correction appears below it.
-
-### Logo strip
-
-One row, grayscale logos at 60% opacity, separated from neighbors by section rules only. No "Trusted by" label — the strip speaks for itself; if one is needed, sentence case in Slate.
-
-### Navbar
-
-Logo left, links centered or next to the logo, "Log in" (ghost) and "Get started" (primary Ink) right. Sticky with `bg-white/70 backdrop-blur-md`; the bottom rule appears on scroll (already implemented in `components/navbar.tsx`).
+When showing mobile UI in marketing sections, render live React UI behind the transparent `/iphone-17-pro-silver.png` frame (screen inset `left/right: 5.2%`, `top/bottom: 2.4%`, `rounded-[15.7%/7.2%]`, shadow `0 24px 48px -12px rgba(23,32,51,0.22)`). Never use low-res static screenshots when a live miniature component can render crisply at any DPI.
 
 ---
 
-## 6. Page anatomy (marketing home)
+## 6. Signature patterns
+
+### Hero constellation
+
+Centered Geist Serif display headline, concise subtitle, and primary + secondary button pair — orbited on desktop (`lg+`) by six real product moments rotated gently (`-2°` to `2°`):
+
+1. **Café thread** — Jack's avatar, learner slip with wavy rose underline, typing dots resolving to an Ice-blue fix card.
+2. **Saved word deck** — Fanned spaced-repetition cards cycling smoothly with phonetic transcription and review interval.
+3. **Pronunciation score** — Listening waveform resolving into an emerald `92` ring + Priya's tip.
+4. **Grammar fix** — Irregular verb correction (`goed` → `went`) with CEFR tag.
+5. **Today's lesson** — 5-segment Sky Blue progress bar + streak counter.
+6. **Live voice/video call** — Learner voice note + Emma's live portrait tile with ticking call timer and live audio bars.
+
+Responsive adaptation: on `md` (tablet), split into 3-card top and bottom clusters; below `md` (mobile), collapse into a single edge-to-edge scrolling marquee strip below the CTAs.
+
+### Asymmetric feature bento
+
+A 12-column grid (`gap-4`) of `rounded-[28px]` tiles that deliberately contrast materials instead of repeating a card template:
+
+- **Full-bleed photographic card (5 cols):** Dark scrim over real learner photography, white title top-left, live listening pill + glass caption + emerald "Sounds natural" badge anchored bottom-left.
+- **Recessed Mist + Hardware card (7 cols):** `#F5F7FA` surface, left copy, right iPhone 17 Pro running "Read aloud" with word-level emerald/amber coloring, overlapped by a Lifted white pronunciation breakdown card.
+- **Full-width white showcase (12 cols):** White with subtle bottom-right sky radial glow (`rgba(40,164,254,0.14)`), left title + bottom-aligned description & skill chips, right pair of live light/dark iPhones (Emma video chat + Priya voice call).
+
+### The correction moment
+
+The product's defining micro-interaction:
+
+- Inside the learner's Signal Blue bubble: `underline decoration-[#FFB4C0] decoration-wavy underline-offset-[3px]` (or `decoration-[#F43F5E]` on white surfaces).
+- In the fix callout (`rounded-xl border border-[#28A4FE]/25 bg-[#EEF7FF]`): the corrected phrase is `font-semibold text-[#0062CC]`; a single short line below in Slate explains why in plain English.
+
+### Comparison + tangible friction
+
+Never ship a bare feature-matrix checkmark table. Pair the table (with a subtle `bg-[#28A4FE]/[0.08]` wash on the English Now column) with a recessed Mist card showing **proportional monthly cost bars** and a **booked-solid tutor calendar** overlapped by a Lifted "Now — Ready when you are" card.
+
+### Calm in-app dashboard
 
 ```
- navbar
- ├─ hero ─────────────── centered display headline, lead, primary + secondary, caption
- │                       below: scene + thread (phone over café scene, or app window + phone)
- ├─ logo strip
- ├─ Conversations ────── split: two-tone header left, live thread demo right (bleeds to rail)
- ├─ Pronunciation ────── split reversed: waveform + score demo left, copy right
- ├─ Vocabulary ───────── full width: word cards from a real conversation, SM-2 "review in 3 days"
- ├─ everything in one ── centered statement with floating objects
- ├─ testimonials ─────── 3 columns of plain quotes with face + name + level badge, divided by rules
- ├─ pricing
- ├─ FAQ ──────────────── left: h2, right: accordion, separated by rules
- └─ closing CTA ──────── scene frame with centered headline and primary button over it
- footer
+┌────────────┬────────────────────────────────────────┐
+│ Sidebar    │  Tuesday, December 15                  │
+│ w-60       │  Good morning, Name  (Geist Serif 400) │
+│            │                                        │
+│ [Logo]     │  ┌──────────────────────────────────┐  │
+│            │  │ Liquid Glass Tutor Call Card     │  │
+│ • Home     │  │ [Start call (Sky Blue pill)] (◯) │  │
+│   Lessons  │  └──────────────────────────────────┘  │
+│   Vocab    │                                        │
+│   Profile  │  ┌────────┐  ┌────────┐  ┌──────────┐  │
+│            │  │ [sky]  │  │ [vio]  │  │ [peach]  │  │
+│ 🔥 12  5m  │  │ Chat   │  │Grammar │  │Pronunc.  │  │
+│ [Upgrade]  │  └────────┘  └────────┘  └──────────┘  │
+│ [Account]  │                                        │
+│            │  ┌──────────────────────────────────┐  │
+│            │  │ Review queue                     │  │
+│            │  │ ──────────────────────────────── │  │
+│            │  │ [amb] Words              [12]  › │  │
+│            │  │ [vio] Mistakes            [4]  › │  │
+│            │  │ [ava] Practice call            › │  │
+│            │  └──────────────────────────────────┘  │
+└────────────┴────────────────────────────────────────┘
 ```
 
-The hero and closing CTA bookend the page with scenes; the middle stays white and ruled.
+### Onboarding welcome stage
+
+A whisper-faint monochrome SVG line backdrop (`5–7%` Ink opacity, radial edge mask) sits behind a centered Liquid Glass speech bubble with downward glass tail and the interactive full-body `Mascot`. Subsequent steps use clean Geist Serif question titles over selectable white `rounded-2xl` cards that shift to `border-[#28A4FE] bg-[#EEF7FF]/80 shadow-[0_0_0_1px_#28A4FE]` when chosen.
 
 ---
 
-## 7. Motion
+## 7. Components
 
-- **One orchestrated moment:** in the hero, the thread plays in once on load — messages appear in order, the rose underline draws under "want", then Now's fix fades in with the lime word. Total under 3 seconds. It does not loop.
-- Motion that answers an action is welcome: accordion expanding, a word card flipping, a bubble sending.
-- No fade-and-slide-up on every section, no hover lift on every card, no parallax on scenes.
-- `prefers-reduced-motion: reduce` shows the final state of the thread immediately.
-- Easing: `cubic-bezier(0.2, 0.8, 0.2, 1)`; durations 150ms (UI), 300ms (reveals).
+### Buttons (`components/ui/button.tsx`)
 
----
+| Variant | Appearance | Use |
+| --- | --- | --- |
+| `default` | Solid Ink (`bg-primary text-primary-foreground`) | Primary marketing actions (Navbar Sign up, Hero Get started) |
+| `gradientBlue` | Sky Blue gradient (`from-[#1D92FB] to-[#28A4FE]`, subtle inner top highlight) | High-intent forward actions: Start call, onboarding Continue, popular Pro CTA, closing CTA |
+| `outline` | White fill, `border-[rgba(23,32,51,0.14)]`, Ink text, Mist hover | Secondary actions ("Book a demo", non-popular pricing tiers) |
+| `ghost` | Transparent, subtle neutral hover | Navbar "Sign in", secondary toolbar actions |
+| `destructive` | Red fill / text | Sign out, irreversible deletion |
 
-## 8. Writing
+Rules:
 
-- Write from the learner's side: "Practice ordering coffee," not "Scenario-based conversational modules."
-- Headlines state what you can do, plainly. The Ink clause is the promise; the Slate clause is how it works.
-- CTAs say exactly what happens: "Start speaking", "Watch the demo", "Review 12 words". The same action keeps the same name through the flow ("Start lesson" → toast "Lesson started").
-- Errors say what happened and how to fix it, without apology: "That email is already registered. Log in instead."
-- Empty states invite action: "No saved words yet. Words you get wrong in conversations show up here."
-- Sentence case everywhere, including buttons and nav.
-- All copy goes through `@english.now/i18n`; design with the longest likely translation in mind (German, Ukrainian) and check RTL (Arabic) for mirrored layouts — bubble sides flip, rails don't.
+- **One primary CTA per viewport.** Hero uses `default` + `outline`; Closing CTA uses `gradientBlue` + translucent dark outline (`bg-white/[0.06] border-white/15`). Never place two filled primaries side by side.
+- **Tactile press feedback** on high-touch app buttons: `active:scale-[0.97]` to `active:scale-[0.985]`.
+- **Visible keyboard focus** on every interactive element: `focus-visible:ring-[3px] focus-visible:ring-[#28A4FE]/40` (or `#007AFF]/40`).
 
----
+### Navigation
 
-## 9. Quality floor
+- **App desktop sidebar (`components/app/sidebar.tsx`):** `w-60`, active item uses a spring-animated Ice pill (`layoutId="sidebar-nav-pill"`, `rgba(242,249,255,0.96)` with `1px rgba(40,164,254,0.16)` ring) and switches the icon from `outlined` Slate to `filled` Sky (`#1D92FB`). Bottom utility stack holds Streak + Daily Commitment Ring (`CommitmentRing`), sky-tinted Upgrade card (free users only), and Account Switcher popover.
+- **App mobile bar:** Floating Liquid Glass pill (`rounded-full`) with sliding frosted lens (`LIQUID_GLASS_TAB_LENS`) behind the active tab.
 
-- Responsive to 360px wide. Split sections stack copy-first. The phone mock stays; the desktop app window hides below `md`.
-- Contrast: Slate on white is 5.7:1 (passes AA for body). Never put Slate on Mist under 14px. Lime deep on lime passes; white on lime does not — never use it.
-- Visible keyboard focus on every interactive element.
-- Decorative UI fragments in scenes and floating objects are `aria-hidden`; the real headline and CTA carry the meaning.
-- Dark mode: Paper → `#0F1522`, Ink → `#E8ECF3`, Slate → `#98A1B3`, rules at `rgba(255,255,255,0.08)`. Blue and lime keep their roles unchanged. Scenes get a 20% darkening overlay.
+### Grouped lists & settings
+
+Use white `rounded-2xl` containers with `border-[rgba(23,32,51,0.08)]`, `shadow-[0_1px_2px_rgba(23,32,51,0.04)]`, and `divide-y divide-[rgba(23,32,51,0.06)]`. Rows have comfortable touch targets (`min-h-12`, hover `bg-[#F5F7FA]`) and subtle `ChevronRight` affordances (`rtl:rotate-180`).
 
 ---
 
-## 10. Tokens to add to `src/index.css`
+## 8. Marketing home anatomy (`_public.index.tsx`)
 
-Several classes used across the app today (`font-display`, `text-marketing-ink`, `bg-success`, `bg-warning`) have no matching theme token, so they currently render nothing. Defining them here makes the system real (`--color-now`, `--color-now-deep`, and the `bg-now-gradient` utility already exist):
+```
+Navbar (sticky translucent white, max-w-7xl)
+├─ Hero ──────────── centered Geist Serif h1, subtitle, Ink + Outline CTAs
+│                    orbited by 6 living product fragments (mobile: marquee)
+├─ subtle divider ── border-t border-border/50
+├─ Features ──────── 7/5 serif two-tone header + 12-col asymmetric bento
+│                    (Photo 5 cols, Mist + iPhone 7 cols, White + Dual iPhones 12 cols)
+├─ Social Proof ──── full-bleed dual-row testimonial marquee (pauses on hover)
+├─ Compare ───────── 7/5 serif header + Mist cost/calendar card + highlighted table
+├─ Pricing ───────── centered serif header, pill billing toggle, 3 lifted cards (Pro ringed Sky)
+├─ FAQ ───────────── 1/4 serif intro + contact link, 3/4 clean ruled accordion
+└─ Closing CTA ───── Night (#0B111D) rounded-3xl card, subtle dot grid & azure halo, Sky CTA
+Footer (4-col link grid, mascot mark, language switcher)
+```
+
+---
+
+## 9. Motion
+
+- **Spend boldness on one orchestrated moment per view.** In the hero, floating fragments settle in with a tight stagger (`delay: 0.25 + index * 0.08`), then two one-shot product reveals play once (`CafeThread` typing → fix at `2.4s`; `PronunciationCard` listening → `92` ring at `2.8s`).
+- **Living cues stay quiet:** live audio bars, ticking call timer, cycling saved-word deck, and hover-pausable testimonial marquees run gently without stealing focus from headlines.
+- **Functional UI physics:**
+  - Active nav pill spring: `type: "spring", stiffness: 480, damping: 36, mass: 0.85`.
+  - Standard ease-out: `[0.2, 0.8, 0.2, 1]` (or `[0.22, 1, 0.36, 1]` for speech-bubble reveals).
+  - Durations: `150ms` hover/press, `280–300ms` state swaps, `600–700ms` hero/chart entrances.
+- **Reduced motion is non-negotiable:** always check `useReducedMotion()` / `motion-reduce:animate-none`. When reduced, disable marquees, breathing/drift loops, and breathing halos, and render revealed demo states immediately.
+
+---
+
+## 10. Writing & localization
+
+- **Write from the learner's seat:** "Practice ordering coffee" or "Small talk at work," never "AI-powered scenario modules."
+- **Plain, active CTAs:** "Start call", "Start speaking", "Get started", "Review 12 words". Keep the action verb identical from trigger to confirmation toast.
+- **Errors don't apologize:** state what happened and what to do next ("That email is already registered. Sign in instead.").
+- **Empty states invite action:** "No saved words yet. Tap any word during a conversation to review it here."
+- **Sentence case everywhere** — headlines, buttons, nav links, tabs, and badges.
+- **14 languages & RTL:** route every string through `@english.now/i18n`. Leave horizontal room for German/Ukrainian expansion and mirror directional arrows (`rtl:rotate-180`) and chat bubbles in Arabic.
+
+---
+
+## 11. Quality floor & dark mode
+
+- **Responsive down to 360px.** Zero horizontal overflow; mobile drawers and floating nav respect `env(safe-area-inset-bottom)`.
+- **Contrast:** Ink on Paper (`16:1`), Slate on Paper (`5.7:1`, AA body), Cobalt `#0062CC` on Ice `#EEF7FF` (passes AA). Never put Slate on Mist below `14px`, and never put white text on pale sky tints.
+- **Accessibility:** mark decorative hero fragments, bento mocks, and SVG backdrops `aria-hidden="true"`. Provide `sr-only` labels on star ratings, icon-only controls, and progress bars. Keep visible keyboard focus rings on every interactive element.
+- **Dark mode direction:** Paper → `#0B111D`, elevated surface → `#121A2B`, Ink → `#F1F5F9`, Slate → `#94A3B8`, rules → `rgba(255,255,255,0.08)`. Sky Blue (`#28A4FE` / `#1D92FB`) and Signal Blue (`#007AFF`) retain their roles unchanged.
+
+---
+
+## 12. Tokens (`src/index.css`) & legacy cleanup
+
+### Target `@theme` tokens to consolidate in `apps/web/src/index.css`
+
+Many components currently hardcode `#172033`, `#5B6478`, `#F5F7FA`, `#28A4FE`, `#1D92FB`, and `rgba(23,32,51,0.08)`. Consolidate them into semantic theme tokens as files are touched:
 
 ```css
 @theme {
-	--font-display:
-		"Geist Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
-
 	--color-ink: #172033;
+	--color-ink-display: #16152a;
 	--color-slate-ink: #5b6478;
+	--color-slate-muted: #8892a4;
 	--color-mist: #f5f7fa;
+	--color-mist-hover: #fafbfd;
+	--color-track: #eef1f5;
+	--color-night: #0b111d;
+
+	--color-sky-top: #28a4fe;
+	--color-sky-bottom: #1d92fb;
+	--color-cobalt: #0062cc;
+	--color-ice: #eef7ff;
 	--color-signal: #007aff;
+
 	--color-rule: rgb(23 32 51 / 0.08);
+	--color-rule-subtle: rgb(23 32 51 / 0.06);
 	--color-rule-strong: rgb(23 32 51 / 0.14);
-	--color-marketing-ink: var(--color-ink);
-	--color-success: #34c759;
-	--color-warning: #ffcc00;
 
 	--tint-conversation: #c5e0ff;
 	--tint-pronunciation: #ffd0b5;
@@ -361,4 +361,15 @@ Several classes used across the app today (`font-display`, `text-marketing-ink`,
 }
 ```
 
-Adding these changes rendering on every page that already uses those class names, so roll it out with a visual pass over the dashboard, onboarding, and lesson screens.
+### Legacy patterns still in the repo — do not copy into new code
+
+When editing older screens, migrate away from these holdovers instead of repeating them:
+
+| Legacy pattern | Found in | Replace with |
+| --- | --- | --- |
+| Lime brand accent (`#D8FF76`, `bg-now-gradient`, `variant="progress"`) | Old sidebar SVGs, some practice modals & badges | Sky Blue (`variant="gradientBlue"`, `#28A4FE` → `#1D92FB`) and Ice/Cobalt (`#EEF7FF` / `#0062CC`) |
+| `font-lyon` + italic tabs/buttons | `vocabulary.tsx`, practice dialogs (`conversation.tsx`, `pronunciation.tsx`) | `font-geist-serif font-normal` for headings; upright `font-sans` for tabs and buttons |
+| `font-bold font-geist-serif` | `home/pricing.tsx`, `home/faq.tsx`, `pricing/plan-cards.tsx` | `font-geist-serif font-normal` (avoids faux-bolding) |
+| `gradientblack` dark charcoal buttons | Practice dialogs, legacy forms | `default` (Ink) or `gradientBlue` (Sky Blue) |
+| Uppercase tracked eyebrows (`COURSE`, `SCENARIOS`) | Optional card chrome in `home/features.tsx` | Sentence-case labels or omit the eyebrow |
+| Old `components/sidebar.tsx` | Deprecated legacy sidebar | `components/app/sidebar.tsx` (`AppSidebar` + `AppMobileNav`) |
