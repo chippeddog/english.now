@@ -61,12 +61,12 @@ function RouteComponent() {
 						<img
 							src={user.image}
 							alt={user.name || t("profile.title")}
-							className="size-15 shrink-0 rounded-full object-cover ring-1 ring-[rgba(23,32,51,0.08)] sm:size-16"
+							className="size-12 shrink-0 rounded-3xl object-cover ring-1 ring-[rgba(23,32,51,0.08)] sm:size-14"
 						/>
 					) : (
 						<div
 							aria-hidden="true"
-							className="flex size-15 shrink-0 select-none items-center justify-center rounded-full bg-[#172033] font-semibold text-lg text-white sm:size-16"
+							className="flex size-12 shrink-0 select-none items-center justify-center rounded-3xl bg-[#172033] font-semibold text-lg text-white sm:size-14"
 						>
 							{getInitials(user?.name)}
 						</div>

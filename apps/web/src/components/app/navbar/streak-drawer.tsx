@@ -537,7 +537,7 @@ export function StreakDrawer({
 
 	return (
 		<Drawer direction="right" open={open} onOpenChange={onOpenChange}>
-			<DrawerContent className="overflow-hidden border border-[rgba(23,32,51,0.08)] bg-[#F4F5F7] shadow-[0_24px_60px_-16px_rgba(23,32,51,0.28),0_4px_16px_-4px_rgba(23,32,51,0.1)] data-[vaul-drawer-direction=right]:inset-y-2.5 data-[vaul-drawer-direction=right]:right-2.5 data-[vaul-drawer-direction=right]:w-[calc(100%-1.25rem)] data-[vaul-drawer-direction=right]:rounded-[28px] data-[vaul-drawer-direction=right]:border-l data-[vaul-drawer-direction=right]:sm:inset-y-3 data-[vaul-drawer-direction=right]:sm:right-3 data-[vaul-drawer-direction=right]:sm:max-w-[392px]">
+			<DrawerContent className="overflow-hidden data-[vaul-drawer-direction=right]:inset-y-2.5 data-[vaul-drawer-direction=right]:right-2.5 data-[vaul-drawer-direction=right]:w-[calc(100%-1.25rem)] data-[vaul-drawer-direction=right]:rounded-[28px] data-[vaul-drawer-direction=right]:border-l data-[vaul-drawer-direction=right]:sm:inset-y-3 data-[vaul-drawer-direction=right]:sm:right-3 data-[vaul-drawer-direction=right]:sm:max-w-[392px]">
 				{streak > 0 ? (
 					<div
 						aria-hidden="true"
