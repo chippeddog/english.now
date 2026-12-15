@@ -39,7 +39,7 @@ export function AdminMenu() {
 					Admin of {CURRENT_WORKSPACE.name}
 				</DropdownMenuItem>
 				<DropdownMenuItem asChild>
-					<Link to="/home">Open learner app</Link>
+					<Link to="/dashboard">Open learner app</Link>
 				</DropdownMenuItem>
 			</DropdownMenuContent>
 		</DropdownMenu>

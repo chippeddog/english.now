@@ -495,7 +495,7 @@ export default function PracticeView({
 					credentials: "include",
 					body: JSON.stringify({ sessionId, durationSeconds }),
 				});
-				navigate({ to: "/home" });
+				navigate({ to: "/dashboard" });
 			}
 		} catch (error) {
 			console.error("Error finishing session:", error);

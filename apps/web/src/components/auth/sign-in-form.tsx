@@ -50,7 +50,7 @@ export default function SignInForm() {
 							method: "email",
 						});
 						navigate({
-							to: "/home",
+							to: "/dashboard",
 						});
 						toast.success(t("auth.toast.signInSuccess"));
 					},
@@ -58,7 +58,7 @@ export default function SignInForm() {
 						if (error.error.status === 403) {
 							authClient.sendVerificationEmail({
 								email: value.email,
-								callbackURL: `${window.location.origin}/home`,
+								callbackURL: `${window.location.origin}/dashboard`,
 							});
 							navigate({
 								to: "/verify",
@@ -117,7 +117,7 @@ export default function SignInForm() {
 								onClick={() =>
 									authClient.signIn.social({
 										provider: "google",
-										callbackURL: `${window.location.origin}/home`,
+										callbackURL: `${window.location.origin}/dashboard`,
 									})
 								}
 							>
@@ -166,7 +166,7 @@ export default function SignInForm() {
 								onClick={() =>
 									authClient.signIn.social({
 										provider: "apple",
-										callbackURL: `${window.location.origin}/home`,
+										callbackURL: `${window.location.origin}/dashboard`,
 									})
 								}
 							>

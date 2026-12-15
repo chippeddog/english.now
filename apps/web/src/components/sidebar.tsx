@@ -10,7 +10,7 @@ export default function Sidebar() {
 
 	const _dashboardLinks = [
 		{
-			to: "/home",
+			to: "/dashboard",
 			label: "Home",
 			icon: (
 				<svg

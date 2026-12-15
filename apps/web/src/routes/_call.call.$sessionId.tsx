@@ -86,7 +86,7 @@ function CallPage() {
 
 	useEffect(() => {
 		if (error) {
-			navigate({ to: "/home" });
+			navigate({ to: "/dashboard" });
 			return;
 		}
 		if (data && !isActiveCall) {

@@ -105,7 +105,7 @@ const PROFILE_MENU_SURFACE_CLASS =
 	"rounded-2xl border border-[rgba(23,32,51,0.09)] bg-white p-1.5 shadow-[0_12px_32px_-8px_rgba(23,32,51,0.12),0_2px_6px_-1px_rgba(23,32,51,0.05)]";
 
 type NavItem = {
-	to: "/home" | "/lessons" | "/vocabulary" | "/profile";
+	to: "/dashboard" | "/lessons" | "/vocabulary" | "/profile";
 	label: string;
 	icon: AppIcon;
 };

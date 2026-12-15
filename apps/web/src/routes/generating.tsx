@@ -67,7 +67,7 @@ function GeneratingPage() {
 			const json = (await res.json()) as { status?: string; error?: string };
 
 			if (json.status === "already_exists" || json.status === "enrolled") {
-				navigate({ to: "/home" });
+				navigate({ to: "/dashboard" });
 				return;
 			}
 
@@ -84,7 +84,7 @@ function GeneratingPage() {
 		if (enrollmentQuery.isLoading) return;
 
 		if (enrollmentQuery.data) {
-			navigate({ to: "/home" });
+			navigate({ to: "/dashboard" });
 			return;
 		}
 

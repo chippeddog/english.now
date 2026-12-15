@@ -517,7 +517,7 @@ export function HeroProductShot() {
 		<div aria-hidden="true" className="relative select-none">
 			<div className="[mask-image:linear-gradient(to_bottom,black_72%,transparent)]">
 				<div className={cn("overflow-hidden rounded-xl bg-white", lifted)}>
-					<BrowserChrome url="english.now/home" />
+					<BrowserChrome url="english.now/dashboard" />
 					<div className="grid h-[600px] md:grid-cols-[190px_minmax(0,1fr)]">
 						<DashboardSidebar />
 						<div className="p-4 md:p-6">

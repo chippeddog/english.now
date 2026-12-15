@@ -125,7 +125,7 @@ export async function openCheckout(options: {
 				showAddDiscounts: true,
 				displayMode: "overlay",
 				theme: "light",
-				successUrl: `${window.location.origin}/home?paddle=true`,
+				successUrl: `${window.location.origin}/dashboard?paddle=true`,
 			},
 		});
 		return true;

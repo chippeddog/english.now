@@ -22,7 +22,7 @@ function CallTutorPage() {
 		<div className="min-h-screen">
 			<div className="container relative z-10 mx-auto max-w-3xl px-4 py-6 pb-12">
 				<Link
-					to="/home"
+					to="/dashboard"
 					className="mb-4 inline-flex items-center gap-1 text-muted-foreground text-sm transition-colors hover:text-foreground"
 				>
 					<ChevronLeft className="size-4" />

@@ -90,7 +90,7 @@ function GrammarMistakeReviewPage() {
 					</p>
 					<Button
 						type="button"
-						onClick={() => navigate({ to: "/home" })}
+						onClick={() => navigate({ to: "/dashboard" })}
 						className="mt-6 rounded-xl"
 					>
 						Back to practice
@@ -137,7 +137,7 @@ function GrammarMistakeReviewPage() {
 				<div className="container relative z-10 mx-auto max-w-3xl px-4">
 					<nav className="flex items-center justify-between py-5">
 						<div className="items-center gap-2 md:flex">
-							<Logo link="/home" onClick={handleLogoClick} />
+							<Logo link="/dashboard" onClick={handleLogoClick} />
 						</div>
 						<div className="flex items-center gap-2">
 							<ReportIssueDialog sessionId={sessionId} sessionType="grammar" />

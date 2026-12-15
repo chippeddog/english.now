@@ -43,7 +43,7 @@ export default function SignUpForm() {
 					email: value.email,
 					password: value.password,
 					name: value.name,
-					callbackURL: `${window.location.origin}/home`,
+					callbackURL: `${window.location.origin}/dashboard`,
 				},
 				{
 					onSuccess: (ctx) => {
@@ -62,7 +62,7 @@ export default function SignUpForm() {
 								},
 							});
 						} else {
-							navigate({ to: "/home" });
+							navigate({ to: "/dashboard" });
 						}
 						toast.success(t("auth.toast.signUpSuccess"));
 					},
@@ -118,7 +118,7 @@ export default function SignUpForm() {
 								onClick={() =>
 									authClient.signIn.social({
 										provider: "google",
-										callbackURL: `${window.location.origin}/home`,
+										callbackURL: `${window.location.origin}/dashboard`,
 									})
 								}
 							>
@@ -169,7 +169,7 @@ export default function SignUpForm() {
 									authClient.signIn.social(
 										{
 											provider: "apple",
-											callbackURL: `${window.location.origin}/home`,
+											callbackURL: `${window.location.origin}/dashboard`,
 										},
 										{
 											onError: (error) => {

@@ -39,7 +39,7 @@ export const Route = createFileRoute("/onboarding")({
 	beforeLoad: async () => {
 		const profile = await getProfile();
 		if (profile?.isOnboardingCompleted) {
-			throw redirect({ to: "/home" });
+			throw redirect({ to: "/dashboard" });
 		}
 		return { profile };
 	},

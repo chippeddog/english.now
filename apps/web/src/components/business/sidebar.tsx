@@ -121,7 +121,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 					<LifeBuoyIcon className="size-[18px]" />
 					Help center
 				</a>
-				<Link to="/home" className={NAV_LINK_CLASS} onClick={onNavigate}>
+				<Link to="/dashboard" className={NAV_LINK_CLASS} onClick={onNavigate}>
 					<ArrowLeftIcon className="size-[18px]" />
 					Back to English Now
 				</Link>

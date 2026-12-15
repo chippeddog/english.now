@@ -23,7 +23,7 @@ export default function VerifyForm({ email }: VerifyFormProps) {
 			await authClient.sendVerificationEmail(
 				{
 					email,
-					callbackURL: `${window.location.origin}/home`,
+					callbackURL: `${window.location.origin}/dashboard`,
 				},
 				{
 					onSuccess: () => {

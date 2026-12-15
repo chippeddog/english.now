@@ -559,7 +559,7 @@ function SessionFeedbackPage() {
 			{/* Header */}
 			<div className="mb-6 flex items-center justify-between">
 				<div className="flex items-center gap-4">
-					<Link to="/home">
+					<Link to="/dashboard">
 						<Button variant="ghost" size="icon" className="rounded-xl">
 							<ArrowLeft className="size-5" />
 						</Button>

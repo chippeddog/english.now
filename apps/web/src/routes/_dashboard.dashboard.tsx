@@ -158,7 +158,7 @@ function RouteComponent() {
 				void queryClient.invalidateQueries();
 				timer = window.setTimeout(() => {
 					setShowUpgradeSuccess(false);
-					void navigate({ to: "/home", replace: true });
+					void navigate({ to: "/dashboard", replace: true });
 				}, 4500);
 				return;
 			}
@@ -166,7 +166,7 @@ function RouteComponent() {
 				toast.info(
 					"Your purchase is still being verified. Check Billing in Settings shortly.",
 				);
-				void navigate({ to: "/home", replace: true });
+				void navigate({ to: "/dashboard", replace: true });
 				return;
 			}
 			timer = window.setTimeout(() => void checkSubscription(), 1500);
@@ -185,7 +185,7 @@ function RouteComponent() {
 				open={Boolean(paddle) && showUpgradeSuccess}
 				onClose={() => {
 					setShowUpgradeSuccess(false);
-					navigate({ to: "/home", replace: true });
+					navigate({ to: "/dashboard", replace: true });
 				}}
 			/>
 			<div className="container relative z-10 mx-auto max-w-2xl px-4 pt-4 pb-16 md:pt-6">

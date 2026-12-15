@@ -5,7 +5,7 @@ import { Button } from "../ui/button";
 export function Demo() {
 	const _dashboardLinks = [
 		{
-			to: "/home",
+			to: "/dashboard",
 			label: "Home",
 			icon: (
 				<svg
