@@ -1,12 +1,9 @@
 import { useTranslation } from "@english.now/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import PlanUsage from "@/components/dashboard/home/plan-usage";
 import RecentSessions from "@/components/dashboard/home/recent-sessions";
-import DailyPracticeTime from "@/components/dashboard/practice-time";
 import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
-import ActivityCalendarCard from "@/components/profile/activity-calendar-card";
-import StudyPlanCard from "@/components/profile/study-plan-card";
+import DailyPracticeTime from "@/components/profile/practice-time";
 import { SettingsIcon, SparklesIcon } from "@/components/ui/icons";
 import { useCapabilities } from "@/hooks/use-capabilities";
 import { cn } from "@/lib/utils";
@@ -34,23 +31,9 @@ function getInitials(name?: string | null) {
 		.toUpperCase();
 }
 
-function formatMemberSince(
-	createdAt: Date | string | null | undefined,
-	locale: string,
-): string | null {
-	if (!createdAt) return null;
-	const date = new Date(createdAt);
-	if (Number.isNaN(date.getTime())) return null;
-	return new Intl.DateTimeFormat(locale, {
-		month: "long",
-		year: "numeric",
-	}).format(date);
-}
-
 function RouteComponent() {
 	const trpc = useTRPC();
-	const { t, i18n } = useTranslation("app");
-	const language = i18n.resolvedLanguage || i18n.language || "en";
+	const { t } = useTranslation("app");
 	const { session } = Route.useRouteContext();
 	const capabilities = useCapabilities();
 	const { openDialog: openUpgradeDialog } = useUpgradeDialog();
@@ -69,13 +52,9 @@ function RouteComponent() {
 	const user = session?.user;
 	const isPro = profile?.subscription.isPro ?? false;
 	const dailyGoal = profile?.dailyGoal ?? 5;
-	const memberSince = formatMemberSince(
-		profile?.createdAt ?? user?.createdAt,
-		language,
-	);
 
 	return (
-		<div className="container relative z-10 mx-auto max-w-5xl px-4 pt-4 pb-16 md:pt-6">
+		<div className="container relative z-10 mx-auto max-w-2xl px-4 pt-4 pb-16 md:pt-6">
 			<header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 				<div className="flex min-w-0 items-center gap-4">
 					{user?.image ? (
@@ -95,7 +74,7 @@ function RouteComponent() {
 
 					<div className="min-w-0">
 						<div className="flex flex-wrap items-center gap-2.5">
-							<h1 className="truncate font-geist-serif text-3xl text-[#172033] leading-[1.1] tracking-[-0.03em] sm:text-4xl">
+							<h1 className="font-geist-serif text-3xl text-[#172033] leading-[1.1] tracking-[-0.03em]">
 								{user?.name || "Learner"}
 							</h1>
 							{!isProfileLoading ? (
@@ -115,11 +94,6 @@ function RouteComponent() {
 						<div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[#5B6478] text-sm">
 							{user?.email ? (
 								<span className="truncate">{user.email}</span>
-							) : null}
-							{memberSince ? (
-								<span className="text-[#8892A4] text-xs">
-									{t("profile.memberSince", { date: memberSince })}
-								</span>
 							) : null}
 						</div>
 					</div>
@@ -146,36 +120,15 @@ function RouteComponent() {
 				</div>
 			</header>
 
-			<div className="grid items-start gap-4 lg:grid-cols-3">
-				<div className="flex flex-col gap-4 lg:col-span-2">
-					<DailyPracticeTime
-						practiceData={practiceTimeData ?? []}
-						dailyGoal={dailyGoal}
-						timezone={timezone}
-						isLoading={isPracticeTimeLoading}
-						showSummary
-					/>
-					<RecentSessions limit={8} showFilters />
-				</div>
-
-				<div className="flex flex-col gap-4">
-					<ActivityCalendarCard
-						currentStreak={profile?.currentStreak ?? 0}
-						longestStreak={profile?.longestStreak ?? 0}
-						dailyGoal={dailyGoal}
-						timezone={timezone}
-					/>
-					<StudyPlanCard
-						level={profile?.level}
-						goal={profile?.goal}
-						dailyGoal={profile?.dailyGoal}
-						nativeLanguage={profile?.nativeLanguage}
-						focusAreas={profile?.focusAreas}
-						interests={profile?.interests}
-						isLoading={isProfileLoading}
-					/>
-					{capabilities.billing ? <PlanUsage /> : null}
-				</div>
+			<div className="flex flex-col gap-4">
+				<DailyPracticeTime
+					practiceData={practiceTimeData ?? []}
+					dailyGoal={dailyGoal}
+					timezone={timezone}
+					isLoading={isPracticeTimeLoading}
+					showSummary
+				/>
+				<RecentSessions limit={8} showFilters />
 			</div>
 		</div>
 	);

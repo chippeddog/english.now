@@ -1,109 +1,114 @@
 {
-  "app": {
-    "name": "English.now"
-  },
-  "actions": {
-    "continue": "続ける",
-    "back": "戻る",
-    "skip": "スキップ",
-    "save": "保存",
-    "cancel": "キャンセル",
-    "confirm": "確認",
-    "delete": "削除",
-    "edit": "編集",
-    "close": "閉じる",
-    "getStarted": "始める"
-  },
-  "errors": {
-    "required": "このフィールドは必須です",
-    "generic": "何かがうまくいきませんでした",
-    "networkError": "ネットワークエラーです。もう一度お試しください。"
-  },
-  "auth": {
-    "signIn": "サインイン",
-    "signUp": "サインアップ",
-    "signOut": "サインアウト",
-    "forgotPassword": "パスワードをお忘れですか？",
-    "resetPassword": "パスワードをリセット",
-    "alreadyHaveAccount": "すでにアカウントをお持ちです",
-    "createAccountTitle": "アカウントを作成",
-    "alreadyHaveAccountPrompt": "すでにアカウントをお持ちですか？",
-    "welcomeBack": "お帰りなさい",
-    "dontHaveAccount": "アカウントをお持ちでないですか？",
-    "continueWithGoogle": "Googleで続行",
-    "signInWithGoogle": "Googleでサインイン",
-    "continueWithApple": "Appleで続行",
-    "orContinueWith": "または続行",
-    "fields": {
-      "name": "名前",
-      "email": "メールアドレス",
-      "password": "パスワード",
-      "confirmPassword": "パスワード確認"
-    },
-    "submitSignUp": "サインアップ",
-    "submitSignIn": "サインイン",
-    "legal": "アカウントを作成またはログインすることで、<br /><terms>利用規約</terms>および<privacy>プライバシーポリシー</privacy>に同意したものとみなされます。",
-    "toast": {
-      "signUpSuccess": "サインアップに成功しました",
-      "signInSuccess": "サインインに成功しました",
-      "verificationSent": "確認メールを送信しました",
-      "passwordResetSent": "パスワードリセットメールを送信しました",
-      "passwordUpdated": "パスワードが正常に更新されました"
-    },
-    "validation": {
-      "nameMin": "名前は2文字以上である必要があります",
-      "invalidEmail": "無効なメールアドレスです",
-      "passwordMin": "パスワードは8文字以上である必要があります"
-    },
-    "verify": {
-      "title": "メールを確認",
-      "sentTo": "確認リンクを送信しました",
-      "resend": "確認メールを再送信",
-      "sending": "送信中...",
-      "changeEmail": "メールアドレスを変更",
-      "spamHint": "メールが見つかりませんか？スパムフォルダを確認するか、新しいリンクを再送信してください。",
-      "logoAlt": "English Now ロゴ"
-    },
-    "reset": {
-      "title": "パスワードをリセット",
-      "description": "新しいパスワードを入力し、確認してパスワードを更新してください。",
-      "submitting": "送信中...",
-      "updatePassword": "パスワードを更新"
-    },
-    "forgot": {
-      "title": "パスワードを忘れた",
-      "description": "メールアドレスを入力すると、パスワードをリセットするためのコードを送信します。",
-      "rememberPassword": "パスワードを覚えていますか？",
-      "backToLogin": "ログインに戻る",
-      "submitting": "送信中...",
-      "sendResetLink": "パスワードをリセット"
-    }
-  },
-  "nav": {
-    "home": "ホーム",
-    "practice": "練習",
-    "vocabulary": "語彙",
-    "lessons": "レッスン",
-    "settings": "設定",
-    "pricing": "価格",
-    "about": "概要",
-    "product": "製品",
-    "blog": "ブログ",
-    "b2b": "法人向け"
-  },
-  "contact": {
-    "title": "お問い合わせ",
-    "subtitle": "ご連絡ください - 数日ではなく、数時間以内にお返事します。",
-    "toastFillAll": "すべての項目を入力してください。",
-    "toastSuccess": "メッセージが送信されました。すぐにご連絡いたします。",
-    "nameLabel": "お名前",
-    "namePlaceholder": "お名前",
-    "emailLabel": "メールアドレス",
-    "emailPlaceholder": "your@email.com",
-    "messageLabel": "メッセージ",
-    "messagePlaceholder": "何について話し合いたいですか？（例：フィードバック、質問、パートナーシップのアイデア、何でも。）",
-    "legal": "フォームを送信することで、<terms>利用規約</terms>および<privacy>プライバシーポリシー</privacy>に同意したことになります。",
-    "sending": "送信中...",
-    "sendMessage": "メッセージを送信"
-  }
+	"app": {
+		"name": "English.now"
+	},
+	"actions": {
+		"continue": "続ける",
+		"back": "戻る",
+		"skip": "スキップ",
+		"save": "保存",
+		"cancel": "キャンセル",
+		"confirm": "確認",
+		"delete": "削除",
+		"edit": "編集",
+		"close": "閉じる",
+		"getStarted": "始める"
+	},
+	"errors": {
+		"required": "このフィールドは必須です",
+		"generic": "何かがうまくいきませんでした",
+		"networkError": "ネットワークエラーです。もう一度お試しください。"
+	},
+	"auth": {
+		"signIn": "サインイン",
+		"signUp": "サインアップ",
+		"signOut": "サインアウト",
+		"forgotPassword": "パスワードをお忘れですか？",
+		"resetPassword": "パスワードをリセット",
+		"alreadyHaveAccount": "すでにアカウントをお持ちです",
+		"createAccountTitle": "アカウントを作成",
+		"alreadyHaveAccountPrompt": "すでにアカウントをお持ちですか？",
+		"welcomeBack": "お帰りなさい",
+		"dontHaveAccount": "アカウントをお持ちでないですか？",
+		"continueWithGoogle": "Googleで続行",
+		"signInWithGoogle": "Googleでサインイン",
+		"continueWithApple": "Appleで続行",
+		"orContinueWith": "または続行",
+		"fields": {
+			"name": "名前",
+			"email": "メールアドレス",
+			"password": "パスワード",
+			"confirmPassword": "パスワード確認"
+		},
+		"submitSignUp": "サインアップ",
+		"submitSignIn": "サインイン",
+		"legal": "アカウントを作成またはログインすることで、<br /><terms>利用規約</terms>および<privacy>プライバシーポリシー</privacy>に同意したものとみなされます。",
+		"toast": {
+			"signUpSuccess": "サインアップに成功しました",
+			"signInSuccess": "サインインに成功しました",
+			"verificationSent": "確認メールを送信しました",
+			"passwordResetSent": "パスワードリセットメールを送信しました",
+			"passwordUpdated": "パスワードが正常に更新されました"
+		},
+		"validation": {
+			"nameMin": "名前は2文字以上である必要があります",
+			"invalidEmail": "無効なメールアドレスです",
+			"passwordMin": "パスワードは8文字以上である必要があります"
+		},
+		"verify": {
+			"title": "メールを確認",
+			"sentTo": "確認リンクを送信しました",
+			"resend": "確認メールを再送信",
+			"sending": "送信中...",
+			"changeEmail": "メールアドレスを変更",
+			"spamHint": "メールが見つかりませんか？スパムフォルダを確認するか、新しいリンクを再送信してください。",
+			"logoAlt": "English Now ロゴ"
+		},
+		"reset": {
+			"title": "パスワードをリセット",
+			"description": "新しいパスワードを入力し、確認してパスワードを更新してください。",
+			"submitting": "送信中...",
+			"updatePassword": "パスワードを更新"
+		},
+		"forgot": {
+			"title": "パスワードを忘れた",
+			"description": "メールアドレスを入力すると、パスワードをリセットするためのコードを送信します。",
+			"rememberPassword": "パスワードを覚えていますか？",
+			"backToLogin": "ログインに戻る",
+			"submitting": "送信中...",
+			"sendResetLink": "パスワードをリセット"
+		}
+	},
+	"nav": {
+		"home": "ホーム",
+		"practice": "練習",
+		"vocabulary": "語彙",
+		"lessons": "レッスン",
+		"settings": "設定",
+		"pricing": "価格",
+		"about": "概要",
+		"product": "製品",
+		"blog": "ブログ",
+		"b2b": "法人向け"
+	},
+	"contact": {
+		"title": "お問い合わせ",
+		"subtitle": "ご連絡ください - 数日ではなく、数時間以内にお返事します。",
+		"toastFillAll": "すべての項目を入力してください。",
+		"toastSuccess": "メッセージが送信されました。すぐにご連絡いたします。",
+		"nameLabel": "お名前",
+		"namePlaceholder": "お名前",
+		"emailLabel": "メールアドレス",
+		"emailPlaceholder": "your@email.com",
+		"messageLabel": "メッセージ",
+		"messagePlaceholder": "何について話し合いたいですか？（例：フィードバック、質問、パートナーシップのアイデア、何でも。）",
+		"legal": "フォームを送信することで、<terms>利用規約</terms>および<privacy>プライバシーポリシー</privacy>に同意したことになります。",
+		"sending": "送信中...",
+		"sendMessage": "メッセージを送信"
+	},
+	"notFound": {
+		"title": "ページが見つかりません",
+		"description": "お探しのページが見つかりませんでした。問題が続く場合は、<contact>お問い合わせ</contact>ください。",
+		"goBack": "戻る"
+	}
 }

@@ -1,6 +1,6 @@
 import { useTranslation } from "@english.now/i18n";
 import { Link } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 import Logo from "@/components/logo";
 import { Button } from "./ui/button";

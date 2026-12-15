@@ -1,109 +1,114 @@
 {
-  "app": {
-    "name": "English.now"
-  },
-  "actions": {
-    "continue": "Continuar",
-    "back": "Voltar",
-    "skip": "Pular",
-    "save": "Salvar",
-    "cancel": "Cancelar",
-    "confirm": "Confirmar",
-    "delete": "Excluir",
-    "edit": "Editar",
-    "close": "Fechar",
-    "getStarted": "Começar"
-  },
-  "errors": {
-    "required": "Este campo é obrigatório",
-    "generic": "Algo deu errado",
-    "networkError": "Erro de rede. Por favor, tente novamente."
-  },
-  "auth": {
-    "signIn": "Entrar",
-    "signUp": "Registrar-se",
-    "signOut": "Sair",
-    "forgotPassword": "Esqueceu a senha?",
-    "resetPassword": "Redefinir senha",
-    "alreadyHaveAccount": "Já tenho uma conta",
-    "createAccountTitle": "Crie sua conta",
-    "alreadyHaveAccountPrompt": "Já tem uma conta?",
-    "welcomeBack": "Bem-vindo de volta",
-    "dontHaveAccount": "Não tem uma conta?",
-    "continueWithGoogle": "Continuar com o Google",
-    "signInWithGoogle": "Entrar com o Google",
-    "continueWithApple": "Continuar com a Apple",
-    "orContinueWith": "ou continuar com",
-    "fields": {
-      "name": "Nome",
-      "email": "Email",
-      "password": "Senha",
-      "confirmPassword": "Confirmar Senha"
-    },
-    "submitSignUp": "Cadastrar-se",
-    "submitSignIn": "Entrar",
-    "legal": "Ao criar ou entrar em uma conta, você concorda com os <br /><terms>Termos de Serviço</terms> e a <privacy>Política de Privacidade</privacy>.",
-    "toast": {
-      "signUpSuccess": "Cadastro realizado com sucesso",
-      "signInSuccess": "Login realizado com sucesso",
-      "verificationSent": "Email de verificação enviado",
-      "passwordResetSent": "Email de redefinição de senha enviado",
-      "passwordUpdated": "Senha atualizada com sucesso"
-    },
-    "validation": {
-      "nameMin": "O nome deve ter pelo menos 2 caracteres",
-      "invalidEmail": "Endereço de email inválido",
-      "passwordMin": "A senha deve ter pelo menos 8 caracteres"
-    },
-    "verify": {
-      "title": "Confirme seu email",
-      "sentTo": "Enviamos um link de verificação para",
-      "resend": "Reenviar email de verificação",
-      "sending": "Enviando...",
-      "changeEmail": "Alterar Email",
-      "spamHint": "Não encontrou o email? Verifique sua pasta de spam ou reenvie um novo link.",
-      "logoAlt": "Logo do English Now"
-    },
-    "reset": {
-      "title": "Redefinir Senha",
-      "description": "Digite sua nova senha e confirme-a para atualizar sua senha.",
-      "submitting": "Enviando...",
-      "updatePassword": "Atualizar Senha"
-    },
-    "forgot": {
-      "title": "Esqueceu a Senha",
-      "description": "Digite seu endereço de email e enviaremos um código para redefinir sua senha.",
-      "rememberPassword": "Lembrou sua senha?",
-      "backToLogin": "Voltar para Login",
-      "submitting": "Enviando...",
-      "sendResetLink": "Redefinir Senha"
-    }
-  },
-  "nav": {
-    "home": "Início",
-    "practice": "Praticar",
-    "vocabulary": "Vocabulário",
-    "lessons": "Lições",
-    "settings": "Configurações",
-    "pricing": "Preços",
-    "about": "Sobre",
-    "blog": "Blog",
-    "product": "Produto",
-    "b2b": "Para Empresas"
-  },
-  "contact": {
-    "title": "Entre em contato",
-    "subtitle": "Entre em contato - respondemos em horas, não dias.",
-    "toastFillAll": "Por favor, preencha todos os campos.",
-    "toastSuccess": "Mensagem enviada. Entraremos em contato em breve.",
-    "nameLabel": "Seu nome",
-    "namePlaceholder": "Seu nome",
-    "emailLabel": "Seu e-mail",
-    "emailPlaceholder": "seu@email.com",
-    "messageLabel": "Mensagem",
-    "messagePlaceholder": "Sobre o que você gostaria de discutir? (por exemplo, feedback, perguntas, ideias de parceria, qualquer coisa.)",
-    "legal": "Ao enviar o formulário, você concorda com nossos <terms>Termos de Serviço</terms> e <privacy>Política de Privacidade</privacy>.",
-    "sending": "Enviando...",
-    "sendMessage": "Enviar mensagem"
-  }
+	"app": {
+		"name": "English.now"
+	},
+	"actions": {
+		"continue": "Continuar",
+		"back": "Voltar",
+		"skip": "Pular",
+		"save": "Salvar",
+		"cancel": "Cancelar",
+		"confirm": "Confirmar",
+		"delete": "Excluir",
+		"edit": "Editar",
+		"close": "Fechar",
+		"getStarted": "Começar"
+	},
+	"errors": {
+		"required": "Este campo é obrigatório",
+		"generic": "Algo deu errado",
+		"networkError": "Erro de rede. Por favor, tente novamente."
+	},
+	"auth": {
+		"signIn": "Entrar",
+		"signUp": "Registrar-se",
+		"signOut": "Sair",
+		"forgotPassword": "Esqueceu a senha?",
+		"resetPassword": "Redefinir senha",
+		"alreadyHaveAccount": "Já tenho uma conta",
+		"createAccountTitle": "Crie sua conta",
+		"alreadyHaveAccountPrompt": "Já tem uma conta?",
+		"welcomeBack": "Bem-vindo de volta",
+		"dontHaveAccount": "Não tem uma conta?",
+		"continueWithGoogle": "Continuar com o Google",
+		"signInWithGoogle": "Entrar com o Google",
+		"continueWithApple": "Continuar com a Apple",
+		"orContinueWith": "ou continuar com",
+		"fields": {
+			"name": "Nome",
+			"email": "Email",
+			"password": "Senha",
+			"confirmPassword": "Confirmar Senha"
+		},
+		"submitSignUp": "Cadastrar-se",
+		"submitSignIn": "Entrar",
+		"legal": "Ao criar ou entrar em uma conta, você concorda com os <br /><terms>Termos de Serviço</terms> e a <privacy>Política de Privacidade</privacy>.",
+		"toast": {
+			"signUpSuccess": "Cadastro realizado com sucesso",
+			"signInSuccess": "Login realizado com sucesso",
+			"verificationSent": "Email de verificação enviado",
+			"passwordResetSent": "Email de redefinição de senha enviado",
+			"passwordUpdated": "Senha atualizada com sucesso"
+		},
+		"validation": {
+			"nameMin": "O nome deve ter pelo menos 2 caracteres",
+			"invalidEmail": "Endereço de email inválido",
+			"passwordMin": "A senha deve ter pelo menos 8 caracteres"
+		},
+		"verify": {
+			"title": "Confirme seu email",
+			"sentTo": "Enviamos um link de verificação para",
+			"resend": "Reenviar email de verificação",
+			"sending": "Enviando...",
+			"changeEmail": "Alterar Email",
+			"spamHint": "Não encontrou o email? Verifique sua pasta de spam ou reenvie um novo link.",
+			"logoAlt": "Logo do English Now"
+		},
+		"reset": {
+			"title": "Redefinir Senha",
+			"description": "Digite sua nova senha e confirme-a para atualizar sua senha.",
+			"submitting": "Enviando...",
+			"updatePassword": "Atualizar Senha"
+		},
+		"forgot": {
+			"title": "Esqueceu a Senha",
+			"description": "Digite seu endereço de email e enviaremos um código para redefinir sua senha.",
+			"rememberPassword": "Lembrou sua senha?",
+			"backToLogin": "Voltar para Login",
+			"submitting": "Enviando...",
+			"sendResetLink": "Redefinir Senha"
+		}
+	},
+	"nav": {
+		"home": "Início",
+		"practice": "Praticar",
+		"vocabulary": "Vocabulário",
+		"lessons": "Lições",
+		"settings": "Configurações",
+		"pricing": "Preços",
+		"about": "Sobre",
+		"blog": "Blog",
+		"product": "Produto",
+		"b2b": "Para Empresas"
+	},
+	"contact": {
+		"title": "Entre em contato",
+		"subtitle": "Entre em contato - respondemos em horas, não dias.",
+		"toastFillAll": "Por favor, preencha todos os campos.",
+		"toastSuccess": "Mensagem enviada. Entraremos em contato em breve.",
+		"nameLabel": "Seu nome",
+		"namePlaceholder": "Seu nome",
+		"emailLabel": "Seu e-mail",
+		"emailPlaceholder": "seu@email.com",
+		"messageLabel": "Mensagem",
+		"messagePlaceholder": "Sobre o que você gostaria de discutir? (por exemplo, feedback, perguntas, ideias de parceria, qualquer coisa.)",
+		"legal": "Ao enviar o formulário, você concorda com nossos <terms>Termos de Serviço</terms> e <privacy>Política de Privacidade</privacy>.",
+		"sending": "Enviando...",
+		"sendMessage": "Enviar mensagem"
+	},
+	"notFound": {
+		"title": "Página não encontrada",
+		"description": "A página que você está procurando não foi encontrada. Se isso continuar acontecendo, <contact>entre em contato conosco</contact>.",
+		"goBack": "Voltar"
+	}
 }

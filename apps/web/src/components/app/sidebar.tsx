@@ -113,7 +113,7 @@ type NavItem = {
 function useNavItems(): NavItem[] {
 	const { t } = useTranslation("app");
 	return [
-		{ to: "/home", label: t("nav.home"), icon: HomeIcon },
+		{ to: "/dashboard", label: t("nav.home"), icon: HomeIcon },
 		{ to: "/lessons", label: t("nav.lessons"), icon: MapIcon },
 		{ to: "/vocabulary", label: t("nav.vocabulary"), icon: BookAIcon },
 		{ to: "/profile", label: t("nav.profile"), icon: UserIcon },
@@ -574,7 +574,7 @@ export function AppSidebar() {
 		<aside className="sticky top-0 hidden h-dvh w-60 shrink-0 overflow-y-auto border-[rgba(23,32,51,0.08)] border-r bg-white lg:block">
 			<div className="flex h-full flex-col gap-6 px-3 py-5">
 				<div className="px-1.5">
-					<Logo link="/home" />
+					<Logo link="/dashboard" />
 				</div>
 
 				<nav aria-label="Primary" className="flex flex-col gap-1">
@@ -821,7 +821,7 @@ export function AppMobileNav() {
 		<>
 			<header className="sticky top-0 z-30 bg-linear-to-b from-35% from-white via-70% via-white/80 to-transparent pt-[env(safe-area-inset-top)] lg:hidden">
 				<div className="flex items-center justify-between py-2.5 pr-2 pl-4">
-					<Logo link="/home" />
+					<Logo link="/dashboard" />
 					<div className="flex items-center gap-1">
 						<Streak {...streak} />
 						<button

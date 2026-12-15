@@ -26,7 +26,7 @@ import { createTitle, PAGE_TITLE } from "@/utils/title";
 import { useTRPC } from "@/utils/trpc";
 import UpgradeSuccessOverlay from "../components/dashboard/upgrade-success-overlay";
 
-export const Route = createFileRoute("/_dashboard/home")({
+export const Route = createFileRoute("/_dashboard/dashboard")({
 	validateSearch: (search: Record<string, unknown>): { paddle?: boolean } => ({
 		paddle:
 			search.paddle === true || search.paddle === "true" ? true : undefined,

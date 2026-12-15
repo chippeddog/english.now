@@ -8,6 +8,7 @@ let paddlePromise: Promise<Paddle | undefined> | null = null;
 export type PaddlePricePreview = {
 	priceId: string;
 	billingInterval: "day" | "week" | "month" | "year" | null;
+	billingFrequency: number | null;
 	currencyCode: string;
 	total: string;
 	totalFormatted: string;
@@ -51,7 +52,8 @@ export async function getPricePreviews(options: {
 	priceIds: string[];
 	discountId?: string | null;
 }): Promise<Record<string, PaddlePricePreview>> {
-	if (options.priceIds.length === 0) {
+	const uniquePriceIds = Array.from(new Set(options.priceIds.filter(Boolean)));
+	if (uniquePriceIds.length === 0) {
 		return {};
 	}
 
@@ -62,7 +64,7 @@ export async function getPricePreviews(options: {
 	}
 
 	const response = await paddle.PricePreview({
-		items: options.priceIds.map((priceId) => ({
+		items: uniquePriceIds.map((priceId) => ({
 			priceId,
 			quantity: 1,
 		})),
@@ -81,6 +83,7 @@ export async function getPricePreviews(options: {
 					{
 						priceId: lineItem.price.id,
 						billingInterval: lineItem.price.billingCycle?.interval ?? null,
+						billingFrequency: lineItem.price.billingCycle?.frequency ?? null,
 						currencyCode: lineItem.price.unitPrice.currencyCode,
 						total: lineItem.totals.total,
 						totalFormatted: lineItem.formattedTotals.total,

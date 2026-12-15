@@ -42,9 +42,10 @@ paddleRoutes.use("*", async (c, next) => {
 
 const allowedPrices =
 	env.PADDLE_ENVIRONMENT === "production"
-		? [env.PADDLE_PRICE_MONTHLY, env.PADDLE_PRICE_YEARLY]
+		? [env.PADDLE_PRICE_MONTHLY, env.PADDLE_PRICE_3M, env.PADDLE_PRICE_YEARLY]
 		: [
 				env.PADDLE_PRICE_MONTHLY ?? "pri_01kh1nvx0wzte3e2eh167dmpn1",
+				env.PADDLE_PRICE_3M ?? "pri_01kh1nxwx4xjmzas0fgwkvjb1k",
 				env.PADDLE_PRICE_YEARLY ?? "pri_01kh1nxwx4xjmzas0fgwkvjb1k",
 			];
 

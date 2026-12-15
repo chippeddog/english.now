@@ -292,7 +292,8 @@
 	},
 	"upgrade": {
 		"pro": "PRO",
-		"title": "Оновити до Pro",
+		"account": "Акаунт",
+		"title": "PRO Акаунт",
 		"description": "Приєднуйтесь до <highlight>{{count}}+</highlight> учнів і почніть свій шлях до вільного володіння сьогодні.",
 		"features": {
 			"conversations": "Необмежені розмови з AI",
@@ -303,7 +304,13 @@
 			"lessons": "Повний доступ до уроків"
 		},
 		"yearly": "Щорічно",
+		"threeMonths": "3 місяці",
 		"monthly": "Щомісяця",
+		"trialBilling": {
+			"yearly": "Ви заплатите <bold>{{todayPrice}}</bold> сьогодні за {{days}} днів, потім <bold>{{price}}</bold> <bold>{{date}}</bold> і далі щороку.",
+			"three_months": "Ви заплатите <bold>{{todayPrice}}</bold> сьогодні за {{days}} днів, потім <bold>{{price}}</bold> <bold>{{date}}</bold> і далі кожні 3 місяці.",
+			"monthly": "Ви заплатите <bold>{{todayPrice}}</bold> сьогодні за {{days}} днів, потім <bold>{{price}}</bold> <bold>{{date}}</bold> і далі щомісяця."
+		},
 		"save": "Зберегти {{percent}}%",
 		"perYear": "/рік",
 		"perMonth": "/місяць",

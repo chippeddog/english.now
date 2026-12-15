@@ -1,109 +1,114 @@
 {
-  "app": {
-    "name": "English.now"
-  },
-  "actions": {
-    "continue": "继续",
-    "back": "返回",
-    "skip": "跳过",
-    "save": "保存",
-    "cancel": "取消",
-    "confirm": "确认",
-    "delete": "删除",
-    "edit": "编辑",
-    "close": "关闭",
-    "getStarted": "开始"
-  },
-  "errors": {
-    "required": "此字段为必填项",
-    "generic": "出现错误",
-    "networkError": "网络错误。请重试。"
-  },
-  "auth": {
-    "signIn": "登录",
-    "signUp": "注册",
-    "signOut": "登出",
-    "forgotPassword": "忘记密码？",
-    "resetPassword": "重置密码",
-    "alreadyHaveAccount": "我已有账户",
-    "createAccountTitle": "创建您的账户",
-    "alreadyHaveAccountPrompt": "已经有账户？",
-    "welcomeBack": "欢迎回来",
-    "dontHaveAccount": "没有账户？",
-    "continueWithGoogle": "使用 Google 继续",
-    "signInWithGoogle": "使用 Google 登录",
-    "continueWithApple": "使用 Apple 继续",
-    "orContinueWith": "或继续使用",
-    "fields": {
-      "name": "姓名",
-      "email": "电子邮件",
-      "password": "密码",
-      "confirmPassword": "确认密码"
-    },
-    "submitSignUp": "注册",
-    "submitSignIn": "登录",
-    "legal": "通过创建或进入账户，您同意 <br /><terms>服务条款</terms> 和 <privacy>隐私政策</privacy>。",
-    "toast": {
-      "signUpSuccess": "注册成功",
-      "signInSuccess": "登录成功",
-      "verificationSent": "验证邮件已发送",
-      "passwordResetSent": "密码重置邮件已发送",
-      "passwordUpdated": "密码更新成功"
-    },
-    "validation": {
-      "nameMin": "姓名至少需要 2 个字符",
-      "invalidEmail": "无效的电子邮件地址",
-      "passwordMin": "密码至少需要 8 个字符"
-    },
-    "verify": {
-      "title": "确认您的电子邮件",
-      "sentTo": "我们已发送验证链接到",
-      "resend": "重新发送验证邮件",
-      "sending": "发送中...",
-      "changeEmail": "更改电子邮件",
-      "spamHint": "找不到邮件？检查您的垃圾邮件文件夹或重新发送新链接。",
-      "logoAlt": "English Now 标志"
-    },
-    "reset": {
-      "title": "重置密码",
-      "description": "输入您的新密码并确认以更新您的密码。",
-      "submitting": "提交中...",
-      "updatePassword": "更新密码"
-    },
-    "forgot": {
-      "title": "忘记密码",
-      "description": "输入您的电子邮件地址，我们将发送一个代码以重置您的密码。",
-      "rememberPassword": "记得您的密码？",
-      "backToLogin": "返回登录",
-      "submitting": "提交中...",
-      "sendResetLink": "重置密码"
-    }
-  },
-  "nav": {
-    "home": "首页",
-    "practice": "练习",
-    "vocabulary": "词汇",
-    "lessons": "课程",
-    "settings": "设置",
-    "pricing": "价格",
-    "about": "关于",
-    "product": "产品",
-    "blog": "博客",
-    "b2b": "企业专用"
-  },
-  "contact": {
-    "title": "联系我们",
-    "subtitle": "随时联系 - 我们会在数小时内回复，而不是几天。",
-    "toastFillAll": "请填写所有字段。",
-    "toastSuccess": "消息已发送。我们会尽快回复您。",
-    "nameLabel": "您的姓名",
-    "namePlaceholder": "您的姓名",
-    "emailLabel": "您的邮箱",
-    "emailPlaceholder": "your@email.com",
-    "messageLabel": "留言",
-    "messagePlaceholder": "您想讨论什么？（例如，反馈、问题、合作想法，任何事情。）",
-    "legal": "通过发送表单，您同意我们的<terms>服务条款</terms>和<privacy>隐私政策</privacy>。",
-    "sending": "发送中...",
-    "sendMessage": "发送消息"
-  }
+	"app": {
+		"name": "English.now"
+	},
+	"actions": {
+		"continue": "继续",
+		"back": "返回",
+		"skip": "跳过",
+		"save": "保存",
+		"cancel": "取消",
+		"confirm": "确认",
+		"delete": "删除",
+		"edit": "编辑",
+		"close": "关闭",
+		"getStarted": "开始"
+	},
+	"errors": {
+		"required": "此字段为必填项",
+		"generic": "出现错误",
+		"networkError": "网络错误。请重试。"
+	},
+	"auth": {
+		"signIn": "登录",
+		"signUp": "注册",
+		"signOut": "登出",
+		"forgotPassword": "忘记密码？",
+		"resetPassword": "重置密码",
+		"alreadyHaveAccount": "我已有账户",
+		"createAccountTitle": "创建您的账户",
+		"alreadyHaveAccountPrompt": "已经有账户？",
+		"welcomeBack": "欢迎回来",
+		"dontHaveAccount": "没有账户？",
+		"continueWithGoogle": "使用 Google 继续",
+		"signInWithGoogle": "使用 Google 登录",
+		"continueWithApple": "使用 Apple 继续",
+		"orContinueWith": "或继续使用",
+		"fields": {
+			"name": "姓名",
+			"email": "电子邮件",
+			"password": "密码",
+			"confirmPassword": "确认密码"
+		},
+		"submitSignUp": "注册",
+		"submitSignIn": "登录",
+		"legal": "通过创建或进入账户，您同意 <br /><terms>服务条款</terms> 和 <privacy>隐私政策</privacy>。",
+		"toast": {
+			"signUpSuccess": "注册成功",
+			"signInSuccess": "登录成功",
+			"verificationSent": "验证邮件已发送",
+			"passwordResetSent": "密码重置邮件已发送",
+			"passwordUpdated": "密码更新成功"
+		},
+		"validation": {
+			"nameMin": "姓名至少需要 2 个字符",
+			"invalidEmail": "无效的电子邮件地址",
+			"passwordMin": "密码至少需要 8 个字符"
+		},
+		"verify": {
+			"title": "确认您的电子邮件",
+			"sentTo": "我们已发送验证链接到",
+			"resend": "重新发送验证邮件",
+			"sending": "发送中...",
+			"changeEmail": "更改电子邮件",
+			"spamHint": "找不到邮件？检查您的垃圾邮件文件夹或重新发送新链接。",
+			"logoAlt": "English Now 标志"
+		},
+		"reset": {
+			"title": "重置密码",
+			"description": "输入您的新密码并确认以更新您的密码。",
+			"submitting": "提交中...",
+			"updatePassword": "更新密码"
+		},
+		"forgot": {
+			"title": "忘记密码",
+			"description": "输入您的电子邮件地址，我们将发送一个代码以重置您的密码。",
+			"rememberPassword": "记得您的密码？",
+			"backToLogin": "返回登录",
+			"submitting": "提交中...",
+			"sendResetLink": "重置密码"
+		}
+	},
+	"nav": {
+		"home": "首页",
+		"practice": "练习",
+		"vocabulary": "词汇",
+		"lessons": "课程",
+		"settings": "设置",
+		"pricing": "价格",
+		"about": "关于",
+		"product": "产品",
+		"blog": "博客",
+		"b2b": "企业专用"
+	},
+	"contact": {
+		"title": "联系我们",
+		"subtitle": "随时联系 - 我们会在数小时内回复，而不是几天。",
+		"toastFillAll": "请填写所有字段。",
+		"toastSuccess": "消息已发送。我们会尽快回复您。",
+		"nameLabel": "您的姓名",
+		"namePlaceholder": "您的姓名",
+		"emailLabel": "您的邮箱",
+		"emailPlaceholder": "your@email.com",
+		"messageLabel": "留言",
+		"messagePlaceholder": "您想讨论什么？（例如，反馈、问题、合作想法，任何事情。）",
+		"legal": "通过发送表单，您同意我们的<terms>服务条款</terms>和<privacy>隐私政策</privacy>。",
+		"sending": "发送中...",
+		"sendMessage": "发送消息"
+	},
+	"notFound": {
+		"title": "找不到页面",
+		"description": "找不到您要访问的页面。如果问题持续出现，请<contact>联系我们</contact>。",
+		"goBack": "返回"
+	}
 }

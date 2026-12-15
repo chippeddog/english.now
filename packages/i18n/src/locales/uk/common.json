@@ -1,109 +1,114 @@
 {
-  "app": {
-    "name": "English.now"
-  },
-  "actions": {
-    "continue": "Продовжити",
-    "back": "Назад",
-    "skip": "Пропустити",
-    "save": "Зберегти",
-    "cancel": "Скасувати",
-    "confirm": "Підтвердити",
-    "delete": "Видалити",
-    "edit": "Редагувати",
-    "close": "Закрити",
-    "getStarted": "Почати"
-  },
-  "errors": {
-    "required": "Це поле обов'язкове",
-    "generic": "Щось пішло не так",
-    "networkError": "Помилка мережі. Спробуйте ще раз."
-  },
-  "auth": {
-    "signIn": "Увійти",
-    "signUp": "Зареєструватися",
-    "signOut": "Вийти",
-    "forgotPassword": "Забули пароль?",
-    "resetPassword": "Скинути пароль",
-    "alreadyHaveAccount": "У мене вже є акаунт",
-    "createAccountTitle": "Створіть свій обліковий запис",
-    "alreadyHaveAccountPrompt": "Вже маєте обліковий запис?",
-    "welcomeBack": "Ласкаво просимо",
-    "dontHaveAccount": "Не маєте облікового запису?",
-    "continueWithGoogle": "Продовжити з Google",
-    "signInWithGoogle": "Увійти через Google",
-    "continueWithApple": "Продовжити з Apple",
-    "orContinueWith": "або продовжити з",
-    "fields": {
-      "name": "Ім'я",
-      "email": "Email",
-      "password": "Пароль",
-      "confirmPassword": "Підтвердьте пароль"
-    },
-    "submitSignUp": "Зареєструватися",
-    "submitSignIn": "Увійти",
-    "legal": "Створюючи або входячи в обліковий запис, ви погоджуєтеся з <br /><terms>Умовами обслуговування</terms> та <privacy>Політикою конфіденційності</privacy>.",
-    "toast": {
-      "signUpSuccess": "Реєстрація успішна",
-      "signInSuccess": "Вхід успішний",
-      "verificationSent": "Лист для підтвердження надіслано",
-      "passwordResetSent": "Лист для скидання пароля надіслано",
-      "passwordUpdated": "Пароль успішно оновлено"
-    },
-    "validation": {
-      "nameMin": "Ім'я повинно містити щонайменше 2 символи",
-      "invalidEmail": "Неправильна електронна адреса",
-      "passwordMin": "Пароль повинен містити щонайменше 8 символів"
-    },
-    "verify": {
-      "title": "Підтвердіть вашу електронну пошту",
-      "sentTo": "Ми надіслали посилання для підтвердження на",
-      "resend": "Надіслати лист для підтвердження ще раз",
-      "sending": "Надсилання...",
-      "changeEmail": "Змінити електронну пошту",
-      "spamHint": "Не можете знайти лист? Перевірте папку зі спамом або надішліть нове посилання.",
-      "logoAlt": "Логотип English Now"
-    },
-    "reset": {
-      "title": "Скидання пароля",
-      "description": "Введіть новий пароль і підтвердьте його, щоб оновити пароль.",
-      "submitting": "Надсилання...",
-      "updatePassword": "Оновити пароль"
-    },
-    "forgot": {
-      "title": "Забули пароль",
-      "description": "Введіть вашу електронну адресу, і ми надішлемо вам код для скидання пароля.",
-      "rememberPassword": "Згадали пароль?",
-      "backToLogin": "Повернутися до входу",
-      "submitting": "Надсилання...",
-      "sendResetLink": "Скинути пароль"
-    }
-  },
-  "nav": {
-    "home": "Головна",
-    "practice": "Практика",
-    "vocabulary": "Словник",
-    "lessons": "Уроки",
-    "settings": "Налаштування",
-    "pricing": "Ціни",
-    "about": "Про нас",
-    "product": "Продукт",
-    "blog": "Блог",
-    "b2b": "Для бізнесу"
-  },
-  "contact": {
-    "title": "Зв'яжіться з нами",
-    "subtitle": "Зв'яжіться - ми відповідаємо протягом годин, а не днів.",
-    "toastFillAll": "Будь ласка, заповніть усі поля.",
-    "toastSuccess": "Повідомлення надіслано. Ми скоро зв'яжемося з вами.",
-    "nameLabel": "Ваше ім'я",
-    "namePlaceholder": "Ваше ім'я",
-    "emailLabel": "Ваш email",
-    "emailPlaceholder": "your@email.com",
-    "messageLabel": "Повідомлення",
-    "messagePlaceholder": "Що б ви хотіли обговорити? (наприклад, відгуки, питання, ідеї для співпраці, що завгодно.)",
-    "legal": "Надсилаючи форму, ви погоджуєтеся з нашими <terms>Умовами обслуговування</terms> та <privacy>Політикою конфіденційності</privacy>.",
-    "sending": "Надсилання...",
-    "sendMessage": "Надіслати повідомлення"
-  }
+	"app": {
+		"name": "English.now"
+	},
+	"actions": {
+		"continue": "Продовжити",
+		"back": "Назад",
+		"skip": "Пропустити",
+		"save": "Зберегти",
+		"cancel": "Скасувати",
+		"confirm": "Підтвердити",
+		"delete": "Видалити",
+		"edit": "Редагувати",
+		"close": "Закрити",
+		"getStarted": "Почати"
+	},
+	"errors": {
+		"required": "Це поле обов'язкове",
+		"generic": "Щось пішло не так",
+		"networkError": "Помилка мережі. Спробуйте ще раз."
+	},
+	"auth": {
+		"signIn": "Увійти",
+		"signUp": "Зареєструватися",
+		"signOut": "Вийти",
+		"forgotPassword": "Забули пароль?",
+		"resetPassword": "Скинути пароль",
+		"alreadyHaveAccount": "У мене вже є акаунт",
+		"createAccountTitle": "Створіть свій обліковий запис",
+		"alreadyHaveAccountPrompt": "Вже маєте обліковий запис?",
+		"welcomeBack": "Ласкаво просимо",
+		"dontHaveAccount": "Не маєте облікового запису?",
+		"continueWithGoogle": "Продовжити з Google",
+		"signInWithGoogle": "Увійти через Google",
+		"continueWithApple": "Продовжити з Apple",
+		"orContinueWith": "або продовжити з",
+		"fields": {
+			"name": "Ім'я",
+			"email": "Email",
+			"password": "Пароль",
+			"confirmPassword": "Підтвердьте пароль"
+		},
+		"submitSignUp": "Зареєструватися",
+		"submitSignIn": "Увійти",
+		"legal": "Створюючи або входячи в обліковий запис, ви погоджуєтеся з <br /><terms>Умовами обслуговування</terms> та <privacy>Політикою конфіденційності</privacy>.",
+		"toast": {
+			"signUpSuccess": "Реєстрація успішна",
+			"signInSuccess": "Вхід успішний",
+			"verificationSent": "Лист для підтвердження надіслано",
+			"passwordResetSent": "Лист для скидання пароля надіслано",
+			"passwordUpdated": "Пароль успішно оновлено"
+		},
+		"validation": {
+			"nameMin": "Ім'я повинно містити щонайменше 2 символи",
+			"invalidEmail": "Неправильна електронна адреса",
+			"passwordMin": "Пароль повинен містити щонайменше 8 символів"
+		},
+		"verify": {
+			"title": "Підтвердіть вашу електронну пошту",
+			"sentTo": "Ми надіслали посилання для підтвердження на",
+			"resend": "Надіслати лист для підтвердження ще раз",
+			"sending": "Надсилання...",
+			"changeEmail": "Змінити електронну пошту",
+			"spamHint": "Не можете знайти лист? Перевірте папку зі спамом або надішліть нове посилання.",
+			"logoAlt": "Логотип English Now"
+		},
+		"reset": {
+			"title": "Скидання пароля",
+			"description": "Введіть новий пароль і підтвердьте його, щоб оновити пароль.",
+			"submitting": "Надсилання...",
+			"updatePassword": "Оновити пароль"
+		},
+		"forgot": {
+			"title": "Забули пароль",
+			"description": "Введіть вашу електронну адресу, і ми надішлемо вам код для скидання пароля.",
+			"rememberPassword": "Згадали пароль?",
+			"backToLogin": "Повернутися до входу",
+			"submitting": "Надсилання...",
+			"sendResetLink": "Скинути пароль"
+		}
+	},
+	"nav": {
+		"home": "Головна",
+		"practice": "Практика",
+		"vocabulary": "Словник",
+		"lessons": "Уроки",
+		"settings": "Налаштування",
+		"pricing": "Ціни",
+		"about": "Про нас",
+		"product": "Продукт",
+		"blog": "Блог",
+		"b2b": "Для бізнесу"
+	},
+	"contact": {
+		"title": "Зв'яжіться з нами",
+		"subtitle": "Зв'яжіться - ми відповідаємо протягом годин, а не днів.",
+		"toastFillAll": "Будь ласка, заповніть усі поля.",
+		"toastSuccess": "Повідомлення надіслано. Ми скоро зв'яжемося з вами.",
+		"nameLabel": "Ваше ім'я",
+		"namePlaceholder": "Ваше ім'я",
+		"emailLabel": "Ваш email",
+		"emailPlaceholder": "your@email.com",
+		"messageLabel": "Повідомлення",
+		"messagePlaceholder": "Що б ви хотіли обговорити? (наприклад, відгуки, питання, ідеї для співпраці, що завгодно.)",
+		"legal": "Надсилаючи форму, ви погоджуєтеся з нашими <terms>Умовами обслуговування</terms> та <privacy>Політикою конфіденційності</privacy>.",
+		"sending": "Надсилання...",
+		"sendMessage": "Надіслати повідомлення"
+	},
+	"notFound": {
+		"title": "Сторінку не знайдено",
+		"description": "Сторінку, яку ви шукаєте, не знайдено. Якщо це повторюється, будь ласка, <contact>зв'яжіться з нами</contact>.",
+		"goBack": "Назад"
+	}
 }

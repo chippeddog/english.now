@@ -6,7 +6,7 @@ export const Route = createFileRoute("/_login")({
 		const session = await getUser();
 		if (session) {
 			throw redirect({
-				to: "/home",
+				to: "/dashboard",
 			});
 		}
 	},

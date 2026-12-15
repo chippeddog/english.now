@@ -39,5 +39,6 @@ export const PAGE_TITLE = {
 	pronunciation: "Pronunciation",
 	vocabulary: "Vocabulary",
 	profile: "Profile",
+	sessions: "Sessions",
 	settings: "Settings",
 };

@@ -4,6 +4,11 @@ const PADDLE_PRICE_IDS = {
 		(import.meta.env.VITE_PADDLE_ENVIRONMENT === "production"
 			? ""
 			: "pri_01kh1nvx0wzte3e2eh167dmpn1"),
+	three_months:
+		import.meta.env.VITE_PADDLE_PRICE_3M ||
+		(import.meta.env.VITE_PADDLE_ENVIRONMENT === "production"
+			? ""
+			: "pri_01kh1nxwx4xjmzas0fgwkvjb1k"),
 	yearly:
 		import.meta.env.VITE_PADDLE_PRICE_YEARLY ||
 		(import.meta.env.VITE_PADDLE_ENVIRONMENT === "production"
@@ -11,12 +16,22 @@ const PADDLE_PRICE_IDS = {
 			: "pri_01kh1nxwx4xjmzas0fgwkvjb1k"),
 } as const;
 
+const PRO_FEATURES = [
+	"Unlimited AI practice",
+	"Full lesson access",
+	"Full AI feedback and corrections",
+	"Unlimited vocabulary practice and saves",
+	"Personalized learning path",
+	"Progress tracking and analytics",
+];
+
 const _plans = [
 	{
 		key: "free" as const,
 		name: "Free",
 		description: "Great for beginners.",
 		price: 0,
+		months: 0,
 		isPopular: false,
 		duration: "forever" as const,
 		paddlePriceId: null as string | null,
@@ -34,34 +49,33 @@ const _plans = [
 		name: "Monthly",
 		description: "Great for intermediate learners.",
 		price: 9.99,
+		months: 1,
 		isPopular: true,
 		duration: "month" as const,
 		paddlePriceId: PADDLE_PRICE_IDS.monthly,
-		features: [
-			"Unlimited AI practice",
-			"Full lesson access",
-			"Full AI feedback and corrections",
-			"Unlimited vocabulary practice and saves",
-			"Personalized learning path",
-			"Progress tracking and analytics",
-		],
+		features: PRO_FEATURES,
+	},
+	{
+		key: "three_months" as const,
+		name: "3 Months",
+		description: "Great for steady momentum.",
+		price: 24.99,
+		months: 3,
+		isPopular: false,
+		duration: "month" as const,
+		paddlePriceId: PADDLE_PRICE_IDS.three_months,
+		features: PRO_FEATURES,
 	},
 	{
 		key: "yearly" as const,
 		name: "Yearly",
 		description: "Great for advanced learners.",
 		price: 89.99,
+		months: 12,
 		isPopular: false,
 		duration: "year" as const,
 		paddlePriceId: PADDLE_PRICE_IDS.yearly,
-		features: [
-			"Unlimited AI practice",
-			"Full lesson access",
-			"Full AI feedback and corrections",
-			"Unlimited vocabulary practice and saves",
-			"Personalized learning path",
-			"Progress tracking and analytics",
-		],
+		features: PRO_FEATURES,
 	},
 ];
 
