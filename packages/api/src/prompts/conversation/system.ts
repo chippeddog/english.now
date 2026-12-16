@@ -99,26 +99,14 @@ export function buildConversationGreeting(
 	level: string,
 ) {
 	if (meta.mode === "roleplay") {
-		const promptToStart =
-			meta.modeConfig.kind === "roleplay" &&
-			meta.modeConfig.suggestedIntents.length > 0
-				? ` You can start by ${meta.modeConfig.suggestedIntents[0]}.`
-				: "";
-
-		if (level === "advanced") {
-			return `Hello. I'm the ${meta.participants.aiRole} in this roleplay. ${meta.subtitle} Whenever you're ready, begin.${promptToStart}`;
-		}
-
-		return `Hi! I'm the ${meta.participants.aiRole} in this roleplay. ${meta.subtitle} Start when you're ready.${promptToStart}`;
+		return `I'll be the ${meta.participants.aiRole}. ${meta.subtitle} What would you say first?`;
 	}
 
 	if (meta.mode === "mini-class") {
 		return `Hi! Today we'll work on ${meta.title}. ${meta.subtitle} Let's begin with a quick warm up.`;
 	}
 
-	if (level === "advanced") {
-		return `Hi! I'm your ${meta.participants.aiRole} today. Let's dive into ${meta.title}. ${meta.subtitle} What do you think?`;
-	}
-
-	return `Hello! I'm your ${meta.participants.aiRole} today. Let's talk about ${meta.title}. ${meta.subtitle}`;
+	return level === "beginner"
+		? `Hi! Let's talk about ${meta.title}. What comes to mind first?`
+		: `Let's talk about ${meta.title}. What's your experience with this?`;
 }

@@ -1,5 +1,7 @@
 import { env } from "@english.now/env/client";
+import { useTranslation } from "@english.now/i18n";
 import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 
 const WEBM_AUDIO_MIME_TYPES = ["audio/webm;codecs=opus", "audio/webm"];
 
@@ -53,7 +55,11 @@ export default function useAudioRecorder(
 		audioUrl?: string,
 	) => Promise<void>,
 	selectedDevice?: string,
+	purpose: "reply" | "question" = "reply",
 ) {
+	const { t } = useTranslation("app");
+	const mounted = useRef(true);
+	const transcription = useRef<AbortController | null>(null);
 	const mediaRecorderRef = useRef<MediaRecorder | null>(null);
 	const audioChunksRef = useRef<Blob[]>([]);
 	const streamRef = useRef<MediaStream | null>(null);
@@ -64,7 +70,7 @@ export default function useAudioRecorder(
 	const [audioStream, setAudioStream] = useState<MediaStream | null>(null);
 	const [recordingDurationMs, setRecordingDurationMs] = useState(0);
 	const [recordingState, setRecordingState] = useState<
-		"idle" | "recording" | "transcribing"
+		"idle" | "requesting" | "recording" | "transcribing"
 	>("idle");
 
 	const stopMediaStream = () => {
@@ -125,12 +131,22 @@ export default function useAudioRecorder(
 	};
 
 	useEffect(() => {
+		mounted.current = true;
 		return () => {
+			mounted.current = false;
+			transcription.current?.abort();
+			if (mediaRecorderRef.current) {
+				mediaRecorderRef.current.onstop = null;
+				mediaRecorderRef.current.ondataavailable = null;
+			}
+			stopMediaStream();
 			clearRecordingTimers();
 		};
 	}, []);
 
 	const startRecording = async () => {
+		if (recordingState !== "idle") return;
+		setRecordingState("requesting");
 		try {
 			const stream = await navigator.mediaDevices.getUserMedia({
 				audio: selectedDevice
@@ -139,6 +155,10 @@ export default function useAudioRecorder(
 						}
 					: true,
 			});
+			if (!mounted.current) {
+				for (const track of stream.getTracks()) track.stop();
+				return;
+			}
 			streamRef.current = stream;
 			setAudioStream(stream);
 
@@ -177,11 +197,13 @@ export default function useAudioRecorder(
 			startRecordingTimers();
 			setRecordingState("recording");
 		} catch (err) {
+			if (!mounted.current) return;
 			resetRecordingTiming();
 			stopMediaStream();
 			setAudioStream(null);
+			setRecordingState("idle");
 			console.error("Error accessing microphone:", err);
-			alert("Failed to access microphone. Please check your permissions.");
+			toast.error(t("tutor.recordError"));
 		}
 	};
 
@@ -209,8 +231,10 @@ export default function useAudioRecorder(
 	};
 
 	const transcribeAndSend = async (blob: Blob) => {
+		transcription.current = new AbortController();
 		try {
 			const formData = new FormData();
+			formData.append("purpose", purpose);
 			formData.append("sessionId", sessionId);
 			formData.append("mimeType", normalizeAudioMimeType(blob.type));
 			formData.append("audio", blob, "recording");
@@ -221,22 +245,27 @@ export default function useAudioRecorder(
 					method: "POST",
 					credentials: "include",
 					body: formData,
+					signal: transcription.current.signal,
 				},
 			);
 
+			if (!mounted.current) return;
 			if (!response.ok) throw new Error("Transcription failed");
 
 			const { transcript, audioUrl } = await response.json();
 
-			if (transcript) {
+			if (!mounted.current) return;
+			if (transcript?.trim()) {
 				await sendMessage(transcript, "voice", audioUrl);
 			} else {
-				alert("Couldn't understand the audio. Please try again.");
+				toast.error(t("tutor.transcribeError"));
 			}
 		} catch (error) {
+			if (!mounted.current) return;
 			console.error("Transcription error:", error);
-			alert("Failed to transcribe audio. Please try again.");
+			toast.error(t("tutor.transcribeError"));
 		} finally {
+			transcription.current = null;
 			resetRecordingTiming();
 			setRecordingState("idle");
 		}

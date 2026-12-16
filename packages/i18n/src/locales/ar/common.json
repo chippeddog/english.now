@@ -28,12 +28,15 @@
 		"alreadyHaveAccount": "لدي حساب بالفعل",
 		"createAccountTitle": "إنشاء حسابك",
 		"alreadyHaveAccountPrompt": "هل لديك حساب بالفعل؟",
+		"showPassword": "إظهار كلمة المرور",
+		"hidePassword": "إخفاء كلمة المرور",
 		"welcomeBack": "مرحبًا بعودتك",
 		"dontHaveAccount": "ليس لديك حساب؟",
+		"continueWithEmail": "المتابعة بالبريد الإلكتروني",
 		"continueWithGoogle": "تابع مع جوجل",
 		"signInWithGoogle": "تسجيل الدخول باستخدام جوجل",
 		"continueWithApple": "تابع مع أبل",
-		"orContinueWith": "أو تابع مع",
+		"or": "أو",
 		"fields": {
 			"name": "الاسم",
 			"email": "البريد الإلكتروني",
@@ -53,6 +56,7 @@
 		"validation": {
 			"nameMin": "يجب أن يكون الاسم على الأقل 2 حروف",
 			"invalidEmail": "عنوان البريد الإلكتروني غير صالح",
+			"mismatch": "كلمتا المرور غير متطابقتين",
 			"passwordMin": "يجب أن تكون كلمة المرور على الأقل 8 حروف"
 		},
 		"verify": {
@@ -72,7 +76,7 @@
 		},
 		"forgot": {
 			"title": "نسيت كلمة المرور",
-			"description": "أدخل عنوان بريدك الإلكتروني وسنرسل لك رمزًا لإعادة تعيين كلمة المرور.",
+			"description": "أدخل بريدك الإلكتروني لتلقي رابط إعادة تعيين كلمة المرور.",
 			"rememberPassword": "تذكرت كلمة المرور؟",
 			"backToLogin": "العودة إلى تسجيل الدخول",
 			"submitting": "جارٍ الإرسال...",

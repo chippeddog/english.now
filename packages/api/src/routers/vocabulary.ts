@@ -75,6 +75,25 @@ async function reserveVocabularyReview(userId: string, resourceId: string) {
 }
 
 export const vocabularyRouter = router({
+	getReviewCounts: protectedProcedure.query(async ({ ctx }) => {
+		const count = (table: typeof userWord | typeof userPhrase) =>
+			db
+				.select({
+					fresh: sql<number>`count(*) filter (where ${table.mastery} = 'new')::int`,
+					due: sql<number>`count(*) filter (where ${table.mastery} <> 'new' and (${table.nextReviewAt} <= ${new Date().toISOString()} or ${table.lastReviewedAt} is null))::int`,
+				})
+				.from(table)
+				.where(eq(table.userId, ctx.session.user.id));
+		const [[words], [phrases]] = await Promise.all([
+			count(userWord),
+			count(userPhrase),
+		]);
+		return {
+			fresh: (words?.fresh ?? 0) + (phrases?.fresh ?? 0),
+			due: (words?.due ?? 0) + (phrases?.due ?? 0),
+		};
+	}),
+
 	getAccess: protectedProcedure.query(async ({ ctx }) => {
 		return getVocabularyAccessSummary(ctx.session.user.id);
 	}),

@@ -468,6 +468,36 @@
 		"module": "모듈 {{number}}",
 		"moduleProgress": "당신은 {{talked}}분 동안 말했습니다. 모듈을 완료하려면 {{remaining}}분 더 말하세요."
 	},
+	"tutor": {
+		"try": "이렇게 말해 보세요",
+		"listen": "듣기",
+		"stop": "재생 중지",
+		"dismiss": "힌트 닫기",
+		"retry": "다시 시도",
+		"stopRecording": "녹음 중지",
+		"discard": "녹음 삭제",
+		"recordError": "녹음할 수 없어요. 마이크 권한을 확인하세요.",
+		"transcribeError": "녹음을 이해하지 못했어요. 다시 녹음하거나 입력해 주세요.",
+		"hint": "힌트"
+	},
+	"tutorHelp": {
+		"noRush": "천천히 말하기",
+		"wait": "“다 말했어요”를 누를 때까지 튜터가 기다려요.",
+		"done": "다 말했어요",
+		"ask": "모국어로 질문",
+		"title": "편한 언어로 질문하세요",
+		"description": "하고 싶은 말을 적거나 녹음하세요. 질문은 대화 기록이나 복습에 남지 않아요.",
+		"placeholder": "영어로 어떻게 말하나요?",
+		"record": "녹음",
+		"submit": "질문하기",
+		"limit": "질문을 {{count}}자 이내로 줄여 주세요.",
+		"error": "답변을 받지 못했어요. 다시 질문해 주세요.",
+		"draftFull": "이 문장을 넣으려면 작성 중인 답변을 줄여 주세요.",
+		"again": "다른 질문",
+		"practice": "말해 보기",
+		"insert": "답변에 추가",
+		"paused": "통화 마이크 일시 정지"
+	},
 	"call": {
 		"entryTitle": "튜터에게 전화하기",
 		"entryDescription": "실시간 음성 통화로 말하기 연습",

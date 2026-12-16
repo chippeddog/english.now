@@ -468,6 +468,36 @@
 		"module": "Módulo {{number}}",
 		"moduleProgress": "Você falou {{talked}} minutos. Fale mais {{remaining}} minutos para completar o módulo."
 	},
+	"tutor": {
+		"try": "Você pode dizer",
+		"listen": "Ouvir",
+		"stop": "Parar reprodução",
+		"dismiss": "Fechar dica",
+		"retry": "Tentar de novo",
+		"stopRecording": "Parar gravação",
+		"discard": "Descartar gravação",
+		"recordError": "Não foi possível gravar. Verifique o acesso ao microfone.",
+		"transcribeError": "Não foi possível entender a gravação. Tente de novo ou digite o texto.",
+		"hint": "Dica"
+	},
+	"tutorHelp": {
+		"noRush": "Sem pressa",
+		"wait": "O tutor espera até você tocar em “Terminei”.",
+		"done": "Terminei",
+		"ask": "Pergunte no seu idioma",
+		"title": "Pergunte no seu idioma",
+		"description": "Escreva ou grave o que quer dizer. A pergunta fica fora da transcrição e da avaliação.",
+		"placeholder": "Como se diz…?",
+		"record": "Gravar",
+		"submit": "Perguntar",
+		"limit": "Encurte a pergunta para {{count}} caracteres.",
+		"error": "Não foi possível obter uma resposta. Pergunte de novo.",
+		"draftFull": "Encurte o rascunho para adicionar esta frase.",
+		"again": "Outra pergunta",
+		"practice": "Tentar em voz alta",
+		"insert": "Adicionar à resposta",
+		"paused": "Microfone da chamada pausado"
+	},
 	"call": {
 		"entryTitle": "Ligar para um tutor",
 		"entryDescription": "Pratique falar em uma chamada de voz ao vivo",

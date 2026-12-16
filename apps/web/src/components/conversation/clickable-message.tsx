@@ -77,11 +77,10 @@ export default function ClickableMessage({
 							tabIndex={disabled ? -1 : 0}
 							className={cn(
 								"cursor-pointer rounded-sm transition-colors duration-100",
-								"decoration-lime-400/60 decoration-dotted underline-offset-4 hover:underline",
-								vocabMode === "word" && "hover:bg-lime-100/60",
-								vocabMode === "phrase" && "hover:bg-sky-100/60",
+								"decoration-current decoration-dotted underline-offset-4 hover:underline",
+								"hover:bg-[#EEF7FF] hover:text-[#0062CC]",
 								selectedPhraseKeys.includes(token.key) &&
-									"bg-sky-100 text-sky-800 underline",
+									"bg-[#EEF7FF] text-[#0062CC] underline",
 								disabled && "pointer-events-none",
 							)}
 							onClick={(e) => {

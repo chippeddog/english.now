@@ -1,4 +1,5 @@
 import {
+	index,
 	integer,
 	jsonb,
 	pgTable,
@@ -173,6 +174,8 @@ export type ConversationReviewTaskStatus =
 export type ConversationReviewProblem = {
 	id: string;
 	type: ConversationReviewProblemType;
+	/** Word choice can be an actual error or an optional stylistic upgrade. */
+	feedbackKind?: "mistake" | "rephrase";
 	title: string;
 	sourceText: string;
 	suggestedText: string;
@@ -227,6 +230,14 @@ export type ConversationReviewTask = {
 
 export type ConversationReview = {
 	availability?: "ready" | "not_enough_messages";
+	strength?: { messageId: string; quote: string; explanation: string };
+	speech?: {
+		assessedReplies: number;
+		fluency: number;
+		completeness: number;
+		prosody: number;
+		clearWords: Array<{ text: string; score: number }>;
+	};
 	overallScore: number | null;
 	scores: {
 		grammar: number | null;
@@ -241,44 +252,78 @@ export type ConversationReview = {
 	};
 };
 
-export const conversationSession = pgTable("conversation_session", {
-	id: text("id").primaryKey(),
-	userId: text("user_id")
-		.notNull()
-		.references(() => user.id, { onDelete: "cascade" }),
-	scenario: text("scenario").notNull(),
-	mode: text("mode")
-		.$type<ConversationPracticeMode>()
-		.notNull()
-		.default("general-conversation"),
-	level: text("level").notNull(), // beginner, intermediate, advanced
-	context: jsonb("context").$type<ConversationSessionContext>(),
-	status: text("status").notNull().default("active"), // active, completed, abandoned
-	reviewStatus: text("review_status")
-		.$type<ConversationReviewStatus>()
-		.notNull()
-		.default("pending"),
-	reviewGeneratedAt: timestamp("review_generated_at"),
-	review: jsonb("review").$type<ConversationReview>(),
-	createdAt: timestamp("created_at").notNull().defaultNow(),
-	updatedAt: timestamp("updated_at").notNull().defaultNow(),
-	deletedAt: timestamp("deleted_at"),
-});
+export const conversationSession = pgTable(
+	"conversation_session",
+	{
+		id: text("id").primaryKey(),
+		userId: text("user_id")
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		scenario: text("scenario").notNull(),
+		// The activity (mode) stays the same when switching between voice and messages.
+		tutorId: text("tutor_id"),
+		voiceLimitSeconds: integer("voice_limit_seconds"),
+		voiceStartedAt: timestamp("voice_started_at", { withTimezone: true }),
+		durationSeconds: integer("duration_seconds"),
+		mode: text("mode")
+			.$type<ConversationPracticeMode>()
+			.notNull()
+			.default("general-conversation"),
+		level: text("level").notNull(), // beginner, intermediate, advanced
+		context: jsonb("context").$type<ConversationSessionContext>(),
+		status: text("status").notNull().default("active"), // active, completed, abandoned
+		reviewStatus: text("review_status")
+			.$type<ConversationReviewStatus>()
+			.notNull()
+			.default("pending"),
+		reviewGeneratedAt: timestamp("review_generated_at"),
+		review: jsonb("review").$type<ConversationReview>(),
+		createdAt: timestamp("created_at").notNull().defaultNow(),
+		updatedAt: timestamp("updated_at").notNull().defaultNow(),
+		deletedAt: timestamp("deleted_at"),
+	},
+	(table) => [
+		index("conversation_session_user_created_idx").on(
+			table.userId,
+			table.createdAt,
+		),
+	],
+);
 
-export const conversationMessage = pgTable("conversation_message", {
-	id: text("id").primaryKey(),
-	sessionId: text("session_id")
-		.notNull()
-		.references(() => conversationSession.id, { onDelete: "cascade" }),
-	role: text("role").notNull(),
-	content: text("content").notNull(),
-	audioUrl: text("audio_url"), // URL to stored audio if voice message
-	metadata: jsonb("metadata").$type<{
-		transcribedFrom?: "voice" | "text";
-		processingTime?: number;
-	}>(),
-	createdAt: timestamp("created_at").notNull().defaultNow(),
-});
+export const conversationMessage = pgTable(
+	"conversation_message",
+	{
+		id: text("id").primaryKey(),
+		sessionId: text("session_id")
+			.notNull()
+			.references(() => conversationSession.id, { onDelete: "cascade" }),
+		role: text("role").notNull(),
+		channel: text("channel")
+			.$type<"live" | "messages">()
+			.notNull()
+			.default("messages"),
+		realtimeItemId: text("realtime_item_id"),
+		content: text("content").notNull(),
+		audioUrl: text("audio_url"), // URL to stored audio if voice message
+		metadata: jsonb("metadata").$type<{
+			transcribedFrom?: "voice" | "text";
+			/** Several recorded segments can belong to one learner reply. */
+			voiceReplyId?: string;
+			processingTime?: number;
+		}>(),
+		createdAt: timestamp("created_at").notNull().defaultNow(),
+	},
+	(table) => [
+		index("conversation_message_session_created_idx").on(
+			table.sessionId,
+			table.createdAt,
+		),
+		unique("conversation_message_session_realtime_item").on(
+			table.sessionId,
+			table.realtimeItemId,
+		),
+	],
+);
 
 export const conversationSuggestion = pgTable("conversation_suggestion", {
 	id: text("id").primaryKey(),

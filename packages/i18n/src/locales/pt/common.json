@@ -28,12 +28,15 @@
 		"alreadyHaveAccount": "Já tenho uma conta",
 		"createAccountTitle": "Crie sua conta",
 		"alreadyHaveAccountPrompt": "Já tem uma conta?",
+		"showPassword": "Mostrar senha",
+		"hidePassword": "Ocultar senha",
 		"welcomeBack": "Bem-vindo de volta",
 		"dontHaveAccount": "Não tem uma conta?",
+		"continueWithEmail": "Continuar com e-mail",
 		"continueWithGoogle": "Continuar com o Google",
 		"signInWithGoogle": "Entrar com o Google",
 		"continueWithApple": "Continuar com a Apple",
-		"orContinueWith": "ou continuar com",
+		"or": "Ou",
 		"fields": {
 			"name": "Nome",
 			"email": "Email",
@@ -53,6 +56,7 @@
 		"validation": {
 			"nameMin": "O nome deve ter pelo menos 2 caracteres",
 			"invalidEmail": "Endereço de email inválido",
+			"mismatch": "As senhas não coincidem",
 			"passwordMin": "A senha deve ter pelo menos 8 caracteres"
 		},
 		"verify": {
@@ -72,7 +76,7 @@
 		},
 		"forgot": {
 			"title": "Esqueceu a Senha",
-			"description": "Digite seu endereço de email e enviaremos um código para redefinir sua senha.",
+			"description": "Digite seu e-mail para receber um link de redefinição de senha.",
 			"rememberPassword": "Lembrou sua senha?",
 			"backToLogin": "Voltar para Login",
 			"submitting": "Enviando...",

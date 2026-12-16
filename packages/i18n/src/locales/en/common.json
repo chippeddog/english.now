@@ -28,12 +28,15 @@
 		"alreadyHaveAccount": "I already have an account",
 		"createAccountTitle": "Create your account",
 		"alreadyHaveAccountPrompt": "Already have an account?",
+		"showPassword": "Show password",
+		"hidePassword": "Hide password",
 		"welcomeBack": "Welcome Back",
 		"dontHaveAccount": "Don't have an account?",
+		"continueWithEmail": "Continue with email",
 		"continueWithGoogle": "Continue with Google",
 		"signInWithGoogle": "Sign in with Google",
 		"continueWithApple": "Continue with Apple",
-		"orContinueWith": "or continue with",
+		"or": "Or",
 		"fields": {
 			"name": "Name",
 			"email": "Email",
@@ -53,6 +56,7 @@
 		"validation": {
 			"nameMin": "Name must be at least 2 characters",
 			"invalidEmail": "Invalid email address",
+			"mismatch": "Passwords don’t match",
 			"passwordMin": "Password must be at least 8 characters"
 		},
 		"verify": {
@@ -72,11 +76,11 @@
 		},
 		"forgot": {
 			"title": "Forgot Password",
-			"description": "Enter your email address and we will send you a code to reset your password.",
+			"description": "Enter your email address to get a password reset link.",
 			"rememberPassword": "Remember your password?",
 			"backToLogin": "Back to Login",
 			"submitting": "Submitting...",
-			"sendResetLink": "Reset Password"
+			"sendResetLink": "Send reset link"
 		}
 	},
 	"contact": {

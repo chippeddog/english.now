@@ -468,6 +468,36 @@
 		"module": "模块 {{number}}",
 		"moduleProgress": "你已说了 {{talked}} 分钟。再说 {{remaining}} 分钟以完成模块。"
 	},
+	"tutor": {
+		"try": "你可以这样说",
+		"listen": "收听",
+		"stop": "停止播放",
+		"dismiss": "关闭提示",
+		"retry": "重试",
+		"stopRecording": "停止录音",
+		"discard": "丢弃录音",
+		"recordError": "无法录音，请检查麦克风权限。",
+		"transcribeError": "无法识别录音，请重试或输入文字。",
+		"hint": "提示"
+	},
+	"tutorHelp": {
+		"noRush": "慢慢说",
+		"wait": "老师会等你点按“说完了”再回答。",
+		"done": "说完了",
+		"ask": "用母语提问",
+		"title": "用自己的语言提问",
+		"description": "输入或录下你想说的话。问题不会出现在对话记录或复习中。",
+		"placeholder": "用英语怎么说…？",
+		"record": "录音",
+		"submit": "提问",
+		"limit": "请将问题缩短到 {{count}} 个字符以内。",
+		"error": "暂时无法回答，请再问一次。",
+		"draftFull": "请先缩短草稿再添加这句话。",
+		"again": "再问一个",
+		"practice": "试着说出来",
+		"insert": "添加到回复",
+		"paused": "通话麦克风已暂停"
+	},
 	"call": {
 		"entryTitle": "呼叫导师",
 		"entryDescription": "在实时语音通话中练习口语",

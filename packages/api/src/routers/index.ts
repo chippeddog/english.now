@@ -6,6 +6,7 @@ import { feedbackRouter } from "./feedback";
 import { grammarRouter } from "./grammar";
 import { issueReportRouter } from "./issue-report";
 import { metaRouter } from "./meta";
+import { mistakeBankRouter } from "./mistake-bank";
 import { practiceRouter } from "./practice";
 import { profileRouter } from "./profile";
 import { pronunciationRouter } from "./pronunciation";
@@ -24,6 +25,7 @@ export const appRouter = router({
 	feedback: feedbackRouter,
 	issueReport: issueReportRouter,
 	meta: metaRouter,
+	mistakeBank: mistakeBankRouter,
 	practice: practiceRouter,
 	profile: profileRouter,
 });

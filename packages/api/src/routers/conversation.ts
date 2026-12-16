@@ -8,7 +8,7 @@ import {
 } from "@english.now/db";
 import { TRPCError } from "@trpc/server";
 import { generateText, Output } from "ai";
-import { eq } from "drizzle-orm";
+import { and, desc, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 import { openai } from "../ai/providers";
 import { buildAiTelemetry } from "../ai/telemetry";
@@ -16,7 +16,6 @@ import { protectedProcedure, rateLimitedProcedure, router } from "../index";
 import { getDayKey } from "../lib/timezone";
 import {
 	buildConversationHintSystemPrompt,
-	buildConversationSessionFromPayload,
 	buildConversationTranslationSystemPrompt,
 	conversationHintModel,
 	conversationHintPromptKey,
@@ -28,14 +27,23 @@ import {
 	conversationTranslationPromptVersion,
 	conversationTranslationTemperature,
 } from "../prompts/conversation";
+import {
+	buildTutorQuestionPrompt,
+	tutorAnswerSchema,
+	tutorQuestionSchema,
+} from "../prompts/conversation/ask";
+import { getTutorSessionSettings } from "../services/call-tutors";
 import { getConversationSessionMeta } from "../services/conversation-mode";
 import { getConversationReviewData } from "../services/conversation-review";
 import {
-	consumePracticeSession,
+	countExpectedAssistantReplies,
 	getConversationReplyAccessSummary,
 } from "../services/feature-gating";
-import { releaseFeatureUsage } from "../services/feature-usage";
 import { generateSuggestions } from "../services/generate-suggestions";
+import {
+	startTutorSchema,
+	startTutorSession,
+} from "../services/start-tutor-session";
 
 const LANGUAGE_NAMES: Record<string, string> = {
 	uk: "Ukrainian",
@@ -157,129 +165,10 @@ export const conversationRouter = router({
 	),
 
 	start: protectedProcedure
-		.input(
-			z.object({
-				scenario: z.string().trim().min(1).max(200),
-				scenarioType: z.enum(["topic", "roleplay"]),
-			}),
-		)
-		.mutation(async ({ ctx, input }) => {
-			const sessionId = crypto.randomUUID();
-			const userId = ctx.session.user.id;
-
-			const [profile, suggestions] = await Promise.all([
-				db
-					.select()
-					.from(userProfile)
-					.where(eq(userProfile.userId, userId))
-					.limit(1),
-				db
-					.select()
-					.from(conversationSuggestion)
-					.where(eq(conversationSuggestion.userId, userId))
-					.limit(1),
-			]);
-
-			const suggestionRow = suggestions[0];
-			const matchedTopic =
-				input.scenarioType === "topic"
-					? suggestionRow?.topics.find((item) => item.id === input.scenario)
-					: undefined;
-			const matchedRoleplay =
-				input.scenarioType === "roleplay"
-					? suggestionRow?.roleplays.find((item) => item.id === input.scenario)
-					: undefined;
-
-			const payload = matchedRoleplay
-				? {
-						scenario: matchedRoleplay.id,
-						scenarioName: matchedRoleplay.name,
-						scenarioDescription: matchedRoleplay.description,
-						aiRole: matchedRoleplay.aiRole,
-						mode: "roleplay" as const,
-						scenarioType: "roleplay" as const,
-					}
-				: matchedTopic
-					? {
-							scenario: matchedTopic.id,
-							scenarioName: matchedTopic.name,
-							scenarioDescription: matchedTopic.description,
-							mode: "general-conversation" as const,
-							scenarioType: "topic" as const,
-						}
-					: null;
-
-			if (!payload) {
-				throw new TRPCError({
-					code: "NOT_FOUND",
-					message: "CONVERSATION_SCENARIO_NOT_FOUND",
-				});
-			}
-
-			const level = profile[0]?.level ?? "beginner";
-			const sessionConfig = buildConversationSessionFromPayload(payload, level);
-
-			const { consumed, access } = await consumePracticeSession(
-				userId,
-				"conversation_session",
-				{
-					resourceId: sessionId,
-					metadata: {
-						scenario: payload.scenario,
-						mode: sessionConfig.mode,
-					},
-				},
-			);
-
-			if (!consumed) {
-				throw new TRPCError({
-					code: "FORBIDDEN",
-					message: "FREE_WEEKLY_PRACTICE_LIMIT_REACHED",
-					cause: access,
-				});
-			}
-
-			const messageId = crypto.randomUUID();
-			try {
-				await db.insert(conversationSession).values({
-					id: sessionId,
-					userId,
-					scenario: sessionConfig.sessionLabel,
-					mode: sessionConfig.mode,
-					level,
-					context: sessionConfig.context,
-					status: "active",
-					createdAt: new Date(),
-					updatedAt: new Date(),
-				});
-
-				await db.insert(conversationMessage).values({
-					id: messageId,
-					sessionId,
-					role: "assistant",
-					content: sessionConfig.greeting,
-					createdAt: new Date(),
-				});
-			} catch (error) {
-				await releaseFeatureUsage({
-					userId,
-					feature: "conversation_session",
-					resourceId: sessionId,
-				});
-				throw error;
-			}
-
-			return {
-				sessionId,
-				scenario: sessionConfig.scenario,
-				level,
-				initialMessage: {
-					id: messageId,
-					role: "assistant" as const,
-					content: sessionConfig.greeting,
-				},
-			};
-		}),
+		.input(startTutorSchema)
+		.mutation(({ ctx, input }) =>
+			startTutorSession(ctx.session.user.id, input),
+		),
 
 	// Get session details with messages
 	getSession: protectedProcedure
@@ -291,8 +180,15 @@ export const conversationRouter = router({
 				.where(eq(conversationSession.id, input.sessionId))
 				.limit(1);
 
-			if (!session[0] || session[0].userId !== ctx.session.user.id) {
-				throw new Error("Session not found");
+			if (
+				!session[0] ||
+				session[0].deletedAt ||
+				session[0].userId !== ctx.session.user.id
+			) {
+				throw new TRPCError({
+					code: "NOT_FOUND",
+					message: "Session not found",
+				});
 			}
 
 			const messages = await db
@@ -300,16 +196,22 @@ export const conversationRouter = router({
 				.from(conversationMessage)
 				.where(eq(conversationMessage.sessionId, input.sessionId))
 				.orderBy(conversationMessage.createdAt);
-			const assistantReplies = messages.filter(
-				(message) => message.role === "assistant",
-			).length;
+			const assistantReplies = countExpectedAssistantReplies(
+				messages
+					.filter((message) => message.channel === "messages")
+					.map((message) => message.role),
+			);
 			const replyAccess = await getConversationReplyAccessSummary(
 				ctx.session.user.id,
 				assistantReplies,
 			);
 
 			return {
-				session: session[0],
+				session: {
+					...session[0],
+					tutorId: getTutorSessionSettings(session[0]).tutor.id,
+					review: null, // Review access and previews are handled by getReview.
+				},
 				messages,
 				replyAccess,
 			};
@@ -391,46 +293,6 @@ export const conversationRouter = router({
 			});
 		}),
 
-	// Send a text message (non-streaming, for tRPC)
-	sendMessage: protectedProcedure
-		.input(
-			z.object({
-				sessionId: z.string(),
-				content: z.string().min(1).max(2000),
-				inputType: z.enum(["text", "voice"]).default("text"),
-			}),
-		)
-		.mutation(async ({ ctx, input }) => {
-			// Verify session belongs to user
-			const session = await db
-				.select()
-				.from(conversationSession)
-				.where(eq(conversationSession.id, input.sessionId))
-				.limit(1);
-
-			if (!session[0] || session[0].userId !== ctx.session.user.id) {
-				throw new Error("Session not found");
-			}
-
-			// Save user message
-			const userMessageId = crypto.randomUUID();
-			await db.insert(conversationMessage).values({
-				id: userMessageId,
-				sessionId: input.sessionId,
-				role: "user",
-				content: input.content,
-				metadata: { transcribedFrom: input.inputType },
-				createdAt: new Date(),
-			});
-
-			// This returns a placeholder - actual AI response will be streamed via REST endpoint
-			return {
-				userMessageId,
-				sessionId: input.sessionId,
-				// Client should call /api/conversation/stream for the AI response
-			};
-		}),
-
 	translate: rateLimitedProcedure(5, 60_000)
 		.input(z.object({ text: z.string().min(1).max(5000) }))
 		.mutation(async ({ ctx, input }) => {
@@ -470,6 +332,63 @@ export const conversationRouter = router({
 			return { translation: output };
 		}),
 
+	// Coaching is read-only. A question is never a practice turn or a review input.
+	ask: rateLimitedProcedure(10, 60_000)
+		.input(tutorQuestionSchema)
+		.mutation(async ({ ctx, input }) => {
+			const userId = ctx.session.user.id;
+			const [owned] = await db
+				.select({
+					session: conversationSession,
+					language: userProfile.nativeLanguage,
+				})
+				.from(conversationSession)
+				.leftJoin(
+					userProfile,
+					eq(userProfile.userId, conversationSession.userId),
+				)
+				.where(
+					and(
+						eq(conversationSession.id, input.sessionId),
+						eq(conversationSession.userId, userId),
+						isNull(conversationSession.deletedAt),
+					),
+				);
+			if (!owned) throw new TRPCError({ code: "NOT_FOUND" });
+			if (owned.session.status !== "active")
+				throw new TRPCError({ code: "CONFLICT", message: "SESSION_ENDED" });
+
+			const recent = await db
+				.select({
+					role: conversationMessage.role,
+					content: conversationMessage.content,
+				})
+				.from(conversationMessage)
+				.where(eq(conversationMessage.sessionId, input.sessionId))
+				.orderBy(desc(conversationMessage.createdAt))
+				.limit(8);
+			const { output } = await generateText({
+				model: openai(conversationHintModel),
+				output: Output.object({ schema: tutorAnswerSchema }),
+				...buildTutorQuestionPrompt({
+					question: input.question,
+					nativeLanguage: LANGUAGE_NAMES[owned.language?.toLowerCase() ?? ""],
+					level: owned.session.level,
+					meta: getConversationSessionMeta(owned.session),
+					history: recent.reverse(),
+				}),
+				maxOutputTokens: 420,
+				temperature: 0.3,
+				abortSignal: AbortSignal.timeout(20_000),
+				experimental_telemetry: {
+					...buildAiTelemetry({ functionId: "conversation-ask" }),
+					recordInputs: false,
+					recordOutputs: false,
+				},
+			});
+			return output;
+		}),
+
 	hint: rateLimitedProcedure(10, 60_000)
 		.input(z.object({ sessionId: z.string() }))
 		.mutation(async ({ ctx, input }) => {
@@ -479,8 +398,15 @@ export const conversationRouter = router({
 				.where(eq(conversationSession.id, input.sessionId))
 				.limit(1);
 
-			if (!session[0] || session[0].userId !== ctx.session.user.id) {
-				throw new Error("Session not found");
+			if (
+				!session[0] ||
+				session[0].deletedAt ||
+				session[0].userId !== ctx.session.user.id
+			) {
+				throw new TRPCError({
+					code: "NOT_FOUND",
+					message: "Session not found",
+				});
 			}
 
 			const profile = await db
@@ -543,26 +469,5 @@ export const conversationRouter = router({
 			return {
 				suggestion: output,
 			};
-		}),
-
-	endSession: protectedProcedure
-		.input(z.object({ sessionId: z.string() }))
-		.mutation(async ({ ctx, input }) => {
-			const session = await db
-				.select()
-				.from(conversationSession)
-				.where(eq(conversationSession.id, input.sessionId))
-				.limit(1);
-
-			if (!session[0] || session[0].userId !== ctx.session.user.id) {
-				throw new Error("Session not found");
-			}
-
-			await db
-				.update(conversationSession)
-				.set({ status: "completed", updatedAt: new Date() })
-				.where(eq(conversationSession.id, input.sessionId));
-
-			return { success: true };
 		}),
 });

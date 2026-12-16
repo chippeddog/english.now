@@ -15,10 +15,10 @@ export const Route = createFileRoute("/_login")({
 
 function LoginLayout() {
 	return (
-		<div className="flex min-h-screen flex-col">
-			<div className="flex size-full flex-1 items-center justify-center bg-neutral-50 dark:bg-neutral-900">
+		<main className="flex min-h-dvh items-center justify-center bg-white px-5 py-8 text-[#172033] sm:px-10">
+			<div className="w-full min-w-0 max-w-[384px]">
 				<Outlet />
 			</div>
-		</div>
+		</main>
 	);
 }

@@ -1,9 +1,12 @@
+import { useTranslation } from "@english.now/i18n";
+import { Loader2, RotateCcw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
 	DialogClose,
 	DialogContent,
+	DialogFooter,
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
@@ -30,6 +33,12 @@ const PART_OF_SPEECH_OPTIONS = [
 	"determiner",
 	"other",
 ] as const;
+
+type ResettableField =
+	| "partOfSpeech"
+	| "translation"
+	| "definition"
+	| "exampleSentence";
 
 export interface EditWordValues {
 	partOfSpeech?: string | null;
@@ -63,10 +72,14 @@ export default function EditWordDialog({
 	onSubmit: (values: EditWordValues) => void;
 	isPending: boolean;
 }) {
+	const { t } = useTranslation("app");
 	const [partOfSpeech, setPartOfSpeech] = useState("");
 	const [definition, setDefinition] = useState("");
 	const [exampleSentence, setExampleSentence] = useState("");
 	const [translation, setTranslation] = useState("");
+	const [resetFields, setResetFields] = useState<Set<ResettableField>>(
+		() => new Set(),
+	);
 
 	useEffect(() => {
 		if (!target) return;
@@ -74,175 +87,296 @@ export default function EditWordDialog({
 		setDefinition(target.definition ?? "");
 		setExampleSentence(target.exampleSentence ?? "");
 		setTranslation(target.translation ?? "");
+		setResetFields(new Set());
 	}, [target]);
 
 	if (!target) return null;
 
+	const toggleReset = (field: ResettableField) => {
+		setResetFields((prev) => {
+			const next = new Set(prev);
+			if (next.has(field)) {
+				next.delete(field);
+			} else {
+				next.add(field);
+			}
+			return next;
+		});
+	};
+
+	const clearReset = (field: ResettableField) => {
+		setResetFields((prev) => {
+			if (!prev.has(field)) return prev;
+			const next = new Set(prev);
+			next.delete(field);
+			return next;
+		});
+	};
+
 	const handleSave = () => {
 		const next: EditWordValues = {};
 
-		const trimmedPos = partOfSpeech.trim();
-		const effectivePos = target.partOfSpeech ?? "";
-		if (trimmedPos && trimmedPos !== effectivePos) {
-			next.partOfSpeech = trimmedPos;
-		} else if (!trimmedPos && target.customPartOfSpeech) {
+		if (resetFields.has("partOfSpeech")) {
 			next.partOfSpeech = null;
+		} else {
+			const trimmedPos = partOfSpeech.trim();
+			const effectivePos = target.partOfSpeech ?? "";
+			if (trimmedPos && trimmedPos !== effectivePos) {
+				next.partOfSpeech = trimmedPos;
+			} else if (!trimmedPos && target.customPartOfSpeech) {
+				next.partOfSpeech = null;
+			}
 		}
 
-		const trimmedDef = definition.trim();
-		if (trimmedDef && trimmedDef !== (target.definition ?? "")) {
-			next.definition = trimmedDef;
-		} else if (!trimmedDef && target.customDefinition) {
+		if (resetFields.has("definition")) {
 			next.definition = null;
+		} else {
+			const trimmedDef = definition.trim();
+			if (trimmedDef && trimmedDef !== (target.definition ?? "")) {
+				next.definition = trimmedDef;
+			} else if (!trimmedDef && target.customDefinition) {
+				next.definition = null;
+			}
 		}
 
-		const trimmedExample = exampleSentence.trim();
-		if (trimmedExample && trimmedExample !== (target.exampleSentence ?? "")) {
-			next.exampleSentence = trimmedExample;
-		} else if (!trimmedExample && target.customExampleSentence) {
+		if (resetFields.has("exampleSentence")) {
 			next.exampleSentence = null;
+		} else {
+			const trimmedExample = exampleSentence.trim();
+			if (trimmedExample && trimmedExample !== (target.exampleSentence ?? "")) {
+				next.exampleSentence = trimmedExample;
+			} else if (!trimmedExample && target.customExampleSentence) {
+				next.exampleSentence = null;
+			}
 		}
 
-		const trimmedTranslation = translation.trim();
-		if (
-			trimmedTranslation &&
-			trimmedTranslation !== (target.translation ?? "")
-		) {
-			next.translation = trimmedTranslation;
-		} else if (!trimmedTranslation && target.customTranslation) {
+		if (resetFields.has("translation")) {
 			next.translation = null;
+		} else {
+			const trimmedTranslation = translation.trim();
+			if (
+				trimmedTranslation &&
+				trimmedTranslation !== (target.translation ?? "")
+			) {
+				next.translation = trimmedTranslation;
+			} else if (!trimmedTranslation && target.customTranslation) {
+				next.translation = null;
+			}
 		}
 
 		onSubmit(next);
 	};
 
-	const resetField = (field: keyof EditWordTarget) => {
-		if (field === "customPartOfSpeech")
-			setPartOfSpeech(target.partOfSpeech ?? "");
-		if (field === "customDefinition") setDefinition(target.definition ?? "");
-		if (field === "customExampleSentence")
-			setExampleSentence(target.exampleSentence ?? "");
-		if (field === "customTranslation") setTranslation(target.translation ?? "");
-	};
-
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="sm:max-w-md">
-				<DialogHeader>
-					<DialogTitle className="font-bold font-lyon text-xl">
-						Edit “{target.lemma}”
+			<DialogContent className="rounded-3xl border-[rgba(23,32,51,0.08)] p-6 sm:max-w-md">
+				<DialogHeader className="text-left">
+					<DialogTitle className="font-geist-serif font-normal text-2xl text-[#172033] leading-[1.15] tracking-[-0.025em]">
+						{t("vocabulary.edit.wordTitle", { text: target.lemma })}
 					</DialogTitle>
 				</DialogHeader>
-				<div className="space-y-4 py-2">
-					<div className="space-y-2">
-						<div className="flex items-center justify-between">
-							<Label htmlFor="pos">Part of speech</Label>
+
+				<form
+					onSubmit={(e) => {
+						e.preventDefault();
+						if (!isPending) handleSave();
+					}}
+					className="space-y-4 pt-1"
+				>
+					<div className="space-y-1.5">
+						<div className="flex items-center justify-between gap-2">
+							<Label htmlFor="edit-word-pos" className="text-[#172033] text-sm">
+								{t("vocabulary.edit.partOfSpeech")}
+							</Label>
 							{target.customPartOfSpeech ? (
 								<button
 									type="button"
-									className="cursor-pointer text-muted-foreground text-xs hover:text-foreground"
-									onClick={() => {
-										setPartOfSpeech("");
-										resetField("customPartOfSpeech");
-									}}
+									onClick={() => toggleReset("partOfSpeech")}
+									className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#0062CC] text-xs hover:underline"
 								>
-									Reset to AI default
+									<RotateCcw className="size-3" />
+									{resetFields.has("partOfSpeech")
+										? t("vocabulary.edit.undoReset")
+										: t("vocabulary.edit.resetDefault")}
 								</button>
 							) : null}
 						</div>
-						<Select value={partOfSpeech} onValueChange={setPartOfSpeech}>
-							<SelectTrigger id="pos" className="w-full rounded-xl">
-								<SelectValue placeholder="Select…" />
-							</SelectTrigger>
-							<SelectContent className="rounded-xl">
-								{PART_OF_SPEECH_OPTIONS.map((pos) => (
-									<SelectItem key={pos} value={pos}>
-										{pos}
-									</SelectItem>
-								))}
-							</SelectContent>
-						</Select>
+						{resetFields.has("partOfSpeech") ? (
+							<p className="rounded-[10px] border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
+								{t("vocabulary.edit.resetPendingHint")}
+							</p>
+						) : (
+							<Select
+								value={partOfSpeech}
+								onValueChange={(value) => {
+									clearReset("partOfSpeech");
+									setPartOfSpeech(value);
+								}}
+							>
+								<SelectTrigger
+									id="edit-word-pos"
+									className="h-10 w-full rounded-[10px] border-[rgba(23,32,51,0.14)] bg-white text-[#172033]"
+								>
+									<SelectValue
+										placeholder={t("vocabulary.edit.partOfSpeechPlaceholder")}
+									/>
+								</SelectTrigger>
+								<SelectContent className="rounded-xl">
+									{PART_OF_SPEECH_OPTIONS.map((pos) => (
+										<SelectItem key={pos} value={pos}>
+											{pos}
+										</SelectItem>
+									))}
+								</SelectContent>
+							</Select>
+						)}
 					</div>
 
-					<div className="space-y-2">
-						<div className="flex items-center justify-between">
-							<Label htmlFor="translation">Translation</Label>
+					<div className="space-y-1.5">
+						<div className="flex items-center justify-between gap-2">
+							<Label
+								htmlFor="edit-word-translation"
+								className="text-[#172033] text-sm"
+							>
+								{t("vocabulary.edit.translation")}
+							</Label>
 							{target.customTranslation ? (
 								<button
 									type="button"
-									className="cursor-pointer text-muted-foreground text-xs hover:text-foreground"
-									onClick={() => resetField("customTranslation")}
+									onClick={() => toggleReset("translation")}
+									className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#0062CC] text-xs hover:underline"
 								>
-									Reset to AI default
+									<RotateCcw className="size-3" />
+									{resetFields.has("translation")
+										? t("vocabulary.edit.undoReset")
+										: t("vocabulary.edit.resetDefault")}
 								</button>
 							) : null}
 						</div>
-						<Input
-							id="translation"
-							value={translation}
-							onChange={(e) => setTranslation(e.target.value)}
-						/>
+						{resetFields.has("translation") ? (
+							<p className="rounded-[10px] border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
+								{t("vocabulary.edit.resetPendingHint")}
+							</p>
+						) : (
+							<Input
+								id="edit-word-translation"
+								value={translation}
+								onChange={(e) => {
+									clearReset("translation");
+									setTranslation(e.target.value);
+								}}
+								className="h-10 rounded-[10px] border-[rgba(23,32,51,0.14)] bg-white text-[#172033] focus-visible:border-[#28A4FE] focus-visible:ring-[#28A4FE]/25"
+							/>
+						)}
 					</div>
 
-					<div className="space-y-2">
-						<div className="flex items-center justify-between">
-							<Label htmlFor="definition">Definition</Label>
+					<div className="space-y-1.5">
+						<div className="flex items-center justify-between gap-2">
+							<Label
+								htmlFor="edit-word-definition"
+								className="text-[#172033] text-sm"
+							>
+								{t("vocabulary.edit.definition")}
+							</Label>
 							{target.customDefinition ? (
 								<button
 									type="button"
-									className="cursor-pointer text-muted-foreground text-xs hover:text-foreground"
-									onClick={() => resetField("customDefinition")}
+									onClick={() => toggleReset("definition")}
+									className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#0062CC] text-xs hover:underline"
 								>
-									Reset to AI default
+									<RotateCcw className="size-3" />
+									{resetFields.has("definition")
+										? t("vocabulary.edit.undoReset")
+										: t("vocabulary.edit.resetDefault")}
 								</button>
 							) : null}
 						</div>
-						<Textarea
-							id="definition"
-							rows={2}
-							value={definition}
-							onChange={(e) => setDefinition(e.target.value)}
-						/>
+						{resetFields.has("definition") ? (
+							<p className="rounded-[10px] border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
+								{t("vocabulary.edit.resetPendingHint")}
+							</p>
+						) : (
+							<Textarea
+								id="edit-word-definition"
+								lang="en"
+								dir="ltr"
+								rows={2}
+								value={definition}
+								onChange={(e) => {
+									clearReset("definition");
+									setDefinition(e.target.value);
+								}}
+								className="rounded-[10px] border-[rgba(23,32,51,0.14)] bg-white text-[#172033] focus-visible:border-[#28A4FE] focus-visible:ring-[#28A4FE]/25"
+							/>
+						)}
 					</div>
 
-					<div className="space-y-2">
-						<div className="flex items-center justify-between">
-							<Label htmlFor="example">Example sentence</Label>
+					<div className="space-y-1.5">
+						<div className="flex items-center justify-between gap-2">
+							<Label
+								htmlFor="edit-word-example"
+								className="text-[#172033] text-sm"
+							>
+								{t("vocabulary.edit.exampleSentence")}
+							</Label>
 							{target.customExampleSentence ? (
 								<button
 									type="button"
-									className="cursor-pointer text-muted-foreground text-xs hover:text-foreground"
-									onClick={() => resetField("customExampleSentence")}
+									onClick={() => toggleReset("exampleSentence")}
+									className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#0062CC] text-xs hover:underline"
 								>
-									Reset to AI default
+									<RotateCcw className="size-3" />
+									{resetFields.has("exampleSentence")
+										? t("vocabulary.edit.undoReset")
+										: t("vocabulary.edit.resetDefault")}
 								</button>
 							) : null}
 						</div>
-						<Textarea
-							id="example"
-							rows={2}
-							value={exampleSentence}
-							onChange={(e) => setExampleSentence(e.target.value)}
-						/>
+						{resetFields.has("exampleSentence") ? (
+							<p className="rounded-[10px] border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
+								{t("vocabulary.edit.resetPendingHint")}
+							</p>
+						) : (
+							<Textarea
+								id="edit-word-example"
+								lang="en"
+								dir="ltr"
+								rows={2}
+								value={exampleSentence}
+								onChange={(e) => {
+									clearReset("exampleSentence");
+									setExampleSentence(e.target.value);
+								}}
+								className="rounded-[10px] border-[rgba(23,32,51,0.14)] bg-white text-[#172033] focus-visible:border-[#28A4FE] focus-visible:ring-[#28A4FE]/25"
+							/>
+						)}
 					</div>
-				</div>
-				<div className="flex justify-end gap-2">
-					<DialogClose asChild>
+
+					<DialogFooter className="pt-1">
+						<DialogClose asChild>
+							<Button
+								type="button"
+								variant="outline"
+								className="cursor-pointer rounded-xl border-[rgba(23,32,51,0.12)] bg-white font-medium text-[#172033] hover:bg-[#F5F7FA]"
+							>
+								{t("vocabulary.edit.cancel")}
+							</Button>
+						</DialogClose>
 						<Button
-							variant="ghost"
-							className="flex-1 rounded-xl italic sm:flex-none"
+							type="submit"
+							variant="gradientBlue"
+							disabled={isPending}
+							className="cursor-pointer rounded-xl font-semibold"
 						>
-							Cancel
+							{isPending ? (
+								<Loader2 className="size-4 motion-safe:animate-spin" />
+							) : null}
+							{isPending
+								? t("vocabulary.edit.saving")
+								: t("vocabulary.edit.save")}
 						</Button>
-					</DialogClose>
-					<Button
-						className="relative flex shrink-0 cursor-pointer items-center justify-center gap-1.5 overflow-hidden whitespace-nowrap rounded-xl bg-linear-to-t from-[#202020] to-[#2F2F2F] font-base text-white italic shadow-[inset_0_1px_4px_0_rgba(255,255,255,0.4)] outline-none backdrop-blur transition-all hover:opacity-90 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40 dark:from-[rgb(192,192,192)] dark:to-[rgb(255,255,255)] dark:shadow-[inset_0_1px_4px_0_rgba(128,128,128,0.2)]"
-						onClick={handleSave}
-						disabled={isPending}
-					>
-						Save
-					</Button>
-				</div>
+					</DialogFooter>
+				</form>
 			</DialogContent>
 		</Dialog>
 	);

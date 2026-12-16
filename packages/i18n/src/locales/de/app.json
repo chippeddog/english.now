@@ -468,6 +468,36 @@
 		"module": "Modul {{number}}",
 		"moduleProgress": "Du hast {{talked}} Minuten gesprochen. Sprich noch {{remaining}} Minuten, um das Modul abzuschließen."
 	},
+	"tutor": {
+		"try": "Du könntest sagen",
+		"listen": "Anhören",
+		"stop": "Wiedergabe stoppen",
+		"dismiss": "Tipp schließen",
+		"retry": "Erneut versuchen",
+		"stopRecording": "Aufnahme stoppen",
+		"discard": "Aufnahme löschen",
+		"recordError": "Aufnahme fehlgeschlagen. Prüfe den Mikrofonzugriff.",
+		"transcribeError": "Aufnahme nicht verstanden. Versuch es erneut oder tippe den Text ein.",
+		"hint": "Tipp"
+	},
+	"tutorHelp": {
+		"noRush": "Ohne Eile",
+		"wait": "Dein Tutor wartet, bis du auf „Fertig“ tippst.",
+		"done": "Fertig",
+		"ask": "In deiner Sprache fragen",
+		"title": "Frag in deiner eigenen Sprache",
+		"description": "Schreib oder sag, was du ausdrücken möchtest. Deine Frage erscheint weder im Gespräch noch in der Auswertung.",
+		"placeholder": "Wie sage ich …?",
+		"record": "Aufnehmen",
+		"submit": "Fragen",
+		"limit": "Kürze deine Frage auf {{count}} Zeichen.",
+		"error": "Keine Antwort erhalten. Frag noch einmal.",
+		"draftFull": "Kürze deinen Entwurf, um den Satz einzufügen.",
+		"again": "Weitere Frage",
+		"practice": "Laut üben",
+		"insert": "Antwort ergänzen",
+		"paused": "Anrufmikrofon pausiert"
+	},
 	"call": {
 		"entryTitle": "Einen Tutor anrufen",
 		"entryDescription": "Sprechen Sie in einem Live-Sprachanruf",

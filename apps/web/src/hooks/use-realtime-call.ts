@@ -1,26 +1,19 @@
 import {
+	advanceLearnerTurn,
 	CALL_HINT_INSTRUCTION,
 	CALL_WRAP_UP_INSTRUCTION,
+	type LearnerTurn,
+	shouldReply,
 } from "@english.now/api/services/call-tutors";
 import { env } from "@english.now/env/client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-	playHangupTone,
-	playRingback,
-	readAudioLevel,
-} from "@/lib/call-sounds";
+import { readAudioLevel } from "@/lib/call-sounds";
 import {
 	createTurnRecorder,
 	type TurnRecorder,
 } from "@/lib/call-turn-recorder";
 
-export type CallStatus =
-	| "idle"
-	| "ringing"
-	| "live"
-	| "ending"
-	| "ended"
-	| "failed";
+export type CallStatus = "idle" | "ringing" | "live" | "ending" | "failed";
 
 export type CallErrorCode =
 	| "MIC_DENIED"
@@ -31,6 +24,7 @@ export type CallErrorCode =
 
 export type CallCaption = {
 	id: string;
+	voiceReplyId?: string;
 	role: "user" | "assistant";
 	text: string;
 	final: boolean;
@@ -58,20 +52,14 @@ type LevelMeter = {
 	source: MediaStreamAudioSourceNode;
 };
 
-const MIN_RING_MS = 2200;
 const CHANNEL_OPEN_TIMEOUT_MS = 10_000;
 const DISCONNECT_GRACE_MS = 5000;
 const WRAP_UP_AT_SECONDS = 20;
-const MAX_CAPTIONS = 6;
 const SPEECH_PREROLL_MS = 300;
 const IGNORED_ERROR_CODES = new Set([
 	"conversation_already_has_active_response",
 	"response_cancel_not_active",
 ]);
-
-function sleep(ms: number) {
-	return new Promise((resolve) => setTimeout(resolve, ms));
-}
 
 function waitForChannelOpen(channel: RTCDataChannel) {
 	if (channel.readyState === "open") return Promise.resolve();
@@ -106,16 +94,22 @@ function mapConnectError(error?: string): CallErrorCode {
 	return "UNAVAILABLE";
 }
 
-export function useRealtimeCall(sessionId: string) {
+export function useRealtimeCall(
+	sessionId: string,
+	deviceId: string,
+	paused: boolean,
+	noRush: boolean,
+) {
 	const [status, setStatus] = useState<CallStatus>("idle");
 	const [error, setError] = useState<CallErrorCode | null>(null);
 	const [captions, setCaptions] = useState<CallCaption[]>([]);
 	const [isMuted, setIsMuted] = useState(false);
 	const [tutorSpeaking, setTutorSpeaking] = useState(false);
 	const [learnerSpeaking, setLearnerSpeaking] = useState(false);
+	const [turn, setTurn] = useState<LearnerTurn>("idle");
 	const [isResponding, setIsResponding] = useState(false);
 	const [remainingSeconds, setRemainingSeconds] = useState<number | null>(null);
-	const [maxSeconds, setMaxSeconds] = useState<number | null>(null);
+	const [saveFailed, setSaveFailed] = useState(false);
 
 	const statusRef = useRef<CallStatus>("idle");
 	const attemptRef = useRef(0);
@@ -128,21 +122,35 @@ export function useRealtimeCall(sessionId: string) {
 	const tutorMeterRef = useRef<LevelMeter | null>(null);
 	const learnerMeterRef = useRef<LevelMeter | null>(null);
 	const recorderRef = useRef<TurnRecorder | null>(null);
-	const stopRingRef = useRef<(() => void) | null>(null);
+	const failedTurns = useRef(new Map<string, FormData>());
 	const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 	const disconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const deadlineRef = useRef(0);
-	const maxSecondsRef = useRef(0);
-	const lastRemainingRef = useRef<number | null>(null);
-	const hasConnectedRef = useRef(false);
 	const isMutedRef = useRef(false);
 	const responseActiveRef = useRef(false);
-	const pendingResponseRef = useRef(false);
 	const learnerSpeakingRef = useRef(false);
 	const wrapUpSentRef = useRef(false);
 	const pendingSavesRef = useRef(new Set<Promise<void>>());
-	const userTurnStartsRef = useRef(new Map<string, number>());
+	const voiceReplyRef = useRef<string | null>(null);
+	const userSegmentsRef = useRef(
+		new Map<string, { startedAt: number; voiceReplyId: string }>(),
+	);
+	const transcriptsDrained = useRef<(() => void) | null>(null);
 	const assistantTurnStartsRef = useRef(new Map<string, number>());
+
+	const pausedRef = useRef(paused);
+	const noRushRef = useRef(noRush);
+	useEffect(() => {
+		noRushRef.current = noRush;
+	}, [noRush]);
+
+	useEffect(() => {
+		pausedRef.current = paused;
+		if (audioElRef.current) audioElRef.current.muted = paused;
+		for (const track of micStreamRef.current?.getAudioTracks() ?? []) {
+			track.enabled = !paused && !isMutedRef.current;
+		}
+	}, [paused]);
 
 	const updateStatus = useCallback((next: CallStatus) => {
 		statusRef.current = next;
@@ -169,13 +177,26 @@ export function useRealtimeCall(sessionId: string) {
 	}, []);
 
 	const requestResponse = useCallback(() => {
-		if (responseActiveRef.current) {
-			pendingResponseRef.current = true;
-			return;
-		}
+		if (responseActiveRef.current || statusRef.current !== "live") return;
 		responseActiveRef.current = true;
+		voiceReplyRef.current = null;
+		setIsResponding(true);
 		sendEvent({ type: "response.create" });
 	}, [sendEvent]);
+
+	// Wait for the provider's audio commit, not the (possibly much later)
+	// transcription. Closing a dialog or turning off No rush releases a held turn.
+	useEffect(() => {
+		if (
+			status !== "live" ||
+			paused ||
+			isResponding ||
+			!shouldReply(turn, noRush)
+		)
+			return;
+		setTurn("idle");
+		requestResponse();
+	}, [status, paused, isResponding, turn, noRush, requestResponse]);
 
 	const sendInstruction = useCallback(
 		(text: string) => {
@@ -202,19 +223,22 @@ export function useRealtimeCall(sessionId: string) {
 			update: (text: string) => string,
 			final: boolean,
 			startedAt: number,
+			voiceReplyId?: string,
 		) => {
 			setCaptions((prev) => {
 				const index = prev.findIndex((caption) => caption.id === id);
 				if (index === -1) {
-					return [...prev, { id, role, text: update(""), final, startedAt }]
-						.sort((a, b) => a.startedAt - b.startedAt)
-						.slice(-MAX_CAPTIONS);
+					return [
+						...prev,
+						{ id, role, text: update(""), final, startedAt, voiceReplyId },
+					].sort((a, b) => a.startedAt - b.startedAt);
 				}
 
 				const next = [...prev];
 				const current = next[index] as CallCaption;
 				next[index] = {
 					...current,
+					voiceReplyId: voiceReplyId ?? current.voiceReplyId,
 					text: update(current.text),
 					final: final || current.final,
 				};
@@ -224,8 +248,31 @@ export function useRealtimeCall(sessionId: string) {
 		[],
 	);
 
+	const persist = useCallback((itemId: string, form: FormData) => {
+		const request = fetch(`${env.VITE_SERVER_URL}/api/call/turn`, {
+			method: "POST",
+			body: form,
+			credentials: "include",
+			signal: AbortSignal.timeout(15000),
+		})
+			.then((response) => {
+				if (!response.ok) throw new Error("Could not save turn");
+				failedTurns.current.delete(itemId);
+			})
+			.catch(() => {
+				failedTurns.current.set(itemId, form);
+			})
+			.finally(() => {
+				pendingSavesRef.current.delete(request);
+				setSaveFailed(failedTurns.current.size > 0);
+			});
+		pendingSavesRef.current.add(request);
+	}, []);
+
 	const saveTurn = useCallback(
 		(turn: {
+			itemId: string;
+			voiceReplyId?: string;
 			role: CallCaption["role"];
 			content: string;
 			startedAt?: number;
@@ -236,6 +283,8 @@ export function useRealtimeCall(sessionId: string) {
 
 			const form = new FormData();
 			form.set("sessionId", sessionId);
+			form.set("itemId", turn.itemId);
+			if (turn.voiceReplyId) form.set("voiceReplyId", turn.voiceReplyId);
 			form.set("role", turn.role);
 			form.set("content", content);
 			if (turn.startedAt) {
@@ -245,25 +294,9 @@ export function useRealtimeCall(sessionId: string) {
 				form.set("audio", turn.audio, "turn.wav");
 			}
 
-			const request: Promise<void> = fetch(
-				`${env.VITE_SERVER_URL}/api/call/turn`,
-				{ method: "POST", body: form, credentials: "include" },
-			)
-				.then((response) => {
-					if (!response.ok) {
-						console.warn("[call] Failed to save turn", response.status);
-					}
-				})
-				.catch((saveError) => {
-					console.error("[call] Failed to save turn", saveError);
-				})
-				.finally(() => {
-					pendingSavesRef.current.delete(request);
-				});
-
-			pendingSavesRef.current.add(request);
+			persist(turn.itemId, form);
 		},
-		[sessionId],
+		[sessionId, persist],
 	);
 
 	const handleServerEvent = useCallback(
@@ -272,13 +305,16 @@ export function useRealtimeCall(sessionId: string) {
 
 			switch (event.type) {
 				case "input_audio_buffer.speech_started": {
+					setTurn((prev) => advanceLearnerTurn(prev, "start"));
 					learnerSpeakingRef.current = true;
 					setLearnerSpeaking(true);
 					if (itemId) {
-						userTurnStartsRef.current.set(
-							itemId,
-							Date.now() - SPEECH_PREROLL_MS,
-						);
+						// Capture the group now. Final transcripts can arrive after the tutor replies.
+						voiceReplyRef.current ??= itemId;
+						userSegmentsRef.current.set(itemId, {
+							startedAt: Date.now() - SPEECH_PREROLL_MS,
+							voiceReplyId: voiceReplyRef.current,
+						});
 						recorderRef.current?.markStart(itemId);
 					}
 					break;
@@ -291,6 +327,10 @@ export function useRealtimeCall(sessionId: string) {
 					}
 					break;
 				}
+				case "input_audio_buffer.committed": {
+					setTurn((prev) => advanceLearnerTurn(prev, "commit"));
+					break;
+				}
 				case "conversation.item.input_audio_transcription.delta": {
 					if (!itemId || !event.delta) break;
 					const delta = event.delta;
@@ -299,14 +339,17 @@ export function useRealtimeCall(sessionId: string) {
 						"user",
 						(text) => text + delta,
 						false,
-						userTurnStartsRef.current.get(itemId) ?? Date.now(),
+						userSegmentsRef.current.get(itemId)?.startedAt ?? Date.now(),
 					);
 					break;
 				}
 				case "conversation.item.input_audio_transcription.completed": {
 					if (!itemId) break;
 					const transcript = event.transcript?.trim() ?? "";
-					const startedAt = userTurnStartsRef.current.get(itemId);
+					const { startedAt, voiceReplyId } =
+						userSegmentsRef.current.get(itemId) ?? {};
+					userSegmentsRef.current.delete(itemId);
+					if (!userSegmentsRef.current.size) transcriptsDrained.current?.();
 					if (!transcript) {
 						setCaptions((prev) => prev.filter((c) => c.id !== itemId));
 						break;
@@ -317,8 +360,11 @@ export function useRealtimeCall(sessionId: string) {
 						() => transcript,
 						true,
 						startedAt ?? Date.now(),
+						voiceReplyId,
 					);
 					saveTurn({
+						itemId,
+						voiceReplyId,
 						role: "user",
 						content: transcript,
 						startedAt,
@@ -328,6 +374,8 @@ export function useRealtimeCall(sessionId: string) {
 				}
 				case "conversation.item.input_audio_transcription.failed": {
 					if (itemId) {
+						userSegmentsRef.current.delete(itemId);
+						if (!userSegmentsRef.current.size) transcriptsDrained.current?.();
 						setCaptions((prev) => prev.filter((c) => c.id !== itemId));
 					}
 					break;
@@ -340,10 +388,6 @@ export function useRealtimeCall(sessionId: string) {
 				case "response.done": {
 					responseActiveRef.current = false;
 					setIsResponding(false);
-					if (pendingResponseRef.current) {
-						pendingResponseRef.current = false;
-						requestResponse();
-					}
 					break;
 				}
 				case "response.output_audio_transcript.delta": {
@@ -366,9 +410,15 @@ export function useRealtimeCall(sessionId: string) {
 					const transcript = event.transcript?.trim() ?? "";
 					const startedAt =
 						assistantTurnStartsRef.current.get(itemId) ?? Date.now();
+					assistantTurnStartsRef.current.delete(itemId);
 					if (!transcript) break;
 					upsertCaption(itemId, "assistant", () => transcript, true, startedAt);
-					saveTurn({ role: "assistant", content: transcript, startedAt });
+					saveTurn({
+						itemId,
+						role: "assistant",
+						content: transcript,
+						startedAt,
+					});
 					break;
 				}
 				case "output_audio_buffer.started": {
@@ -382,6 +432,9 @@ export function useRealtimeCall(sessionId: string) {
 				}
 				case "error": {
 					if (!IGNORED_ERROR_CODES.has(event.error?.code ?? "")) {
+						// A rejected response.create has no corresponding response.done.
+						responseActiveRef.current = false;
+						setIsResponding(false);
 						console.warn("[call] Realtime error", event.error);
 					}
 					break;
@@ -390,7 +443,7 @@ export function useRealtimeCall(sessionId: string) {
 					break;
 			}
 		},
-		[requestResponse, saveTurn, upsertCaption],
+		[saveTurn, upsertCaption],
 	);
 
 	const teardown = useCallback(() => {
@@ -399,8 +452,11 @@ export function useRealtimeCall(sessionId: string) {
 		timerRef.current = null;
 		disconnectTimerRef.current = null;
 
-		stopRingRef.current?.();
-		stopRingRef.current = null;
+		transcriptsDrained.current?.();
+		userSegmentsRef.current.clear();
+		voiceReplyRef.current = null;
+		assistantTurnStartsRef.current.clear();
+		setCaptions((prev) => prev.filter((item) => item.final));
 
 		dcRef.current?.close();
 		dcRef.current = null;
@@ -423,10 +479,10 @@ export function useRealtimeCall(sessionId: string) {
 		recorderRef.current = null;
 
 		responseActiveRef.current = false;
-		pendingResponseRef.current = false;
 		learnerSpeakingRef.current = false;
 		setTutorSpeaking(false);
 		setLearnerSpeaking(false);
+		setTurn("idle");
 		setIsResponding(false);
 	}, []);
 
@@ -439,71 +495,63 @@ export function useRealtimeCall(sessionId: string) {
 		[teardown, updateStatus],
 	);
 
-	const finishSession = useCallback(async () => {
-		const durationSeconds =
-			hasConnectedRef.current && lastRemainingRef.current !== null
-				? Math.max(0, maxSecondsRef.current - lastRemainingRef.current)
-				: undefined;
-
-		await Promise.allSettled([...pendingSavesRef.current]);
-
-		const response = await fetch(
-			`${env.VITE_SERVER_URL}/api/conversation/finish`,
-			{
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				credentials: "include",
-				body: JSON.stringify({ sessionId, durationSeconds }),
-			},
-		);
-
-		if (!response.ok) {
-			throw new Error("Failed to finish call");
-		}
-	}, [sessionId]);
-
-	const hangUp = useCallback(async () => {
-		if (statusRef.current === "ending" || statusRef.current === "ended") {
-			return false;
-		}
-
-		const wasLive = statusRef.current === "live";
+	// Disconnecting voice is a channel change. Only the room can finish a session.
+	const disconnect = useCallback(async () => {
 		attemptRef.current += 1;
-		teardown();
-		if (wasLive && ctxRef.current) {
-			playHangupTone(ctxRef.current);
-		}
 		updateStatus("ending");
-
-		try {
-			await finishSession();
-			updateStatus("ended");
-			return true;
-		} catch (finishError) {
-			console.error("[call] Failed to finish call", finishError);
-			setError("UNAVAILABLE");
-			updateStatus("failed");
-			return false;
+		// Stop capturing immediately, then let the final speech transcript arrive.
+		for (const track of micStreamRef.current?.getAudioTracks() ?? [])
+			track.enabled = false;
+		audioElRef.current?.pause();
+		if (userSegmentsRef.current.size && dcRef.current?.readyState === "open") {
+			await new Promise<void>((resolve) => {
+				const done = () => {
+					clearTimeout(timeout);
+					transcriptsDrained.current = null;
+					resolve();
+				};
+				const timeout = setTimeout(done, 2000);
+				transcriptsDrained.current = done;
+			});
 		}
-	}, [finishSession, teardown, updateStatus]);
+		teardown();
+		await Promise.all([...pendingSavesRef.current]);
+		setError(null);
+		updateStatus("idle");
+	}, [teardown, updateStatus]);
+
+	const retrySaves = useCallback(async () => {
+		for (const [id, form] of failedTurns.current) persist(id, form);
+		await Promise.all([...pendingSavesRef.current]);
+		return failedTurns.current.size === 0;
+	}, [persist]);
 
 	const tick = useCallback(() => {
+		if (statusRef.current !== "live") return;
 		const remaining = Math.max(
 			0,
 			Math.ceil((deadlineRef.current - Date.now()) / 1000),
 		);
-		lastRemainingRef.current = remaining;
+
 		setRemainingSeconds((prev) => (prev === remaining ? prev : remaining));
 
-		if (remaining <= WRAP_UP_AT_SECONDS && !wrapUpSentRef.current) {
+		if (
+			remaining > 0 &&
+			remaining <= WRAP_UP_AT_SECONDS &&
+			!wrapUpSentRef.current &&
+			!responseActiveRef.current &&
+			!voiceReplyRef.current &&
+			!noRushRef.current &&
+			!pausedRef.current
+		) {
 			wrapUpSentRef.current = true;
 			sendInstruction(CALL_WRAP_UP_INSTRUCTION);
 		}
 
 		if (remaining <= 0) {
-			void hangUp();
+			fail("TIME_EXPIRED");
 		}
-	}, [hangUp, sendInstruction]);
+	}, [fail, sendInstruction]);
 
 	const openPeerConnection = useCallback(
 		async (ctx: AudioContext, clientSecret: string, mic: MediaStream) => {
@@ -512,9 +560,11 @@ export function useRealtimeCall(sessionId: string) {
 
 			const audioEl = audioElRef.current ?? new Audio();
 			audioEl.autoplay = true;
+			audioEl.muted = pausedRef.current;
 			audioElRef.current = audioEl;
 
 			pc.ontrack = (event) => {
+				if (pcRef.current !== pc) return;
 				const [stream] = event.streams;
 				if (!stream) return;
 				audioEl.srcObject = stream;
@@ -547,7 +597,7 @@ export function useRealtimeCall(sessionId: string) {
 			};
 
 			for (const track of mic.getAudioTracks()) {
-				track.enabled = !isMutedRef.current;
+				track.enabled = !pausedRef.current && !isMutedRef.current;
 				pc.addTrack(track, mic);
 			}
 			learnerMeterRef.current = createLevelMeter(ctx, mic);
@@ -562,6 +612,7 @@ export function useRealtimeCall(sessionId: string) {
 			const channel = pc.createDataChannel("oai-events");
 			dcRef.current = channel;
 			channel.addEventListener("message", (event) => {
+				if (dcRef.current !== channel) return;
 				try {
 					handleServerEvent(JSON.parse(event.data) as RealtimeServerEvent);
 				} catch (parseError) {
@@ -610,14 +661,19 @@ export function useRealtimeCall(sessionId: string) {
 		setError(null);
 		updateStatus("ringing");
 
-		const ctx = ensureAudioContext();
-		stopRingRef.current = playRingback(ctx);
-		const ringStartedAt = Date.now();
+		let ctx: AudioContext;
+		try {
+			ctx = ensureAudioContext();
+		} catch {
+			fail("UNAVAILABLE");
+			return;
+		}
 
 		let mic: MediaStream;
 		try {
 			mic = await navigator.mediaDevices.getUserMedia({
 				audio: {
+					deviceId: deviceId ? { exact: deviceId } : undefined,
 					echoCancellation: true,
 					noiseSuppression: true,
 					autoGainControl: true,
@@ -640,7 +696,7 @@ export function useRealtimeCall(sessionId: string) {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
 				credentials: "include",
-				body: JSON.stringify({ sessionId }),
+				body: JSON.stringify({ sessionId, clientControlsReplies: true }),
 			});
 
 			if (!response.ok) {
@@ -660,6 +716,7 @@ export function useRealtimeCall(sessionId: string) {
 		if (!isCurrent()) return;
 
 		try {
+			deadlineRef.current = Date.now() + connection.remainingSeconds * 1000;
 			await openPeerConnection(ctx, connection.clientSecret, mic);
 		} catch (connectError) {
 			console.error("[call] Could not connect", connectError);
@@ -667,20 +724,7 @@ export function useRealtimeCall(sessionId: string) {
 			return;
 		}
 
-		const ringRemaining = MIN_RING_MS - (Date.now() - ringStartedAt);
-		if (ringRemaining > 0) {
-			await sleep(ringRemaining);
-		}
 		if (!isCurrent()) return;
-
-		stopRingRef.current?.();
-		stopRingRef.current = null;
-
-		hasConnectedRef.current = true;
-		maxSecondsRef.current = connection.maxSeconds;
-		setMaxSeconds(connection.maxSeconds);
-		deadlineRef.current = Date.now() + connection.remainingSeconds * 1000;
-		lastRemainingRef.current = connection.remainingSeconds;
 		setRemainingSeconds(connection.remainingSeconds);
 		wrapUpSentRef.current = false;
 
@@ -688,6 +732,7 @@ export function useRealtimeCall(sessionId: string) {
 		requestResponse();
 		timerRef.current = setInterval(tick, 250);
 	}, [
+		deviceId,
 		ensureAudioContext,
 		fail,
 		openPeerConnection,
@@ -701,13 +746,14 @@ export function useRealtimeCall(sessionId: string) {
 		const next = !isMutedRef.current;
 		isMutedRef.current = next;
 		for (const track of micStreamRef.current?.getAudioTracks() ?? []) {
-			track.enabled = !next;
+			track.enabled = !pausedRef.current && !next;
 		}
 		setIsMuted(next);
 	}, []);
 
 	const requestHint = useCallback(() => {
 		if (statusRef.current !== "live" || responseActiveRef.current) return;
+		setTurn("idle");
 		sendInstruction(CALL_HINT_INSTRUCTION);
 	}, [sendInstruction]);
 
@@ -759,15 +805,29 @@ export function useRealtimeCall(sessionId: string) {
 	return {
 		status,
 		error,
+		paused,
 		captions,
 		isMuted,
 		tutorSpeaking,
 		learnerSpeaking,
-		canRequestHint: status === "live" && !isResponding && !tutorSpeaking,
+		canRequestHint:
+			status === "live" &&
+			!isResponding &&
+			!tutorSpeaking &&
+			turn !== "speaking" &&
+			turn !== "finishing",
+		turn,
+		// A learner asking to try a phrase wants to keep speaking. Don't
+		// answer a partial turn that was committed while the call mic was paused.
+		continueTurn: () => {
+			if (!noRush && turn === "waiting") setTurn("idle");
+		},
+		finishTurn: () => setTurn((prev) => advanceLearnerTurn(prev, "done")),
 		remainingSeconds,
-		maxSeconds,
+		saveFailed,
+		retrySaves,
 		start,
-		hangUp,
+		disconnect,
 		toggleMute,
 		requestHint,
 		getTutorLevel,

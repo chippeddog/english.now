@@ -1,241 +1,226 @@
+import { useTranslation } from "@english.now/i18n";
+import { useMutation } from "@tanstack/react-query";
 import {
-	Circle,
-	CornerDownRight,
+	ArrowUp,
+	Bookmark,
 	Lightbulb,
-	Loader,
+	Loader2,
 	Mic,
-	MicOff,
-	MousePointer2,
+	RefreshCw,
 	Trash2,
+	X,
 } from "lucide-react";
+import { type ReactNode, type Ref, useState } from "react";
+import type { VocabularyMode } from "@/components/tutor/transcript";
+import { duration } from "@/components/tutor/voice-controls";
 import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
-	DropdownMenuLabel,
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipTrigger,
-} from "@/components/ui/tooltip";
+import type useAudioRecorder from "@/hooks/use-audio-recoder";
+import type { useTutorMessages } from "@/hooks/use-tutor-messages";
 import { cn } from "@/lib/utils";
-
-type ControlToolbarProps = {
-	showHint: boolean;
-	setShowHint: (show: boolean) => void;
-	hasHint: boolean;
-	fetchHintSuggestion: () => void;
-	isLoading: boolean;
-	recordingState: "idle" | "recording" | "transcribing";
-	recordingDurationMs: number;
-	maxRecordingDurationMs: number;
-	startRecording: () => void;
-	stopRecording: () => void;
-	cancelRecording: () => void;
-	setShowFinishDialog: (show: boolean) => void;
-	isFinishing: boolean;
-	vocabMode: "off" | "word" | "phrase";
-	setVocabMode: (mode: "off" | "word" | "phrase") => void;
-};
-
-function formatDuration(durationMs: number) {
-	const totalSeconds = Math.max(0, Math.floor(durationMs / 1000));
-	const minutes = Math.floor(totalSeconds / 60);
-	const seconds = totalSeconds % 60;
-
-	return `${minutes}:${seconds.toString().padStart(2, "0")}`;
-}
+import { useTRPC } from "@/utils/trpc";
 
 export function ControlToolbar({
-	showHint,
-	setShowHint,
-	hasHint,
-	fetchHintSuggestion,
-	isLoading,
-	recordingState,
-	recordingDurationMs,
-	maxRecordingDurationMs,
-	startRecording,
-	stopRecording,
-	cancelRecording,
-	setShowFinishDialog,
-	isFinishing,
+	sessionId,
+	name,
+	chat,
+	askTutor,
+	composer,
+	recorder,
 	vocabMode,
 	setVocabMode,
-}: ControlToolbarProps) {
-	const vocabModeLabel =
-		vocabMode === "word"
-			? "Word mode"
-			: vocabMode === "phrase"
-				? "Phrase mode"
-				: "Vocabulary mode";
-	const isRecording = recordingState === "recording";
-	const recordingProgress =
-		maxRecordingDurationMs > 0
-			? Math.min(recordingDurationMs / maxRecordingDurationMs, 1)
-			: 0;
-	const recordingProgressClass =
-		recordingProgress >= 0.9
-			? "bg-red-400"
-			: recordingProgress >= 0.75
-				? "bg-amber-400"
-				: "bg-lime-400";
-
+}: {
+	sessionId: string;
+	name: string;
+	chat: ReturnType<typeof useTutorMessages>;
+	askTutor: ReactNode;
+	composer: Ref<HTMLInputElement>;
+	recorder: ReturnType<typeof useAudioRecorder>;
+	vocabMode: VocabularyMode;
+	setVocabMode: (mode: VocabularyMode) => void;
+}) {
+	const { t } = useTranslation("app");
+	const trpc = useTRPC();
+	const hint = useMutation(trpc.conversation.hint.mutationOptions());
+	const [hintFor, setHintFor] = useState<string>();
+	const lastId = chat.messages.at(-1)?.id ?? "start";
+	const showHint = hintFor === lastId;
+	const getHint = () => {
+		setHintFor(lastId);
+		hint.mutate({ sessionId });
+	};
+	const recording = recorder.recordingState === "recording";
+	const busy =
+		chat.sending ||
+		recorder.recordingState === "transcribing" ||
+		recorder.recordingState === "requesting";
+	const hasText = Boolean(chat.draft.trim());
 	return (
-		<div
-			className="bottom-0 mx-auto flex w-fit justify-center overflow-hidden rounded-t-3xl border bg-white transition-all duration-75 ease-in dark:from-surface dark:to-transparent"
-			style={{
-				boxShadow:
-					"rgba(162, 166, 171, 0.2) 0px 0px 0px 0px inset, rgba(162, 166, 171, 0.2) 0px 0px 8px 2px inset",
-			}}
-		>
-			<div className="relative">
-				<div className="flex items-center gap-2 p-2.5">
-					<DropdownMenu>
-						<Tooltip>
-							<TooltipTrigger asChild>
-								<DropdownMenuTrigger asChild>
-									<Button
-										type="button"
-										variant="ghost"
-										size="lg"
-										className={cn(
-											"rounded-xl px-4",
-											vocabMode !== "off" && "text-lime-700",
-										)}
-									>
-										<div className="relative">
-											<MousePointer2 className="size-5" />
-											{vocabMode === "phrase" ? (
-												<Circle className="-right-1 -top-1 absolute size-2.5 fill-current" />
-											) : null}
-										</div>
-									</Button>
-								</DropdownMenuTrigger>
-							</TooltipTrigger>
-							<TooltipContent>{vocabModeLabel}</TooltipContent>
-						</Tooltip>
-						<DropdownMenuContent side="top" align="center" className="w-56">
-							<DropdownMenuLabel>Vocabulary mode</DropdownMenuLabel>
-							<DropdownMenuRadioGroup
-								value={vocabMode}
-								onValueChange={(value) =>
-									setVocabMode(value as "off" | "word" | "phrase")
-								}
-							>
-								<DropdownMenuRadioItem value="off">Off</DropdownMenuRadioItem>
-								<DropdownMenuRadioItem value="word">
-									Word mode
-								</DropdownMenuRadioItem>
-								<DropdownMenuRadioItem value="phrase">
-									Phrase mode
-								</DropdownMenuRadioItem>
-							</DropdownMenuRadioGroup>
-						</DropdownMenuContent>
-					</DropdownMenu>
-					<Tooltip>
-						<TooltipTrigger asChild>
-							<Button
-								type="button"
-								variant="ghost"
-								size="lg"
-								className={cn("rounded-xl", showHint && "bg-neutral-100")}
-								onClick={() => {
-									const next = !showHint;
-									setShowHint(next);
-									if (next && !hasHint) {
-										fetchHintSuggestion();
-									}
-								}}
-								disabled={isLoading}
-							>
-								<Lightbulb className="size-5" />
-							</Button>
-						</TooltipTrigger>
-						<TooltipContent>Get a hint</TooltipContent>
-					</Tooltip>
-					<div className="flex items-center">
-						<Tooltip>
-							<TooltipTrigger asChild>
-								<Button
-									type="button"
-									size="lg"
-									variant={isRecording ? "destructive" : "outline"}
-									className={cn(
-										"flex shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#C6F64D] bg-radial from-[#EFFF9B] to-[#D8FF76] px-5 py-3",
-										isRecording &&
-											"animate-pulse border-[#FFBABA] bg-radial from-[#FFE4E4] to-[#FFBABA]",
-									)}
-									onClick={isRecording ? stopRecording : startRecording}
-									disabled={isLoading || recordingState === "transcribing"}
-								>
-									{recordingState === "transcribing" ? (
-										<Loader className="size-5 animate-spin text-lime-700" />
-									) : isRecording ? (
-										<MicOff className="size-5" />
-									) : (
-										<Mic className="size-5 text-lime-700" />
-									)}
-								</Button>
-							</TooltipTrigger>
-							<TooltipContent>
-								{isRecording
-									? `Stop recording (${formatDuration(recordingDurationMs)} / ${formatDuration(maxRecordingDurationMs)})`
-									: "Record voice"}
-							</TooltipContent>
-						</Tooltip>
+		<>
+			{showHint && (
+				<div className="mb-2 max-h-[24dvh] overflow-auto rounded-2xl bg-[#EEF7FF] p-4 text-sm">
+					<div className="flex items-center gap-2 text-[#0062CC]">
+						<Lightbulb className="size-4" />
+						<span className="flex-1 font-semibold">{t("tutor.try")}</span>
+						<Button
+							variant="ghost"
+							size="icon"
+							disabled={hint.isPending}
+							aria-label={t("tutor.newHint")}
+							onClick={getHint}
+						>
+							<RefreshCw
+								className={cn(hint.isPending && "motion-safe:animate-spin")}
+							/>
+						</Button>
+						<Button
+							variant="ghost"
+							size="icon"
+							aria-label={t("tutor.dismiss")}
+							onClick={() => setHintFor(undefined)}
+						>
+							<X />
+						</Button>
 					</div>
-					<Tooltip>
-						<TooltipTrigger asChild>
-							<Button
-								type="button"
-								variant="ghost"
-								size="lg"
-								onClick={cancelRecording}
-								disabled={recordingState !== "recording"}
-								className={cn(
-									"rounded-xl",
-									recordingState === "recording" &&
-										"text-red-500 hover:bg-red-50 hover:text-red-600",
-								)}
-							>
-								<Trash2 className="size-5" />
-							</Button>
-						</TooltipTrigger>
-						<TooltipContent>Discard recording</TooltipContent>
-					</Tooltip>
-					<Tooltip>
-						<TooltipTrigger asChild>
-							<Button
-								type="button"
-								variant="ghost"
-								className="rounded-xl"
-								size="lg"
-								onClick={() => setShowFinishDialog(true)}
-								disabled={isLoading || isFinishing}
-							>
-								<CornerDownRight className="size-5" />
-							</Button>
-						</TooltipTrigger>
-						<TooltipContent>Finish session</TooltipContent>
-					</Tooltip>
+					{hint.data && (
+						<>
+							<p lang="en" dir="ltr" className="text-base">
+								{hint.data.suggestion.text}
+							</p>
+							<p dir="auto" className="mt-1 text-[#5B6478]">
+								{hint.data.suggestion.translation}
+							</p>
+						</>
+					)}
+					{hint.isError && <p role="alert">{t("tutor.hintError")}</p>}
 				</div>
-				{isRecording ? (
-					<div className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-black/5">
-						<div
-							className={cn(
-								"h-full rounded-full transition-[width,background-color] duration-200 ease-out",
-								recordingProgressClass,
-							)}
-							style={{ width: `${recordingProgress * 100}%` }}
-						/>
-					</div>
-				) : null}
+			)}
+			<div className="mb-2 flex flex-wrap items-center gap-x-2 font-medium text-[#0062CC] text-sm sm:gap-x-3 sm:text-[15px] xl:mb-4 xl:gap-x-6 xl:text-xl">
+				<button
+					type="button"
+					onClick={() => (showHint ? setHintFor(undefined) : getHint())}
+					disabled={chat.sending}
+					aria-label={t("tutor.hint")}
+					aria-expanded={showHint}
+					className="flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg px-1 hover:bg-[#EEF7FF] disabled:opacity-50"
+				>
+					<Lightbulb className="size-[18px] xl:size-6" />
+					<span className="max-[364px]:sr-only">{t("tutor.hint")}</span>
+				</button>
+				{askTutor}
+				<DropdownMenu>
+					<DropdownMenuTrigger asChild>
+						<button
+							type="button"
+							aria-label={
+								vocabMode === "off"
+									? t("nav.vocabulary")
+									: t(`tutor.${vocabMode}`)
+							}
+							className="ms-auto flex min-h-10 min-w-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-1 hover:bg-[#EEF7FF] sm:ms-0"
+						>
+							<Bookmark
+								className={cn(
+									"size-[18px] xl:size-6",
+									vocabMode !== "off" && "fill-current",
+								)}
+							/>
+							<span className="hidden sm:inline">
+								{vocabMode === "off"
+									? t("nav.vocabulary")
+									: t(`tutor.${vocabMode}`)}
+							</span>
+						</button>
+					</DropdownMenuTrigger>
+					<DropdownMenuContent side="top">
+						<DropdownMenuRadioGroup
+							value={vocabMode}
+							onValueChange={(value) => setVocabMode(value as VocabularyMode)}
+						>
+							{(["off", "word", "phrase"] as const).map((mode) => (
+								<DropdownMenuRadioItem key={mode} value={mode}>
+									{t(`tutor.${mode}`)}
+								</DropdownMenuRadioItem>
+							))}
+						</DropdownMenuRadioGroup>
+					</DropdownMenuContent>
+				</DropdownMenu>
 			</div>
-		</div>
+			<form
+				onSubmit={(event) => {
+					event.preventDefault();
+					if (!busy && !recording && hasText) void chat.sendMessage(chat.draft);
+				}}
+				className="flex items-center gap-2 rounded-2xl border border-[#172033]/25 bg-white p-2 ps-4 focus-within:border-[#007AFF] focus-within:ring-2 focus-within:ring-[#007AFF]/15 sm:p-3 sm:ps-5 xl:rounded-3xl"
+			>
+				{recording ? (
+					<>
+						<span className="size-2 rounded-full bg-red-600" />
+						<span className="flex-1 text-sm tabular-nums">
+							{duration(Math.floor(recorder.recordingDurationMs / 1000))} /{" "}
+							{duration(recorder.maxRecordingDurationMs / 1000)}
+						</span>
+						<Button
+							type="button"
+							variant="ghost"
+							size="icon"
+							aria-label={t("tutor.discard")}
+							onClick={recorder.cancelRecording}
+						>
+							<Trash2 />
+						</Button>
+					</>
+				) : (
+					<input
+						ref={composer}
+						value={chat.draft}
+						maxLength={2000}
+						disabled={busy}
+						onChange={(event) => chat.setDraft(event.target.value)}
+						aria-label={t("tutor.message", { name })}
+						placeholder={t("tutor.message", { name })}
+						className="h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-[#5B6478] xl:text-xl"
+					/>
+				)}
+				{hasText && !recording ? (
+					<Button
+						type="submit"
+						aria-label={t("tutor.send")}
+						size="icon"
+						disabled={busy}
+						className="size-11 rounded-full bg-[#0062CC] hover:bg-[#0056B3] xl:size-[60px]"
+					>
+						<ArrowUp className="size-5 xl:size-6" />
+					</Button>
+				) : (
+					<Button
+						type="button"
+						size="icon"
+						disabled={busy}
+						onClick={
+							recording
+								? recorder.stopRecording
+								: () => void recorder.startRecording()
+						}
+						aria-label={t(recording ? "tutor.sendRecording" : "tutor.record")}
+						className="size-11 rounded-full bg-[#0062CC] hover:bg-[#0056B3] xl:size-[60px]"
+					>
+						{busy ? (
+							<Loader2 className="size-5 motion-safe:animate-spin" />
+						) : recording ? (
+							<ArrowUp className="size-5 xl:size-6" />
+						) : (
+							<Mic className="size-5 xl:size-6" />
+						)}
+					</Button>
+				)}
+			</form>
+		</>
 	);
 }

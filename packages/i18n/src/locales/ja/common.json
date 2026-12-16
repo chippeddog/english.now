@@ -28,12 +28,15 @@
 		"alreadyHaveAccount": "すでにアカウントをお持ちです",
 		"createAccountTitle": "アカウントを作成",
 		"alreadyHaveAccountPrompt": "すでにアカウントをお持ちですか？",
+		"showPassword": "パスワードを表示",
+		"hidePassword": "パスワードを隠す",
 		"welcomeBack": "お帰りなさい",
 		"dontHaveAccount": "アカウントをお持ちでないですか？",
+		"continueWithEmail": "メールアドレスで続行",
 		"continueWithGoogle": "Googleで続行",
 		"signInWithGoogle": "Googleでサインイン",
 		"continueWithApple": "Appleで続行",
-		"orContinueWith": "または続行",
+		"or": "または",
 		"fields": {
 			"name": "名前",
 			"email": "メールアドレス",
@@ -53,6 +56,7 @@
 		"validation": {
 			"nameMin": "名前は2文字以上である必要があります",
 			"invalidEmail": "無効なメールアドレスです",
+			"mismatch": "パスワードが一致しません",
 			"passwordMin": "パスワードは8文字以上である必要があります"
 		},
 		"verify": {
@@ -72,7 +76,7 @@
 		},
 		"forgot": {
 			"title": "パスワードを忘れた",
-			"description": "メールアドレスを入力すると、パスワードをリセットするためのコードを送信します。",
+			"description": "パスワード再設定用のリンクを受け取るメールアドレスを入力してください。",
 			"rememberPassword": "パスワードを覚えていますか？",
 			"backToLogin": "ログインに戻る",
 			"submitting": "送信中...",

@@ -3,12 +3,9 @@ import type { TranscriptHighlight } from "@/lib/conversation-review-ui";
 import { cn } from "@/lib/utils";
 
 const kindClass: Record<TranscriptHighlight["kind"], string> = {
-	grammar:
-		"bg-amber-100/95 font-medium text-amber-950 underline decoration-amber-600 decoration-2 underline-offset-2 dark:bg-amber-950/40 dark:text-amber-100 dark:decoration-amber-400",
-	vocabulary:
-		"bg-violet-100/95 font-medium text-violet-950 underline decoration-violet-600 decoration-2 underline-offset-2 dark:bg-violet-950/45 dark:text-violet-100 dark:decoration-violet-400",
-	pronunciation:
-		"bg-sky-100/95 font-medium text-sky-950 underline decoration-sky-600 decoration-2 underline-offset-2 dark:bg-sky-950/45 dark:text-sky-100 dark:decoration-sky-400",
+	mistake: "decoration-[#FFB4C0] decoration-wavy",
+	rephrase: "decoration-white/80 decoration-dotted",
+	pronunciation: "decoration-amber-300",
 };
 
 function clamp(n: number, min: number, max: number) {
@@ -20,8 +17,8 @@ function pickHighlightForSegment(
 ): TranscriptHighlight | null {
 	if (covering.length === 0) return null;
 	const order: TranscriptHighlight["kind"][] = [
-		"grammar",
-		"vocabulary",
+		"mistake",
+		"rephrase",
 		"pronunciation",
 	];
 	const sortedCovering = [...covering].sort(
@@ -70,7 +67,7 @@ export function TranscriptHighlightedText({
 			<mark
 				key={`${start}-${end}-${pick.problemId}`}
 				className={cn(
-					"whitespace-pre-wrap rounded-sm px-0.5 font-medium",
+					"whitespace-pre-wrap bg-transparent font-medium text-inherit underline decoration-2 underline-offset-4",
 					kindClass[pick.kind],
 				)}
 			>

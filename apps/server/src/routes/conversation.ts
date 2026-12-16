@@ -1,5 +1,6 @@
 import { transcribeAudio } from "@english.now/api/lib/speech";
 import { getOwnedStorageKey, storage } from "@english.now/api/lib/storage";
+import { countLearnerReplies } from "@english.now/api/services/call-tutors";
 import { buildFallbackConversationSystemPrompt } from "@english.now/api/services/conversation-prompt";
 import {
 	buildSessionCapAccessSummary,
@@ -11,13 +12,20 @@ import { recordActivity } from "@english.now/api/services/record-activity";
 import { getSubscriptionSummaryForUser } from "@english.now/api/services/subscription";
 import { auth } from "@english.now/auth";
 import {
+	and,
+	conversationFeedback,
 	conversationMessage,
 	conversationSession,
 	db,
 	eq,
+	inArray,
+	isNull,
+	or,
+	sql,
 } from "@english.now/db";
 import { env } from "@english.now/env/server";
 import { FREE_CONVERSATION_MAX_AI_REPLIES } from "@english.now/shared/feature-limit-config";
+import { ne, notExists } from "drizzle-orm";
 import type { Context, Next } from "hono";
 import { Hono } from "hono";
 import { streamText } from "hono/streaming";
@@ -40,7 +48,8 @@ const conversation = new Hono<{ Variables: Variables }>();
 // Schema for send message request
 const sendMessageSchema = z.object({
 	sessionId: z.string(),
-	content: z.string().min(1).max(2000),
+	content: z.string().trim().min(1).max(2000),
+	includeAudio: z.boolean().default(true),
 	inputType: z.enum(["text", "voice"]).default("text"),
 	audioUrl: z.string().optional(),
 });
@@ -194,6 +203,7 @@ async function parseTranscribeRequest(c: Context<{ Variables: Variables }>) {
 			audioBuffer,
 			sessionId,
 			mimeType,
+			question: formData.get("purpose") === "question",
 		};
 	}
 
@@ -204,6 +214,7 @@ async function parseTranscribeRequest(c: Context<{ Variables: Variables }>) {
 	return {
 		audioBuffer,
 		sessionId,
+		question: false,
 		mimeType: inferAudioMimeType(audioBuffer, mimeType),
 	};
 }
@@ -259,7 +270,11 @@ conversation.post(
 			.limit(1);
 
 		const sessionData = conversationSessionResult[0];
-		if (!sessionData || sessionData.userId !== session.user.id) {
+		if (
+			!sessionData ||
+			sessionData.deletedAt ||
+			sessionData.userId !== session.user.id
+		) {
 			return c.json({ error: "Session not found" }, 404);
 		}
 
@@ -270,10 +285,26 @@ conversation.post(
 		const replyCheck = await withAdvisoryLock(
 			`conversation-replies:${input.sessionId}`,
 			async (tx) => {
+				const [active] = await tx
+					.select({ id: conversationSession.id })
+					.from(conversationSession)
+					.where(
+						and(
+							eq(conversationSession.id, input.sessionId),
+							eq(conversationSession.status, "active"),
+							isNull(conversationSession.deletedAt),
+						),
+					);
+				if (!active) return { ended: true as const };
 				const existingMessages = await tx
 					.select({ role: conversationMessage.role })
 					.from(conversationMessage)
-					.where(eq(conversationMessage.sessionId, input.sessionId))
+					.where(
+						and(
+							eq(conversationMessage.sessionId, input.sessionId),
+							eq(conversationMessage.channel, "messages"),
+						),
+					)
 					.orderBy(conversationMessage.createdAt);
 				const assistantReplies = countExpectedAssistantReplies(
 					existingMessages.map((message) => message.role),
@@ -301,6 +332,7 @@ conversation.post(
 			},
 		);
 
+		if ("ended" in replyCheck) return c.json({ error: "SESSION_ENDED" }, 409);
 		if (!replyCheck.allowed) {
 			return c.json(
 				{
@@ -342,6 +374,7 @@ conversation.post(
 		return streamText(c, async (stream) => {
 			const aiMessageId = crypto.randomUUID();
 			let fullResponse = "";
+			let saved = false;
 
 			try {
 				// Use OpenAI for real response
@@ -425,23 +458,35 @@ conversation.post(
 					}
 				}
 
-				// Save AI response to database
-				await db.insert(conversationMessage).values({
-					id: aiMessageId,
-					sessionId: input.sessionId,
-					role: "assistant",
-					content: fullResponse,
-					createdAt: new Date(),
-				});
+				if (!fullResponse.trim()) throw new Error("Empty tutor response");
+				await withAdvisoryLock(
+					`conversation-replies:${input.sessionId}`,
+					async (tx) => {
+						const [active] = await tx
+							.update(conversationSession)
+							.set({ updatedAt: new Date() })
+							.where(
+								and(
+									eq(conversationSession.id, input.sessionId),
+									eq(conversationSession.status, "active"),
+									isNull(conversationSession.deletedAt),
+								),
+							)
+							.returning({ id: conversationSession.id });
+						if (!active) throw new Error("Session ended");
+						await tx.insert(conversationMessage).values({
+							id: aiMessageId,
+							sessionId: input.sessionId,
+							role: "assistant",
+							content: fullResponse,
+							createdAt: new Date(),
+						});
+					},
+				);
 
-				// Update session timestamp
-				await db
-					.update(conversationSession)
-					.set({ updatedAt: new Date() })
-					.where(eq(conversationSession.id, input.sessionId));
-
+				saved = true;
 				// Generate TTS audio for the assistant response
-				if (fullResponse.trim()) {
+				if (input.includeAudio) {
 					const audioBase64 = await generateTTSBase64(fullResponse);
 					if (audioBase64) {
 						// Send a special delimiter followed by audio data
@@ -451,9 +496,28 @@ conversation.post(
 				}
 			} catch (error) {
 				console.error("Error generating AI response:", error);
-				const errorMessage =
-					"I apologize, but I'm having trouble responding right now. Please try again.";
-				await stream.write(errorMessage);
+				if (saved) return;
+				// Release the reply reservation only while the session is still open.
+				await withAdvisoryLock(
+					`conversation-replies:${input.sessionId}`,
+					async (tx) => {
+						const [active] = await tx
+							.select({ id: conversationSession.id })
+							.from(conversationSession)
+							.where(
+								and(
+									eq(conversationSession.id, input.sessionId),
+									eq(conversationSession.status, "active"),
+									isNull(conversationSession.deletedAt),
+								),
+							);
+						if (active)
+							await tx
+								.delete(conversationMessage)
+								.where(eq(conversationMessage.id, userMessageId));
+					},
+				);
+				await stream.write("\n__TUTOR_ERROR__");
 			}
 		});
 	},
@@ -487,7 +551,7 @@ conversation.post(
 	},
 );
 
-// Transcribe audio, then persist the recording for later feedback
+// Only practice replies are stored for feedback. Questions stay out of the transcript.
 conversation.post(
 	"/transcribe",
 	audioBodyLimit,
@@ -500,23 +564,35 @@ conversation.post(
 		}
 
 		try {
-			const { audioBuffer, sessionId, mimeType } =
+			const { audioBuffer, sessionId, mimeType, question } =
 				await parseTranscribeRequest(c);
 
 			const [ownedSession] = await db
-				.select({ userId: conversationSession.userId })
+				.select({
+					userId: conversationSession.userId,
+					status: conversationSession.status,
+					deletedAt: conversationSession.deletedAt,
+				})
 				.from(conversationSession)
 				.where(eq(conversationSession.id, sessionId))
 				.limit(1);
 
-			if (!ownedSession || ownedSession.userId !== session.user.id) {
+			if (
+				!ownedSession ||
+				ownedSession.deletedAt ||
+				ownedSession.userId !== session.user.id
+			) {
 				return c.json({ error: "Session not found" }, 404);
 			}
 
+			if (ownedSession.status !== "active")
+				return c.json({ error: "SESSION_ENDED" }, 409);
 			const { transcript, confidence } = await transcribeAudio(
 				audioBuffer,
 				mimeType,
+				question ? "auto" : "en",
 			);
+			if (question) return c.json({ transcript, confidence });
 
 			// Keep the raw audio for later feedback analysis
 			let audioUrl: string | undefined;
@@ -559,12 +635,17 @@ conversation.post(
 			.select({
 				id: conversationSession.id,
 				userId: conversationSession.userId,
+				deletedAt: conversationSession.deletedAt,
 			})
 			.from(conversationSession)
 			.where(eq(conversationSession.id, input.sessionId))
 			.limit(1);
 
-		if (!sessionData || sessionData.userId !== session.user.id) {
+		if (
+			!sessionData ||
+			sessionData.deletedAt ||
+			sessionData.userId !== session.user.id
+		) {
 			return c.json({ error: "Session not found" }, 404);
 		}
 
@@ -598,6 +679,122 @@ conversation.post(
 	},
 );
 
+// Keep active practice time across a pause or reload without counting the time away.
+const progressSchema = z.object({
+	sessionId: z.string().min(1),
+	durationSeconds: z.number().int().min(0).max(14400),
+});
+
+conversation.post(
+	"/progress",
+	jsonBodyLimit,
+	requireAuth,
+	rateLimit({ max: 30, windowMs: 60_000 }),
+	async (c) => {
+		const session = c.get("session");
+		if (!session) return c.json({ error: "Unauthorized" }, 401);
+		const input = progressSchema.safeParse(
+			await c.req.json().catch(() => null),
+		);
+		if (!input.success) return c.json({ error: "Invalid request" }, 400);
+		const { sessionId, durationSeconds } = input.data;
+		const [updated] = await db
+			.update(conversationSession)
+			.set({
+				durationSeconds: sql`greatest(${conversationSession.durationSeconds}, ${durationSeconds})`,
+			})
+			.where(
+				and(
+					eq(conversationSession.userId, session.user.id),
+					eq(conversationSession.id, sessionId),
+					eq(conversationSession.status, "active"),
+					isNull(conversationSession.deletedAt),
+				),
+			)
+			.returning({ id: conversationSession.id });
+		return updated
+			? c.body(null, 204)
+			: c.json({ error: "Active session not found" }, 404);
+	},
+);
+
+async function queueReview(sessionId: string, userId: string) {
+	try {
+		const jobId = await enqueueGenerateConversationFeedback(getQueue(), {
+			sessionId,
+			userId,
+		});
+		if (jobId) return true;
+	} catch (error) {
+		console.error("[conversation] Failed to queue review", error);
+	}
+	await db
+		.update(conversationSession)
+		.set({ reviewStatus: "failed" })
+		.where(
+			and(
+				eq(conversationSession.id, sessionId),
+				eq(conversationSession.userId, userId),
+				eq(conversationSession.reviewStatus, "processing"),
+			),
+		);
+	return false;
+}
+
+conversation.post(
+	"/review/retry",
+	jsonBodyLimit,
+	requireAuth,
+	rateLimit({ max: 3, windowMs: 60_000 }),
+	async (c) => {
+		const session = c.get("session");
+		if (!session) return c.json({ error: "Unauthorized" }, 401);
+		const input = progressSchema
+			.pick({ sessionId: true })
+			.safeParse(await c.req.json().catch(() => null));
+		if (!input.success) return c.json({ error: "Invalid request" }, 400);
+		const { sessionId } = input.data;
+		const userId = session.user.id;
+		const [claimed] = await db
+			.update(conversationSession)
+			.set({ reviewStatus: "processing", updatedAt: new Date() })
+			.where(
+				and(
+					eq(conversationSession.id, sessionId),
+					eq(conversationSession.userId, userId),
+					eq(conversationSession.status, "completed"),
+					or(
+						eq(conversationSession.reviewStatus, "failed"),
+						and(
+							isNull(conversationSession.review),
+							inArray(conversationSession.reviewStatus, [
+								"pending",
+								"completed",
+							]),
+							notExists(
+								db
+									.select({ id: conversationFeedback.id })
+									.from(conversationFeedback)
+									.where(
+										and(
+											eq(conversationFeedback.sessionId, sessionId),
+											ne(conversationFeedback.status, "failed"),
+										),
+									),
+							),
+						),
+					),
+					isNull(conversationSession.deletedAt),
+				),
+			)
+			.returning({ id: conversationSession.id });
+		if (!claimed) return c.json({ error: "No failed report to retry" }, 409);
+		if (!(await queueReview(sessionId, userId)))
+			return c.json({ error: "Report unavailable" }, 503);
+		return c.json({ status: "processing" });
+	},
+);
+
 // Finish a conversation session and enqueue feedback generation
 conversation.post("/finish", jsonBodyLimit, requireAuth, async (c) => {
 	const session = c.get("session");
@@ -605,95 +802,99 @@ conversation.post("/finish", jsonBodyLimit, requireAuth, async (c) => {
 		return c.json({ error: "Unauthorized" }, 401);
 	}
 
-	const body = await c.req.json();
-	const { sessionId, durationSeconds } = z
-		.object({ sessionId: z.string(), durationSeconds: z.number().optional() })
-		.parse(body);
+	const input = progressSchema
+		.partial({ durationSeconds: true })
+		.safeParse(await c.req.json().catch(() => null));
+	if (!input.success) return c.json({ error: "Invalid request" }, 400);
+	const { sessionId, durationSeconds } = input.data;
+	const userId = session.user.id;
 
-	const sessionResult = await db
-		.select()
-		.from(conversationSession)
-		.where(eq(conversationSession.id, sessionId))
-		.limit(1);
-
-	const sessionData = sessionResult[0];
-	if (!sessionData || sessionData.userId !== session.user.id) {
-		return c.json({ error: "Session not found" }, 404);
-	}
-
-	if (sessionData.status === "completed") {
-		return c.json({
-			canGenerateFeedback:
-				sessionData.review?.availability !== "not_enough_messages",
-			status: sessionData.reviewStatus,
-		});
-	}
-
-	const messages = await db
-		.select()
-		.from(conversationMessage)
-		.where(eq(conversationMessage.sessionId, sessionId));
-
-	const userMessageCount = messages.filter((m) => m.role === "user").length;
-
-	recordActivity(session.user.id, "conversation", durationSeconds).catch(
-		console.error,
+	const result = await withAdvisoryLock(
+		`conversation-replies:${sessionId}`,
+		async (tx) => {
+			const [current] = await tx
+				.select()
+				.from(conversationSession)
+				.where(
+					and(
+						eq(conversationSession.id, sessionId),
+						eq(conversationSession.userId, userId),
+						isNull(conversationSession.deletedAt),
+					),
+				);
+			if (!current) return null;
+			if (current.status !== "active") {
+				return {
+					finished: false,
+					status: current.reviewStatus,
+					canGenerateFeedback:
+						current.review?.availability !== "not_enough_messages",
+				};
+			}
+			const turns = await tx
+				.select({
+					id: conversationMessage.id,
+					metadata: conversationMessage.metadata,
+				})
+				.from(conversationMessage)
+				.where(
+					and(
+						eq(conversationMessage.sessionId, sessionId),
+						eq(conversationMessage.role, "user"),
+					),
+				);
+			const now = new Date();
+			const elapsed = Math.max(
+				current.durationSeconds ?? 0,
+				durationSeconds ?? 0,
+			);
+			const userMessageCount = countLearnerReplies(turns);
+			const canGenerateFeedback = userMessageCount >= 3;
+			const status = canGenerateFeedback ? "processing" : "completed";
+			await tx
+				.update(conversationSession)
+				.set({
+					status: "completed",
+					durationSeconds: elapsed,
+					reviewStatus: status,
+					updatedAt: now,
+					reviewGeneratedAt: canGenerateFeedback ? null : now,
+					review: canGenerateFeedback
+						? null
+						: {
+								availability: "not_enough_messages",
+								overallScore: null,
+								scores: {
+									grammar: null,
+									vocabulary: null,
+									pronunciation: null,
+								},
+								problems: [],
+								tasks: [],
+								stats: { totalProblems: 0, totalTasks: 0 },
+							},
+				})
+				.where(eq(conversationSession.id, sessionId));
+			return {
+				finished: true,
+				status,
+				canGenerateFeedback,
+				userMessageCount,
+				elapsed,
+			};
+		},
 	);
-
-	if (userMessageCount < 3) {
-		const now = new Date();
-		await db
-			.update(conversationSession)
-			.set({
-				status: "completed",
-				reviewStatus: "completed",
-				reviewGeneratedAt: now,
-				review: {
-					availability: "not_enough_messages",
-					overallScore: null,
-					scores: {
-						grammar: null,
-						vocabulary: null,
-						pronunciation: null,
-					},
-					problems: [],
-					tasks: [],
-					stats: {
-						totalProblems: 0,
-						totalTasks: 0,
-					},
-				},
-				updatedAt: now,
-			})
-			.where(eq(conversationSession.id, sessionId));
-
-		return c.json({
-			canGenerateFeedback: false,
-			userMessageCount,
-		});
+	if (!result) return c.json({ error: "Session not found" }, 404);
+	if (result.finished) {
+		if (result.userMessageCount)
+			recordActivity(userId, "conversation", result.elapsed).catch(
+				console.error,
+			);
+		if (result.canGenerateFeedback && !(await queueReview(sessionId, userId))) {
+			return c.json({ canGenerateFeedback: true, status: "failed" });
+		}
 	}
-
-	const now = new Date();
-	await db
-		.update(conversationSession)
-		.set({
-			status: "completed",
-			reviewStatus: "processing",
-			review: null,
-			updatedAt: now,
-		})
-		.where(eq(conversationSession.id, sessionId));
-
-	const boss = getQueue();
-	await enqueueGenerateConversationFeedback(boss, {
-		sessionId,
-		userId: session.user.id,
-	});
-
-	return c.json({
-		canGenerateFeedback: true,
-		status: "processing",
-	});
+	return c.json(result);
 });
 
 export default conversation;

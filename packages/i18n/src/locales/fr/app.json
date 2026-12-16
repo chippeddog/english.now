@@ -468,6 +468,36 @@
 		"module": "Module {{number}}",
 		"moduleProgress": "Vous avez parlé {{talked}} minutes. Parlez encore {{remaining}} minutes pour compléter le module."
 	},
+	"tutor": {
+		"try": "Vous pouvez dire",
+		"listen": "Écouter",
+		"stop": "Arrêter la lecture",
+		"dismiss": "Fermer l’indice",
+		"retry": "Réessayer",
+		"stopRecording": "Arrêter",
+		"discard": "Supprimer l’enregistrement",
+		"recordError": "Enregistrement impossible. Vérifiez l’accès au micro.",
+		"transcribeError": "Enregistrement incompréhensible. Réessayez ou écrivez le texte.",
+		"hint": "Un indice"
+	},
+	"tutorHelp": {
+		"noRush": "Sans pression",
+		"wait": "Le tuteur attend que vous appuyiez sur « Terminé ».",
+		"done": "Terminé",
+		"ask": "Dans votre langue",
+		"title": "Posez la question dans votre langue",
+		"description": "Écrivez ou enregistrez ce que vous souhaitez dire. La question ne figurera ni dans la transcription ni dans le bilan.",
+		"placeholder": "Comment dire… ?",
+		"record": "Enregistrer",
+		"submit": "Demander",
+		"limit": "Limitez votre question à {{count}} caractères.",
+		"error": "Réponse indisponible. Réessayez.",
+		"draftFull": "Raccourcissez le brouillon pour ajouter cette phrase.",
+		"again": "Autre question",
+		"practice": "Essayer à voix haute",
+		"insert": "Ajouter à ma réponse",
+		"paused": "Micro de l’appel en pause"
+	},
 	"call": {
 		"entryTitle": "Appeler un tuteur",
 		"entryDescription": "Pratiquez la parole lors d'un appel vocal en direct",

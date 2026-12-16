@@ -1,15 +1,12 @@
 import { useTranslation } from "@english.now/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { ChevronRight, History } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import ReviewQueue from "@/components/dashboard/home/review-queue";
+import DailyReviewCards from "@/components/dashboard/home/daily-review-cards";
+import PracticeHub from "@/components/dashboard/home/practice-hub";
 import TutorPractice from "@/components/dashboard/home/tutor-practice";
-import Conversation from "@/components/practice/conversation";
-import Grammar from "@/components/practice/grammar/grammar";
-import Pronunciation from "@/components/practice/pronunciation";
-import { useCapabilities } from "@/hooks/use-capabilities";
-import { cn } from "@/lib/utils";
 import { createTitle, PAGE_TITLE } from "@/utils/title";
 import { useTRPC } from "@/utils/trpc";
 import UpgradeSuccessOverlay from "../components/dashboard/upgrade-success-overlay";
@@ -56,7 +53,6 @@ function RouteComponent() {
 	const queryClient = useQueryClient();
 	const navigate = useNavigate();
 	const { t, i18n } = useTranslation("app");
-	const capabilities = useCapabilities();
 	const language = i18n.resolvedLanguage || i18n.language || "en";
 	const { session } = Route.useRouteContext();
 	const { paddle } = Route.useSearch();
@@ -132,21 +128,38 @@ function RouteComponent() {
 					</h1>
 				</header>
 
-				<div className="flex flex-col gap-4">
+				<div className="flex flex-col gap-6">
 					<TutorPractice />
 
-					<div
-						className={cn(
-							"grid grid-cols-1 gap-3",
-							capabilities.pronunciation ? "sm:grid-cols-3" : "sm:grid-cols-2",
-						)}
-					>
-						<Conversation />
-						<Grammar />
-						{capabilities.pronunciation && <Pronunciation />}
-					</div>
+					<DailyReviewCards />
 
-					<ReviewQueue />
+					<PracticeHub />
+
+					<Link
+						to="/sessions"
+						className="group flex items-center justify-between gap-3 rounded-2xl border border-[rgba(23,32,51,0.08)] bg-white px-4 py-3 text-left shadow-[0_1px_2px_rgba(23,32,51,0.04)] outline-none transition-[border-color,background-color] duration-150 hover:border-[rgba(23,32,51,0.14)] hover:bg-[#FAFBFD] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[3px]"
+					>
+						<span className="flex min-w-0 items-center gap-3">
+							<span
+								aria-hidden="true"
+								className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-[#F5F7FA] text-[#5B6478] ring-1 ring-[rgba(23,32,51,0.06)] ring-inset"
+							>
+								<History className="size-4" />
+							</span>
+							<span className="min-w-0">
+								<span className="block truncate font-medium text-[#172033] text-sm">
+									{t("home.recent.title")}
+								</span>
+								<span className="block truncate text-[#5B6478] text-xs">
+									{t("tutor.historyDetail")}
+								</span>
+							</span>
+						</span>
+						<ChevronRight
+							aria-hidden="true"
+							className="size-4 shrink-0 text-[#8892A4] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#172033] rtl:rotate-180"
+						/>
+					</Link>
 				</div>
 			</div>
 		</>

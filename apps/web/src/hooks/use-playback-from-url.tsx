@@ -1,9 +1,15 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export default function usePlaybackFromUrl() {
 	const audioRef = useRef<HTMLAudioElement | null>(null);
 	const [playingId, setPlayingId] = useState<string | null>(null);
 
+	useEffect(
+		() => () => {
+			audioRef.current?.pause();
+		},
+		[],
+	);
 	const playAudio = useCallback(
 		(url: string, id: string) => {
 			if (audioRef.current) {

@@ -28,12 +28,15 @@
 		"alreadyHaveAccount": "我已有账户",
 		"createAccountTitle": "创建您的账户",
 		"alreadyHaveAccountPrompt": "已经有账户？",
+		"showPassword": "显示密码",
+		"hidePassword": "隐藏密码",
 		"welcomeBack": "欢迎回来",
 		"dontHaveAccount": "没有账户？",
+		"continueWithEmail": "使用电子邮箱继续",
 		"continueWithGoogle": "使用 Google 继续",
 		"signInWithGoogle": "使用 Google 登录",
 		"continueWithApple": "使用 Apple 继续",
-		"orContinueWith": "或继续使用",
+		"or": "或",
 		"fields": {
 			"name": "姓名",
 			"email": "电子邮件",
@@ -53,6 +56,7 @@
 		"validation": {
 			"nameMin": "姓名至少需要 2 个字符",
 			"invalidEmail": "无效的电子邮件地址",
+			"mismatch": "两次输入的密码不一致",
 			"passwordMin": "密码至少需要 8 个字符"
 		},
 		"verify": {
@@ -72,7 +76,7 @@
 		},
 		"forgot": {
 			"title": "忘记密码",
-			"description": "输入您的电子邮件地址，我们将发送一个代码以重置您的密码。",
+			"description": "请输入电子邮箱地址以接收密码重置链接。",
 			"rememberPassword": "记得您的密码？",
 			"backToLogin": "返回登录",
 			"submitting": "提交中...",

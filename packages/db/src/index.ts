@@ -16,6 +16,7 @@ export * from "./schema/feature-usage";
 export * from "./schema/grammar";
 export * from "./schema/issue-report";
 export * from "./schema/lesson-attempt";
+export * from "./schema/mistake-bank";
 export * from "./schema/profile";
 export * from "./schema/pronunciation";
 export * from "./schema/rate-limit";

@@ -1,3 +1,4 @@
+import { getCallTutor } from "@english.now/api/services/call-tutors";
 import { useTranslation } from "@english.now/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
@@ -43,6 +44,8 @@ export const SESSION_FILTERS: readonly SessionFilter[] = [
 export type RecentSessionItem = {
 	id: string;
 	type: SessionType;
+	tutorId?: string | null;
+	durationSeconds?: number | null;
 	title: string;
 	status: string;
 	score: number | null;
@@ -209,6 +212,10 @@ export function SessionListRow({
 	const language = i18n.resolvedLanguage || i18n.language || "en";
 	const style = SESSION_STYLE[session.type];
 	const Icon = style.icon;
+	const tutor =
+		session.type === "conversation" && session.tutorId
+			? getCallTutor(session.tutorId)
+			: null;
 	const isDone = session.status === "completed";
 	const createdAtDate = new Date(session.createdAt);
 	const fullDateLabel = Number.isNaN(createdAtDate.getTime())
@@ -226,14 +233,28 @@ export function SessionListRow({
 					style.tint,
 				)}
 			>
-				<Icon className="size-4" />
+				{tutor ? (
+					<img
+						alt=""
+						src={`/images/home/tutor-${tutor.id}.jpg`}
+						className="size-full rounded-[10px] object-cover object-top"
+					/>
+				) : (
+					<Icon className="size-4" />
+				)}
 			</span>
 			<div className="min-w-0 flex-1">
 				<p className="truncate font-medium text-[#172033] text-sm">
 					{formatSessionTitle(session.title)}
 				</p>
 				<p className="truncate text-[#5B6478] text-xs" title={fullDateLabel}>
-					{t(`home.recent.type.${session.type}`)}
+					{tutor?.name ?? t(`home.recent.type.${session.type}`)}
+					{session.durationSeconds ? (
+						<span className="ms-2 tabular-nums">
+							{Math.floor(session.durationSeconds / 60)}:
+							{String(session.durationSeconds % 60).padStart(2, "0")}
+						</span>
+					) : null}
 					<span className="mx-1.5 text-[#8892A4]" aria-hidden="true">
 						·
 					</span>

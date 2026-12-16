@@ -468,6 +468,36 @@
 		"module": "モジュール{{number}}",
 		"moduleProgress": "あなたは{{talked}}分話しました。モジュールを完了するためにあと{{remaining}}分話してください。"
 	},
+	"tutor": {
+		"try": "こんな言い方ができます",
+		"listen": "聞く",
+		"stop": "再生を停止",
+		"dismiss": "ヒントを閉じる",
+		"retry": "再試行",
+		"stopRecording": "録音を停止",
+		"discard": "録音を破棄",
+		"recordError": "録音できませんでした。マイクの許可を確認してください。",
+		"transcribeError": "音声を認識できませんでした。もう一度録音するか入力してください。",
+		"hint": "ヒント"
+	},
+	"tutorHelp": {
+		"noRush": "ゆっくり話す",
+		"wait": "「話し終わった」を押すまで先生が待ちます。",
+		"done": "話し終わった",
+		"ask": "母語で質問",
+		"title": "自分の言葉で質問する",
+		"description": "言いたいことを入力するか、録音してください。質問は会話履歴や振り返りには残りません。",
+		"placeholder": "英語で何と言いますか？",
+		"record": "録音",
+		"submit": "質問する",
+		"limit": "質問は{{count}}文字以内にしてください。",
+		"error": "回答を取得できませんでした。もう一度質問してください。",
+		"draftFull": "この文を追加するには下書きを短くしてください。",
+		"again": "別の質問",
+		"practice": "声に出してみる",
+		"insert": "返信に追加",
+		"paused": "通話マイクは一時停止中"
+	},
 	"call": {
 		"entryTitle": "チューターに電話",
 		"entryDescription": "ライブ音声通話で話す練習",

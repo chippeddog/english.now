@@ -1,21 +1,27 @@
+import type { AppRouter } from "@english.now/api/routers/index";
+import {
+	countLearnerReplies,
+	getCallTutor,
+} from "@english.now/api/services/call-tutors";
 import { getConversationSessionMeta } from "@english.now/api/services/conversation-mode";
 import { env } from "@english.now/env/client";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "@english.now/i18n";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
+import type { inferRouterOutputs } from "@trpc/server";
+import { ChevronLeft, Loader2, Settings, Target } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
+import ReportIssueDialog from "@/components/session/report-issue-dialog";
+import { AskTutor } from "@/components/tutor/ask-tutor";
 import {
-	Languages,
-	Lightbulb,
-	Loader,
-	Loader2,
-	PauseIcon,
-	PlayIcon,
-	RefreshCw,
-} from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
+	ChannelSwitch,
+	type TutorChannel,
+} from "@/components/tutor/channel-switch";
+import { Transcript, type VocabularyMode } from "@/components/tutor/transcript";
+import { VoiceControls } from "@/components/tutor/voice-controls";
 import {
 	AlertDialog,
-	AlertDialogAction,
 	AlertDialogCancel,
 	AlertDialogContent,
 	AlertDialogDescription,
@@ -24,776 +30,457 @@ import {
 	AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import {
+	Popover,
+	PopoverContent,
+	PopoverTrigger,
+} from "@/components/ui/popover";
 import useAudioDevices from "@/hooks/use-audio-devices";
-import useAudioPlayback from "@/hooks/use-audio-playback";
 import useAudioRecorder from "@/hooks/use-audio-recoder";
 import { usePracticeTimer } from "@/hooks/use-practice-timer";
-import { cn } from "@/lib/utils";
+import { useRealtimeCall } from "@/hooks/use-realtime-call";
+import { useTutorMessages } from "@/hooks/use-tutor-messages";
+import { consumeVoiceStart } from "@/lib/tutor-voice-start";
 import { useTRPC } from "@/utils/trpc";
-import ClickableMessage from "./clickable-message";
 import { ControlToolbar } from "./control-toolbar";
 import ConversationSettingsDrawer from "./settings-drawer";
 
-type Message = {
-	id: string;
-	role: "user" | "assistant";
-	content: string;
-	isStreaming?: boolean;
-	audio?: string;
-};
+type SessionData = inferRouterOutputs<AppRouter>["conversation"]["getSession"];
 
-type HintSuggestion = {
-	text: string;
-	translation: string;
-};
-
-type VocabularyMode = "off" | "word" | "phrase";
+function usePreference(key: string) {
+	const [value, setValue] = useState(false);
+	useEffect(() => {
+		setValue(localStorage.getItem(key) === "true");
+	}, [key]);
+	return [
+		value,
+		(next: boolean) => {
+			setValue(next);
+			localStorage.setItem(key, String(next));
+		},
+	] as const;
+}
 
 export default function PracticeView({
-	sessionId,
-	settingsOpen,
-	onSettingsOpenChange,
+	data,
+	initialVoice,
 }: {
-	sessionId: string;
-	settingsOpen: boolean;
-	onSettingsOpenChange: (open: boolean) => void;
+	data: SessionData;
+	initialVoice: boolean;
 }) {
+	const { t } = useTranslation("app");
 	const trpc = useTRPC();
 	const navigate = useNavigate();
 	const queryClient = useQueryClient();
-	const { getElapsedSeconds } = usePracticeTimer();
-	const { openDialog } = useUpgradeDialog();
-	const [messages, setMessages] = useState<Message[]>([]);
-	const [translations, setTranslations] = useState<Record<string, string>>({});
-	const [showHint, setShowHint] = useState(false);
-	const [hintSuggestion, setHintSuggestion] = useState<HintSuggestion | null>(
-		null,
+	const { session } = data;
+	const sessionId = session.id;
+	const tutor = getCallTutor(session.tutorId);
+	const meta = getConversationSessionMeta(session);
+	const portrait = `/images/home/tutor-${tutor.id}.jpg`;
+	const [settingsOpen, setSettingsOpen] = useState(false);
+	const [asking, setAsking] = useState(false);
+	const [noRush, setNoRush] = usePreference("conversation:noRush");
+	const [speakingPrompt, setSpeakingPrompt] = useState<{
+		text: string;
+		turn?: string;
+	}>();
+	const composer = useRef<HTMLInputElement>(null);
+	const [dialog, setDialog] = useState<"leave" | "finish" | null>(null);
+	const [saving, setSaving] = useState(false);
+	const [channel, setChannel] = useState<TutorChannel>(
+		initialVoice ? "live" : "messages",
 	);
-	const [isLoadingHint, setIsLoadingHint] = useState(false);
-	const [translatingId, setTranslatingId] = useState<string | null>(null);
-	const [showFinishDialog, setShowFinishDialog] = useState(false);
-	const [isFinishing, setIsFinishing] = useState(false);
-	const [generatingTTS, setGeneratingTTS] = useState<Set<string>>(new Set());
+	const [captions, setCaptions] = useState(true);
 	const [vocabMode, setVocabMode] = useState<VocabularyMode>("off");
-	const [autoTranslate, setAutoTranslate] = useState(() => {
-		return localStorage.getItem("conversation:autoTranslate") === "true";
-	});
-	const [autoPlay, setAutoPlay] = useState(() => {
-		return localStorage.getItem("conversation:autoPlay") === "true";
-	});
-	const hasPlayedInitialAudio = useRef(false);
-	const audioPlaybackGenerationRef = useRef(0);
-	const messagesEndRef = useRef<HTMLDivElement>(null);
-	const streamRef = useRef<MediaStream | null>(null);
-
+	const [autoPlay, setAutoPlay] = usePreference("conversation:autoPlay");
+	const [autoTranslate, setAutoTranslate] = usePreference(
+		"conversation:autoTranslate",
+	);
+	const { data: profile } = useQuery(trpc.profile.get.queryOptions());
 	const { audioDevices, selectedDevice, setSelectedDevice } =
 		useAudioDevices(settingsOpen);
-
-	const { data: profile } = useQuery(trpc.profile.get.queryOptions());
-
-	const { data, isLoading } = useQuery({
-		...trpc.conversation.getSession.queryOptions({ sessionId }),
-		retry: (failureCount, err) => {
-			if (err.message.includes("NOT_FOUND")) return false;
-			return failureCount < 2;
-		},
-	});
-
-	const voice = profile?.voiceModel ?? "aura-2-asteria-en";
-	const { isPlaying, playAudio, stopAudio } = useAudioPlayback(voice);
-	const userMessageCount = messages.filter((m) => m.role === "user").length;
-	const canGetFeedback = userMessageCount >= 3;
-	const sessionMeta = useMemo(
-		() => (data?.session ? getConversationSessionMeta(data.session) : null),
-		[data?.session],
+	const { getElapsedSeconds } = usePracticeTimer();
+	const progress = useCallback(
+		() =>
+			JSON.stringify({
+				sessionId,
+				durationSeconds: Math.min(
+					14400,
+					(session.durationSeconds ?? 0) + getElapsedSeconds(),
+				),
+			}),
+		[getElapsedSeconds, session.durationSeconds, sessionId],
 	);
-	const isRoleplay = sessionMeta?.mode === "roleplay";
-	const roleplayObjective =
-		sessionMeta?.modeConfig.kind === "roleplay"
-			? sessionMeta.modeConfig.objective
-			: (sessionMeta?.subtitle ?? "");
-	const roleplayCriteria =
-		sessionMeta?.modeConfig.kind === "roleplay"
-			? sessionMeta.modeConfig.successCriteria
-			: [];
-	const hintHeading = isRoleplay ? "Try this line" : "You can say";
-	const hintLoadingText = isRoleplay
-		? "Thinking of a realistic line..."
-		: "Thinking of something...";
-	const hintEmptyText = isRoleplay
-		? "Tap regenerate to get another realistic line."
-		: "Tap regenerate to get a fresh response idea.";
-	const finishTitle = isRoleplay ? "Finish roleplay" : "Finish conversation";
-	const finishDescription = canGetFeedback
-		? isRoleplay
-			? "Your roleplay will be analyzed for pronunciation, grammar, vocabulary, and how naturally you handled the scenario."
-			: "Your session will be analyzed for pronunciation, grammar, vocabulary, and fluency. You'll receive detailed feedback."
-		: `You need at least 3 responses to receive feedback (you have ${userMessageCount}). Are you sure you want to leave?`;
-
+	const saveProgress = useCallback(
+		() =>
+			fetch(`${env.VITE_SERVER_URL}/api/conversation/progress`, {
+				method: "POST",
+				credentials: "include",
+				headers: { "Content-Type": "application/json" },
+				keepalive: true,
+				body: progress(),
+			}),
+		[progress],
+	);
 	useEffect(() => {
-		messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-	}, [messages]);
-
-	const stopAssistantAudio = useCallback(() => {
-		audioPlaybackGenerationRef.current += 1;
-		stopAudio();
-	}, [stopAudio]);
-
-	useEffect(() => {
-		hasPlayedInitialAudio.current = false;
-		stopAssistantAudio();
-
-		return () => {
-			stopAssistantAudio();
+		const onPageHide = () => {
+			void saveProgress().catch(() => {});
 		};
-	}, [sessionId, stopAssistantAudio]);
-
-	useEffect(() => {
-		return () => {
-			if (streamRef.current) {
-				for (const track of streamRef.current.getTracks()) {
-					track.stop();
-				}
-			}
-			stopAssistantAudio();
-		};
-	}, [stopAssistantAudio]);
-
-	useEffect(() => {
-		const handler = (e: BeforeUnloadEvent) => {
-			if (messages.filter((m) => m.role === "user").length > 0) {
-				e.preventDefault();
-			}
-		};
-		window.addEventListener("beforeunload", handler);
-		return () => window.removeEventListener("beforeunload", handler);
-	}, [messages]);
-
-	useEffect(() => {
-		localStorage.setItem("conversation:autoTranslate", String(autoTranslate));
-	}, [autoTranslate]);
-
-	useEffect(() => {
-		localStorage.setItem("conversation:autoPlay", String(autoPlay));
-	}, [autoPlay]);
-
-	const translateMutation = useMutation(
-		trpc.conversation.translate.mutationOptions({}),
-	);
-	const hintMutation = useMutation(trpc.conversation.hint.mutationOptions({}));
-
-	const translateMessage = useCallback(
-		async (messageId: string, text: string) => {
-			if (translations[messageId]) {
-				setTranslations((prev) => {
-					const next = { ...prev };
-					delete next[messageId];
-					return next;
-				});
-				return;
-			}
-
-			setTranslatingId(messageId);
-			try {
-				const { translation } = await translateMutation.mutateAsync({ text });
-				setTranslations((prev) => ({ ...prev, [messageId]: translation }));
-			} catch (err) {
-				console.error("Translation error:", err);
-			} finally {
-				setTranslatingId(null);
-			}
-		},
-		[translations, translateMutation],
-	);
-
-	const generateTTS = useCallback(
-		async (text: string, messageId: string) => {
-			setGeneratingTTS((prev) => new Set(prev).add(messageId));
-			try {
-				const response = await fetch(
-					`${env.VITE_SERVER_URL}/api/conversation/speak`,
-					{
-						method: "POST",
-						headers: { "Content-Type": "application/json" },
-						credentials: "include",
-						body: JSON.stringify({ text, voice }),
-					},
-				);
-				if (!response.ok) return null;
-				const { audio } = await response.json();
-
-				setMessages((prev) =>
-					prev.map((m) => (m.id === messageId ? { ...m, audio } : m)),
-				);
-
-				return audio as string;
-			} catch (err) {
-				console.error("TTS generation error:", err);
-				return null;
-			} finally {
-				setGeneratingTTS((prev) => {
-					const next = new Set(prev);
-					next.delete(messageId);
-					return next;
-				});
-			}
-		},
-		[voice],
-	);
-
-	const autoTranslateRef = useRef(autoTranslate);
-	autoTranslateRef.current = autoTranslate;
-	const autoPlayRef = useRef(autoPlay);
-	autoPlayRef.current = autoPlay;
-
-	const handleAutoTranslateToggle = useCallback(
-		(enabled: boolean) => {
-			setAutoTranslate(enabled);
-			if (enabled) {
-				const untranslated = messages.filter(
-					(m) =>
-						m.role === "assistant" &&
-						!m.isStreaming &&
-						m.content &&
-						!translations[m.id],
-				);
-				for (const msg of untranslated) {
-					translateMessage(msg.id, msg.content);
-				}
-			}
-		},
-		[messages, translations, translateMessage],
-	);
-
-	const handleAutoPlayToggle = useCallback(
-		(enabled: boolean) => {
-			setAutoPlay(enabled);
-			if (!enabled) {
-				stopAssistantAudio();
-				return;
-			}
-			const lastAssistant = [...messages]
-				.reverse()
-				.find(
-					(m) => m.role === "assistant" && !m.isStreaming && Boolean(m.content),
-				);
-			if (!lastAssistant) return;
-			const audioPlaybackGeneration = audioPlaybackGenerationRef.current;
-			if (lastAssistant.audio) {
-				playAudio(lastAssistant.audio, lastAssistant.id);
-			} else {
-				void generateTTS(lastAssistant.content, lastAssistant.id).then(
-					(audio) => {
-						if (
-							audio &&
-							audioPlaybackGeneration === audioPlaybackGenerationRef.current
-						) {
-							playAudio(audio, lastAssistant.id);
-						}
-					},
-				);
-			}
-		},
-		[messages, playAudio, generateTTS, stopAssistantAudio],
-	);
-
-	const prevMessagesRef = useRef<Message[]>([]);
-
-	useEffect(() => {
-		for (const msg of messages) {
-			if (msg.role !== "assistant" || msg.isStreaming || !msg.content) continue;
-			const prev = prevMessagesRef.current.find((m) => m.id === msg.id);
-			const justFinishedStreaming = prev?.isStreaming && !msg.isStreaming;
-			if (justFinishedStreaming) {
-				if (autoTranslateRef.current && !translations[msg.id]) {
-					translateMessage(msg.id, msg.content);
-				}
-				if (autoPlayRef.current) {
-					if (msg.audio) {
-						playAudio(msg.audio, msg.id);
-					} else {
-						const audioPlaybackGeneration = audioPlaybackGenerationRef.current;
-						void generateTTS(msg.content, msg.id).then((audio) => {
-							if (
-								audio &&
-								audioPlaybackGeneration === audioPlaybackGenerationRef.current
-							) {
-								playAudio(audio, msg.id);
-							}
-						});
-					}
-				}
-			}
-		}
-		prevMessagesRef.current = messages;
-	}, [messages, translations, translateMessage, playAudio, generateTTS]);
-
-	const fetchHintSuggestion = useCallback(async () => {
-		if (!sessionId) return;
-		setIsLoadingHint(true);
-		try {
-			const { suggestion } = await hintMutation.mutateAsync({ sessionId });
-			setHintSuggestion(suggestion);
-		} catch (err) {
-			console.error("Hint generation error:", err);
-			setHintSuggestion({
-				text: "I'm not sure what to say right now.",
-				translation: "",
-			});
-		} finally {
-			setIsLoadingHint(false);
-		}
-	}, [sessionId, hintMutation]);
-
-	const sendMessage = useCallback(
-		async (
-			content: string,
-			inputType: "text" | "voice" = "text",
-			audioUrl?: string,
-		) => {
-			if (!sessionId || !content.trim()) return;
-
-			const userMessageId = crypto.randomUUID();
-			setMessages((prev) => [
-				...prev,
-				{ id: userMessageId, role: "user", content },
-			]);
-			setShowHint(false);
-			setHintSuggestion(null);
-
-			const aiMessageId = crypto.randomUUID();
-			setMessages((prev) => [
-				...prev,
-				{ id: aiMessageId, role: "assistant", content: "", isStreaming: true },
-			]);
-
-			try {
-				const response = await fetch(
-					`${env.VITE_SERVER_URL}/api/conversation/send`,
-					{
-						method: "POST",
-						headers: {
-							"Content-Type": "application/json",
-						},
-						credentials: "include",
-						body: JSON.stringify({
-							sessionId,
-							content,
-							inputType,
-							audioUrl,
-						}),
-					},
-				);
-
-				if (!response.ok) {
-					const errorData = (await response.json().catch(() => null)) as {
-						error?: string;
-					} | null;
-					if (errorData?.error === "FREE_REPLY_LIMIT_REACHED") {
-						openDialog();
-						throw new Error("FREE_REPLY_LIMIT_REACHED");
-					}
-					throw new Error("Failed to send message");
-				}
-
-				const reader = response.body?.getReader();
-				const decoder = new TextDecoder();
-				let fullContent = "";
-
-				if (reader) {
-					while (true) {
-						const { done, value } = await reader.read();
-						if (done) break;
-
-						const chunk = decoder.decode(value);
-						fullContent += chunk;
-
-						const displayContent = fullContent.split("\n__TTS_AUDIO__")[0];
-
-						setMessages((prev) =>
-							prev.map((msg) =>
-								msg.id === aiMessageId
-									? { ...msg, content: displayContent }
-									: msg,
-							),
-						);
-					}
-				}
-
-				const TTS_MARKER = "\n__TTS_AUDIO__";
-				let textContent = fullContent;
-				let audioBase64: string | undefined;
-
-				if (fullContent.includes(TTS_MARKER)) {
-					const [text, audio] = fullContent.split(TTS_MARKER);
-					textContent = text;
-					audioBase64 = audio;
-				}
-
-				setMessages((prev) =>
-					prev.map((msg) =>
-						msg.id === aiMessageId
-							? {
-									...msg,
-									content: textContent,
-									isStreaming: false,
-									audio: audioBase64,
-								}
-							: msg,
-					),
-				);
-			} catch (error) {
-				console.error("Error sending message:", error);
-				setMessages((prev) =>
-					prev.map((msg) =>
-						msg.id === aiMessageId
-							? {
-									...msg,
-									content:
-										error instanceof Error &&
-										error.message === "FREE_REPLY_LIMIT_REACHED"
-											? "You've reached the free conversation cap for today. Upgrade to keep chatting."
-											: "Sorry, I couldn't respond. Please try again.",
-									isStreaming: false,
-								}
-							: msg,
-					),
-				);
-			}
-		},
-		[sessionId, openDialog],
-	);
-
-	const handleFinishSession = useCallback(async () => {
-		if (!sessionId) return;
-		setIsFinishing(true);
-		const durationSeconds = getElapsedSeconds();
-		try {
-			if (canGetFeedback) {
-				const response = await fetch(
-					`${env.VITE_SERVER_URL}/api/conversation/finish`,
-					{
-						method: "POST",
-						headers: { "Content-Type": "application/json" },
-						credentials: "include",
-						body: JSON.stringify({ sessionId, durationSeconds }),
-					},
-				);
-				if (!response.ok) throw new Error("Failed to finish session");
-				await Promise.all([
-					queryClient.invalidateQueries({
-						queryKey: trpc.conversation.getSession.queryKey({ sessionId }),
-					}),
-					queryClient.invalidateQueries({
-						queryKey: trpc.conversation.getReview.queryKey({ sessionId }),
-					}),
-				]);
-			} else {
-				await fetch(`${env.VITE_SERVER_URL}/api/conversation/finish`, {
-					method: "POST",
-					headers: { "Content-Type": "application/json" },
-					credentials: "include",
-					body: JSON.stringify({ sessionId, durationSeconds }),
-				});
-				navigate({ to: "/dashboard" });
-			}
-		} catch (error) {
-			console.error("Error finishing session:", error);
-			setIsFinishing(false);
-		}
-	}, [
+		window.addEventListener("pagehide", onPageHide);
+		return () => window.removeEventListener("pagehide", onPageHide);
+	}, [saveProgress]);
+	const call = useRealtimeCall(
 		sessionId,
-		canGetFeedback,
-		navigate,
-		getElapsedSeconds,
-		queryClient,
-		trpc,
-	]);
+		selectedDevice,
+		Boolean(dialog) || settingsOpen || asking,
+		noRush,
+	);
+	const chat = useTutorMessages(sessionId, data.messages, call.captions);
+	const recorder = useAudioRecorder(
+		sessionId,
+		chat.sendMessage,
+		selectedDevice,
+	);
+	const live = channel === "live";
+	// Keep the suggested line in sight while the learner reads it aloud.
+	const lastTutorId = chat.messages
+		.filter((message) => message.role === "assistant")
+		.at(-1)?.id;
+	const busy =
+		saving ||
+		call.status === "ending" ||
+		chat.sending ||
+		recorder.recordingState !== "idle";
+	const replies = countLearnerReplies(
+		chat.messages.filter(
+			(message) => message.role === "user" && !message.pending,
+		),
+	);
+	const { start } = call;
+	const joined = useRef(false);
 
 	useEffect(() => {
-		if (data?.messages && !hasPlayedInitialAudio.current) {
-			hasPlayedInitialAudio.current = true;
-			const loadedMessages = data.messages.map((m) => ({
-				id: m.id,
-				role: m.role,
-				content: m.content,
-			}));
-			setMessages(loadedMessages as Message[]);
+		if (!initialVoice || joined.current) return;
+		joined.current = true;
+		if (consumeVoiceStart(sessionId)) void start();
+		void navigate({
+			to: "/conversation/$sessionId",
+			params: { sessionId },
+			search: {},
+			replace: true,
+		});
+	}, [initialVoice, start, navigate, sessionId]);
 
-			if (autoTranslate) {
-				for (const m of data.messages) {
-					if (m.role === "assistant" && m.content.trim()) {
-						translateMessage(m.id, m.content);
-					}
-				}
-			}
-
-			const lastAiMessage = data.messages
-				.filter((m) => m.role === "assistant")
-				.pop();
-
-			if (lastAiMessage && autoPlay) {
-				const audioPlaybackGeneration = audioPlaybackGenerationRef.current;
-				generateTTS(lastAiMessage.content, lastAiMessage.id).then((audio) => {
-					if (
-						audio &&
-						audioPlaybackGeneration === audioPlaybackGenerationRef.current
-					) {
-						playAudio(audio, lastAiMessage.id);
-					}
-				});
-			}
+	useEffect(() => {
+		if (call.error === "CALL_ENDED") {
+			void queryClient.invalidateQueries({
+				queryKey: trpc.conversation.getSession.queryKey({ sessionId }),
+			});
 		}
-	}, [data, autoTranslate, autoPlay, generateTTS, playAudio, translateMessage]);
+	}, [call.error, queryClient, sessionId, trpc]);
 
-	const {
-		startRecording,
-		stopRecording,
-		cancelRecording,
-		recordingState,
-		recordingDurationMs,
-		maxRecordingDurationMs,
-	} = useAudioRecorder(sessionId, sendMessage, selectedDevice);
-	const handleStartRecording = useCallback(async () => {
-		stopAssistantAudio();
-		await startRecording();
-	}, [startRecording, stopAssistantAudio]);
+	async function switchChannel(next: TutorChannel) {
+		if (busy || next === channel) return;
+		setSpeakingPrompt(undefined);
+		if (next === "messages") await call.disconnect();
+		setChannel(next);
+		if (next === "live") void call.start();
+	}
+
+	const canSpeak = live && call.status === "live";
+	const askTutor = (
+		<AskTutor
+			sessionId={sessionId}
+			deviceId={selectedDevice}
+			open={asking}
+			onOpenChange={setAsking}
+			disabled={busy || call.status === "ringing"}
+			draft={canSpeak ? undefined : chat.draft}
+			composer={composer}
+			onUse={(text) => {
+				if (canSpeak) {
+					call.continueTurn();
+					setSpeakingPrompt({ text, turn: lastTutorId });
+				} else {
+					setChannel("messages");
+					chat.setDraft(text);
+				}
+				setAsking(false);
+			}}
+		/>
+	);
+
+	async function exit() {
+		if (saving || !dialog) return;
+		setSaving(true);
+		try {
+			await call.disconnect();
+			if (!call.saveFailed && !(await call.retrySaves())) {
+				setDialog(null);
+				return;
+			}
+			if (dialog === "leave") {
+				const saved = await saveProgress().catch(() => null);
+				if (!saved?.ok) toast.error(t("tutor.leaveError"));
+				await navigate({ to: "/practice/tutor", replace: true });
+				return;
+			}
+			const response = await fetch(
+				`${env.VITE_SERVER_URL}/api/conversation/finish`,
+				{
+					method: "POST",
+					credentials: "include",
+					headers: { "Content-Type": "application/json" },
+					body: progress(),
+				},
+			);
+			if (!response.ok) throw new Error();
+			await Promise.all([
+				queryClient.invalidateQueries({
+					queryKey: trpc.conversation.getSession.queryKey({ sessionId }),
+				}),
+				queryClient.invalidateQueries({
+					queryKey: trpc.conversation.getReview.queryKey({ sessionId }),
+				}),
+				queryClient.invalidateQueries({
+					queryKey: trpc.practice.getRecentSessions.pathKey(),
+				}),
+				queryClient.invalidateQueries({
+					queryKey: trpc.profile.get.queryKey(),
+				}),
+			]);
+		} catch {
+			toast.error(
+				t(dialog === "leave" ? "tutor.leaveError" : "tutor.finishError"),
+			);
+		} finally {
+			setSaving(false);
+		}
+	}
+
+	const goal = (
+		<div className="flex items-start gap-3 text-start">
+			<Target className="mt-0.5 size-6 shrink-0 text-[#0062CC] xl:size-8" />
+			<div className="min-w-0">
+				<h2 className="font-semibold text-[17px] xl:text-2xl">
+					{t("tutor.goal")}
+				</h2>
+				<p className="mt-1 text-[#5B6478] text-[15px] leading-relaxed [overflow-wrap:anywhere] xl:max-w-[34ch] xl:text-xl">
+					{meta.mode === "phone-call"
+						? meta.goals[0]
+						: meta.subtitle || meta.goals[0]}
+				</p>
+				{meta.mode === "roleplay" && (
+					<p className="mt-1 text-sm">
+						{t("tutor.role", {
+							name: tutor.name,
+							role: meta.participants.aiRole,
+						})}
+					</p>
+				)}
+			</div>
+		</div>
+	);
+
 	return (
-		<div className="flex min-h-full flex-1 flex-col">
-			<div className="flex-1 space-y-4 px-1 py-4">
-				{messages.map((message) => (
-					<div
-						key={message.id}
-						className={cn(
-							"flex",
-							message.role === "user" ? "justify-end" : "justify-start",
-						)}
+		<div className="flex h-dvh min-h-0 flex-col bg-white text-[#172033]">
+			<header className="shrink-0 border-[#172033]/10 border-b">
+				<nav className="mx-auto flex h-16 w-full items-center justify-between gap-2 px-3 sm:grid sm:h-[72px] sm:grid-cols-[minmax(max-content,1fr)_minmax(0,2fr)_minmax(max-content,1fr)] sm:px-8">
+					<button
+						type="button"
+						aria-label={t("practice.title")}
+						onClick={() => setDialog("leave")}
+						disabled={busy}
+						className="flex min-h-10 min-w-9 cursor-pointer items-center gap-1 rounded-lg font-medium text-[17px] hover:text-[#0062CC] disabled:opacity-60 sm:justify-self-start xl:text-xl"
 					>
-						<div
-							className={cn(
-								"max-w-[85%] rounded-2xl px-4 py-4",
-								message.role === "user"
-									? "rounded-tr-md bg-radial from-[#EFFF9B] to-[#D8FF76]"
-									: "rounded-tl-md border-black/5 bg-white",
-							)}
-							style={{
-								boxShadow:
-									"0 0 0 1px #0000000f,0 1px 1px #00000010,inset 0 1px #fff,inset 0 -1px 1px #fff3,inset 0 1px 4px 1px #fff3,inset 0 -2px 1px 1px #0000000f,inset 0 20px 20px #00000002",
-							}}
+						<ChevronLeft className="size-6 rtl:rotate-180" />
+						<span className="hidden sm:inline">{t("practice.title")}</span>
+					</button>
+					<h1
+						className="min-w-0 flex-1 truncate font-semibold text-base tracking-tight sm:text-center sm:text-xl xl:text-2xl"
+						title={meta.title}
+					>
+						{meta.title}
+					</h1>
+					<div className="flex items-center gap-1 sm:gap-3 sm:justify-self-end">
+						<ReportIssueDialog
+							sessionType="conversation"
+							sessionId={sessionId}
+						/>
+						<Button
+							aria-label={t("tutor.settings")}
+							variant="ghost"
+							size="icon"
+							className="rounded-xl xl:size-11"
+							onClick={() => setSettingsOpen(true)}
 						>
-							<p className="whitespace-pre-wrap text-sm leading-relaxed">
-								<ClickableMessage
-									sessionId={sessionId}
-									content={message.content}
-									vocabMode={vocabMode}
-									disabled={message.isStreaming}
-								/>
-								{message.isStreaming && (
-									<span className="flex gap-1 py-1">
-										<span className="size-1.5 animate-bounce rounded-full bg-current opacity-60" />
-										<span
-											className="size-1.5 animate-bounce rounded-full bg-current opacity-60"
-											style={{ animationDelay: "0.1s" }}
-										/>
-										<span
-											className="size-1.5 animate-bounce rounded-full bg-current opacity-60"
-											style={{ animationDelay: "0.2s" }}
-										/>
-									</span>
-								)}
-								{message.role === "assistant" && !message.isStreaming && (
-									<span className="mt-2 flex items-center gap-1.5">
-										<Button
-											variant="outline"
-											size="sm"
-											className={cn(
-												"rounded-lg text-xs",
-												isPlaying === message.id &&
-													"border-lime-300 bg-lime-100 text-lime-700",
-											)}
-											onClick={() => {
-												if (generatingTTS.has(message.id)) return;
-												if (isPlaying === message.id) {
-													stopAudio();
-												} else if (message.audio) {
-													playAudio(message.audio, message.id);
-												} else {
-													const audioPlaybackGeneration =
-														audioPlaybackGenerationRef.current;
-													generateTTS(message.content, message.id).then(
-														(audio) => {
-															if (
-																audio &&
-																audioPlaybackGeneration ===
-																	audioPlaybackGenerationRef.current
-															) {
-																playAudio(audio, message.id);
-															}
-														},
-													);
-												}
-											}}
-											disabled={generatingTTS.has(message.id)}
-											title={
-												generatingTTS.has(message.id)
-													? "Generating audio..."
-													: isPlaying === message.id
-														? "Stop"
-														: "Play"
-											}
-										>
-											{generatingTTS.has(message.id) ? (
-												<Loader className="size-3 animate-spin" />
-											) : isPlaying === message.id ? (
-												<PauseIcon className="size-3" fill="currentColor" />
-											) : (
-												<PlayIcon className="size-3" fill="currentColor" />
-											)}
-										</Button>
-										<Button
-											variant="outline"
-											size="sm"
-											className={cn(
-												"rounded-lg text-xs",
-												translations[message.id] &&
-													"border-lime-300 bg-lime-100 text-lime-700",
-											)}
-											onClick={() =>
-												translateMessage(message.id, message.content)
-											}
-											disabled={translatingId === message.id}
-											title={
-												translations[message.id]
-													? "Hide translation"
-													: "Translate to your language"
-											}
-										>
-											{translatingId === message.id ? (
-												<Loader className="size-3 animate-spin" />
-											) : (
-												<Languages className="size-3" />
-											)}
-										</Button>
-									</span>
-								)}
-								{translations[message.id] && (
-									<p className="mt-3 border-black/10 border-t border-dashed pt-2 text-muted-foreground text-xs italic leading-relaxed">
-										{translations[message.id]}
-									</p>
-								)}
+							<Settings className="size-5 xl:size-6" />
+						</Button>
+						<Button
+							disabled={busy}
+							className="rounded-[10px] bg-[#172033] px-4 text-white hover:bg-[#293650] sm:h-10 sm:px-6 sm:text-base xl:h-11 xl:text-lg"
+							onClick={() => setDialog("finish")}
+						>
+							{t("tutor.finish")}
+						</Button>
+					</div>
+				</nav>
+			</header>
+
+			<div className="mx-auto flex min-h-0 w-full max-w-[1480px] flex-1 flex-col gap-2 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] md:grid md:grid-cols-[34%_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)] md:gap-8 md:px-10 md:py-[clamp(1.5rem,5.4dvh,4rem)] xl:gap-12 xl:pb-[clamp(2rem,8dvh,5rem)]">
+				<aside className="hidden min-h-0 flex-col gap-6 md:flex">
+					<div className="relative max-h-[66dvh] min-h-0 flex-1 overflow-hidden rounded-3xl">
+						<img
+							className="size-full object-cover object-[50%_18%]"
+							src={portrait}
+							alt=""
+						/>
+						<div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#0B111D]/90 to-transparent px-7 pt-24 pb-6 text-white">
+							<p className="font-semibold text-3xl tracking-tight xl:text-[40px]">
+								{tutor.name}
 							</p>
+							<p className="mt-1 text-lg xl:text-xl">{t("tutor.ai")}</p>
 						</div>
 					</div>
-				))}
-				<div ref={messagesEndRef} />
+					<div className="max-h-[28%] overflow-auto px-1">{goal}</div>
+				</aside>
+				<div className="flex min-h-0 min-w-0 flex-1 flex-col">
+					<div className="mb-1 flex shrink-0 items-center justify-center gap-3 md:mb-3">
+						<Popover>
+							<PopoverTrigger asChild>
+								<button
+									type="button"
+									aria-label={t("tutor.viewGoal", { name: tutor.name })}
+									className="size-12 shrink-0 rounded-full md:hidden"
+								>
+									<img
+										src={portrait}
+										alt=""
+										className="size-full rounded-full object-cover object-top"
+									/>
+								</button>
+							</PopoverTrigger>
+							<PopoverContent align="start" className="w-[min(90vw,360px)]">
+								<p className="mb-3 font-semibold">{tutor.name}</p>
+								{goal}
+							</PopoverContent>
+						</Popover>
+						<ChannelSwitch
+							value={channel}
+							disabled={busy}
+							onChange={(next) => void switchChannel(next)}
+						/>
+					</div>
+					<Transcript
+						sessionId={sessionId}
+						messages={chat.messages}
+						voice={profile?.voiceModel ?? "aura-2-asteria-en"}
+						live={live || asking || recorder.recordingState !== "idle"}
+						hidden={live && !captions}
+						autoPlay={autoPlay}
+						autoTranslate={autoTranslate}
+						vocabMode={vocabMode}
+					/>
+					<div className="shrink-0 pt-2">
+						{call.saveFailed && (
+							<div
+								role="alert"
+								className="mb-2 flex items-center gap-2 rounded-xl bg-amber-50 p-3 text-amber-900 text-sm"
+							>
+								<span className="flex-1">{t("tutor.saveError")}</span>
+								<Button
+									size="sm"
+									variant="outline"
+									onClick={() => void call.retrySaves()}
+								>
+									{t("tutor.retry")}
+								</Button>
+							</div>
+						)}
+						{live ? (
+							<VoiceControls
+								call={call}
+								name={tutor.name}
+								askTutor={askTutor}
+								noRush={noRush}
+								onNoRushChange={setNoRush}
+								prompt={
+									speakingPrompt?.turn === lastTutorId
+										? speakingPrompt?.text
+										: undefined
+								}
+								onDismissPrompt={() => setSpeakingPrompt(undefined)}
+								captions={captions}
+								onCaptions={() => setCaptions(!captions)}
+								onMessages={() => void switchChannel("messages")}
+								onFinish={() => setDialog("finish")}
+							/>
+						) : (
+							<ControlToolbar
+								sessionId={sessionId}
+								name={tutor.name}
+								chat={chat}
+								askTutor={askTutor}
+								composer={composer}
+								recorder={recorder}
+								vocabMode={vocabMode}
+								setVocabMode={setVocabMode}
+							/>
+						)}
+					</div>
+				</div>
 			</div>
-
 			<ConversationSettingsDrawer
 				open={settingsOpen}
-				onOpenChange={onSettingsOpenChange}
+				onOpenChange={setSettingsOpen}
 				audioDevices={audioDevices}
 				selectedDevice={selectedDevice}
 				setSelectedDevice={setSelectedDevice}
 				autoTranslate={autoTranslate}
-				onAutoTranslateChange={handleAutoTranslateToggle}
+				onAutoTranslateChange={setAutoTranslate}
 				autoPlay={autoPlay}
-				onAutoPlayChange={handleAutoPlayToggle}
+				onAutoPlayChange={setAutoPlay}
 			/>
-
-			<div className="sticky bottom-0 z-20 shrink-0 bg-linear-to-t from-neutral-50 via-neutral-50/95 to-transparent pt-3 dark:from-neutral-900 dark:via-neutral-900/95">
-				{showHint && (
-					<div className="mx-auto mb-3 max-w-xs">
-						<div className="rounded-3xl border border-amber-200 bg-amber-50 px-4 py-4 text-amber-700 shadow-[0_1px_1px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.75)]">
-							<div className="mb-4 flex items-center justify-between gap-3">
-								<div className="flex items-center gap-1">
-									<Lightbulb className="size-4 shrink-0" />
-									<p className="font-semibold text-xs">{hintHeading}</p>
-								</div>
-								<button
-									type="button"
-									className="rounded-full p-0 text-amber-700 hover:text-amber-600"
-									onClick={fetchHintSuggestion}
-									disabled={isLoading || isLoadingHint}
-								>
-									<RefreshCw
-										className={cn(
-											"mr-1 size-3.5",
-											isLoadingHint ? "animate-spin" : "",
-										)}
-									/>
-								</button>
-							</div>
-							{isLoadingHint ? (
-								<div className="flex items-center gap-2 py-4 text-amber-700/80 text-sm">
-									<Loader className="size-4 animate-spin" />
-									<span>{hintLoadingText}</span>
-								</div>
-							) : hintSuggestion ? (
-								<div className="space-y-3">
-									<p className="text-sm leading-tight">{hintSuggestion.text}</p>
-									{hintSuggestion.translation ? (
-										<p className="border-amber-400 border-t border-dashed pt-2 text-amber-700 text-xs italic leading-tight">
-											{hintSuggestion.translation}
-										</p>
-									) : null}
-								</div>
-							) : (
-								<p className="text-[#6d35ff]/80 text-sm">{hintEmptyText}</p>
-							)}
-						</div>
-					</div>
-				)}
-
-				<ControlToolbar
-					showHint={showHint}
-					setShowHint={setShowHint}
-					hasHint={Boolean(hintSuggestion)}
-					fetchHintSuggestion={fetchHintSuggestion}
-					isLoading={isLoading}
-					recordingState={recordingState}
-					recordingDurationMs={recordingDurationMs}
-					maxRecordingDurationMs={maxRecordingDurationMs}
-					startRecording={handleStartRecording}
-					stopRecording={stopRecording}
-					cancelRecording={cancelRecording}
-					setShowFinishDialog={setShowFinishDialog}
-					isFinishing={isFinishing}
-					vocabMode={vocabMode}
-					setVocabMode={setVocabMode}
-				/>
-			</div>
-
-			<AlertDialog open={showFinishDialog} onOpenChange={setShowFinishDialog}>
-				<AlertDialogContent className="w-sm">
+			<AlertDialog
+				open={dialog !== null}
+				onOpenChange={(open) => {
+					if (!open && !saving) setDialog(null);
+				}}
+			>
+				<AlertDialogContent className="max-w-md rounded-2xl">
 					<AlertDialogHeader>
-						<AlertDialogTitle>{finishTitle}</AlertDialogTitle>
-						<AlertDialogDescription>{finishDescription}</AlertDialogDescription>
+						<AlertDialogTitle>
+							{t(dialog === "leave" ? "tutor.leaveTitle" : "tutor.finishTitle")}
+						</AlertDialogTitle>
+						<AlertDialogDescription>
+							{dialog === "leave"
+								? t("tutor.leaveBody")
+								: replies >= 3
+									? t("tutor.finishBody")
+									: t("tutor.short", { count: 3 - replies })}
+						</AlertDialogDescription>
+						{call.saveFailed && (
+							<p role="alert" className="text-amber-800 text-sm">
+								{t("tutor.unsaved")}
+							</p>
+						)}
 					</AlertDialogHeader>
 					<AlertDialogFooter>
-						<AlertDialogCancel
-							className="rounded-xl bg-neutral-100 text-neutral-900 italic hover:bg-neutral-200"
-							disabled={isFinishing}
-						>
-							Cancel
+						<AlertDialogCancel disabled={saving}>
+							{t("practice.cancel")}
 						</AlertDialogCancel>
-						<AlertDialogAction
-							className={cn(
-								"rounded-xl text-white italic",
-								canGetFeedback
-									? "bg-lime-600 hover:bg-lime-700"
-									: "bg-red-600 hover:bg-red-700",
+						<Button disabled={saving} onClick={() => void exit()}>
+							{saving && <Loader2 className="motion-safe:animate-spin" />}
+							{t(
+								call.saveFailed
+									? "tutor.discardTurns"
+									: dialog === "leave"
+										? "tutor.leave"
+										: replies >= 3
+											? "tutor.review"
+											: "tutor.finish",
 							)}
-							onClick={handleFinishSession}
-							disabled={isFinishing}
-						>
-							{isFinishing ? (
-								<Loader2 className="size-4 animate-spin" />
-							) : canGetFeedback ? (
-								"Finish & Get Feedback"
-							) : (
-								"Leave without feedback"
-							)}
-						</AlertDialogAction>
+						</Button>
 					</AlertDialogFooter>
 				</AlertDialogContent>
 			</AlertDialog>

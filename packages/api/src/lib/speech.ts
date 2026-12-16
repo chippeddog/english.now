@@ -64,8 +64,10 @@ export async function synthesizeSpeech(
 export async function transcribeAudio(
 	audio: Buffer,
 	mimeType: string,
+	language: "en" | "auto" = "en",
 ): Promise<TranscriptionResult> {
-	if (capabilities.deepgram) {
+	// The English-only Deepgram pipeline would translate or lose a learner's question.
+	if (language === "en" && capabilities.deepgram) {
 		const response = await fetch(
 			"https://api.deepgram.com/v1/listen?model=nova-2&smart_format=true&language=en",
 			{
@@ -105,7 +107,7 @@ export async function transcribeAudio(
 		`audio.${extension === "mpeg" ? "mp3" : extension}`,
 	);
 	form.append("model", OPENAI_TRANSCRIBE_MODEL);
-	form.append("language", "en");
+	if (language !== "auto") form.append("language", language);
 
 	const response = await fetch(
 		"https://api.openai.com/v1/audio/transcriptions",

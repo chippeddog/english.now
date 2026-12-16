@@ -468,6 +468,36 @@
 		"module": "Moduł {{number}}",
 		"moduleProgress": "Mówiłeś {{talked}} minut. Mów jeszcze {{remaining}} minut, aby ukończyć moduł."
 	},
+	"tutor": {
+		"try": "Możesz powiedzieć",
+		"listen": "Posłuchaj",
+		"stop": "Zatrzymaj odtwarzanie",
+		"dismiss": "Zamknij podpowiedź",
+		"retry": "Spróbuj ponownie",
+		"stopRecording": "Zatrzymaj",
+		"discard": "Usuń nagranie",
+		"recordError": "Nie udało się nagrać głosu. Sprawdź dostęp do mikrofonu.",
+		"transcribeError": "Nie udało się rozpoznać nagrania. Spróbuj ponownie lub wpisz tekst.",
+		"hint": "Podpowiedź"
+	},
+	"tutorHelp": {
+		"noRush": "Bez pośpiechu",
+		"wait": "Lektor poczeka, aż wybierzesz „Gotowe”.",
+		"done": "Gotowe",
+		"ask": "Zapytaj w swoim języku",
+		"title": "Zapytaj w swoim języku",
+		"description": "Napisz lub nagraj to, co chcesz powiedzieć. Pytanie nie pojawi się w zapisie rozmowy ani w podsumowaniu.",
+		"placeholder": "Jak powiedzieć…?",
+		"record": "Nagraj",
+		"submit": "Zapytaj",
+		"limit": "Skróć pytanie do {{count}} znaków.",
+		"error": "Nie udało się uzyskać odpowiedzi. Zapytaj ponownie.",
+		"draftFull": "Skróć szkic, aby dodać to zdanie.",
+		"again": "Kolejne pytanie",
+		"practice": "Powiedz na głos",
+		"insert": "Dodaj do odpowiedzi",
+		"paused": "Mikrofon rozmowy wyciszony"
+	},
 	"call": {
 		"entryTitle": "Zadzwoń do nauczyciela",
 		"entryDescription": "Ćwicz mówienie podczas rozmowy głosowej na żywo",

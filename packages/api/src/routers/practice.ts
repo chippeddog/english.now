@@ -167,6 +167,8 @@ export const practiceRouter = router({
 							.select({
 								id: conversationSession.id,
 								scenario: conversationSession.scenario,
+								tutorId: conversationSession.tutorId,
+								durationSeconds: conversationSession.durationSeconds,
 								level: conversationSession.level,
 								review: conversationSession.review,
 								status: conversationSession.status,
@@ -256,6 +258,8 @@ export const practiceRouter = router({
 					id: s.id,
 					type: "conversation" as const,
 					title: s.scenario,
+					tutorId: s.tutorId,
+					durationSeconds: s.durationSeconds,
 					mode: null,
 					status: s.status,
 					score:

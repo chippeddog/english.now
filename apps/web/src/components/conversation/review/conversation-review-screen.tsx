@@ -1,360 +1,438 @@
-import type { AppRouter } from "@english.now/api/routers/index";
+import { getCallTutor } from "@english.now/api/services/call-tutors";
 import { getConversationSessionMeta } from "@english.now/api/services/conversation-mode";
+import { useTranslation } from "@english.now/i18n";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { inferRouterOutputs } from "@trpc/server";
-import { BookOpen, MessageSquare, Mic } from "lucide-react";
-import { useMemo, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import {
+	ChevronLeft,
+	ChevronRight,
+	Loader2,
+	LockKeyhole,
+	Plus,
+} from "lucide-react";
+import { useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
-import { GrammarIssueCard } from "@/components/conversation/review/cards/grammar-issue-card";
-import { PronunciationIssueCard } from "@/components/conversation/review/cards/pronunciation-issue-card";
-import { VocabularyIssueCard } from "@/components/conversation/review/cards/vocabulary-issue-card";
-import { TranscriptReviewRail } from "@/components/conversation/review/transcript-review-rail";
+import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useConversationVocabulary } from "@/hooks/use-conversation-vocabulary";
-import usePlaybackFromUrl from "@/hooks/use-playback-from-url";
-import useTextToSpeech from "@/hooks/use-text-to-speech";
-import type { ReviewProblem } from "@/types/conversation-review";
+import {
+	anchorFeedback,
+	groupFeedback,
+	messageIdForProblemFocus,
+} from "@/lib/conversation-review-ui";
+import { cn } from "@/lib/utils";
+import type {
+	ReviewProblem,
+	ReviewResponse,
+} from "@/types/conversation-review";
 import { useTRPC } from "@/utils/trpc";
-
-type ReviewResponse =
-	inferRouterOutputs<AppRouter>["conversation"]["getReview"];
-type ReviewData = ReviewResponse["review"];
-type PracticeProgress = ReviewResponse["practiceProgress"];
-type ReportAccess = ReviewResponse["reportAccess"];
-type ReviewType = "grammar" | "pronunciation" | "vocabulary";
-
-const REVIEW_TYPES: ReviewType[] = ["grammar", "pronunciation", "vocabulary"];
-
-const EMPTY_REVIEW_TYPE_COPY: Record<
-	ReviewType,
-	{ title: string; description: string }
-> = {
-	grammar: {
-		title: "No grammar tasks yet",
-		description:
-			"We didn't find any grammar corrections that need follow-up practice here.",
-	},
-	pronunciation: {
-		title: "No pronunciation tasks yet",
-		description:
-			"We didn't spot any pronunciation drills to practice in this session.",
-	},
-	vocabulary: {
-		title: "No vocabulary tasks yet",
-		description:
-			"This session didn't surface any high-priority vocabulary fixes.",
-	},
-};
-
-function isReviewType(value: string): value is ReviewType {
-	return REVIEW_TYPES.includes(value as ReviewType);
-}
-
-function getInitialReviewType(
-	problems?: NonNullable<ReviewData>["problems"],
-): ReviewType {
-	return (
-		REVIEW_TYPES.find((type) =>
-			problems?.some((problem) => problem.type === type),
-		) ?? "grammar"
-	);
-}
+import { ReviewSection } from "./primitives/issue-card-shell";
+import { SpeechSummary } from "./pronunciation-phoneme-drill";
+import { ReportAudio } from "./report-audio";
+import { ReviewTaskCard } from "./review-task-card";
+import { ScoreSummary, SessionHeading } from "./session-summary";
+import { TranscriptReviewRail } from "./transcript-review-rail";
 
 export function ConversationReviewScreen({
-	attempts,
-	messages,
-	practiceProgress,
 	session,
-	reportAccess,
-	review,
-	reviewStatus,
+	messages,
+	feedback,
+	error,
+	retrying,
+	onRetry,
 }: {
-	attempts: ReviewResponse["attempts"];
-	messages: ReviewResponse["messages"];
-	practiceProgress: PracticeProgress;
 	session: ReviewResponse["session"];
-	reportAccess: ReportAccess;
-	review: ReviewData;
-	reviewStatus: ReviewResponse["reviewStatus"];
+	messages: ReviewResponse["messages"];
+	feedback?: ReviewResponse;
+	error: boolean;
+	retrying: boolean;
+	onRetry: () => void;
 }) {
+	const { t } = useTranslation("app");
 	const trpc = useTRPC();
 	const queryClient = useQueryClient();
-	const { speak } = useTextToSpeech();
-	const { playingId, playAudio } = usePlaybackFromUrl();
-	const sessionId = session?.id ?? "";
-	const sessionMeta = useMemo(
-		() => (session ? getConversationSessionMeta(session) : null),
-		[session],
+	const { openDialog } = useUpgradeDialog();
+	const [page, setPage] = useState("report");
+	const [expanded, setExpanded] = useState(false);
+	const [practiceId, setPracticeId] = useState<string>();
+	const root = useRef<HTMLDivElement>(null);
+	const sessionId = session.id;
+	const tutor = getCallTutor(session.tutorId);
+	const meta = getConversationSessionMeta(session);
+	const failed =
+		error ||
+		feedback?.reviewStatus === "failed" ||
+		(feedback?.reviewStatus === "completed" && !feedback.review);
+	const ready =
+		feedback?.reviewStatus === "completed" && !failed ? feedback.review : null;
+	const tooShort = ready?.availability === "not_enough_messages";
+	const review = tooShort ? null : ready;
+	const pending = !failed && !ready;
+	const transcript = useMemo(
+		() =>
+			messages.filter(
+				(m) =>
+					(m.role === "assistant" || m.role === "user") && m.content.trim(),
+			),
+		[messages],
 	);
-	const isRoleplay = sessionMeta?.mode === "roleplay";
-	const [activeReviewType, setActiveReviewType] = useState<ReviewType>(() =>
-		getInitialReviewType(review?.problems),
+	const problems = useMemo(
+		() => anchorFeedback(review?.problems ?? [], transcript),
+		[review, transcript],
 	);
-
-	const { addVocabulary } = useConversationVocabulary(sessionId);
-	const saveTaskResult = useMutation(
+	const groups = useMemo(() => groupFeedback(problems), [problems]);
+	const taskMap = useMemo(
+		() => new Map(review?.tasks.map((task) => [task.problemId, task])),
+		[review],
+	);
+	const attemptMap = useMemo(
+		() =>
+			new Map(feedback?.attempts.map((attempt) => [attempt.taskId, attempt])),
+		[feedback],
+	);
+	const recordings = useMemo(
+		() => new Map(transcript.map((m) => [m.id, m.audioUrl])),
+		[transcript],
+	);
+	const hidden =
+		!!review &&
+		!!feedback?.reportAccess.locked &&
+		review.stats.totalProblems > problems.length;
+	const saveTask = useMutation(
 		trpc.conversation.saveReviewTaskResult.mutationOptions({
-			onSuccess: () => {
-				queryClient.invalidateQueries({
-					queryKey: trpc.conversation.getReview.queryKey({ sessionId }),
-				});
-			},
-			onError: (error) => {
-				toast.error(error.message ?? "Failed to save task progress");
-			},
+			scope: { id: sessionId },
+			onSuccess: (result) =>
+				queryClient.setQueryData(
+					trpc.conversation.getReview.queryKey({ sessionId }),
+					result,
+				),
+			onError: () => toast.error(t("report.saveError")),
 		}),
 	);
 
-	const attemptMap = useMemo(
-		() => new Map(attempts.map((attempt) => [attempt.taskId, attempt])),
-		[attempts],
-	);
-
-	const isPreviewLocked = reportAccess.locked && reportAccess.preview;
-	const taskMap = useMemo(
-		() => new Map((review?.tasks ?? []).map((task) => [task.problemId, task])),
-		[review?.tasks],
-	);
-	const problemsByType = useMemo(
-		() =>
-			Object.fromEntries(
-				REVIEW_TYPES.map((type) => [
-					type,
-					(review?.problems ?? []).filter((problem) => problem.type === type),
-				]),
-			) as Record<ReviewType, NonNullable<ReviewData>["problems"]>,
-		[review?.problems],
-	);
-
-	const hasTasks = (review?.tasks.length ?? 0) > 0;
-
-	const handleSaveTask = (input: {
-		taskId: string;
-		problemId: string;
-		type: "grammar" | "vocabulary" | "pronunciation";
-		status: "practiced" | "completed" | "skipped";
-		result?: Record<string, unknown>;
-	}) => {
-		saveTaskResult.mutate({
-			sessionId,
-			...input,
-			result: input.result,
-		});
-	};
-
-	const handleTabChange = (value: string) => {
-		if (!isReviewType(value)) return;
-		setActiveReviewType(value);
-	};
-
-	const onPracticeAll = () => {
-		for (const type of REVIEW_TYPES) {
-			const list = problemsByType[type];
-			for (const p of list) {
-				const task = taskMap.get(p.id);
-				if (!task) continue;
-				const att = attemptMap.get(task.id);
-				if (!att || att.status !== "completed") {
-					setActiveReviewType(type);
-					return;
-				}
-			}
-		}
-		toast.message("You're caught up", {
-			description:
-				"Completed tasks are all done. Revisit any tab to practice again.",
-		});
-	};
-
-	const renderIssueCard = (problem: ReviewProblem) => {
+	const exercises = [
+		...groups.mistakes,
+		...groups.extra,
+		...groups.rephrases,
+		...groups.pronunciation,
+		...groups.phrases,
+	].flatMap((problem) => {
 		const task = taskMap.get(problem.id);
-		const attempt = attemptMap.get(task?.id ?? "");
+		if (!task) return [];
+		const status = attemptMap.get(task.id)?.status;
+		return status === "completed" ? [] : [{ problemId: problem.id, status }];
+	});
+	const next = exercises.find((e) => e.status !== "skipped") ?? exercises[0];
 
-		if (problem.type === "grammar") {
-			return (
-				<GrammarIssueCard
-					key={problem.id}
-					problem={problem}
-					task={task}
-					sessionId={sessionId}
-					onSaveTask={handleSaveTask}
-					onSpeak={speak}
-				/>
-			);
-		}
-		if (problem.type === "vocabulary") {
-			return (
-				<VocabularyIssueCard
-					key={problem.id}
-					problem={problem}
-					task={task}
-					sessionId={sessionId}
-					onSaveTask={handleSaveTask}
-					onSpeak={speak}
-					onAddVocabulary={(text, mode) => addVocabulary({ text, mode })}
-				/>
-			);
-		}
+	function startPractice() {
+		if (!next) return;
+		setPracticeId(next.problemId);
+		navigate("report", `feedback-${next.problemId}`);
+	}
+
+	function navigate(next: string, target?: string) {
+		if (
+			next === "report" &&
+			target &&
+			groups.extra.some((p) => target === `feedback-${p.id}`)
+		)
+			setExpanded(true);
+		setPage(next);
+		requestAnimationFrame(() => {
+			const element = target ? document.getElementById(target) : null;
+			element?.focus({ preventScroll: true });
+			(element ?? root.current)?.scrollIntoView({
+				block: element ? "center" : "start",
+			});
+		});
+	}
+	const showTranscript = (id: string) => navigate("transcript", `turn-${id}`);
+	function card(problem: ReviewProblem) {
+		const task = taskMap.get(problem.id);
 		return (
-			<PronunciationIssueCard
+			<ReviewTaskCard
 				key={problem.id}
+				sessionId={sessionId}
+				open={practiceId === problem.id}
+				onOpenChange={(open) => setPracticeId(open ? problem.id : undefined)}
 				problem={problem}
 				task={task}
-				attempt={attempt}
-				sessionId={sessionId}
-				onSaveTask={handleSaveTask}
-				onAddVocabulary={(text, mode) => addVocabulary({ text, mode })}
-				onSpeak={speak}
+				attempt={task && attemptMap.get(task.id)}
+				saving={saveTask.isPending && saveTask.variables?.taskId === task?.id}
+				onSave={(input) => saveTask.mutate({ sessionId, ...input })}
+				audioUrl={recordings.get(messageIdForProblemFocus(problem) ?? "")}
+				onTranscript={showTranscript}
 			/>
 		);
-	};
-
+	}
+	const mistakesTitle =
+		groups.mistakes.length === 3 ? t("report.topThree") : t("report.mistakes");
+	const sections = [
+		{
+			id: "mistakes",
+			title: mistakesTitle,
+			show: groups.mistakes.length > 0,
+		},
+		{
+			id: "native",
+			title: t("report.rephrases"),
+			show: groups.rephrases.length > 0,
+		},
+		{
+			id: "speech",
+			title: t("tutor.scores.pronunciation"),
+			show: !!review?.speech || groups.pronunciation.length > 0,
+		},
+	].filter((s) => s.show);
+	const hasSummary =
+		review &&
+		(review.overallScore != null ||
+			Object.values(review.scores).some((s) => s != null) ||
+			review.strength);
 	return (
-		<div className="min-h-dvh bg-neutral-50 dark:bg-neutral-950">
-			<div className="container mx-auto max-w-5xl px-4 py-6">
-				<div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-					<div>
-						<h1 className="font-semibold text-xl">{session?.scenario}</h1>
-						<div className="mt-2 flex flex-wrap items-center gap-3 text-muted-foreground text-xs">
-							<span className="inline-flex items-center gap-1">
-								<BookOpen className="size-3.5" />
-								Grammar {review?.scores.grammar ?? "—"}
-							</span>
-							<span className="inline-flex items-center gap-1">
-								<Mic className="size-3.5" />
-								Pron. {review?.scores.pronunciation ?? "—"}
-							</span>
-							<span className="inline-flex items-center gap-1">
-								<MessageSquare className="size-3.5" />
-								Vocab {review?.scores.vocabulary ?? "—"}
-							</span>
-							<span aria-hidden>·</span>
-							<span>
-								{practiceProgress.completedTasks}/{practiceProgress.totalTasks}{" "}
-								done
-							</span>
-						</div>
-					</div>
-					<div className="flex flex-wrap items-center gap-2">
-						{isPreviewLocked ? (
-							<span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 font-medium text-[11px] text-amber-700 uppercase tracking-wide dark:border-amber-900 dark:bg-amber-950/50 dark:text-amber-200">
-								Preview
-							</span>
-						) : null}
-						<div className="flex items-center gap-2 rounded-xl border border-neutral-200 bg-linear-to-b from-neutral-50 to-neutral-100 px-2.5 py-1.5 dark:border-neutral-800 dark:from-neutral-900 dark:to-neutral-950">
-							<span className="font-medium text-neutral-700 text-sm dark:text-neutral-200">
-								Score
-							</span>
-							<span className="font-bold text-neutral-900 text-sm dark:text-neutral-100">
-								{review?.overallScore ?? 0}
-							</span>
-						</div>
-					</div>
+		<Tabs
+			ref={root}
+			value={page}
+			onValueChange={(value) => navigate(value)}
+			className="min-h-full flex-none bg-[#F5F7FA] pb-16 text-[#172033]"
+		>
+			<nav className="sticky top-0 z-10 border-[#172033]/[0.06] border-b bg-[#F5F7FA]">
+				<div className="mx-auto grid max-w-5xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-3 sm:px-6">
+					<Link
+						to="/practice/tutor"
+						aria-label={t("call.backToPractice")}
+						className="flex min-h-11 min-w-11 items-center justify-center gap-1 justify-self-start rounded-full bg-white text-[#5B6478] text-sm hover:text-[#0062CC] sm:bg-transparent"
+					>
+						<ChevronLeft className="size-5 rtl:rotate-180" />
+						<span className="hidden sm:inline">{t("call.backToPractice")}</span>
+					</Link>
+					<TabsList
+						aria-label={t("report.title")}
+						className="grid h-auto grid-cols-2 rounded-full bg-[#172033]/[0.08] p-1"
+					>
+						{(["report", "transcript"] as const).map((value) => (
+							<TabsTrigger
+								key={value}
+								value={value}
+								className="min-h-9 cursor-pointer rounded-full px-3 font-semibold text-[#5B6478] text-sm data-[state=active]:bg-white data-[state=active]:text-[#172033] data-[state=active]:shadow-sm sm:px-7"
+							>
+								{t(`report.${value}`)}
+							</TabsTrigger>
+						))}
+					</TabsList>
+					<Link
+						to="/practice/tutor"
+						aria-label={t("tutor.new")}
+						className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 justify-self-end rounded-full border border-[#172033]/10 bg-white font-medium text-[#172033] text-sm hover:text-[#0062CC] sm:px-4"
+					>
+						<Plus className="size-[18px]" />
+						<span className="hidden sm:inline">{t("tutor.new")}</span>
+					</Link>
 				</div>
-
-				<div className="grid grid-cols-1 items-start gap-6 md:grid-cols-4">
-					<div className="space-y-6 md:col-span-2">
-						<Tabs
-							value={activeReviewType}
-							onValueChange={handleTabChange}
-							className="w-full"
+			</nav>
+			<div className="mx-auto max-w-5xl px-3 pt-6 sm:px-6 sm:pt-8">
+				<SessionHeading
+					title={meta.title}
+					tutor={tutor}
+					duration={session.durationSeconds}
+					messages={transcript}
+				/>
+				<TabsContent value="report" className="mt-0">
+					<ReportAudio>
+						<div
+							className={cn(
+								"mx-auto grid items-start gap-4 lg:gap-6",
+								hasSummary
+									? "max-w-2xl lg:max-w-none lg:grid-cols-[minmax(0,0.83fr)_minmax(0,1.4fr)]"
+									: "max-w-2xl",
+							)}
 						>
-							<div className="mb-4 flex items-center gap-0.5 rounded-2xl border border-border/50 bg-muted/50 p-1 dark:border-neutral-800 dark:bg-neutral-900/50">
-								<TabsList className="grid h-auto w-full grid-cols-3 bg-transparent p-0">
-									<TabsTrigger
-										value="grammar"
-										className="flex h-[34px] cursor-pointer items-center justify-center rounded-xl px-2.5 py-3 font-medium text-muted-foreground text-sm transition-all data-[state=active]:bg-white data-[state=active]:shadow-sm dark:data-[state=active]:bg-neutral-950"
+							{hasSummary && feedback && (
+								<aside className="min-w-0 lg:sticky lg:top-24">
+									<ScoreSummary
+										review={review}
+										progress={feedback.practiceProgress}
+										onPractice={next ? startPractice : undefined}
+										preview={hidden}
+										onTranscript={showTranscript}
+									/>
+									{(groups.mistakes.length > 0 ||
+										groups.rephrases.length > 0) && (
+										<div className="mt-3 flex flex-wrap gap-x-4 px-2">
+											{groups.mistakes.length > 0 && (
+												<Link
+													to="/mistake-bank"
+													className="flex min-h-10 items-center gap-1 font-medium text-[#0062CC] text-sm hover:underline"
+												>
+													{t("bank.open")}
+													<ChevronRight className="size-4 rtl:rotate-180" />
+												</Link>
+											)}
+											{groups.rephrases.length > 0 && (
+												<Link
+													to="/mistake-bank"
+													search={{ tab: "phrases" }}
+													className="flex min-h-10 items-center gap-1 font-medium text-[#0062CC] text-sm hover:underline"
+												>
+													{t("bank.viewDeck")}
+													<ChevronRight className="size-4 rtl:rotate-180" />
+												</Link>
+											)}
+										</div>
+									)}
+									{sections.length > 1 && (
+										<div className="mt-4 hidden px-2 lg:block">
+											{sections.map((s) => (
+												<button
+													type="button"
+													key={s.id}
+													onClick={() =>
+														document
+															.getElementById(s.id)
+															?.scrollIntoView({ block: "start" })
+													}
+													className="flex min-h-11 w-full cursor-pointer items-center justify-between rounded-xl px-3 font-medium text-[#5B6478] text-[15px] hover:bg-white hover:text-[#0062CC]"
+												>
+													{s.title}
+													<ChevronRight className="size-4 rtl:rotate-180" />
+												</button>
+											))}
+										</div>
+									)}
+								</aside>
+							)}
+							<div className="min-w-0 space-y-4 lg:space-y-5">
+								{pending ? (
+									<div aria-live="polite" className="rounded-3xl bg-white p-6">
+										<p className="flex items-center gap-2 font-medium">
+											<Loader2 className="size-5 text-[#0062CC] motion-safe:animate-spin" />
+											{t("call.preparingReview")}
+										</p>
+										<div
+											aria-hidden
+											className="my-6 space-y-3 motion-safe:animate-pulse"
+										>
+											<div className="h-7 rounded-full bg-[#EEF1F5]" />
+											<div className="h-4 w-2/3 rounded-full bg-[#EEF1F5]" />
+										</div>
+										<Button
+											variant="outline"
+											onClick={() => navigate("transcript")}
+										>
+											{t("report.openTranscript")}
+										</Button>
+									</div>
+								) : failed || tooShort ? (
+									<ReviewSection
+										title={t(failed ? "tutor.reviewFailed" : "tutor.tooShort")}
+										detail={t(
+											failed ? "tutor.reviewFailedBody" : "tutor.tooShortBody",
+										)}
 									>
-										Grammar
-									</TabsTrigger>
-									<TabsTrigger
-										value="pronunciation"
-										className="flex h-[34px] cursor-pointer items-center justify-center rounded-xl px-2.5 py-3 font-medium text-muted-foreground text-sm transition-all data-[state=active]:bg-white data-[state=active]:shadow-sm dark:data-[state=active]:bg-neutral-950"
-									>
-										Pronunciation
-									</TabsTrigger>
-									<TabsTrigger
-										value="vocabulary"
-										className="flex h-[34px] cursor-pointer items-center justify-center rounded-xl px-2.5 py-3 font-medium text-muted-foreground text-sm transition-all data-[state=active]:bg-white data-[state=active]:shadow-sm dark:data-[state=active]:bg-neutral-950"
-									>
-										Vocabulary
-									</TabsTrigger>
-								</TabsList>
+										<div className="mt-5 flex flex-wrap gap-2">
+											{failed && (
+												<Button onClick={onRetry} disabled={retrying}>
+													{retrying && (
+														<Loader2 className="size-4 motion-safe:animate-spin" />
+													)}
+													{t("tutor.retry")}
+												</Button>
+											)}
+											<Button
+												variant="outline"
+												onClick={() => navigate("transcript")}
+											>
+												{t("report.openTranscript")}
+											</Button>
+										</div>
+									</ReviewSection>
+								) : (
+									<>
+										{groups.mistakes.length > 0 ? (
+											<ReviewSection id="mistakes" title={mistakesTitle}>
+												{groups.mistakes.map(card)}
+												{expanded && groups.extra.map(card)}
+												{groups.extra.length > 0 && (
+													<button
+														type="button"
+														className="min-h-11 w-full cursor-pointer pt-3 font-medium text-[#0062CC] text-sm"
+														aria-expanded={expanded}
+														onClick={() => setExpanded(!expanded)}
+													>
+														{t(expanded ? "report.less" : "report.more", {
+															count: groups.extra.length,
+														})}
+													</button>
+												)}
+											</ReviewSection>
+										) : (
+											!hidden && (
+												<ReviewSection title={t("report.clean")}>
+													<p className="mt-2 text-[#5B6478] text-[15px]">
+														{t("report.cleanBody")}
+													</p>
+												</ReviewSection>
+											)
+										)}
+										{groups.rephrases.length > 0 && (
+											<ReviewSection
+												id="native"
+												title={t("report.rephrases")}
+												detail={t("report.rephrasesBody")}
+											>
+												{groups.rephrases.map(card)}
+											</ReviewSection>
+										)}
+										{(review?.speech || groups.pronunciation.length > 0) && (
+											<ReviewSection
+												id="speech"
+												title={t("tutor.scores.pronunciation")}
+												detail={
+													review?.speech?.assessedReplies
+														? t("report.assessed", {
+																count: review.speech.assessedReplies,
+															})
+														: undefined
+												}
+											>
+												{review?.speech && (
+													<SpeechSummary speech={review.speech} />
+												)}
+												{groups.pronunciation.map(card)}
+											</ReviewSection>
+										)}
+										{groups.phrases.length > 0 && (
+											<ReviewSection title={t("report.phrases")}>
+												{groups.phrases.map(card)}
+											</ReviewSection>
+										)}
+										{hidden && (
+											<button
+												type="button"
+												onClick={() => openDialog()}
+												className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#0062CC] p-4 font-medium text-white hover:bg-[#0056B3]"
+											>
+												<LockKeyhole className="size-4" />
+												{t("report.unlock")}
+											</button>
+										)}
+									</>
+								)}
 							</div>
-
-							{reviewStatus === "failed" ? (
-								<div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200">
-									We couldn&apos;t generate this review yet. Try finishing
-									another session after a few more replies.
-								</div>
-							) : null}
-
-							{review?.availability === "not_enough_messages" ? (
-								<div className="rounded-2xl border bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-950">
-									<h3 className="font-semibold">
-										Session too short for review
-									</h3>
-									<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-										Keep the {isRoleplay ? "roleplay" : "conversation"} going
-										for at least 3 learner replies next time, and we&apos;ll
-										generate targeted grammar, vocabulary, and pronunciation
-										tasks here.
-									</p>
-								</div>
-							) : null}
-
-							{reviewStatus !== "failed" &&
-							review?.availability !== "not_enough_messages" &&
-							!hasTasks ? (
-								<div className="rounded-2xl border bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-950">
-									<h3 className="font-semibold">No urgent problems found</h3>
-									<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-										This session did not surface clear high-priority fixes in
-										grammar, vocabulary, or pronunciation.
-									</p>
-								</div>
-							) : null}
-
-							{REVIEW_TYPES.map((type) => {
-								const all = problemsByType[type];
-								return (
-									<TabsContent
-										key={type}
-										value={type}
-										className="mt-0 space-y-4"
-									>
-										{all.map((problem) => renderIssueCard(problem))}
-										{reviewStatus !== "failed" &&
-										review?.availability !== "not_enough_messages" &&
-										hasTasks &&
-										all.length === 0 ? (
-											<div className="rounded-2xl border bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-950">
-												<h3 className="font-semibold">
-													{EMPTY_REVIEW_TYPE_COPY[type].title}
-												</h3>
-												<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-													{EMPTY_REVIEW_TYPE_COPY[type].description}
-												</p>
-											</div>
-										) : null}
-									</TabsContent>
-								);
-							})}
-						</Tabs>
-					</div>
-
-					<div className="md:col-span-2">
+						</div>
+					</ReportAudio>
+				</TabsContent>
+				<TabsContent value="transcript" className="mx-auto mt-0 max-w-2xl">
+					<ReportAudio>
 						<TranscriptReviewRail
-							sessionId={sessionId}
-							messages={messages}
-							problems={(review?.problems ?? []) as ReviewProblem[]}
-							playingId={playingId}
-							onPlayAudio={playAudio}
+							tutor={tutor}
+							messages={transcript}
+							problems={problems}
+							onFeedback={(id) => navigate("report", `feedback-${id}`)}
 						/>
-					</div>
-				</div>
+					</ReportAudio>
+				</TabsContent>
 			</div>
-		</div>
+		</Tabs>
 	);
 }

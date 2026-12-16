@@ -16,6 +16,7 @@ import {
 } from "@english.now/db";
 import { FREE_CONVERSATION_PREVIEW_CORRECTIONS } from "@english.now/shared/feature-limit-config";
 import { TRPCError } from "@trpc/server";
+import { getTutorSessionSettings } from "./call-tutors";
 import { getReportAccessSummary } from "./feature-gating";
 
 function toReviewStatus(
@@ -181,16 +182,25 @@ function getResolvedReview(input: {
 		};
 	}
 
-	if (input.legacyFeedback) {
+	if (
+		input.legacyFeedback &&
+		input.session.reviewStatus !== "processing" &&
+		input.session.reviewStatus !== "failed"
+	) {
 		return {
 			review: buildLegacyConversationReview(input.legacyFeedback),
 			reviewStatus: toReviewStatus(input.legacyFeedback.status),
 		};
 	}
 
+	// A finished session with neither a stored report nor a running job can
+	// be retried. Polling it forever would hide the recovery action.
+	const missing =
+		input.session.status === "completed" &&
+		input.session.reviewStatus !== "processing";
 	return {
 		review: null,
-		reviewStatus: input.session.reviewStatus,
+		reviewStatus: missing ? ("failed" as const) : input.session.reviewStatus,
 	};
 }
 
@@ -240,14 +250,29 @@ export function calculateConversationPracticeProgress(
 }
 
 /**
- * Free-tier preview: keep the first corrections and their practice tasks. The
- * stats still report the full totals so the UI can show what Pro unlocks.
+ * Include a native rephrase alongside the highest priority mistake when possible.
+ * Only the corresponding tasks are available, with full totals for the preview.
  */
+export function previewProblems(
+	all: ConversationReviewProblem[],
+	maxProblems = FREE_CONVERSATION_PREVIEW_CORRECTIONS,
+) {
+	const problems = all.slice(0, maxProblems);
+	if (
+		problems.length > 1 &&
+		problems.every((p) => p.feedbackKind === "mistake")
+	) {
+		const rephrase = all.find((p) => p.feedbackKind === "rephrase");
+		if (rephrase) problems[problems.length - 1] = rephrase;
+	}
+	return problems;
+}
+
 export function limitReviewForPreview(
 	review: ConversationReview,
 	maxProblems: number,
 ): ConversationReview {
-	const problems = review.problems.slice(0, maxProblems);
+	const problems = previewProblems(review.problems, maxProblems);
 	const keptProblemIds = new Set(problems.map((problem) => problem.id));
 
 	return {
@@ -268,7 +293,7 @@ export async function getConversationReviewData(input: {
 		.where(eq(conversationSession.id, input.sessionId))
 		.limit(1);
 
-	if (!session) {
+	if (!session || session.deletedAt) {
 		throw new TRPCError({
 			code: "NOT_FOUND",
 			message: "Session not found",
@@ -310,14 +335,23 @@ export async function getConversationReviewData(input: {
 		fullReview && reportAccess.locked
 			? limitReviewForPreview(fullReview, FREE_CONVERSATION_PREVIEW_CORRECTIONS)
 			: fullReview;
+	const visibleTasks = new Set(review?.tasks.map((t) => t.id));
+	const visibleAttempts = attempts.filter((a) => visibleTasks.has(a.taskId));
 
 	return {
-		session,
+		session: {
+			...session,
+			tutorId: getTutorSessionSettings(session).tutor.id,
+			review,
+		},
 		messages,
 		review,
 		reviewStatus,
-		attempts,
-		practiceProgress: calculateConversationPracticeProgress(review, attempts),
+		attempts: visibleAttempts,
+		practiceProgress: calculateConversationPracticeProgress(
+			review,
+			visibleAttempts,
+		),
 		reportAccess,
 	};
 }

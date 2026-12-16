@@ -28,12 +28,15 @@
 		"alreadyHaveAccount": "Mam już konto",
 		"createAccountTitle": "Utwórz swoje konto",
 		"alreadyHaveAccountPrompt": "Masz już konto?",
+		"showPassword": "Pokaż hasło",
+		"hidePassword": "Ukryj hasło",
 		"welcomeBack": "Witamy ponownie",
 		"dontHaveAccount": "Nie masz konta?",
+		"continueWithEmail": "Kontynuuj przez e-mail",
 		"continueWithGoogle": "Kontynuuj z Google",
 		"signInWithGoogle": "Zaloguj się przez Google",
 		"continueWithApple": "Kontynuuj z Apple",
-		"orContinueWith": "lub kontynuuj z",
+		"or": "Lub",
 		"fields": {
 			"name": "Imię",
 			"email": "Email",
@@ -53,6 +56,7 @@
 		"validation": {
 			"nameMin": "Imię musi mieć co najmniej 2 znaki",
 			"invalidEmail": "Nieprawidłowy adres email",
+			"mismatch": "Hasła nie są zgodne",
 			"passwordMin": "Hasło musi mieć co najmniej 8 znaków"
 		},
 		"verify": {
@@ -72,7 +76,7 @@
 		},
 		"forgot": {
 			"title": "Zapomniałeś hasła",
-			"description": "Wprowadź swój adres email, a my wyślemy Ci kod do zresetowania hasła.",
+			"description": "Podaj adres e-mail, aby otrzymać link do resetowania hasła.",
 			"rememberPassword": "Pamiętasz swoje hasło?",
 			"backToLogin": "Powrót do logowania",
 			"submitting": "Przesyłanie...",

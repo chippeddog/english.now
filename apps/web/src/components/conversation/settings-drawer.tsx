@@ -149,12 +149,10 @@ export default function ConversationSettingsDrawer({
 		<Drawer open={open} onOpenChange={onOpenChange} direction="right">
 			<DrawerContent
 				className="flex h-dvh w-full max-w-sm flex-col gap-0 overflow-hidden rounded-none rounded-l-3xl border-black/5 p-0 shadow-2xl sm:max-w-md"
-				aria-describedby="conversation-settings-description"
+				aria-describedby={undefined}
 			>
 				<DrawerHeader className="gap-1.5 border-black/5 border-b px-6 py-5 text-left">
-					<DrawerTitle className="font-bold font-lyon text-xl">
-						Settings
-					</DrawerTitle>
+					<DrawerTitle className="font-semibold text-xl">Settings</DrawerTitle>
 					<DrawerClose asChild>
 						<button
 							type="button"
@@ -253,7 +251,7 @@ export default function ConversationSettingsDrawer({
 					<section className="space-y-3">
 						<div>
 							<Label className="font-medium text-sm" htmlFor="assistant-voice">
-								Assistant voice
+								Message playback voice
 							</Label>
 						</div>
 						<div className="flex items-stretch gap-2">
@@ -309,6 +307,7 @@ export default function ConversationSettingsDrawer({
 							<p className="font-medium text-sm">Auto-translate</p>
 						</div>
 						<Switch
+							aria-label="Auto-translate"
 							checked={autoTranslate}
 							onCheckedChange={onAutoTranslateChange}
 						/>
@@ -317,7 +316,11 @@ export default function ConversationSettingsDrawer({
 						<div>
 							<p className="font-medium text-sm">Auto-play audio</p>
 						</div>
-						<Switch checked={autoPlay} onCheckedChange={onAutoPlayChange} />
+						<Switch
+							aria-label="Auto-play audio"
+							checked={autoPlay}
+							onCheckedChange={onAutoPlayChange}
+						/>
 					</section>
 				</div>
 			</DrawerContent>

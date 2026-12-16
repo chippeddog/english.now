@@ -28,12 +28,15 @@
 		"alreadyHaveAccount": "У мене вже є акаунт",
 		"createAccountTitle": "Створіть свій обліковий запис",
 		"alreadyHaveAccountPrompt": "Вже маєте обліковий запис?",
+		"showPassword": "Показати пароль",
+		"hidePassword": "Сховати пароль",
 		"welcomeBack": "Ласкаво просимо",
 		"dontHaveAccount": "Не маєте облікового запису?",
+		"continueWithEmail": "Продовжити з електронною поштою",
 		"continueWithGoogle": "Продовжити з Google",
 		"signInWithGoogle": "Увійти через Google",
 		"continueWithApple": "Продовжити з Apple",
-		"orContinueWith": "або продовжити з",
+		"or": "Або",
 		"fields": {
 			"name": "Ім'я",
 			"email": "Email",
@@ -53,6 +56,7 @@
 		"validation": {
 			"nameMin": "Ім'я повинно містити щонайменше 2 символи",
 			"invalidEmail": "Неправильна електронна адреса",
+			"mismatch": "Паролі не збігаються",
 			"passwordMin": "Пароль повинен містити щонайменше 8 символів"
 		},
 		"verify": {
@@ -72,7 +76,7 @@
 		},
 		"forgot": {
 			"title": "Забули пароль",
-			"description": "Введіть вашу електронну адресу, і ми надішлемо вам код для скидання пароля.",
+			"description": "Введіть електронну адресу, щоб отримати посилання для скидання пароля.",
 			"rememberPassword": "Згадали пароль?",
 			"backToLogin": "Повернутися до входу",
 			"submitting": "Надсилання...",

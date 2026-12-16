@@ -1,68 +1,95 @@
+import { useTranslation } from "@english.now/i18n";
 import { Check } from "lucide-react";
+import { cn } from "@/lib/utils";
+import type { VocabMastery } from "./types";
 
-const MASTERY_LABELS: Record<string, string> = {
-	new: "New",
-	learning: "Learning",
-	reviewing: "Reviewing",
-	mastered: "Mastered",
+const RING_STYLE: Record<
+	Exclude<VocabMastery, "mastered">,
+	{ progress: number; stroke: string; track: string }
+> = {
+	new: { progress: 0, stroke: "#1D92FB", track: "#CFE6FF" },
+	learning: { progress: 0.32, stroke: "#28A4FE", track: "#E4E9F1" },
+	reviewing: { progress: 0.72, stroke: "#3479D7", track: "#E4E9F1" },
 };
 
-export default function MasteryIndicator({ mastery }: { mastery: string }) {
-	const circumference = 2 * Math.PI * 8;
-	const progress =
-		mastery === "new"
-			? 0
-			: mastery === "learning"
-				? 0.25
-				: mastery === "reviewing"
-					? 0.7
-					: 1;
-	const dashOffset = circumference - progress * circumference;
+export default function MasteryIndicator({
+	mastery,
+	isDue = false,
+	className,
+}: {
+	mastery: string;
+	isDue?: boolean;
+	className?: string;
+}) {
+	const { t } = useTranslation("app");
+	const key =
+		mastery === "new" ||
+		mastery === "learning" ||
+		mastery === "reviewing" ||
+		mastery === "mastered"
+			? mastery
+			: "new";
+	const label = t(`vocabulary.mastery.${key}`);
 
-	if (mastery === "mastered") {
+	if (key === "mastered") {
 		return (
-			<div className="flex size-6 items-center justify-center">
-				<div
-					className="flex size-[18px] shrink-0 items-center justify-center rounded-full bg-green-500 text-white"
-					title={MASTERY_LABELS[mastery] ?? mastery}
-				>
-					<Check className="size-3" strokeWidth={2.5} />
-				</div>
-			</div>
+			<span
+				role="img"
+				className={cn(
+					"flex size-5 shrink-0 items-center justify-center rounded-full text-white",
+					isDue ? "bg-[#F59E0B]" : "bg-[#22C55E]",
+					className,
+				)}
+				title={label}
+				aria-label={label}
+			>
+				<Check className="size-3" strokeWidth={2.75} aria-hidden="true" />
+			</span>
 		);
 	}
 
+	const style = RING_STYLE[key];
+	const progress = style.progress;
+	const stroke = isDue ? "#F59E0B" : style.stroke;
+	const track = isDue ? "#FDE6C4" : style.track;
+	const radius = 7.5;
+	const circumference = 2 * Math.PI * radius;
+	const dashOffset = circumference * (1 - progress);
+
 	return (
-		<div
-			className="relative flex size-6 shrink-0 items-center justify-center"
-			title={MASTERY_LABELS[mastery] ?? mastery}
+		<span
+			role="img"
+			className={cn(
+				"relative flex size-5 shrink-0 items-center justify-center",
+				className,
+			)}
+			title={label}
+			aria-label={label}
 		>
-			<svg className="size-6" viewBox="0 0 24 24" aria-hidden="true">
+			<svg className="size-5" viewBox="0 0 20 20" aria-hidden="true">
 				<circle
-					cx="12"
-					cy="12"
-					r="8"
+					cx="10"
+					cy="10"
+					r={radius}
 					fill="none"
-					stroke="currentColor"
-					strokeWidth="2"
-					className="text-neutral-200 dark:text-neutral-600"
+					stroke={track}
+					strokeWidth="2.2"
 				/>
-				{progress > 0 && (
+				{progress > 0 ? (
 					<circle
-						cx="12"
-						cy="12"
-						r="8"
+						cx="10"
+						cy="10"
+						r={radius}
 						fill="none"
-						stroke="currentColor"
-						strokeWidth="2"
+						stroke={stroke}
+						strokeWidth="2.2"
 						strokeLinecap="round"
-						strokeDasharray={`${circumference}`}
+						strokeDasharray={circumference}
 						strokeDashoffset={dashOffset}
-						transform="rotate(-90 12 12)"
-						className="text-green-500"
+						transform="rotate(-90 10 10)"
 					/>
-				)}
+				) : null}
 			</svg>
-		</div>
+		</span>
 	);
 }

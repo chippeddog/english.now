@@ -105,6 +105,7 @@ export default function ReportIssueDialog({
 		>
 			<DialogTrigger asChild>
 				<Button
+					aria-label="Report an issue"
 					variant="outline"
 					size="icon"
 					className="size-9 cursor-pointer rounded-xl shadow-none"

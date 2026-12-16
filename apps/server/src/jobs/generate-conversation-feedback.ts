@@ -34,6 +34,7 @@ export async function registerGenerateConversationFeedbackWorker(boss: PgBoss) {
 					const result = await generateConversationFeedback(
 						job.data.sessionId,
 						job.data.userId,
+						job.retryCount >= job.retryLimit,
 					);
 
 					console.log(`[${QUEUE_NAME}] done — sessionId=${result.sessionId}`);

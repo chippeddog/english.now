@@ -1,7 +1,7 @@
 import { useTranslation } from "@english.now/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { Check, Loader, Lock, Play, Star, X } from "lucide-react";
+import { Loader } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
 import { LessonDetailDrawer } from "@/components/lessons/lesson-detail-drawer";
@@ -11,17 +11,7 @@ import {
 	LevelSwitcher,
 } from "@/components/lessons/level-switcher";
 import { UnitCard } from "@/components/lessons/unit-card";
-import { Button } from "@/components/ui/button";
-import {
-	Drawer,
-	DrawerClose,
-	DrawerContent,
-	DrawerHeader,
-	DrawerTitle,
-} from "@/components/ui/drawer";
-import { MapIcon } from "@/components/ui/icons";
 import { Switch } from "@/components/ui/switch";
-import { cn } from "@/lib/utils";
 import type {
 	CefrLevel,
 	LessonDetail,
@@ -71,18 +61,6 @@ function FooterMessage({ message }: { message: string }) {
 	);
 }
 
-function formatMinutes(minutes: number) {
-	return `${minutes} min`;
-}
-
-function getLessonMinutes(lesson: LessonTreeLesson) {
-	return lesson.estimatedMinutes ?? 10;
-}
-
-function formatRemainingHours(minutes: number) {
-	return `~${Math.max(1, Math.round(minutes / 60))}h`;
-}
-
 function LearningPathOverview({
 	summary,
 	units,
@@ -92,18 +70,6 @@ function LearningPathOverview({
 }) {
 	const { t } = useTranslation("app");
 	const nextLevel = NEXT_CEFR_LEVEL[summary.level];
-	const remainingMinutes = units.reduce(
-		(total, unit) =>
-			total +
-			unit.lessons.reduce(
-				(unitTotal, lesson) =>
-					lesson.status === "completed"
-						? unitTotal
-						: unitTotal + getLessonMinutes(lesson),
-				0,
-			),
-		0,
-	);
 
 	return (
 		<section className="border-border/70 border-b pb-6">
@@ -119,152 +85,14 @@ function LearningPathOverview({
 						through.
 					</p>
 				</div>
-				<div className="grid grid-cols-3 gap-6 lg:gap-10">
-					<div>
-						<p className="font-bold text-xl tracking-tight">
-							{summary.completedLessons}/{summary.totalLessons}
-						</p>
-						<p className="mt-1 text-muted-foreground text-xs">lessons done</p>
-					</div>
+				<div className="shrink-0 text-right">
+					<p className="font-bold text-xl tracking-tight">
+						{summary.completedLessons}/{summary.totalLessons}
+					</p>
+					<p className="mt-1 text-muted-foreground text-xs">lessons done</p>
 				</div>
 			</div>
 		</section>
-	);
-}
-
-function CourseMap({
-	units,
-	activeUnitId,
-	onSelectUnit,
-	className,
-	showHeading = true,
-}: {
-	units: LessonTreeUnit[];
-	activeUnitId: string | null;
-	onSelectUnit: (unit: LessonTreeUnit) => void;
-	className?: string;
-	showHeading?: boolean;
-}) {
-	return (
-		<aside className={cn("h-fit self-start", className)}>
-			<div
-				className={cn(
-					showHeading &&
-						"rounded-3xl border border-border/70 bg-white p-4 shadow-[0_18px_45px_-30px_rgba(15,23,42,0.4)]",
-				)}
-			>
-				{showHeading && (
-					<p className="mb-5 px-1 font-semibold text-sm">Course Map</p>
-				)}
-				<div className="relative space-y-1">
-					{units.map((unit, index) => {
-						const isCompleted = unit.status === "completed";
-						const isActive =
-							unit.id === activeUnitId || unit.status === "active";
-						const isLocked = unit.status === "locked";
-						const totalMinutes = unit.lessons.reduce(
-							(total, lesson) => total + getLessonMinutes(lesson),
-							0,
-						);
-						const remainingMinutes = unit.lessons.reduce(
-							(total, lesson) =>
-								lesson.status === "completed"
-									? total
-									: total + getLessonMinutes(lesson),
-							0,
-						);
-						const isMilestone = index === units.length - 1;
-
-						return (
-							<button
-								key={unit.id}
-								type="button"
-								onClick={() => onSelectUnit(unit)}
-								className="group relative grid w-full grid-cols-[2.75rem_minmax(0,1fr)] gap-1 rounded-2xl text-left"
-							>
-								<div className="relative flex justify-center">
-									{index < units.length - 1 && (
-										<span
-											className={cn(
-												"-bottom-4.5 absolute top-9 border-l border-dashed",
-												isCompleted
-													? "border-emerald-600"
-													: "border-neutral-200",
-											)}
-											aria-hidden="true"
-										/>
-									)}
-									<span
-										className={cn(
-											"relative z-10 mt-2 flex size-7 items-center justify-center rounded-full border bg-white transition-colors",
-											isCompleted &&
-												"border-emerald-600 bg-emerald-600 text-white",
-											isActive &&
-												"border-teal-700 bg-teal-700 text-white ring-4 ring-teal-100",
-											isLocked &&
-												"border-neutral-200 bg-white text-neutral-300",
-										)}
-									>
-										{isCompleted ? (
-											<Check className="size-4" strokeWidth={3} />
-										) : isActive ? (
-											<Play className="ml-0.5 size-3.5 fill-current" />
-										) : isMilestone ? (
-											<Star className="size-3.5" />
-										) : isLocked ? (
-											<Lock className="size-3.5" />
-										) : null}
-									</span>
-								</div>
-								<div
-									className={cn(
-										"min-w-0 rounded-xl px-3 py-2 transition-colors",
-										isActive && "bg-neutral-100",
-										!isActive && "group-hover:bg-neutral-50",
-									)}
-								>
-									<div className="flex items-center gap-2">
-										<p className="font-medium text-[11px] text-muted-foreground uppercase tracking-[0.16em]">
-											Unit {index + 1}
-										</p>
-										{isActive && (
-											<span className="rounded-full bg-teal-700 px-2 py-0.5 font-bold text-[9px] text-white uppercase tracking-wide">
-												Now
-											</span>
-										)}
-										{!isActive && isMilestone && (
-											<span className="rounded-full bg-orange-100 px-2 py-0.5 font-bold text-[9px] text-orange-600 uppercase tracking-wide">
-												Milestone
-											</span>
-										)}
-									</div>
-									<h3
-										className={cn(
-											"truncate font-semibold text-sm",
-											isLocked && "text-neutral-400",
-										)}
-									>
-										{unit.title}
-									</h3>
-									<p
-										className={cn(
-											"truncate text-muted-foreground text-xs",
-											isLocked && "text-neutral-400",
-										)}
-									>
-										{unit.lessons.length} lessons ·{" "}
-										{formatMinutes(totalMinutes)}
-										{isActive && remainingMinutes > 0
-											? ` · ${formatMinutes(remainingMinutes)} left`
-											: ""}
-									</p>
-								</div>
-							</button>
-						);
-					})}
-				</div>
-			</div>
-		</aside>
 	);
 }
 
@@ -367,7 +195,6 @@ function RouteComponent() {
 		null,
 	);
 	const [dialogOpen, setDialogOpen] = useState(false);
-	const [courseMapOpen, setCourseMapOpen] = useState(false);
 
 	useEffect(() => {
 		if (units.length > 0) {
@@ -386,16 +213,6 @@ function RouteComponent() {
 		[units],
 	);
 	const displayedUnits = showCompletedUnits ? units : visibleUnits;
-	const activeUnitId = useMemo(
-		() =>
-			units.find((unit) => unit.status === "active")?.id ??
-			units.find((unit) =>
-				unit.lessons.some((lesson) => lesson.status === "current"),
-			)?.id ??
-			units.find((unit) => unit.status !== "locked")?.id ??
-			null,
-		[units],
-	);
 
 	const selectedLevelSummary: LevelSummary | null = useMemo(() => {
 		if (!levels || !activeLevel) return null;
@@ -450,29 +267,6 @@ function RouteComponent() {
 		});
 	};
 
-	const handleSelectUnit = (unit: LessonTreeUnit) => {
-		if (unit.status === "locked" && unit.lockReason === "free_unit_locked") {
-			openDialog();
-			return;
-		}
-
-		if (unit.status === "completed" && !showCompletedUnits) {
-			setShowCompletedUnits(true);
-		}
-
-		setCollapsedUnits((prev) => {
-			const next = new Set(prev);
-			next.delete(unit.id);
-			return next;
-		});
-
-		window.requestAnimationFrame(() => {
-			document
-				.getElementById(`unit-${unit.id}`)
-				?.scrollIntoView({ behavior: "smooth", block: "start" });
-		});
-	};
-
 	if (!levels || (activeLevel && isLoading)) {
 		return (
 			<div className="flex min-h-[50vh] items-center justify-center">
@@ -483,7 +277,7 @@ function RouteComponent() {
 
 	return (
 		<div className="min-h-screen">
-			<div className="container relative z-10 mx-auto max-w-5xl px-4 py-6 pt-8">
+			<div className="container relative z-10 mx-auto max-w-2xl px-4 py-6 pt-8">
 				<div className="mb-6">
 					{courseData && units.length > 0 && selectedLevelSummary ? (
 						<LearningPathOverview
@@ -517,90 +311,31 @@ function RouteComponent() {
 					</div>
 				) : (
 					<div className="space-y-4">
-						<Button
-							type="button"
-							variant="outline"
-							onClick={() => setCourseMapOpen(true)}
-							className="h-12 w-full justify-between rounded-2xl border-border/70 bg-white px-4 lg:hidden"
-						>
-							<span className="flex items-center gap-2">
-								<MapIcon className="size-4 text-teal-700" />
-								Course map
-							</span>
-							<span className="text-muted-foreground text-xs">
-								{units.length} units
-							</span>
-						</Button>
-
-						<div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-							<div className="space-y-4">
-								{displayedUnits.map((u) => (
-									<div key={u.id} id={`unit-${u.id}`} className="scroll-mt-24">
-										<UnitCard
-											unit={u}
-											onSelectLesson={handleSelectLesson}
-											isCollapsed={collapsedUnits.has(u.id)}
-											onToggleCollapse={() => toggleUnitCollapse(u.id)}
-										/>
-									</div>
-								))}
-
-								{completedUnits.length > 0 && (
-									<section className="flex items-center justify-between px-4 py-3">
-										<p className="font-medium text-sm">Show completed units</p>
-										<Switch
-											checked={showCompletedUnits}
-											onCheckedChange={setShowCompletedUnits}
-											aria-label="Show completed units"
-										/>
-									</section>
-								)}
-
-								<FooterMessage message="Finish these lessons to receive new material." />
-							</div>
-							<CourseMap
-								units={units}
-								activeUnitId={activeUnitId}
-								onSelectUnit={handleSelectUnit}
-								className="sticky top-8 hidden lg:block"
+						{displayedUnits.map((u) => (
+							<UnitCard
+								key={u.id}
+								unit={u}
+								onSelectLesson={handleSelectLesson}
+								isCollapsed={collapsedUnits.has(u.id)}
+								onToggleCollapse={() => toggleUnitCollapse(u.id)}
 							/>
-						</div>
+						))}
+
+						{completedUnits.length > 0 && (
+							<section className="flex items-center justify-between px-4 py-3">
+								<p className="font-medium text-sm">Show completed units</p>
+								<Switch
+									checked={showCompletedUnits}
+									onCheckedChange={setShowCompletedUnits}
+									aria-label="Show completed units"
+								/>
+							</section>
+						)}
+
+						<FooterMessage message="Finish these lessons to receive new material." />
 					</div>
 				)}
 			</div>
-			<Drawer
-				open={courseMapOpen}
-				onOpenChange={setCourseMapOpen}
-				direction="right"
-			>
-				<DrawerContent className="flex h-dvh w-full max-w-88 flex-col gap-0 overflow-hidden rounded-none rounded-l-3xl border-black/5 p-0 shadow-2xl lg:hidden">
-					<DrawerHeader className="gap-1.5 border-black/5 border-b px-6 py-5 text-left">
-						<DrawerTitle className="font-bold font-lyon text-xl">
-							Course Map
-						</DrawerTitle>
-						<DrawerClose asChild>
-							<button
-								type="button"
-								className="absolute top-4 right-4 flex size-8 items-center justify-center rounded-full bg-neutral-100 text-neutral-500 transition-colors hover:bg-neutral-200 hover:text-neutral-700"
-								aria-label="Close course map"
-							>
-								<X className="size-4" />
-							</button>
-						</DrawerClose>
-					</DrawerHeader>
-					<div className="flex-1 overflow-y-auto p-4">
-						<CourseMap
-							units={units}
-							activeUnitId={activeUnitId}
-							onSelectUnit={(unit) => {
-								setCourseMapOpen(false);
-								handleSelectUnit(unit);
-							}}
-							showHeading={false}
-						/>
-					</div>
-				</DrawerContent>
-			</Drawer>
 			<LessonDetailDrawer
 				lesson={selectedLesson}
 				open={dialogOpen}

@@ -1,37 +1,34 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-export function IssueCardShell({
+export function ReviewSection({
+	title,
 	children,
+	id,
+	detail,
 	className,
 }: {
+	title: string;
 	children: ReactNode;
+	id?: string;
+	detail?: string;
 	className?: string;
 }) {
 	return (
-		<div
+		<section
+			id={id}
 			className={cn(
-				"w-full rounded-2xl border bg-white p-4 text-left shadow-sm",
+				"scroll-mt-24 rounded-3xl bg-white px-5 py-5 text-[#172033] ring-1 ring-[#172033]/[0.06] [overflow-wrap:anywhere] sm:px-7 sm:py-6",
 				className,
 			)}
 		>
-			{children}
-		</div>
-	);
-}
-
-export function IssueCardEyebrow({
-	primary,
-	secondary,
-}: {
-	primary: string;
-	secondary: string;
-}) {
-	return (
-		<div className="mb-3 flex items-center gap-2 text-[11px] text-muted-foreground">
-			<span className="font-medium">{primary}</span>
-			<span aria-hidden>|</span>
-			<span>{secondary}</span>
-		</div>
+			<h2 className="font-semibold text-[21px] leading-tight tracking-tight sm:text-2xl">
+				{title}
+			</h2>
+			{detail && (
+				<p className="mt-1 text-[#5B6478] text-sm leading-relaxed">{detail}</p>
+			)}
+			<div className="divide-y divide-[#172033]/10">{children}</div>
+		</section>
 	);
 }

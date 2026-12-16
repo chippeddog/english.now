@@ -28,12 +28,15 @@
 		"alreadyHaveAccount": "Ya tengo una cuenta",
 		"createAccountTitle": "Crea tu cuenta",
 		"alreadyHaveAccountPrompt": "¿Ya tienes una cuenta?",
+		"showPassword": "Mostrar contraseña",
+		"hidePassword": "Ocultar contraseña",
 		"welcomeBack": "Bienvenido de nuevo",
 		"dontHaveAccount": "¿No tienes una cuenta?",
+		"continueWithEmail": "Continuar con correo electrónico",
 		"continueWithGoogle": "Continuar con Google",
 		"signInWithGoogle": "Iniciar sesión con Google",
 		"continueWithApple": "Continuar con Apple",
-		"orContinueWith": "o continuar con",
+		"or": "O",
 		"fields": {
 			"name": "Nombre",
 			"email": "Correo electrónico",
@@ -53,6 +56,7 @@
 		"validation": {
 			"nameMin": "El nombre debe tener al menos 2 caracteres",
 			"invalidEmail": "Dirección de correo electrónico no válida",
+			"mismatch": "Las contraseñas no coinciden",
 			"passwordMin": "La contraseña debe tener al menos 8 caracteres"
 		},
 		"verify": {
@@ -72,7 +76,7 @@
 		},
 		"forgot": {
 			"title": "Olvidé mi contraseña",
-			"description": "Ingresa tu dirección de correo electrónico y te enviaremos un código para restablecer tu contraseña.",
+			"description": "Introduce tu correo electrónico para recibir un enlace para restablecer tu contraseña.",
 			"rememberPassword": "¿Recuerdas tu contraseña?",
 			"backToLogin": "Volver al inicio de sesión",
 			"submitting": "Enviando...",

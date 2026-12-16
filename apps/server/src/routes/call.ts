@@ -1,30 +1,34 @@
+import { createHash } from "node:crypto";
 import { storage } from "@english.now/api/lib/storage";
 import {
-	buildCallInstructions,
+	buildVoiceInstructions,
 	CALL_REALTIME_MODEL,
 	CALL_TRANSCRIPTION_MODEL,
-	CALL_TUTORS,
 	getCallMaxSeconds,
-	getCallTutor,
+	getTutorSessionSettings,
+	remainingVoiceSeconds,
+	tutorInstructions,
 } from "@english.now/api/services/call-tutors";
-import { buildDefaultConversationGoals } from "@english.now/api/services/conversation-mode";
-import { consumePracticeSession } from "@english.now/api/services/feature-gating";
+import { withAdvisoryLock } from "@english.now/api/services/feature-usage";
+import { startTutorSession } from "@english.now/api/services/start-tutor-session";
+import { getSubscriptionSummaryForUser } from "@english.now/api/services/subscription";
 import { auth } from "@english.now/auth";
 import {
-	type ConversationPhoneCallModeConfig,
-	type ConversationSession,
-	type ConversationSessionContext,
+	and,
 	conversationMessage,
 	conversationSession,
 	db,
+	desc,
 	eq,
+	isNull,
 	sql,
-	userProfile,
 } from "@english.now/db";
 import { env } from "@english.now/env/server";
+import { TRPCError } from "@trpc/server";
 import type { Context, Next } from "hono";
 import { Hono } from "hono";
 import { z } from "zod";
+import { audioBodyLimit, jsonBodyLimit } from "@/middleware/body-limit";
 import { rateLimit } from "@/middleware/rate-limit";
 
 type Variables = {
@@ -46,12 +50,15 @@ const startCallSchema = z.object({
 
 const connectCallSchema = z.object({
 	sessionId: z.string().min(1),
+	clientControlsReplies: z.boolean().default(false),
 });
 
 const turnSchema = z.object({
 	sessionId: z.string().min(1),
 	role: z.enum(["user", "assistant"]),
 	content: z.string().trim().min(1).max(2000),
+	itemId: z.string().min(1).max(128).optional(),
+	voiceReplyId: z.string().min(1).max(128).optional(),
 	startedAt: z.coerce.number().int().positive().optional(),
 });
 
@@ -76,27 +83,19 @@ const requireAuth = async (
 	return next();
 };
 
-function getPhoneCallModeConfig(
-	session: Pick<ConversationSession, "mode" | "context">,
-): ConversationPhoneCallModeConfig | null {
-	if (session.mode !== "phone-call") return null;
-	const modeConfig = session.context?.modeConfig;
-	return modeConfig?.kind === "phone-call" ? modeConfig : null;
-}
-
-async function getOwnedCallSession(sessionId: string, userId: string) {
-	const [sessionData] = await db
+async function getOwnedSession(sessionId: string, userId: string) {
+	const [session] = await db
 		.select()
 		.from(conversationSession)
-		.where(eq(conversationSession.id, sessionId))
+		.where(
+			and(
+				eq(conversationSession.id, sessionId),
+				eq(conversationSession.userId, userId),
+				isNull(conversationSession.deletedAt),
+			),
+		)
 		.limit(1);
-
-	if (!sessionData || sessionData.userId !== userId) return null;
-
-	const modeConfig = getPhoneCallModeConfig(sessionData);
-	if (!modeConfig || !sessionData.context) return null;
-
-	return { sessionData, modeConfig, context: sessionData.context };
+	return session;
 }
 
 function isWavBuffer(buffer: Buffer) {
@@ -107,30 +106,10 @@ function isWavBuffer(buffer: Buffer) {
 	);
 }
 
-function buildResumeInstructions(
-	history: Array<{ role: string; content: string }>,
-) {
-	if (history.length === 0) return "";
-
-	const transcript = history
-		.slice(-RESUME_CONTEXT_TURNS)
-		.map(
-			(message) =>
-				`${message.role === "user" ? "Learner" : "You"}: ${message.content}`,
-		)
-		.join("\n");
-
-	return [
-		"",
-		"# The call so far",
-		"The call dropped and has just reconnected. Here is the end of the conversation so far:",
-		transcript,
-		"When the call reconnects, briefly say you got cut off and continue the conversation naturally. Do not repeat your usual greeting.",
-	].join("\n");
-}
-
+// Compatibility for existing clients. New practice starts through conversation.start.
 call.post(
 	"/session",
+	jsonBodyLimit,
 	requireAuth,
 	rateLimit({ max: 10, windowMs: 60_000 }),
 	async (c) => {
@@ -144,80 +123,31 @@ call.post(
 			return c.json({ error: "Invalid request" }, 400);
 		}
 
-		const tutor = CALL_TUTORS.find((item) => item.id === parsed.data.tutorId);
-		if (!tutor) {
-			return c.json({ error: "Tutor not found" }, 404);
+		try {
+			const { tutorId, topic } = parsed.data;
+			const { sessionId, maxSeconds } = await startTutorSession(
+				session.user.id,
+				{
+					tutorId,
+					channel: "live",
+					scenarioType: topic ? "custom" : "preset",
+					scenario: topic ?? "free",
+				},
+			);
+			return c.json({ sessionId, maxSeconds });
+		} catch (error) {
+			if (error instanceof TRPCError && error.code === "FORBIDDEN")
+				return c.json({ error: error.message }, 403);
+			if (error instanceof TRPCError && error.code === "NOT_FOUND")
+				return c.json({ error: error.message }, 404);
+			throw error;
 		}
-
-		const userId = session.user.id;
-		const sessionId = crypto.randomUUID();
-		const { consumed, access } = await consumePracticeSession(
-			userId,
-			"conversation_session",
-			{
-				resourceId: sessionId,
-				metadata: { mode: "phone-call", tutorId: tutor.id },
-			},
-		);
-		if (!consumed) {
-			return c.json({ error: "FREE_WEEKLY_PRACTICE_LIMIT_REACHED" }, 403);
-		}
-
-		const [profile] = await db
-			.select({ level: userProfile.level })
-			.from(userProfile)
-			.where(eq(userProfile.userId, userId))
-			.limit(1);
-
-		const level = profile?.level ?? "beginner";
-		const topic = parsed.data.topic ?? null;
-		const maxSeconds = getCallMaxSeconds(access.isPro);
-		const title = `Call with ${tutor.name}`;
-		const subtitle = topic ? `Topic: ${topic}` : tutor.tagline;
-		const systemPrompt = buildCallInstructions({
-			tutor,
-			level,
-			topic,
-			learnerName: session.user.name,
-		});
-
-		const context: ConversationSessionContext = {
-			mode: "phone-call",
-			display: { title, subtitle },
-			goals: buildDefaultConversationGoals({ mode: "phone-call", title }),
-			participants: { aiRole: tutor.name },
-			modeConfig: {
-				kind: "phone-call",
-				tutorId: tutor.id,
-				topic,
-				maxSeconds,
-				connectedAt: null,
-			},
-			systemPrompt,
-			scenarioDescription: subtitle,
-			scenarioType: "topic",
-			aiRole: tutor.name,
-		};
-
-		const now = new Date();
-		await db.insert(conversationSession).values({
-			id: sessionId,
-			userId,
-			scenario: title,
-			mode: "phone-call",
-			level,
-			context,
-			status: "active",
-			createdAt: now,
-			updatedAt: now,
-		});
-
-		return c.json({ sessionId, maxSeconds });
 	},
 );
 
 call.post(
 	"/connect",
+	jsonBodyLimit,
 	requireAuth,
 	rateLimit({ max: 10, windowMs: 60_000 }),
 	async (c) => {
@@ -231,42 +161,42 @@ call.post(
 			return c.json({ error: "Invalid request" }, 400);
 		}
 
-		const owned = await getOwnedCallSession(
+		const sessionData = await getOwnedSession(
 			parsed.data.sessionId,
 			session.user.id,
 		);
-		if (!owned) {
-			return c.json({ error: "Session not found" }, 404);
-		}
-
-		const { sessionData, modeConfig, context } = owned;
-		if (sessionData.status !== "active") {
+		if (!sessionData) return c.json({ error: "Session not found" }, 404);
+		if (sessionData.status !== "active")
 			return c.json({ error: "CALL_ENDED" }, 409);
-		}
 
-		const now = new Date();
-		const connectedAt = modeConfig.connectedAt
-			? new Date(modeConfig.connectedAt)
-			: now;
-		const elapsedSeconds = (now.getTime() - connectedAt.getTime()) / 1000;
-		const remainingSeconds = Math.floor(modeConfig.maxSeconds - elapsedSeconds);
-
-		if (remainingSeconds < MIN_CONNECT_SECONDS) {
+		const settings = getTutorSessionSettings(sessionData);
+		const { tutor } = settings;
+		const maxSeconds =
+			settings.maxSeconds ??
+			getCallMaxSeconds(
+				(await getSubscriptionSummaryForUser(session.user.id)).isPro,
+			);
+		if (
+			remainingVoiceSeconds(maxSeconds, settings.startedAt, new Date()) <
+			MIN_CONNECT_SECONDS
+		) {
 			return c.json({ error: "CALL_TIME_EXPIRED" }, 409);
 		}
 
-		const history = modeConfig.connectedAt
-			? await db
-					.select({
-						role: conversationMessage.role,
-						content: conversationMessage.content,
-					})
-					.from(conversationMessage)
-					.where(eq(conversationMessage.sessionId, sessionData.id))
-					.orderBy(conversationMessage.createdAt)
-			: [];
-		const tutor = getCallTutor(modeConfig.tutorId);
-		const instructions = `${context.systemPrompt}${buildResumeInstructions(history)}`;
+		const history = await db
+			.select({
+				role: conversationMessage.role,
+				content: conversationMessage.content,
+			})
+			.from(conversationMessage)
+			.where(eq(conversationMessage.sessionId, sessionData.id))
+			.orderBy(desc(conversationMessage.createdAt))
+			.limit(RESUME_CONTEXT_TURNS);
+		const instructions = buildVoiceInstructions(
+			sessionData.context?.systemPrompt ||
+				tutorInstructions(tutor, sessionData.level),
+			history.reverse(),
+		);
 
 		const response = await fetch(
 			"https://api.openai.com/v1/realtime/client_secrets",
@@ -296,7 +226,9 @@ call.post(
 								turn_detection: {
 									type: "semantic_vad",
 									eagerness: "low",
-									create_response: true,
+									// The web room decides when a pause means "I'm done".
+									// Keep provider-initiated replies for older clients.
+									create_response: !parsed.data.clientControlsReplies,
 									interrupt_response: true,
 								},
 							},
@@ -325,25 +257,38 @@ call.post(
 			return c.json({ error: "REALTIME_UNAVAILABLE" }, 502);
 		}
 
-		if (!modeConfig.connectedAt) {
-			await db
-				.update(conversationSession)
-				.set({
-					context: {
-						...context,
-						modeConfig: { ...modeConfig, connectedAt: now.toISOString() },
-					},
-					updatedAt: now,
-				})
-				.where(eq(conversationSession.id, sessionData.id));
-		}
+		// Concurrent reconnects share the first deadline. A failed secret request consumes no voice time.
+		const now = new Date();
+		const [connected] = await db
+			.update(conversationSession)
+			.set({
+				voiceStartedAt: sql`coalesce(${conversationSession.voiceStartedAt}, ${(settings.startedAt ?? now).toISOString()}::timestamptz)`,
+				voiceLimitSeconds: maxSeconds,
+				updatedAt: now,
+			})
+			.where(
+				and(
+					eq(conversationSession.id, sessionData.id),
+					eq(conversationSession.status, "active"),
+					isNull(conversationSession.deletedAt),
+				),
+			)
+			.returning({ startedAt: conversationSession.voiceStartedAt });
+		if (!connected) return c.json({ error: "CALL_ENDED" }, 409);
+		const remainingSeconds = remainingVoiceSeconds(
+			maxSeconds,
+			connected.startedAt,
+			now,
+		);
+		if (remainingSeconds < MIN_CONNECT_SECONDS)
+			return c.json({ error: "CALL_TIME_EXPIRED" }, 409);
 
 		return c.json({
 			clientSecret: secret.data.value,
 			expiresAt: secret.data.expires_at,
 			model: CALL_REALTIME_MODEL,
 			tutorId: tutor.id,
-			maxSeconds: modeConfig.maxSeconds,
+			maxSeconds,
 			remainingSeconds,
 			resumed: history.length > 0,
 		});
@@ -352,6 +297,7 @@ call.post(
 
 call.post(
 	"/turn",
+	audioBodyLimit,
 	requireAuth,
 	rateLimit({ max: 120, windowMs: 60_000 }),
 	async (c) => {
@@ -364,6 +310,8 @@ call.post(
 		const parsed = turnSchema.safeParse({
 			sessionId: formData.get("sessionId"),
 			role: formData.get("role"),
+			itemId: formData.get("itemId") ?? undefined,
+			voiceReplyId: formData.get("voiceReplyId") ?? undefined,
 			content: formData.get("content"),
 			startedAt: formData.get("startedAt") ?? undefined,
 		});
@@ -372,25 +320,26 @@ call.post(
 		}
 
 		const input = parsed.data;
-		const owned = await getOwnedCallSession(input.sessionId, session.user.id);
+		const owned = await getOwnedSession(input.sessionId, session.user.id);
 		if (!owned) {
 			return c.json({ error: "Session not found" }, 404);
 		}
 
-		if (owned.sessionData.status !== "active") {
+		if (owned.status !== "active") {
 			return c.json({ error: "CALL_ENDED" }, 409);
 		}
 
-		const [turnCount] = await db
-			.select({ count: sql<number>`count(*)::int` })
-			.from(conversationMessage)
-			.where(eq(conversationMessage.sessionId, input.sessionId));
-		if ((turnCount?.count ?? 0) >= MAX_TURNS_PER_CALL) {
-			return c.json({ error: "TURN_LIMIT_REACHED" }, 409);
-		}
-
+		const { startedAt, maxSeconds } = getTutorSessionSettings(owned);
 		const now = new Date();
-		const sessionStart = owned.sessionData.createdAt.getTime();
+		// Allow the last transcript and audio upload to arrive just after the timer.
+		if (
+			!startedAt ||
+			!maxSeconds ||
+			now.getTime() > startedAt.getTime() + (maxSeconds + 30) * 1000
+		) {
+			return c.json({ error: "CALL_TIME_EXPIRED" }, 409);
+		}
+		const sessionStart = owned.createdAt.getTime();
 		const createdAt = new Date(
 			Math.min(
 				now.getTime(),
@@ -398,7 +347,25 @@ call.post(
 			),
 		);
 
-		const messageId = crypto.randomUUID();
+		// A retry of the same realtime item must use the same row and storage key.
+		const messageId = input.itemId
+			? createHash("sha256")
+					.update(JSON.stringify([input.sessionId, input.itemId]))
+					.digest("hex")
+			: crypto.randomUUID();
+		if (input.itemId) {
+			const [existing] = await db
+				.select({ id: conversationMessage.id })
+				.from(conversationMessage)
+				.where(
+					and(
+						eq(conversationMessage.sessionId, input.sessionId),
+						eq(conversationMessage.realtimeItemId, input.itemId),
+					),
+				)
+				.limit(1);
+			if (existing) return c.json({ id: existing.id });
+		}
 		let audioUrl: string | undefined;
 		const audioEntry = formData.get("audio");
 
@@ -420,21 +387,62 @@ call.post(
 			}
 		}
 
-		await db.insert(conversationMessage).values({
-			id: messageId,
-			sessionId: input.sessionId,
-			role: input.role,
-			content: input.content,
-			audioUrl,
-			metadata: input.role === "user" ? { transcribedFrom: "voice" } : null,
-			createdAt,
-		});
+		const result = await withAdvisoryLock(
+			`conversation-replies:${input.sessionId}`,
+			async (tx) => {
+				const [active] = await tx
+					.select({ id: conversationSession.id })
+					.from(conversationSession)
+					.where(
+						and(
+							eq(conversationSession.id, input.sessionId),
+							eq(conversationSession.status, "active"),
+							isNull(conversationSession.deletedAt),
+						),
+					);
+				if (!active) return "CALL_ENDED";
+				const [turnCount] = await tx
+					.select({ count: sql<number>`count(*)::int` })
+					.from(conversationMessage)
+					.where(
+						and(
+							eq(conversationMessage.sessionId, input.sessionId),
+							eq(conversationMessage.channel, "live"),
+						),
+					);
+				if ((turnCount?.count ?? 0) >= MAX_TURNS_PER_CALL)
+					return "TURN_LIMIT_REACHED";
 
-		await db
-			.update(conversationSession)
-			.set({ updatedAt: now })
-			.where(eq(conversationSession.id, input.sessionId));
-
+				await tx
+					.insert(conversationMessage)
+					.values({
+						id: messageId,
+						sessionId: input.sessionId,
+						role: input.role,
+						channel: "live",
+						realtimeItemId: input.itemId,
+						content: input.content,
+						audioUrl,
+						createdAt,
+						metadata:
+							input.role === "user"
+								? { transcribedFrom: "voice", voiceReplyId: input.voiceReplyId }
+								: null,
+					})
+					.onConflictDoNothing({
+						target: [
+							conversationMessage.sessionId,
+							conversationMessage.realtimeItemId,
+						],
+					});
+				await tx
+					.update(conversationSession)
+					.set({ updatedAt: now })
+					.where(eq(conversationSession.id, input.sessionId));
+				return null;
+			},
+		);
+		if (result) return c.json({ error: result }, 409);
 		return c.json({ id: messageId });
 	},
 );

@@ -1,6 +1,9 @@
-import type { ReviewProblem } from "@/types/conversation-review";
+import type {
+	ReviewProblem,
+	ReviewResponse,
+} from "@/types/conversation-review";
 
-export type ReviewHighlightKind = "grammar" | "vocabulary" | "pronunciation";
+export type ReviewHighlightKind = "mistake" | "rephrase" | "pronunciation";
 
 export type TranscriptHighlight = {
 	start: number;
@@ -166,12 +169,24 @@ export function highlightsForUserMessage(
 			continue;
 		}
 
-		const range = resolveTranscriptHighlight(p, messageId, content);
+		let range = resolveTranscriptHighlight(p, messageId, content);
+		if (range && p.type !== "pronunciation") {
+			const change = changedWords(p.sourceText, p.suggestedText);
+			if (
+				change.end > change.start &&
+				range.end - range.start === p.sourceText.length
+			) {
+				range = {
+					start: range.start + change.start,
+					end: range.start + change.end,
+				};
+			}
+		}
 		if (!range) continue;
 		out.push({
 			start: range.start,
 			end: range.end,
-			kind: p.type,
+			kind: feedbackKind(p),
 			problemId: p.id,
 		});
 	}
@@ -185,20 +200,69 @@ export function messageIdForProblemFocus(
 	return problem.transcriptSpan?.messageId ?? problem.messageId;
 }
 
-type TaskPayloadWithPhonemes = {
-	payload?: { phonemeGroups?: Array<{ words?: unknown[] }> };
-};
+export function feedbackKind(problem: ReviewProblem): ReviewHighlightKind {
+	if (problem.type === "pronunciation") return "pronunciation";
+	return (
+		problem.feedbackKind ??
+		(problem.type === "grammar" ? "mistake" : "rephrase")
+	);
+}
 
-/** Legacy: old feedback bundled many words without structured phoneme drill rows. */
-export function isLegacyPronunciationBundle(
-	problem: ReviewProblem,
-	task?: TaskPayloadWithPhonemes | null,
-): boolean {
-	if (problem.type !== "pronunciation") return false;
-	const groups = task?.payload?.phonemeGroups;
-	const hasPhonemeDrill =
-		Array.isArray(groups) &&
-		groups.some((g) => Array.isArray(g.words) && g.words.length > 0);
-	if (hasPhonemeDrill) return false;
-	return (problem.pronunciationTargets?.length ?? 0) > 1;
+// Compare whole words so a tense change marks "went", not just individual letters.
+// Keep the original string intact for punctuation, spacing and UTF-16 offsets.
+export function changedWords(text: string, other: string) {
+	const tokens = (sentence: string) => [
+		...sentence.matchAll(/[\p{L}\p{N}]+(?:[’'][\p{L}\p{N}]+)*/gu),
+	];
+	const a = tokens(text);
+	const b = tokens(other);
+	let head = 0;
+	let tail = 0;
+	while (
+		head < Math.min(a.length, b.length) &&
+		a[head]?.[0].toLowerCase() === b[head]?.[0].toLowerCase()
+	)
+		head++;
+	while (
+		tail < Math.min(a.length, b.length) - head &&
+		a.at(-1 - tail)?.[0].toLowerCase() === b.at(-1 - tail)?.[0].toLowerCase()
+	)
+		tail++;
+	const first = a[head];
+	const last = a[a.length - 1 - tail];
+	if (!first || !last || head + tail >= a.length) return { start: 0, end: 0 };
+	return { start: first.index, end: last.index + last[0].length };
+}
+
+export function groupFeedback(problems: ReviewProblem[]) {
+	const mistakes = problems.filter((p) => feedbackKind(p) === "mistake");
+	const { shown, rest } = queueIssuesByPriority(mistakes, 3);
+	const rephrases = problems.filter((p) => feedbackKind(p) === "rephrase");
+	return {
+		mistakes: shown,
+		extra: rest,
+		rephrases: rephrases.filter((p) => p.sourceText !== p.suggestedText),
+		phrases: rephrases.filter((p) => p.sourceText === p.suggestedText),
+		pronunciation: problems.filter((p) => p.type === "pronunciation"),
+	};
+}
+
+// Legacy corrections sometimes carry a quotation but no transcript link.
+export function anchorFeedback(
+	problems: ReviewProblem[],
+	messages: ReviewResponse["messages"],
+) {
+	return problems.map((problem) => {
+		if (
+			messageIdForProblemFocus(problem) ||
+			problem.type === "pronunciation" ||
+			problem.sourceText === problem.suggestedText
+		)
+			return problem;
+		const message = messages.find(
+			(m) =>
+				m.role === "user" && findUtf16SpanInText(m.content, problem.sourceText),
+		);
+		return message ? { ...problem, messageId: message.id } : problem;
+	});
 }

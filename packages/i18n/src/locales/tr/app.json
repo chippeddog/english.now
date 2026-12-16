@@ -468,6 +468,36 @@
 		"module": "Modül {{number}}",
 		"moduleProgress": "{{talked}} dakika konuştunuz. Modülü tamamlamak için {{remaining}} dakika daha konuşun."
 	},
+	"tutor": {
+		"try": "Şöyle diyebilirsin",
+		"listen": "Dinle",
+		"stop": "Oynatmayı durdur",
+		"dismiss": "İpucunu kapat",
+		"retry": "Tekrar dene",
+		"stopRecording": "Kaydı durdur",
+		"discard": "Kaydı sil",
+		"recordError": "Ses kaydedilemedi. Mikrofon erişimini kontrol et.",
+		"transcribeError": "Kayıt anlaşılamadı. Tekrar dene veya yazarak gir.",
+		"hint": "İpucu"
+	},
+	"tutorHelp": {
+		"noRush": "Acele yok",
+		"wait": "“Bitirdim”e dokunana kadar öğretmenin bekler.",
+		"done": "Bitirdim",
+		"ask": "Kendi dilinde sor",
+		"title": "Kendi dilinde soru sor",
+		"description": "Söylemek istediğini yaz veya kaydet. Sorun konuşma dökümünde veya değerlendirmede yer almaz.",
+		"placeholder": "Nasıl denir…?",
+		"record": "Kaydet",
+		"submit": "Sor",
+		"limit": "Sorunu {{count}} karaktere kısalt.",
+		"error": "Yanıt alınamadı. Tekrar sor.",
+		"draftFull": "Bu cümleyi eklemek için taslağı kısalt.",
+		"again": "Başka soru",
+		"practice": "Sesli dene",
+		"insert": "Yanıta ekle",
+		"paused": "Arama mikrofonu duraklatıldı"
+	},
 	"call": {
 		"entryTitle": "Bir eğitmeni ara",
 		"entryDescription": "Canlı sesli aramada konuşma pratiği yapın",

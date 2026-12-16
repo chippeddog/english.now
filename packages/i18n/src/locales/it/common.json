@@ -28,12 +28,15 @@
 		"alreadyHaveAccount": "Ho già un account",
 		"createAccountTitle": "Crea il tuo account",
 		"alreadyHaveAccountPrompt": "Hai già un account?",
+		"showPassword": "Mostra password",
+		"hidePassword": "Nascondi password",
 		"welcomeBack": "Bentornato",
 		"dontHaveAccount": "Non hai un account?",
+		"continueWithEmail": "Continua con email",
 		"continueWithGoogle": "Continua con Google",
 		"signInWithGoogle": "Accedi con Google",
 		"continueWithApple": "Continua con Apple",
-		"orContinueWith": "o continua con",
+		"or": "O",
 		"fields": {
 			"name": "Nome",
 			"email": "Email",
@@ -53,6 +56,7 @@
 		"validation": {
 			"nameMin": "Il nome deve essere di almeno 2 caratteri",
 			"invalidEmail": "Indirizzo email non valido",
+			"mismatch": "Le password non coincidono",
 			"passwordMin": "La password deve essere di almeno 8 caratteri"
 		},
 		"verify": {
@@ -72,7 +76,7 @@
 		},
 		"forgot": {
 			"title": "Password Dimenticata",
-			"description": "Inserisci il tuo indirizzo email e ti invieremo un codice per reimpostare la tua password.",
+			"description": "Inserisci il tuo indirizzo email per ricevere un link per reimpostare la password.",
 			"rememberPassword": "Ricordi la tua password?",
 			"backToLogin": "Torna al Login",
 			"submitting": "Invio in corso...",

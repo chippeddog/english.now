@@ -119,13 +119,6 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
 			},
 			{
 				rel: "preload",
-				href: "/fonts/inter/InterVariable.woff2",
-				as: "font",
-				type: "font/woff2",
-				crossOrigin: "anonymous",
-			},
-			{
-				rel: "preload",
 				href: "/fonts/geist-serif/GeistSerif-Regular.woff2",
 				as: "font",
 				type: "font/woff2",

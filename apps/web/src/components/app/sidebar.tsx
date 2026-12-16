@@ -7,7 +7,12 @@ import {
 	useTranslation,
 } from "@english.now/i18n";
 import { useQuery } from "@tanstack/react-query";
-import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+import {
+	Link,
+	useHydrated,
+	useLocation,
+	useNavigate,
+} from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { type ReactNode, useEffect, useState } from "react";
 import { FeedbackDialog } from "@/components/app/feedback-dialog";
@@ -105,7 +110,7 @@ const PROFILE_MENU_SURFACE_CLASS =
 	"rounded-2xl border border-[rgba(23,32,51,0.09)] bg-white p-1.5 shadow-[0_12px_32px_-8px_rgba(23,32,51,0.12),0_2px_6px_-1px_rgba(23,32,51,0.05)]";
 
 type NavItem = {
-	to: "/dashboard" | "/lessons" | "/vocabulary" | "/profile";
+	to: "/dashboard" | "/journey" | "/vocabulary" | "/profile";
 	label: string;
 	icon: AppIcon;
 };
@@ -114,13 +119,14 @@ function useNavItems(): NavItem[] {
 	const { t } = useTranslation("app");
 	return [
 		{ to: "/dashboard", label: t("nav.home"), icon: HomeIcon },
-		{ to: "/lessons", label: t("nav.lessons"), icon: MapIcon },
+		{ to: "/journey", label: t("nav.journey"), icon: MapIcon },
 		{ to: "/vocabulary", label: t("nav.vocabulary"), icon: BookAIcon },
 		{ to: "/profile", label: t("nav.profile"), icon: UserIcon },
 	];
 }
 
 function useAccount() {
+	const hydrated = useHydrated();
 	const trpc = useTRPC();
 	const { data: session, isPending } = authClient.useSession();
 	const { data: profile, isPending: isProfilePending } = useQuery(
@@ -128,16 +134,18 @@ function useAccount() {
 	);
 	return {
 		session,
-		isPending,
+		isPending: !hydrated || isPending,
 		profile,
-		isProfilePending,
+		isProfilePending: !hydrated || isProfilePending,
 		isPro: profile?.subscription.isPro ?? false,
 	};
 }
 
 function useStreakData() {
 	const trpc = useTRPC();
-	const { data: profile } = useQuery(trpc.profile.get.queryOptions());
+	const { data } = useQuery(trpc.profile.get.queryOptions());
+	// The profile cache is primed separately on the server and in the browser.
+	const profile = useHydrated() ? data : undefined;
 	const timezone =
 		profile?.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone;
 	const { data: practiceTimeData, isLoading } = useQuery(

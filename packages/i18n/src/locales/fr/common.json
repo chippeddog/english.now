@@ -28,12 +28,15 @@
 		"alreadyHaveAccount": "J'ai déjà un compte",
 		"createAccountTitle": "Créez votre compte",
 		"alreadyHaveAccountPrompt": "Vous avez déjà un compte ?",
+		"showPassword": "Afficher le mot de passe",
+		"hidePassword": "Masquer le mot de passe",
 		"welcomeBack": "Bon retour",
 		"dontHaveAccount": "Vous n'avez pas de compte ?",
+		"continueWithEmail": "Continuer par e-mail",
 		"continueWithGoogle": "Continuer avec Google",
 		"signInWithGoogle": "Se connecter avec Google",
 		"continueWithApple": "Continuer avec Apple",
-		"orContinueWith": "ou continuer avec",
+		"or": "Ou",
 		"fields": {
 			"name": "Nom",
 			"email": "Email",
@@ -53,6 +56,7 @@
 		"validation": {
 			"nameMin": "Le nom doit comporter au moins 2 caractères",
 			"invalidEmail": "Adresse email invalide",
+			"mismatch": "Les mots de passe ne correspondent pas",
 			"passwordMin": "Le mot de passe doit comporter au moins 8 caractères"
 		},
 		"verify": {
@@ -72,7 +76,7 @@
 		},
 		"forgot": {
 			"title": "Mot de passe oublié",
-			"description": "Entrez votre adresse email et nous vous enverrons un code pour réinitialiser votre mot de passe.",
+			"description": "Saisissez votre adresse e-mail pour recevoir un lien de réinitialisation.",
 			"rememberPassword": "Vous vous souvenez de votre mot de passe ?",
 			"backToLogin": "Retour à la connexion",
 			"submitting": "Soumission en cours...",

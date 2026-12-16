@@ -1,159 +1,129 @@
-import { Bot, UserIcon, Volume1, Volume2 } from "lucide-react";
+import type { CallTutor } from "@english.now/api/services/call-tutors";
+import { useTranslation } from "@english.now/i18n";
+import { ChevronRight } from "lucide-react";
 import { useMemo } from "react";
-import ClickableMessage from "@/components/conversation/clickable-message";
-import { TranscriptHighlightedText } from "@/components/conversation/review/transcript-highlighted-text";
 import { highlightsForUserMessage } from "@/lib/conversation-review-ui";
 import { cn } from "@/lib/utils";
-import type { ReviewProblem } from "@/types/conversation-review";
-
-type MessageRow = {
-	id: string;
-	role: string;
-	content: string;
-	audioUrl?: string | null;
-};
+import type {
+	ReviewProblem,
+	ReviewResponse,
+} from "@/types/conversation-review";
+import { Listen } from "./report-audio";
+import { TranscriptHighlightedText } from "./transcript-highlighted-text";
 
 export function TranscriptReviewRail({
-	sessionId,
+	tutor,
 	messages,
 	problems,
-	playingId,
-	onPlayAudio,
+	onFeedback,
 }: {
-	sessionId: string;
-	messages: MessageRow[];
+	tutor: CallTutor;
+	messages: ReviewResponse["messages"];
 	problems: ReviewProblem[];
-	playingId: string | null;
-	onPlayAudio: (url: string, id: string) => void;
+	onFeedback: (id: string) => void;
 }) {
-	const userMessageIds = useMemo(
+	const { t } = useTranslation("app");
+	const userIds = useMemo(
 		() => new Set(messages.filter((m) => m.role === "user").map((m) => m.id)),
 		[messages],
 	);
-
 	return (
-		<div
-			className="rounded-3xl bg-white dark:bg-neutral-950"
-			style={{
-				boxShadow:
-					"0 0 0 1px rgba(0,0,0,.05),0 10px 10px -5px rgba(0,0,0,.04),0 20px 25px -5px rgba(0,0,0,.04),0 20px 32px -12px rgba(0,0,0,.04)",
-			}}
+		<section
+			aria-label={t("tutor.transcript")}
+			className="space-y-5 rounded-3xl bg-white p-4 ring-1 ring-[#172033]/[0.06] sm:p-7"
 		>
-			{/* <div className="flex flex-wrap items-center justify-between gap-2 border-neutral-200 border-b px-4 py-3 dark:border-neutral-800">
-				<p className="font-semibold text-sm">Transcript</p>
-			</div> */}
-			<div className="max-h-[calc(100vh-180px)] space-y-4 divide-y divide-dashed divide-neutral-200 overflow-y-auto p-5 dark:divide-neutral-800">
-				{messages.map((msg) => (
-					<TranscriptReviewMessage
-						key={msg.id}
-						sessionId={sessionId}
-						messageId={msg.id}
-						content={msg.content}
-						role={msg.role as "user" | "assistant"}
-						audioUrl={msg.audioUrl}
-						playingId={playingId}
-						onPlayAudio={onPlayAudio}
-						highlights={
-							msg.role === "user"
-								? highlightsForUserMessage(
-										problems,
-										msg.id,
-										msg.content,
-										userMessageIds,
-									)
-								: []
-						}
-					/>
-				))}
-			</div>
-		</div>
-	);
-}
-
-function TranscriptReviewMessage({
-	sessionId,
-	messageId,
-	content,
-	role,
-	audioUrl,
-	playingId,
-	onPlayAudio,
-	highlights,
-}: {
-	sessionId: string;
-	messageId: string;
-	content: string;
-	role: "user" | "assistant";
-	audioUrl?: string | null;
-	playingId: string | null;
-	onPlayAudio: (url: string, id: string) => void;
-	highlights: ReturnType<typeof highlightsForUserMessage>;
-}) {
-	return (
-		<div className="pb-3" data-review-message={messageId}>
-			<div className="flex gap-3">
-				<div className="flex shrink-0 flex-col items-center gap-1">
-					<div
+			{messages.length === 0 && (
+				<p className="py-8 text-center text-[#5B6478]">
+					{t("tutor.noTranscript")}
+				</p>
+			)}
+			{messages.map((message) => {
+				const user = message.role === "user";
+				const highlights = user
+					? highlightsForUserMessage(
+							problems,
+							message.id,
+							message.content,
+							userIds,
+						)
+					: [];
+				const linked = [
+					...new Map(highlights.map((h) => [h.problemId, h.kind])),
+				];
+				return (
+					<article
+						key={message.id}
+						id={`turn-${message.id}`}
+						tabIndex={-1}
 						className={cn(
-							"flex size-7 items-center justify-center rounded-full font-medium text-xs",
-							role === "assistant"
-								? "bg-neutral-200 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300"
-								: "bg-lime-100 text-lime-700 dark:bg-lime-950 dark:text-lime-300",
+							"flex scroll-mt-24 flex-col items-start rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-[#0062CC]",
+							user && "items-end",
 						)}
 					>
-						{role === "assistant" ? (
-							<Bot className="size-4" />
-						) : (
-							<UserIcon className="size-4" aria-label="User" />
+						<div className="mb-1.5 flex items-center gap-2 font-medium text-[#5B6478] text-sm">
+							{!user && (
+								<img
+									src={`/images/home/tutor-${tutor.id}.jpg`}
+									alt=""
+									className="size-6 rounded-full object-cover object-top"
+								/>
+							)}
+							{user ? t("tutor.you") : tutor.name}
+						</div>
+						<div
+							className={cn(
+								"flex max-w-[94%] items-center gap-2 sm:max-w-[88%]",
+								user && "flex-row-reverse",
+							)}
+						>
+							<p
+								lang="en"
+								dir="ltr"
+								className={cn(
+									"min-w-0 whitespace-pre-wrap rounded-[18px] px-4 py-3 text-[16px] leading-relaxed [overflow-wrap:anywhere]",
+									user
+										? "rounded-br-md bg-[#0062CC] text-white"
+										: "rounded-bl-md bg-[#F0F2F6] text-[#172033]",
+								)}
+							>
+								<TranscriptHighlightedText
+									text={message.content}
+									highlights={highlights}
+								/>
+							</p>
+							{(message.audioUrl || !user) && (
+								<Listen
+									id={message.id}
+									url={message.audioUrl}
+									text={message.content}
+									label={t(user ? "tutor.yourRecording" : "tutor.listen")}
+									className="bg-transparent text-[#5B6478]"
+								/>
+							)}
+						</div>
+						{linked.length > 0 && (
+							<div className="mt-1 flex flex-wrap justify-end gap-x-3">
+								{linked.map(([id, kind]) => (
+									<button
+										key={id}
+										type="button"
+										onClick={() => onFeedback(id)}
+										className="inline-flex min-h-10 cursor-pointer items-center gap-1 rounded-xl px-1.5 font-medium text-[#0062CC] text-sm hover:bg-[#EEF7FF]"
+									>
+										{kind === "mistake"
+											? problems.find((p) => p.id === id)?.skillSubtype ||
+												t("report.correction")
+											: kind === "rephrase"
+												? t("report.native")
+												: t("tutor.scores.pronunciation")}
+										<ChevronRight className="size-4 rtl:rotate-180" />
+									</button>
+								))}
+							</div>
 						)}
-					</div>
-				</div>
-				<div className="min-w-0 flex-1">
-					<div className="mb-1 flex items-center gap-2">
-						<span className="flex items-center gap-1.5 font-semibold text-sm">
-							{role === "assistant" ? "Assistant" : "You"}
-							{role === "user" && audioUrl ? (
-								<button
-									type="button"
-									onClick={() => onPlayAudio(audioUrl, messageId)}
-									className={cn(
-										"rounded-md p-0.5 transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800",
-										playingId === messageId
-											? "text-primary"
-											: "text-muted-foreground",
-									)}
-									aria-label={
-										playingId === messageId
-											? "Stop playback"
-											: "Play your recording"
-									}
-									aria-pressed={playingId === messageId}
-								>
-									{playingId === messageId ? (
-										<Volume2 className="size-4" />
-									) : (
-										<Volume1 className="size-4" />
-									)}
-								</button>
-							) : null}
-						</span>
-					</div>
-					<p className="text-sm leading-relaxed">
-						{role === "user" && highlights.length > 0 ? (
-							<TranscriptHighlightedText
-								text={content}
-								highlights={highlights}
-							/>
-						) : (
-							<ClickableMessage
-								sessionId={sessionId}
-								content={content}
-								vocabMode="off"
-							/>
-						)}
-					</p>
-				</div>
-			</div>
-		</div>
+					</article>
+				);
+			})}
+		</section>
 	);
 }
