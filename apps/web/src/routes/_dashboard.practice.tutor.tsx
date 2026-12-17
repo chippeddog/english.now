@@ -2,11 +2,9 @@ import { useTranslation } from "@english.now/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronLeft, History } from "lucide-react";
 import { TutorPicker } from "@/components/tutor/tutor-picker";
-import { createTitle } from "@/utils/title";
 
 export const Route = createFileRoute("/_dashboard/practice/tutor")({
 	component: TutorPracticePage,
-	head: () => ({ meta: [{ title: createTitle("AI tutor") }] }),
 });
 
 function TutorPracticePage() {

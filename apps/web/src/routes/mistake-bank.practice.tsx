@@ -10,7 +10,7 @@ import { LessonPage, Practice } from "@/components/mistake-bank/practice";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getUser } from "@/functions/get-user";
-import { createTitle } from "@/utils/title";
+import { dashboardHead } from "@/utils/title";
 import { useTRPC } from "@/utils/trpc";
 
 export const Route = createFileRoute("/mistake-bank/practice")({
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/mistake-bank/practice")({
 		if (typeof search.pattern === "string") return { pattern: search.pattern };
 		return search.from === "dashboard" ? { from: "dashboard" } : {};
 	},
-	head: () => ({ meta: [{ title: createTitle("Mistake bank practice") }] }),
+	head: dashboardHead,
 	pendingComponent: RouteLoader,
 	component: PracticeRoute,
 });

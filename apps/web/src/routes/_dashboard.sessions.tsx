@@ -8,6 +8,10 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ChevronLeft, Loader } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { Panel, RULE } from "@/components/dashboard/home/shared";
+import DeleteSessionDialog, {
+	type DeleteSessionTarget,
+} from "@/components/practice/delete-session-dialog";
 import {
 	formatSessionTitle,
 	type SessionFilter,
@@ -16,13 +20,8 @@ import {
 	SessionListRow,
 	SessionListSkeleton,
 	type SessionType,
-} from "@/components/dashboard/home/recent-sessions";
-import { Panel, RULE } from "@/components/dashboard/home/shared";
-import DeleteSessionDialog, {
-	type DeleteSessionTarget,
-} from "@/components/practice/delete-session-dialog";
+} from "@/components/profile/recent-sessions";
 import { cn } from "@/lib/utils";
-import { createTitle, PAGE_TITLE } from "@/utils/title";
 import { useTRPC } from "@/utils/trpc";
 
 const VALID_SESSION_TYPES: readonly SessionType[] = [
@@ -43,13 +42,6 @@ export const Route = createFileRoute("/_dashboard/sessions")({
 		return {};
 	},
 	component: SessionsPage,
-	head: () => ({
-		meta: [
-			{
-				title: createTitle(PAGE_TITLE.sessions),
-			},
-		],
-	}),
 });
 
 function SessionsPage() {
@@ -154,7 +146,7 @@ function SessionsPage() {
 										type="button"
 										disabled={isFetchingNextPage}
 										onClick={() => fetchNextPage()}
-										className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-xl border border-[rgba(23,32,51,0.1)] bg-white px-4 font-medium text-[#172033] text-xs shadow-[0_1px_2px_rgba(23,32,51,0.04)] outline-none transition-colors hover:bg-[#F5F7FA] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[2px] disabled:cursor-not-allowed disabled:opacity-50"
+										className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-xl border border-[rgba(23,32,51,0.1)] bg-white px-4 font-medium text-[#172033] text-xs outline-none transition-colors hover:bg-[#F5F7FA] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[2px] disabled:cursor-not-allowed disabled:opacity-50"
 									>
 										{isFetchingNextPage ? (
 											<Loader className="size-3.5 animate-spin text-[#5B6478]" />

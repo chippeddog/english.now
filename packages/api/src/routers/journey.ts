@@ -4,9 +4,6 @@ import {
 	db,
 	desc,
 	eq,
-	grammarMistake,
-	grammarTopic,
-	isNull,
 	type JourneyPlan,
 	journeyProgress,
 	or,
@@ -21,10 +18,6 @@ import { TRPCError } from "@trpc/server";
 import { lte } from "drizzle-orm";
 import { z } from "zod";
 import { protectedProcedure, router } from "../index";
-import {
-	reviewGrammarMistake,
-	saveGrammarMistake,
-} from "../services/grammar-bank";
 import {
 	type Lesson,
 	type Material,
@@ -113,32 +106,10 @@ async function loadTerms(userId: string, plan?: JourneyPlan): Promise<Term[]> {
 async function loadMaterial(
 	userId: string,
 	plan?: JourneyPlan,
-): Promise<Material> {
-	const [terms, bank, items] = await Promise.all([
+): Promise<Material & { dueCount: number }> {
+	const [terms, bank] = await Promise.all([
 		loadTerms(userId, plan),
 		plan && !plan.correction ? null : loadBank(userId, plan?.correction, 24),
-		plan && !plan.reviewId
-			? []
-			: db
-					.select({
-						id: grammarMistake.id,
-						grammarTopicId: grammarMistake.grammarTopicId,
-						itemSnapshot: grammarMistake.itemSnapshot,
-					})
-					.from(grammarMistake)
-					.where(
-						and(
-							eq(grammarMistake.userId, userId),
-							plan?.reviewId
-								? eq(grammarMistake.id, plan.reviewId)
-								: and(
-										isNull(grammarMistake.retiredAt),
-										sql`${grammarMistake.nextReviewAt} <= now()`,
-									),
-						),
-					)
-					.orderBy(asc(grammarMistake.nextReviewAt))
-					.limit(12),
 	]);
 	const patterns =
 		bank?.bank.patterns.filter(
@@ -147,13 +118,8 @@ async function loadMaterial(
 				p.correction.length <= 300 &&
 				usable(p.gap.answer),
 		) ?? [];
-	const reviews = items.filter(
-		({ itemSnapshot: i }) =>
-			i.type === "multiple_choice" &&
-			typeof i.correctAnswer === "string" &&
-			i.options?.includes(i.correctAnswer),
-	);
-	return { terms, patterns, reviews };
+	const dueCount = bank?.bank.patterns.filter((p) => p.due).length ?? 0;
+	return { terms, patterns, dueCount };
 }
 
 async function loadCourse(userId: string) {
@@ -235,21 +201,8 @@ function overview({
 export const journeyRouter = router({
 	get: protectedProcedure.query(async ({ ctx }) => {
 		const userId = ctx.session.user.id;
-		const [{ profile, history, level, sections, next }, material, [due]] =
-			await Promise.all([
-				loadCourse(userId),
-				loadMaterial(userId),
-				db
-					.select({ count: sql<number>`count(*)::int` })
-					.from(grammarMistake)
-					.where(
-						and(
-							eq(grammarMistake.userId, userId),
-							isNull(grammarMistake.retiredAt),
-							sql`${grammarMistake.nextReviewAt} <= now()`,
-						),
-					),
-			]);
+		const [{ profile, history, level, sections, next }, material] =
+			await Promise.all([loadCourse(userId), loadMaterial(userId)]);
 		const row = history.find((h) => h.lessonKey === next?.key);
 		const plan =
 			row?.plan ?? (next ? planLesson(next, profile, history, material) : null);
@@ -257,12 +210,10 @@ export const journeyRouter = router({
 			entry: level,
 			level: next?.unit.level ?? "C2",
 			current: next?.key ?? null,
-			due: due?.count ?? 0,
+			due: material.dueCount,
 			goal: profile.goal,
 			minutes: profile.dailyGoal,
 			personal: {
-				grammar: material.reviews.find((r) => r.id === plan?.reviewId)
-					?.itemSnapshot.ruleTitle,
 				correction: material.patterns.find(
 					(p) => p.sourceId === plan?.correction?.sourceId,
 				)?.name,
@@ -348,49 +299,6 @@ export const journeyRouter = router({
 					)
 					.returning({ revision: journeyProgress.revision });
 				if (!saved) throw changed();
-				if (result.reviewedId)
-					await reviewGrammarMistake(userId, result.reviewedId, 4, tx, true);
-				if (result.grammar) {
-					const { item, topicId } = result.grammar;
-					const level = lesson.unit.level;
-					// The bank requires a topic even on an unseeded installation.
-					// Course-owned topics are private to practice, never published in the library.
-					const id =
-						topicId ??
-						`journey-${level}-${item.ruleTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-					if (!topicId)
-						await tx
-							.insert(grammarTopic)
-							.values({
-								id,
-								slug: id,
-								title: item.ruleTitle,
-								cefrLevel: level,
-								category: "Journey",
-								isPublished: false,
-								summary: item.explanation,
-								content: {
-									description: item.explanation,
-									objectives: [item.ruleTitle],
-									rules: [
-										{
-											title: item.ruleTitle,
-											explanation: item.explanation,
-											examples: [],
-										},
-									],
-									vocabulary: [],
-								},
-							})
-							.onConflictDoNothing();
-					await saveGrammarMistake(
-						userId,
-						id,
-						item,
-						"text" in input.answer ? input.answer.text : "",
-						tx,
-					);
-				}
 				if (result.feedback.advances)
 					await recordActivity(userId, "journey", input.durationSeconds, tx);
 			});

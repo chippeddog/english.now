@@ -43,8 +43,8 @@ export function GrammarPickerDialog({
 	);
 	const levelRefs = useRef(new Map<CefrLevel, HTMLDivElement>());
 
-	const { data: overview, isLoading: isOverviewLoading } = useQuery({
-		...trpc.grammar.getOverview.queryOptions(),
+	const { data: bankSummary } = useQuery({
+		...trpc.mistakeBank.summary.queryOptions(),
 		enabled: open,
 	});
 	const { data: catalog, isLoading: isCatalogLoading } = useQuery({
@@ -187,11 +187,11 @@ export function GrammarPickerDialog({
 
 	const openReview = () => {
 		setOpen(false);
-		navigate({ to: "/grammar/review" });
+		navigate({ to: "/mistake-bank" });
 	};
 
-	const isLoading = isOverviewLoading || isCatalogLoading;
-	const dueMistakes = overview?.dueMistakesCount ?? 0;
+	const isLoading = isCatalogLoading;
+	const dueMistakes = bankSummary?.patternsDue ?? 0;
 
 	const levelOptions = LEVELS.map((level) => ({
 		id: level,
@@ -266,7 +266,7 @@ export function GrammarPickerDialog({
 									>
 										<div className="flex items-center gap-2">
 											<div>
-												<p className="font-medium text-sm">Review mistakes</p>
+												<p className="font-medium text-sm">Mistake bank</p>
 												<p className="text-muted-foreground text-xs">
 													{dueMistakes === 0
 														? "Nothing due right now"

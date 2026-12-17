@@ -78,13 +78,11 @@ export function ReviewCard() {
 	const wordsQuery = useQuery(
 		trpc.vocabulary.getWords.queryOptions({ limit: 200 }),
 	);
-	const mistakesQuery = useQuery(
-		trpc.grammar.getMistakeBank.queryOptions({ dueOnly: true, limit: 50 }),
-	);
+	const mistakesQuery = useQuery(trpc.mistakeBank.summary.queryOptions());
 
 	const dueWords = wordsQuery.data?.filter((word) => word.isDue).length ?? 0;
 	const savedWords = wordsQuery.data?.length ?? 0;
-	const dueMistakes = mistakesQuery.data?.length ?? 0;
+	const dueMistakes = mistakesQuery.data?.patternsDue ?? 0;
 
 	return (
 		<Panel>
@@ -106,7 +104,7 @@ export function ReviewCard() {
 				/>
 				<QueueRow
 					icon={<IconChip tint={SKILL_TINT.grammar} name="create-outline" />}
-					title="Grammar mistakes"
+					title="Mistake bank"
 					detail={
 						dueMistakes > 0
 							? `${dueMistakes} to practice again`
@@ -114,7 +112,7 @@ export function ReviewCard() {
 					}
 					count={dueMistakes}
 					isLoading={mistakesQuery.isLoading}
-					onPress={() => openOnWeb("/grammar/review")}
+					onPress={() => openOnWeb("/mistake-bank")}
 				/>
 				<QueueRow
 					icon={

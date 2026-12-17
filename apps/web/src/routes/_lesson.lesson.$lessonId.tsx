@@ -1,5 +1,5 @@
 import { usePostHog } from "@posthog/react";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Loader, Sparkles, Target } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -42,6 +42,7 @@ function LessonPage() {
 	const { lessonId } = Route.useParams();
 	const navigate = useNavigate();
 	const trpc = useTRPC();
+	const queryClient = useQueryClient();
 	const posthog = usePostHog();
 	const { getElapsedSeconds } = usePracticeTimer();
 	const { openDialog } = useUpgradeDialog();
@@ -153,6 +154,12 @@ function LessonPage() {
 				setCorrectCount(data.correctCount);
 				setTotalCount(data.totalCount);
 				setPhase("summary");
+				void queryClient.invalidateQueries({
+					queryKey: trpc.mistakeBank.pathKey(),
+				});
+				void queryClient.invalidateQueries({
+					queryKey: trpc.journey.pathKey(),
+				});
 			},
 		}),
 	);

@@ -34,6 +34,7 @@ import { useCapabilities } from "@/hooks/use-capabilities";
 import { authClient } from "@/lib/auth-client";
 import { openCheckout } from "@/lib/paddle";
 import _plans, { type BillingPeriod } from "@/lib/plans";
+import { dashboardHead } from "@/utils/title";
 
 export const Route = createFileRoute("/onboarding")({
 	beforeLoad: async () => {
@@ -43,6 +44,7 @@ export const Route = createFileRoute("/onboarding")({
 		}
 		return { profile };
 	},
+	head: dashboardHead,
 	component: OnboardingPage,
 });
 

@@ -14,6 +14,12 @@ import {
 } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import {
+	PanelGroup,
+	RULE,
+	SKILL_TINT,
+} from "@/components/dashboard/home/shared";
+import { ProfileLoadError } from "@/components/profile/load-error";
+import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
@@ -23,7 +29,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { formatRelativeDate } from "@/utils/date";
 import { useTRPC } from "@/utils/trpc";
-import { Panel, PanelHeader, RULE, SKILL_TINT } from "./shared";
 
 const SESSION_STYLE = {
 	conversation: { icon: MessagesSquare, tint: SKILL_TINT.conversation },
@@ -100,9 +105,9 @@ export function SessionFilterTabs({
 						aria-selected={isActive}
 						onClick={() => onChange(option)}
 						className={cn(
-							"h-7.5 shrink-0 cursor-pointer rounded-lg px-2.5 font-medium text-xs outline-none transition-colors focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[2px]",
+							"h-5 shrink-0 cursor-pointer rounded-lg px-2.5 font-medium text-xs outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-inset",
 							isActive
-								? "bg-[#EAF2FF] text-[#2458D3]"
+								? "text-[#2458D3]"
 								: "text-[#5B6478] hover:bg-[#F5F7FA] hover:text-[#172033]",
 						)}
 					>
@@ -355,7 +360,7 @@ export default function RecentSessions({
 	const trpc = useTRPC();
 	const [filter, setFilter] = useState<SessionFilter>("all");
 	const activeFilter: SessionFilter = showFilters ? filter : "all";
-	const { data, isLoading } = useQuery(
+	const { data, isLoading, isError, refetch } = useQuery(
 		trpc.practice.getRecentSessions.queryOptions({
 			limit,
 			type: activeFilter,
@@ -364,40 +369,35 @@ export default function RecentSessions({
 	const items = data?.items ?? [];
 
 	return (
-		<Panel className={cn("flex flex-col overflow-hidden", className)}>
-			<PanelHeader
-				title={t("home.recent.title")}
-				action={
-					<Link
-						to="/sessions"
-						search={activeFilter !== "all" ? { type: activeFilter } : undefined}
-						className="rounded-md font-medium text-[#5B6478] text-xs outline-none transition-colors hover:text-[#172033] focus-visible:ring-[#007AFF]/40 focus-visible:ring-[3px]"
-					>
-						{t("home.recent.viewAll")}
-					</Link>
-				}
-			/>
-
+		<PanelGroup
+			className={className}
+			title={t("home.recent.title")}
+			action={
+				<Link
+					to="/sessions"
+					search={activeFilter !== "all" ? { type: activeFilter } : undefined}
+					className="rounded-md font-medium text-[#0062CC] text-[13px] outline-none hover:underline focus-visible:ring-2 focus-visible:ring-[#007AFF]"
+				>
+					{t("home.recent.viewAll")}
+				</Link>
+			}
+		>
 			{showFilters ? (
 				<SessionFilterTabs
 					value={filter}
 					onChange={setFilter}
-					className="px-4 pb-3"
+					className="flex-wrap gap-x-0 px-2 py-2 sm:gap-x-1 sm:px-3 [&>button]:h-9 [&>button]:px-2 sm:[&>button]:px-2.5"
 				/>
 			) : null}
 
 			{isLoading ? (
 				<SessionListSkeleton count={4} />
+			) : isError && !data ? (
+				<ProfileLoadError onRetry={refetch} />
 			) : items.length === 0 ? (
 				<SessionListEmpty filter={activeFilter} />
 			) : (
-				<ul
-					className={cn(
-						"divide-y border-t",
-						RULE,
-						"divide-[rgba(23,32,51,0.06)]",
-					)}
-				>
+				<ul className="divide-y">
 					{items.map((session) => (
 						<SessionListRow
 							key={`${session.type}-${session.id}`}
@@ -406,6 +406,6 @@ export default function RecentSessions({
 					))}
 				</ul>
 			)}
-		</Panel>
+		</PanelGroup>
 	);
 }

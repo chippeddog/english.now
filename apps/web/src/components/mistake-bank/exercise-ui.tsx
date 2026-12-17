@@ -43,7 +43,13 @@ export function Original({ item }: { item: Item }) {
 	const { t } = useTranslation("app");
 	return (
 		<div>
-			<p className="mb-1.5 font-medium text-[#5B6478]">{t("report.youSaid")}</p>
+			<p className="mb-1.5 font-medium text-[#5B6478]">
+				{t(
+					item.sourceType === "conversation"
+						? "report.youSaid"
+						: "journey.answer",
+				)}
+			</p>
 			<p id="exercise-quote" lang="en" dir="ltr" className={sentence}>
 				“{item.kind === "phrase" ? item.source : <Slip item={item} />}”
 			</p>

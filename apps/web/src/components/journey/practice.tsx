@@ -1,12 +1,14 @@
 import type { AppRouter } from "@english.now/api/routers/index";
 import { useTranslation } from "@english.now/i18n";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import type { inferRouterInputs } from "@trpc/server";
 import {
 	Check,
 	CircleCheck,
 	Lightbulb,
 	Loader2,
+	NotebookPen,
 	RotateCcw,
 	Trophy,
 	X,
@@ -28,7 +30,6 @@ import {
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { useTRPC } from "@/utils/trpc";
-import { GrammarBank } from "./grammar-bank";
 import type { Lesson } from "./path";
 
 type Answer = inferRouterInputs<AppRouter>["journey"]["answer"]["answer"];
@@ -311,8 +312,10 @@ function Exercise({
 	const mutation = useMutation(
 		trpc.journey.answer.mutationOptions({
 			onSuccess: ({ feedback, lesson: updated }) => {
-				if (feedback.banked || feedback.reviewed)
-					void client.invalidateQueries({ queryKey: trpc.grammar.pathKey() });
+				if (feedback.banked)
+					void client.invalidateQueries({
+						queryKey: trpc.mistakeBank.pathKey(),
+					});
 				if (!updated.task || feedback.banked)
 					void client.invalidateQueries({ queryKey: trpc.journey.pathKey() });
 				if (feedback.advances)
@@ -520,7 +523,13 @@ export function Practice({
 						{lesson.bankCount > 0 && (
 							<div className="flex flex-wrap items-center justify-between gap-2 text-[#5B6478] text-sm">
 								{t("journey.banked")}
-								<GrammarBank />
+								<Link
+									to="/mistake-bank"
+									className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-[#172033]/10 bg-white px-3 font-medium text-[#35435C] text-sm hover:bg-[#F5F7FA] focus-visible:outline-[#007AFF]"
+								>
+									<NotebookPen className="size-4 text-[#0062CC]" aria-hidden />
+									{t("bank.title")}
+								</Link>
 							</div>
 						)}
 						<details

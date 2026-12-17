@@ -1,5 +1,7 @@
 import type { JourneyProgress } from "@english.now/db";
 import { describe, expect, it } from "vitest";
+import { buildMistakeBank } from "../mistake-bank";
+import { journeyProgressToBankReports } from "../mistake-bank-sources";
 import { type Lesson, type Material, planCourse, planLesson } from "./planner";
 import {
 	buildLesson,
@@ -16,7 +18,7 @@ const profile = {
 	focusAreas: ["grammar"],
 	dailyGoal: 10,
 };
-const empty: Material = { terms: [], patterns: [], reviews: [] };
+const empty: Material = { terms: [], patterns: [] };
 const word = {
 	id: "w",
 	kind: "word" as const,
@@ -26,6 +28,7 @@ const word = {
 	due: new Date(),
 };
 const pattern = {
+	sourceType: "conversation" as const,
 	name: "Past tense",
 	sourceId: "a",
 	sessionId: "s",
@@ -37,23 +40,6 @@ const pattern = {
 const material: Material = {
 	terms: [word],
 	patterns: [pattern],
-	reviews: [
-		{
-			id: "r",
-			grammarTopicId: "g",
-			itemSnapshot: {
-				id: "r",
-				ruleTitle: "Articles",
-				type: "multiple_choice",
-				prompt: "___ apple",
-				correctAnswer: "an",
-				options: ["an", "a"],
-				difficulty: "easy",
-				phase: "controlled",
-				explanation: "A vowel sound.",
-			},
-		},
-	],
 };
 const course = planCourse(profile, []);
 const all = course.sections.flatMap((s) =>
@@ -123,7 +109,7 @@ describe("Journey course", () => {
 			expect(gradeStep(row, built, { text: "skip" })).toBeUndefined();
 		}
 	});
-	it("turns a real grammar error into a playable bank card and requires a delayed retry", () => {
+	it("turns a real grammar error into a global mistake bank item and requires a delayed retry", () => {
 		const lesson = course.next as Lesson;
 		let state = progress(lesson);
 		const built = buildLesson(lesson, state.plan, empty);
@@ -131,19 +117,26 @@ describe("Journey course", () => {
 		expect(gradeStep(state, built, { remembered: true })).toBeUndefined();
 		expect(gradeStep(state, built, { text: "skip" })).toBeUndefined();
 		const result = gradeStep(state, built, { text: first.other });
-		expect(result?.grammar?.item).toMatchObject({
-			prompt: first.prompt,
-			correctAnswer: first.answer,
-			type: "multiple_choice",
-		});
+		expect(result?.feedback.banked).toBe(true);
 		expect(result?.update.missed).toEqual([0]);
-		state = { ...state, ...result?.update, step: built.tasks.length };
+		const savedRow = { ...state, ...result?.update };
+		const reports = journeyProgressToBankReports([savedRow]);
+		const bank = buildMistakeBank(reports, [], "2026-12-14", new Date());
+		expect(bank.patterns[0]).toMatchObject({
+			sourceType: "journey",
+			sessionId: lesson.key,
+			name: lesson.unit.first.name,
+			source: first.wrong,
+			correction: first.line,
+			due: true,
+		});
+		state = { ...savedRow, step: built.tasks.length };
 		expect(
 			gradeStep(state, built, { text: first.other })?.feedback.advances,
 		).toBe(false);
 		expect(
-			gradeStep(state, built, { text: first.other })?.grammar,
-		).toBeUndefined();
+			gradeStep(state, built, { text: first.other })?.feedback.banked,
+		).toBe(false);
 		expect(
 			gradeStep(state, built, { text: first.answer })?.update.completedAt,
 		).toBeInstanceOf(Date);
@@ -153,18 +146,29 @@ describe("Journey course", () => {
 		const row = progress(lesson, material);
 		const built = buildLesson(lesson, row.plan, material);
 		expect(built.tasks.map((t) => t.source)).toEqual(
-			expect.arrayContaining([
-				"Your vocabulary",
-				"Your grammar bank",
-				"Your conversation",
-			]),
+			expect.arrayContaining(["Your vocabulary", "Your mistake bank"]),
 		);
 		const removed = buildLesson(lesson, row.plan, empty);
 		expect(removed.tasks.length).toBe(built.tasks.length);
 		expect(JSON.stringify(removed)).not.toContain(word.text);
 		expect(
 			planLesson(lesson, { ...profile, dailyGoal: 5 }, [], material),
-		).toEqual({ focus: "grammar", scene: "cafe", reviewId: "r" });
+		).toEqual({
+			focus: "grammar",
+			scene: "cafe",
+			correction: {
+				sourceType: "conversation",
+				sessionId: "s",
+				sourceId: "a",
+			},
+		});
+		// Legacy persisted plans with reviewId keep their slot count intact.
+		const legacy = buildLesson(
+			lesson,
+			{ ...row.plan, reviewId: "legacy-id" } as JourneyProgress["plan"],
+			material,
+		);
+		expect(legacy.tasks.length).toBe(built.tasks.length + 1);
 	});
 	it("rejects forged ordering results and never banks speech or vocabulary self-checks", () => {
 		const lesson = course.next as Lesson;
@@ -174,12 +178,12 @@ describe("Journey course", () => {
 			gradeStep({ ...row, step: 1 }, built, { text: "forged" }),
 		).toBeUndefined();
 		expect(
-			gradeStep({ ...row, step: 2 }, built, { reveal: true })?.grammar,
-		).toBeUndefined();
+			gradeStep({ ...row, step: 2 }, built, { reveal: true })?.feedback.banked,
+		).toBe(false);
 		const last = { ...row, step: built.tasks.length - 1 };
-		expect(
-			gradeStep(last, built, { remembered: false })?.grammar,
-		).toBeUndefined();
+		expect(gradeStep(last, built, { remembered: false })?.feedback.banked).toBe(
+			false,
+		);
 		expect(
 			gradeStep(last, built, { remembered: false })?.update.completedAt,
 		).toBeNull();
@@ -207,7 +211,7 @@ describe("Journey course", () => {
 		).toHaveLength(3);
 		expect(planCourse(profile, rows).level).toBe("B1");
 	});
-	it("selects short personal practice by focus and gives credit only for a first-pass bank review", () => {
+	it("selects short personal practice by focus and avoids self-referencing journey mistakes", () => {
 		const lesson = course.next as Lesson;
 		const short = { ...profile, dailyGoal: 5 };
 		expect(
@@ -215,25 +219,24 @@ describe("Journey course", () => {
 				.correction?.sourceId,
 		).toBe("a");
 		expect(
+			planLesson(lesson, { ...short, focusAreas: ["grammar"] }, [], material)
+				.correction?.sourceId,
+		).toBe("a");
+		expect(
 			planLesson(lesson, { ...short, focusAreas: ["vocabulary"] }, [], material)
 				.vocabulary?.id,
 		).toBe("w");
-		const state = progress(lesson, material);
-		const content = buildLesson(lesson, state.plan, material);
-		const step = content.tasks.findIndex(
-			(t) => t.source === "Your grammar bank",
-		);
-		const right = gradeStep({ ...state, step }, content, { text: "an" });
-		expect(right?.reviewedId).toBe("r");
-		const wrong = gradeStep({ ...state, step }, content, { text: "a" });
-		expect(wrong?.grammar?.topicId).toBe("g");
-		expect(
-			gradeStep(
-				{ ...state, step: content.tasks.length, missed: [step] },
-				content,
-				{ text: "an" },
-			)?.reviewedId,
-		).toBeUndefined();
+		const selfOnly: Material = {
+			terms: [],
+			patterns: [
+				{
+					...pattern,
+					sourceType: "journey",
+					sessionId: lesson.key,
+				},
+			],
+		};
+		expect(planLesson(lesson, short, [], selfOnly).correction).toBeUndefined();
 	});
 	it("keeps the course usable after changing profile goals, clearing sources, or finishing a prior level", () => {
 		const entry = course.next as Lesson;

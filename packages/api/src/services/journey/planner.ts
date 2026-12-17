@@ -1,8 +1,4 @@
-import type {
-	GrammarMistake,
-	JourneyPlan,
-	JourneyProgress,
-} from "@english.now/db";
+import type { JourneyPlan, JourneyProgress } from "@english.now/db";
 import { profileLevelToCefr } from "../../lib/cefr";
 import type { BankItem } from "../mistake-bank";
 import { type Scene, scenes } from "./scenes";
@@ -29,6 +25,7 @@ export type Material = {
 	terms: Term[];
 	patterns: Pick<
 		BankItem,
+		| "sourceType"
 		| "sessionId"
 		| "sourceId"
 		| "name"
@@ -37,7 +34,6 @@ export type Material = {
 		| "explanation"
 		| "due"
 	>[];
-	reviews: Pick<GrammarMistake, "id" | "grammarTopicId" | "itemSnapshot">[];
 };
 
 const library = new Map<string, Scene>(Object.entries(scenes));
@@ -91,6 +87,67 @@ export type Lesson = {
 	revisit?: Target[];
 };
 
+function revisitTargetsForLevel(
+	levelUnits: Unit[],
+	saved: Map<string, JourneyProgress>,
+) {
+	return levelUnits.slice(0, -1).map((unit, index) => {
+		const first = saved.get(`${unit.key}/first`)?.missed.length ?? 0;
+		const second = saved.get(`${unit.key}/second`)?.missed.length ?? 0;
+		return first > second || (first === second && index % 2 === 0)
+			? unit.first
+			: unit.second;
+	});
+}
+
+function lessonTitleFor(
+	unit: Unit,
+	kind: LessonKind,
+	setting: string,
+	final: boolean,
+) {
+	if (kind === "workshop") return sceneFor(setting).title;
+	if (kind === "checkpoint")
+		return final ? `${unit.level} checkpoint` : "Unit checkpoint";
+	return unit[kind].name;
+}
+
+const lessonKinds = new Set<LessonKind>([
+	"first",
+	"second",
+	"workshop",
+	"checkpoint",
+]);
+
+export function lessonFromProgress(
+	row: JourneyProgress,
+	saved: Map<string, JourneyProgress>,
+): Lesson | null {
+	const [unitKey, rawKind] = row.lessonKey.split("/");
+	if (!unitKey || !rawKind || !lessonKinds.has(rawKind as LessonKind)) {
+		return null;
+	}
+	const kind = rawKind as LessonKind;
+	const unit = units.find((candidate) => candidate.key === unitKey);
+	if (!unit) return null;
+	const levelUnits = units.filter(
+		(candidate) => candidate.level === unit.level,
+	);
+	const index = levelUnits.findIndex((candidate) => candidate.key === unit.key);
+	const final = kind === "checkpoint" && index === levelUnits.length - 1;
+	const setting = row.plan.scene;
+	return {
+		key: row.lessonKey,
+		kind,
+		unit,
+		scene: setting,
+		revisit: final ? revisitTargetsForLevel(levelUnits, saved) : undefined,
+		title: lessonTitleFor(unit, kind, setting, final),
+		started: true,
+		status: row.completedAt ? "done" : "current",
+	};
+}
+
 export function planCourse(profile: Profile, history: JourneyProgress[]) {
 	const level = startingLevel(profile);
 	const choices = contexts(profile);
@@ -104,13 +161,7 @@ export function planCourse(profile: Profile, history: JourneyProgress[]) {
 		const levelUnits = units.filter((unit) => unit.level === code);
 		// By the final checkpoint, every earlier unit in this level is complete.
 		// Revisit one skill per unit, preferring the lesson with more retries.
-		const revisit = levelUnits.slice(0, -1).map((unit, index) => {
-			const first = saved.get(`${unit.key}/first`)?.missed.length ?? 0;
-			const second = saved.get(`${unit.key}/second`)?.missed.length ?? 0;
-			return first > second || (first === second && index % 2 === 0)
-				? unit.first
-				: unit.second;
-		});
+		const revisit = revisitTargetsForLevel(levelUnits, saved);
 		const chapters = levelUnits.map((unit, index) => {
 			const contextIndex =
 				((tracks.indexOf(code) - tracks.indexOf(level) + tracks.length) %
@@ -124,14 +175,7 @@ export function planCourse(profile: Profile, history: JourneyProgress[]) {
 				const row = saved.get(key);
 				const setting = row?.plan.scene ?? scene;
 				const final = kind === "checkpoint" && index === levelUnits.length - 1;
-				const title =
-					kind === "workshop"
-						? sceneFor(setting).title
-						: kind === "checkpoint"
-							? final
-								? `${code} checkpoint`
-								: "Unit checkpoint"
-							: unit[kind].name;
+				const title = lessonTitleFor(unit, kind, setting, final);
 				const lesson: Lesson = {
 					key,
 					kind,
@@ -175,30 +219,27 @@ export function planLesson(
 		material.terms.find((t) => history[0]?.plan.vocabulary?.id !== t.id);
 	const fix = material.patterns.find(
 		(p) =>
-			p.due && !recent.some((h) => h.plan.correction?.sourceId === p.sourceId),
-	);
-	const review = material.reviews.find(
-		(r) => r.id !== history[0]?.plan.reviewId,
+			p.due &&
+			!(p.sourceType === "journey" && p.sessionId === lesson.key) &&
+			!recent.some((h) => h.plan.correction?.sourceId === p.sourceId),
 	);
 	const focuses = profile.focusAreas ?? [];
 	const focus = focuses.length
 		? focuses[history.length % focuses.length]
 		: "speaking";
 	const plan: JourneyPlan = { scene: lesson.scene, focus: focus ?? "speaking" };
-	// A longer daily goal has room for all three personal exercises. A
-	// short session gets one, favoring a due rule or the chosen skill.
+	// A longer daily goal has room for both personal exercises. A
+	// short session gets one, favoring the chosen skill.
 	const long = (profile.dailyGoal ?? 5) >= 10;
-	const priority =
-		focus === "vocabulary"
-			? [term, review, fix]
-			: focus === "grammar"
-				? [review, fix, term]
-				: [fix, review, term];
+	const priority = focus === "vocabulary" ? [term, fix] : [fix, term];
 	const chosen = priority.find(Boolean);
-	if (review && (long || chosen === review)) plan.reviewId = review.id;
 	if (term && (long || chosen === term))
 		plan.vocabulary = { kind: term.kind, id: term.id };
 	if (fix && (long || chosen === fix))
-		plan.correction = { sessionId: fix.sessionId, sourceId: fix.sourceId };
+		plan.correction = {
+			sourceType: fix.sourceType,
+			sessionId: fix.sessionId,
+			sourceId: fix.sourceId,
+		};
 	return plan;
 }

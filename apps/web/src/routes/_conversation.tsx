@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { Loader } from "lucide-react";
 import { getUser } from "@/functions/get-user";
+import { dashboardHead } from "@/utils/title";
 
 export const Route = createFileRoute("/_conversation")({
 	beforeLoad: async () => {
@@ -12,6 +13,7 @@ export const Route = createFileRoute("/_conversation")({
 		}
 		return { session };
 	},
+	head: dashboardHead,
 	component: ConversationLayout,
 	pendingComponent: ConversationPending,
 });

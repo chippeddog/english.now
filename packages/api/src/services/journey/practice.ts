@@ -1,7 +1,14 @@
 import { createHash } from "node:crypto";
-import type { GrammarSessionItem, JourneyProgress } from "@english.now/db";
+import type { JourneyProgress } from "@english.now/db";
 import { type Lesson, type Material, sceneFor } from "./planner";
 import type { Target } from "./syllabus";
+
+export type JourneyMistake = {
+	name: string;
+	source: string;
+	correction: string;
+	explanation: string;
+};
 
 type Task = {
 	mode: "choose" | "write" | "order" | "listen" | "speak" | "correct" | "read";
@@ -12,7 +19,7 @@ type Task = {
 	tip: string;
 	options?: string[];
 	source?: string;
-	grammar?: { item: GrammarSessionItem; topicId?: string; reviewId?: string };
+	mistake?: JourneyMistake;
 };
 
 function normalize(text: string) {
@@ -60,7 +67,6 @@ export function parseExample(marked: string) {
 }
 
 function patternTask(
-	lesson: Lesson,
 	target: Target,
 	index: number,
 	mode: "choose" | "order" | "write" | "correct",
@@ -69,24 +75,13 @@ function patternTask(
 		target.examples[index] ?? target.examples[0],
 	);
 	const options = shuffled([answer, other], line);
-	// The grammar review player expects a choice task. Keep the exact same
-	// sentence and rule when converting typing and ordering tasks for review.
-	const item: GrammarSessionItem = {
-		id: `${lesson.key}/${target.name}/${index}`,
-		type: "multiple_choice",
-		phase: "controlled",
-		difficulty: lesson.unit.level.startsWith("A")
-			? "easy"
-			: lesson.unit.level.startsWith("B")
-				? "medium"
-				: "hard",
-		prompt,
-		correctAnswer: answer,
-		options,
-		ruleTitle: target.name,
+	const mistake: JourneyMistake = {
+		name: target.name,
+		source: wrong,
+		correction: line,
 		explanation: target.rule,
 	};
-	const base = { mode, line, tip: target.rule, grammar: { item } };
+	const base = { mode, line, tip: target.rule, mistake };
 	if (mode === "order")
 		return {
 			...base,
@@ -135,7 +130,7 @@ function speak(prompt: string, line: string, tip: string): Task {
 	};
 }
 
-function core(lesson: Lesson, plan: JourneyProgress["plan"]) {
+export function coreLesson(lesson: Lesson, plan: JourneyProgress["plan"]) {
 	const { first, second, level } = lesson.unit;
 	const a = parseExample(first.examples[0]);
 	const b = parseExample(second.examples[0]);
@@ -165,8 +160,8 @@ function core(lesson: Lesson, plan: JourneyProgress["plan"]) {
 				line,
 				tip: scene.tip,
 			},
-			patternTask(lesson, first, 2, "correct"),
-			patternTask(lesson, second, 1, "order"),
+			patternTask(first, 2, "correct"),
+			patternTask(second, 1, "order"),
 			speak(
 				scene.followUp,
 				reply,
@@ -181,10 +176,10 @@ function core(lesson: Lesson, plan: JourneyProgress["plan"]) {
 	}
 	if (lesson.kind === "checkpoint") {
 		const tasks: Task[] = [
-			patternTask(lesson, first, 3, "choose"),
-			patternTask(lesson, second, 3, "order"),
-			patternTask(lesson, first, 4, "correct"),
-			patternTask(lesson, second, 4, "write"),
+			patternTask(first, 3, "choose"),
+			patternTask(second, 3, "order"),
+			patternTask(first, 4, "correct"),
+			patternTask(second, 4, "write"),
 			listen(b.line, a.line, second.rule),
 			speak(
 				`${first.production} ${second.production}`,
@@ -195,7 +190,7 @@ function core(lesson: Lesson, plan: JourneyProgress["plan"]) {
 		if (lesson.revisit) {
 			// Ask learners to produce an answer they previously recognized.
 			const reminders = lesson.revisit.map((target, i) => ({
-				...patternTask(lesson, target, 1, i === 1 ? "order" : "write"),
+				...patternTask(target, 1, i === 1 ? "order" : "write"),
 				source: `From earlier in ${level} · ${target.name}`,
 			}));
 			tasks.splice(2, 0, ...reminders);
@@ -211,11 +206,11 @@ function core(lesson: Lesson, plan: JourneyProgress["plan"]) {
 	const target = lesson.unit[lesson.kind];
 	const model = parseExample(target.examples[0]);
 	const tasks: Task[] = [
-		patternTask(lesson, target, 1, "choose"),
-		patternTask(lesson, target, 2, "order"),
+		patternTask(target, 1, "choose"),
+		patternTask(target, 2, "order"),
 		listen(model.line, parseExample(target.examples[1]).line, target.rule),
-		patternTask(lesson, target, 0, "write"),
-		patternTask(lesson, target, 2, "correct"),
+		patternTask(target, 0, "write"),
+		patternTask(target, 2, "correct"),
 		speak(target.production, model.line, target.rule),
 	];
 	// Introduce the unit’s setting with a short message before the role-play.
@@ -244,7 +239,7 @@ export function buildLesson(
 	plan: JourneyProgress["plan"],
 	material: Material,
 ) {
-	const built = core(lesson, plan);
+	const built = coreLesson(lesson, plan);
 	const personal: Task[] = [];
 	if (plan.vocabulary) {
 		const term = material.terms.find(
@@ -261,7 +256,7 @@ export function buildLesson(
 						line: term.text,
 						tip: term.example || term.meaning,
 					}
-				: patternTask(lesson, lesson.unit.first, 1, "order"),
+				: patternTask(lesson.unit.first, 1, "order"),
 		);
 	}
 	if (plan.correction) {
@@ -272,7 +267,7 @@ export function buildLesson(
 			fix
 				? {
 						mode: "choose",
-						source: "Your conversation",
+						source: "Your mistake bank",
 						instruction: "Which version sounds right?",
 						prompt: "",
 						options: shuffled([fix.source, fix.correction], fix.source),
@@ -280,31 +275,12 @@ export function buildLesson(
 						line: fix.correction,
 						tip: fix.explanation,
 					}
-				: patternTask(lesson, lesson.unit.second, 0, "choose"),
+				: patternTask(lesson.unit.second, 0, "choose"),
 		);
 	}
-	if (plan.reviewId) {
-		const review = material.reviews.find((r) => r.id === plan.reviewId);
-		const item = review?.itemSnapshot;
-		personal.push(
-			review && item && typeof item.correctAnswer === "string"
-				? {
-						mode: "choose",
-						source: "Your grammar bank",
-						instruction: "Try this one again",
-						prompt: item.prompt,
-						options: item.options,
-						answer: item.correctAnswer,
-						line: item.prompt.replace(/_{3,}/, item.correctAnswer),
-						tip: item.explanation,
-						grammar: {
-							item,
-							topicId: review.grammarTopicId,
-							reviewId: review.id,
-						},
-					}
-				: patternTask(lesson, lesson.unit.first, 0, "choose"),
-		);
+	// Preserve slot count for legacy in-progress lessons created before reviewId was removed.
+	if ("reviewId" in plan && (plan as { reviewId?: string }).reviewId) {
+		personal.push(patternTask(lesson.unit.first, 0, "choose"));
 	}
 	built.tasks.splice(plan.focus === "vocabulary" ? 0 : 2, 0, ...personal);
 	return built;
@@ -339,7 +315,7 @@ export function presentLesson(
 		total,
 		firstTry: content.tasks.length - missed.length,
 		questions: content.tasks.length,
-		bankCount: missed.filter((i) => content.tasks[i]?.grammar).length,
+		bankCount: missed.filter((i) => content.tasks[i]?.mistake).length,
 		task: task
 			? {
 					token: createHash("sha256")
@@ -415,8 +391,7 @@ export function gradeStep(
 		!correct && !retry ? [...state.missed, state.step] : state.missed;
 	const advances = correct || !retry;
 	const step = state.step + Number(advances);
-	const grammar = !retry && !correct ? task.grammar : undefined;
-	const reviewedId = !retry && correct ? task.grammar?.reviewId : undefined;
+	const banked = !retry && !correct && Boolean(task.mistake);
 	return {
 		update: {
 			step,
@@ -426,13 +401,10 @@ export function gradeStep(
 				step === content.tasks.length + missed.length ? new Date() : null,
 			updatedAt: new Date(),
 		},
-		grammar,
-		reviewedId,
 		feedback: {
 			correct,
 			advances,
-			banked: !!grammar,
-			reviewed: !!reviewedId,
+			banked,
 			line: task.line,
 			tip: task.tip,
 		},

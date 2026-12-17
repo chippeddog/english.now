@@ -20,18 +20,10 @@ import type {
 	LessonTreeUnit,
 	UnitStatus,
 } from "@/types/lesson";
-import { createTitle, PAGE_TITLE } from "@/utils/title";
 import { useTRPC } from "@/utils/trpc";
 
 export const Route = createFileRoute("/_dashboard/lessons")({
 	component: RouteComponent,
-	head: () => ({
-		meta: [
-			{
-				title: createTitle(PAGE_TITLE.lessons),
-			},
-		],
-	}),
 });
 
 const CEFR_LABELS: Record<CefrLevel, string> = {

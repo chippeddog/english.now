@@ -13,18 +13,10 @@ import Logo from "@/components/logo";
 import LeavePracticeDialog from "@/components/session/leave-practice-dialog";
 import SessionLoader from "@/components/session/loader";
 import ReportIssueDialog from "@/components/session/report-issue-dialog";
-import { createTitle } from "@/utils/title";
 import { useTRPC } from "@/utils/trpc";
 
 export const Route = createFileRoute("/_grammar/grammar/$sessionId")({
 	component: GrammarSessionPage,
-	head: () => ({
-		meta: [
-			{
-				title: createTitle("Grammar drill"),
-			},
-		],
-	}),
 });
 
 function GrammarSessionPage() {
@@ -101,9 +93,7 @@ function GrammarSessionPage() {
 	}));
 
 	const topic = sessionData.topic;
-	const topicTitle = sessionData.isMistakeReview
-		? "Grammar review"
-		: (topic?.title ?? "Grammar drill");
+	const topicTitle = topic?.title ?? "Grammar drill";
 	const topicSlug = topic?.slug ?? null;
 
 	return (

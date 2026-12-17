@@ -2,6 +2,7 @@ import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { Loader } from "lucide-react";
 import Logo from "@/components/logo";
 import { getUser } from "@/functions/get-user";
+import { dashboardHead } from "@/utils/title";
 
 export const Route = createFileRoute("/_session")({
 	beforeLoad: async () => {
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/_session")({
 		}
 		return { session };
 	},
+	head: dashboardHead,
 	component: SessionLayout,
 	pendingComponent: SessionPending,
 });

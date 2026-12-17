@@ -1,5 +1,5 @@
 import { useTranslation } from "@english.now/i18n";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, Check, Languages, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -41,10 +41,6 @@ type DrillPlayerProps = {
 	initialAttempts: InitialAttempt[];
 	translationEnabled?: boolean;
 	onToggleTranslation?: () => void;
-	onAfterAnswer?: (input: {
-		item: DrillItem;
-		feedback: FeedbackState;
-	}) => Promise<void> | void;
 	onComplete: () => void;
 };
 
@@ -94,10 +90,10 @@ export default function DrillPlayer({
 	initialAttempts,
 	translationEnabled = false,
 	onToggleTranslation,
-	onAfterAnswer,
 	onComplete,
 }: DrillPlayerProps) {
 	const trpc = useTRPC();
+	const queryClient = useQueryClient();
 	const { t } = useTranslation("app");
 
 	const initialIndex = useMemo(() => {
@@ -129,6 +125,12 @@ export default function DrillPlayer({
 	const completeSession = useMutation(
 		trpc.grammar.completeSession.mutationOptions({
 			onSuccess: () => {
+				void queryClient.invalidateQueries({
+					queryKey: trpc.mistakeBank.pathKey(),
+				});
+				void queryClient.invalidateQueries({
+					queryKey: trpc.journey.pathKey(),
+				});
 				onComplete();
 			},
 			onError: (err) => {
@@ -171,10 +173,6 @@ export default function DrillPlayer({
 	};
 
 	const handleNext = async () => {
-		if (currentItem && feedback && onAfterAnswer) {
-			await onAfterAnswer({ item: currentItem, feedback });
-		}
-
 		setFeedback(null);
 		setUserAnswer("");
 

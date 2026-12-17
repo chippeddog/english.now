@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { getUser } from "@/functions/get-user";
+import { dashboardHead } from "@/utils/title";
 
 export const Route = createFileRoute("/_pronunciation")({
 	beforeLoad: async () => {
@@ -11,6 +12,7 @@ export const Route = createFileRoute("/_pronunciation")({
 		}
 		return { session };
 	},
+	head: dashboardHead,
 	component: PronunciationLayout,
 });
 

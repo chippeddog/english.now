@@ -5,6 +5,7 @@ import { LessonReportIssueContext } from "@/components/lesson/report-issue-conte
 import Logo from "@/components/logo";
 import ReportIssueDialog from "@/components/session/report-issue-dialog";
 import { getUser } from "@/functions/get-user";
+import { dashboardHead } from "@/utils/title";
 
 export const Route = createFileRoute("/_lesson")({
 	beforeLoad: async () => {
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/_lesson")({
 		}
 		return { session };
 	},
+	head: dashboardHead,
 	component: LessonLayout,
 	pendingComponent: LessonPending,
 });

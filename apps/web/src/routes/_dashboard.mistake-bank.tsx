@@ -14,12 +14,10 @@ import { WeeklyFocus } from "@/components/mistake-bank/weekly-focus";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
-import { createTitle } from "@/utils/title";
 import { useTRPC } from "@/utils/trpc";
 
 export const Route = createFileRoute("/_dashboard/mistake-bank")({
 	component: MistakeBankPage,
-	head: () => ({ meta: [{ title: createTitle("Mistake bank") }] }),
 	validateSearch: (search: Record<string, unknown>): { tab?: "phrases" } =>
 		search.tab === "phrases" ? { tab: "phrases" } : {},
 });
@@ -108,16 +106,57 @@ function MistakeBankPage() {
 					</>
 				)
 			)}
-			{!phrases && (
-				<Link
-					to="/grammar/review"
-					className="mt-6 inline-flex min-h-11 items-center gap-1 text-[#5B6478] text-sm hover:text-[#0062CC]"
-				>
-					{t("bank.grammar")}
-					<ChevronRight className="size-4 rtl:rotate-180" />
-				</Link>
-			)}
 		</div>
+	);
+}
+
+function SourceLink({ item }: { item: Item }) {
+	const { t } = useTranslation("app");
+	const className =
+		"inline-flex min-h-10 items-center gap-0.5 text-[#0062CC] text-sm hover:underline sm:ms-auto";
+
+	if (item.sourceType === "grammar") {
+		return (
+			<Link
+				className={className}
+				to="/grammar/$sessionId"
+				params={{ sessionId: item.sessionId }}
+			>
+				{t("bank.sourceGrammar")}
+				<ChevronRight className="size-4 rtl:rotate-180" />
+			</Link>
+		);
+	}
+	if (item.sourceType === "journey") {
+		return (
+			<Link className={className} to="/journey">
+				{t("bank.sourceJourney")}
+				<ChevronRight className="size-4 rtl:rotate-180" />
+			</Link>
+		);
+	}
+	if (item.sourceType === "lesson") {
+		if (!item.sourceMeta?.lessonId) return null;
+		return (
+			<Link
+				className={className}
+				to="/lesson/$lessonId"
+				params={{ lessonId: item.sourceMeta.lessonId }}
+			>
+				{t("bank.sourceLesson")}
+				<ChevronRight className="size-4 rtl:rotate-180" />
+			</Link>
+		);
+	}
+	return (
+		<Link
+			className={className}
+			to="/conversation/$sessionId"
+			params={{ sessionId: item.sessionId }}
+		>
+			{t("bank.source")}
+			<ChevronRight className="size-4 rtl:rotate-180" />
+		</Link>
 	);
 }
 
@@ -158,6 +197,11 @@ function BankList({ items, phrases }: { items: Item[]; phrases: boolean }) {
 							<span dir="auto" className="font-semibold text-base leading-snug">
 								{item.name}
 							</span>
+							{!phrases && (
+								<span className="shrink-0 rounded-md bg-[#F5F7FA] px-2 py-0.5 font-medium text-[#5B6478] text-xs">
+									{t(`bank.activity.${item.sourceType}`)}
+								</span>
+							)}
 							<span
 								className={cn(
 									"shrink-0 rounded-md px-2 py-0.5 font-medium text-xs",
@@ -253,14 +297,7 @@ function BankList({ items, phrases }: { items: Item[]; phrases: boolean }) {
 									</Button>
 								)
 							)}
-							<Link
-								className="inline-flex min-h-10 items-center gap-0.5 text-[#0062CC] text-sm hover:underline sm:ms-auto"
-								to="/conversation/$sessionId"
-								params={{ sessionId: item.sessionId }}
-							>
-								{t("bank.source")}
-								<ChevronRight className="size-4 rtl:rotate-180" />
-							</Link>
+							<SourceLink item={item} />
 						</div>
 					</div>
 				</details>

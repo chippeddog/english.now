@@ -3,7 +3,16 @@
  */
 const BASE_TITLE = "English Now";
 
-export const DEFAULT_TITLE = "English Now - Learn English with AI";
+export const DEFAULT_TITLE = "English Now - Learn & Speak English";
+
+export const DASHBOARD_TITLE = "English Now Web";
+
+export const dashboardHead = () => ({
+	meta: [
+		{ title: DASHBOARD_TITLE },
+		{ name: "robots", content: "noindex, nofollow" },
+	],
+});
 
 export const createTitle = (
 	pageTitle: string,
@@ -33,13 +42,4 @@ export const PAGE_TITLE = {
 	forgotPassword: "Forgot Password",
 	resetPassword: "Reset Password",
 	verifyEmail: "Verify Email",
-	//Dashboard
-	dashboard: "Dashboard",
-	journey: "Journey",
-	lessons: "Lessons",
-	pronunciation: "Pronunciation",
-	vocabulary: "Vocabulary",
-	profile: "Profile",
-	sessions: "Sessions",
-	settings: "Settings",
 };

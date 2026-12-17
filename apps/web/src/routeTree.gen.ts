@@ -62,7 +62,6 @@ import { Route as DashboardCoursesCourseIdRouteImport } from './routes/_dashboar
 import { Route as DashboardPracticeGrammarRouteImport } from './routes/_dashboard.practice.grammar'
 import { Route as DashboardPracticeTutorRouteImport } from './routes/_dashboard.practice.tutor'
 import { Route as GrammarGrammarSessionIdRouteImport } from './routes/_grammar.grammar.$sessionId'
-import { Route as GrammarGrammarReviewRouteImport } from './routes/_grammar.grammar.review'
 import { Route as LessonLessonLessonIdRouteImport } from './routes/_lesson.lesson.$lessonId'
 import { Route as PronunciationPronunciationIndexRouteImport } from './routes/_pronunciation.pronunciation.index'
 import { Route as PronunciationPronunciationSessionIdRouteImport } from './routes/_pronunciation.pronunciation.$sessionId'
@@ -333,11 +332,6 @@ const GrammarGrammarSessionIdRoute = GrammarGrammarSessionIdRouteImport.update({
   path: '/grammar/$sessionId',
   getParentRoute: () => GrammarRoute,
 } as any)
-const GrammarGrammarReviewRoute = GrammarGrammarReviewRouteImport.update({
-  id: '/grammar/review',
-  path: '/grammar/review',
-  getParentRoute: () => GrammarRoute,
-} as any)
 const LessonLessonLessonIdRoute = LessonLessonLessonIdRouteImport.update({
   id: '/lesson/$lessonId',
   path: '/lesson/$lessonId',
@@ -431,7 +425,6 @@ export interface FileRoutesByFullPath {
   '/practice/grammar': typeof DashboardPracticeGrammarRouteWithChildren
   '/practice/tutor': typeof DashboardPracticeTutorRoute
   '/grammar/$sessionId': typeof GrammarGrammarSessionIdRoute
-  '/grammar/review': typeof GrammarGrammarReviewRoute
   '/lesson/$lessonId': typeof LessonLessonLessonIdRoute
   '/pronunciation/$sessionId': typeof PronunciationPronunciationSessionIdRoute
   '/blog/$slug': typeof PublicBlogSlugRoute
@@ -484,7 +477,6 @@ export interface FileRoutesByTo {
   '/practice/grammar': typeof DashboardPracticeGrammarRouteWithChildren
   '/practice/tutor': typeof DashboardPracticeTutorRoute
   '/grammar/$sessionId': typeof GrammarGrammarSessionIdRoute
-  '/grammar/review': typeof GrammarGrammarReviewRoute
   '/lesson/$lessonId': typeof LessonLessonLessonIdRoute
   '/pronunciation/$sessionId': typeof PronunciationPronunciationSessionIdRoute
   '/blog/$slug': typeof PublicBlogSlugRoute
@@ -550,7 +542,6 @@ export interface FileRoutesById {
   '/_dashboard/practice/grammar': typeof DashboardPracticeGrammarRouteWithChildren
   '/_dashboard/practice/tutor': typeof DashboardPracticeTutorRoute
   '/_grammar/grammar/$sessionId': typeof GrammarGrammarSessionIdRoute
-  '/_grammar/grammar/review': typeof GrammarGrammarReviewRoute
   '/_lesson/lesson/$lessonId': typeof LessonLessonLessonIdRoute
   '/_pronunciation/pronunciation/$sessionId': typeof PronunciationPronunciationSessionIdRoute
   '/_public/blog/$slug': typeof PublicBlogSlugRoute
@@ -608,7 +599,6 @@ export interface FileRouteTypes {
     | '/practice/grammar'
     | '/practice/tutor'
     | '/grammar/$sessionId'
-    | '/grammar/review'
     | '/lesson/$lessonId'
     | '/pronunciation/$sessionId'
     | '/blog/$slug'
@@ -661,7 +651,6 @@ export interface FileRouteTypes {
     | '/practice/grammar'
     | '/practice/tutor'
     | '/grammar/$sessionId'
-    | '/grammar/review'
     | '/lesson/$lessonId'
     | '/pronunciation/$sessionId'
     | '/blog/$slug'
@@ -726,7 +715,6 @@ export interface FileRouteTypes {
     | '/_dashboard/practice/grammar'
     | '/_dashboard/practice/tutor'
     | '/_grammar/grammar/$sessionId'
-    | '/_grammar/grammar/review'
     | '/_lesson/lesson/$lessonId'
     | '/_pronunciation/pronunciation/$sessionId'
     | '/_public/blog/$slug'
@@ -1131,13 +1119,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GrammarGrammarSessionIdRouteImport
       parentRoute: typeof GrammarRoute
     }
-    '/_grammar/grammar/review': {
-      id: '/_grammar/grammar/review'
-      path: '/grammar/review'
-      fullPath: '/grammar/review'
-      preLoaderRoute: typeof GrammarGrammarReviewRouteImport
-      parentRoute: typeof GrammarRoute
-    }
     '/_lesson/lesson/$lessonId': {
       id: '/_lesson/lesson/$lessonId'
       path: '/lesson/$lessonId'
@@ -1292,12 +1273,10 @@ const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
 
 interface GrammarRouteChildren {
   GrammarGrammarSessionIdRoute: typeof GrammarGrammarSessionIdRoute
-  GrammarGrammarReviewRoute: typeof GrammarGrammarReviewRoute
 }
 
 const GrammarRouteChildren: GrammarRouteChildren = {
   GrammarGrammarSessionIdRoute: GrammarGrammarSessionIdRoute,
-  GrammarGrammarReviewRoute: GrammarGrammarReviewRoute,
 }
 
 const GrammarRouteWithChildren =

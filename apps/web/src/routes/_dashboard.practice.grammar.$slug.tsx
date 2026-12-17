@@ -7,18 +7,10 @@ import GrammarTheory from "@/components/lesson/theory/grammar-theory";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
-import { createTitle } from "@/utils/title";
 import { useTRPC } from "@/utils/trpc";
 
 export const Route = createFileRoute("/_dashboard/practice/grammar/$slug")({
 	component: GrammarTopicPage,
-	head: () => ({
-		meta: [
-			{
-				title: createTitle("Grammar"),
-			},
-		],
-	}),
 });
 
 function GrammarTopicPage() {

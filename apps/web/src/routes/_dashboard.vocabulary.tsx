@@ -67,20 +67,12 @@ import {
 	VocabularyOnboardingEmpty,
 } from "@/components/vocabulary/vocabulary-empty-state";
 import { cn } from "@/lib/utils";
-import { createTitle, PAGE_TITLE } from "@/utils/title";
 import { useTRPC } from "@/utils/trpc";
 
 const VALID_TABS: readonly VocabTab[] = ["all", "words", "phrases"];
 
 export const Route = createFileRoute("/_dashboard/vocabulary")({
 	component: VocabularyPage,
-	head: () => ({
-		meta: [
-			{
-				title: createTitle(PAGE_TITLE.vocabulary),
-			},
-		],
-	}),
 	validateSearch: (search: Record<string, unknown>): { tab?: VocabTab } => {
 		const tab = search.tab;
 		if (

@@ -6,7 +6,6 @@ import {
 	desc,
 	eq,
 	grammarAttempt,
-	grammarMistake,
 	grammarSession,
 	grammarTopic,
 	grammarTopicRelation,
@@ -17,10 +16,8 @@ import {
 	userProfile,
 } from "@english.now/db";
 import {
-	type GrammarAttempt,
 	type GrammarDiagnoseResult,
 	type GrammarItemPhase,
-	type GrammarSession,
 	type GrammarSessionItem,
 	type GrammarSessionSummary,
 	type GrammarTopic,
@@ -38,10 +35,7 @@ import {
 } from "../services/feature-usage";
 import { generateGrammarDrill } from "../services/generate-grammar-drill";
 import { gradeGrammarFreeAnswer } from "../services/grade-grammar-free-answer";
-import {
-	reviewGrammarMistake,
-	saveGrammarMistake,
-} from "../services/grammar-bank";
+import { countGrammarSessionMistakePatterns } from "../services/mistake-bank-sources";
 import { recordActivity } from "../services/record-activity";
 
 type GrammarTopicStatus =
@@ -448,55 +442,6 @@ function getPhaseAttemptQuality(input: {
 	return input.hintUsed ? 4 : 5;
 }
 
-async function isMistakeReview(userId: string, items: GrammarSessionItem[]) {
-	const itemIds = items.map((item) => item.id);
-	const linkedMistakes =
-		itemIds.length > 0
-			? await db
-					.select({ id: grammarMistake.id })
-					.from(grammarMistake)
-					.where(
-						and(
-							eq(grammarMistake.userId, userId),
-							inArray(grammarMistake.id, itemIds),
-						),
-					)
-			: [];
-
-	return itemIds.length > 0 && linkedMistakes.length === itemIds.length;
-}
-
-async function upsertMistakeBankEntries(input: {
-	userId: string;
-	session: GrammarSession;
-	items: GrammarSessionItem[];
-	attempts: GrammarAttempt[];
-}) {
-	let count = 0;
-
-	for (const attempt of input.attempts) {
-		const item = input.items[attempt.itemIndex];
-		if (!item || item.phase === "diagnose") {
-			continue;
-		}
-
-		if (attempt.isCorrect && !attempt.hintUsed) {
-			continue;
-		}
-
-		count += 1;
-
-		await saveGrammarMistake(
-			input.userId,
-			input.session.grammarTopicId,
-			item,
-			attempt.userAnswer,
-		);
-	}
-
-	return count;
-}
-
 function deriveMastery(
 	status: GrammarTopicStatus,
 	progressRow?: {
@@ -593,19 +538,6 @@ async function getGrammarCatalogState(userId: string) {
 					)
 					.groupBy(grammarPracticeItem.grammarTopicId)
 			: [];
-
-	const [dueMistakesRowResult] = await db
-		.select({
-			count: sql<number>`count(*)`,
-		})
-		.from(grammarMistake)
-		.where(
-			and(
-				eq(grammarMistake.userId, userId),
-				isNull(grammarMistake.retiredAt),
-				sql`${grammarMistake.nextReviewAt} <= now()`,
-			),
-		);
 
 	const progressByTopicId = new Map(
 		progressRows.map((row) => [row.grammarTopicId, row]),
@@ -733,7 +665,6 @@ async function getGrammarCatalogState(userId: string) {
 							activeSessionId: currentTopic.activeSessionId,
 						},
 			recommendedTopicId: currentTopic?.id ?? null,
-			dueMistakesCount: Number(dueMistakesRowResult?.count ?? 0),
 			levelBreakdown: ["A1", "A2", "B1", "B2", "C1", "C2"]
 				.map((level) => {
 					const levelTopics = topicStates.filter(
@@ -1056,7 +987,6 @@ export const grammarRouter = router({
 				topic: topic ?? null,
 				attempts,
 				nativeLanguage,
-				isMistakeReview: await isMistakeReview(userId, session.items ?? []),
 			};
 		}),
 
@@ -1404,17 +1334,19 @@ export const grammarRouter = router({
 
 			const total = practiceItems.length;
 			const scorePercent = total > 0 ? Math.round((correct / total) * 100) : 0;
-			// Review answers are already scheduled individually. Re-inserting them here
-			// would count each miss twice and assign it to the first card’s topic.
-			const reviewing = await isMistakeReview(userId, items);
-			const mistakeBankCount = reviewing
-				? 0
-				: await upsertMistakeBankEntries({
-						userId,
-						session,
-						items,
-						attempts,
-					});
+			const completedAt = new Date();
+			const [topic] = await db
+				.select({ title: grammarTopic.title })
+				.from(grammarTopic)
+				.where(eq(grammarTopic.id, session.grammarTopicId))
+				.limit(1);
+			const mistakeBankCount = countGrammarSessionMistakePatterns({
+				sessionId: session.id,
+				date: completedAt,
+				topicTitle: topic?.title ?? null,
+				items,
+				attempts,
+			});
 			const hintsUsed = attempts.filter((attempt) => attempt.hintUsed).length;
 
 			const summary: GrammarSessionSummary = {
@@ -1446,17 +1378,16 @@ export const grammarRouter = router({
 					summary,
 					hintsUsed,
 					durationSeconds: input.durationSeconds,
-					completedAt: new Date(),
+					completedAt,
 				})
 				.where(eq(grammarSession.id, session.id));
 
-			if (!reviewing)
-				await updateProgress({
-					userId,
-					topicId: session.grammarTopicId,
-					scorePercent,
-					passed: scorePercent >= PASSING_SCORE,
-				});
+			await updateProgress({
+				userId,
+				topicId: session.grammarTopicId,
+				scorePercent,
+				passed: scorePercent >= PASSING_SCORE,
+			});
 
 			recordActivity(userId, "grammar", input.durationSeconds).catch(
 				console.error,
@@ -1482,102 +1413,6 @@ export const grammarRouter = router({
 				);
 
 			return { success: true };
-		}),
-
-	getMistakeBank: protectedProcedure
-		.input(
-			z.object({
-				dueOnly: z.boolean().default(true),
-				limit: z.number().int().min(1).max(50).default(20),
-			}),
-		)
-		.query(async ({ ctx, input }) => {
-			const filters = [
-				eq(grammarMistake.userId, ctx.session.user.id),
-				isNull(grammarMistake.retiredAt),
-			];
-
-			if (input.dueOnly) {
-				filters.push(sql`${grammarMistake.nextReviewAt} <= now()`);
-			}
-
-			return db
-				.select()
-				.from(grammarMistake)
-				.where(and(...filters))
-				.orderBy(asc(grammarMistake.nextReviewAt))
-				.limit(input.limit);
-		}),
-
-	startMistakeReview: protectedProcedure
-		.input(
-			z.object({
-				size: z.number().int().min(1).max(20).default(8),
-			}),
-		)
-		.mutation(async ({ ctx, input }) => {
-			const dueMistakes = await db
-				.select()
-				.from(grammarMistake)
-				.where(
-					and(
-						eq(grammarMistake.userId, ctx.session.user.id),
-						isNull(grammarMistake.retiredAt),
-						sql`${grammarMistake.nextReviewAt} <= now()`,
-					),
-				)
-				.orderBy(asc(grammarMistake.nextReviewAt))
-				.limit(input.size);
-
-			if (dueMistakes.length === 0) {
-				throw new TRPCError({
-					code: "PRECONDITION_FAILED",
-					message: "NO_MISTAKES_DUE",
-				});
-			}
-
-			const firstMistake = dueMistakes[0];
-			if (!firstMistake) {
-				throw new TRPCError({
-					code: "PRECONDITION_FAILED",
-					message: "NO_MISTAKES_DUE",
-				});
-			}
-
-			const sessionId = crypto.randomUUID();
-			const items = dueMistakes.map((mistake) => ({
-				...mistake.itemSnapshot,
-				id: mistake.id,
-			}));
-
-			await db.insert(grammarSession).values({
-				id: sessionId,
-				userId: ctx.session.user.id,
-				grammarTopicId: firstMistake.grammarTopicId,
-				status: "active",
-				phase: "practice",
-				items,
-			});
-
-			return {
-				sessionId,
-				count: dueMistakes.length,
-			};
-		}),
-
-	reviewMistakeAnswer: protectedProcedure
-		.input(
-			z.object({
-				mistakeId: z.string(),
-				quality: z.number().int().min(0).max(5),
-			}),
-		)
-		.mutation(async ({ ctx, input }) => {
-			return reviewGrammarMistake(
-				ctx.session.user.id,
-				input.mistakeId,
-				input.quality,
-			);
 		}),
 
 	getHistory: protectedProcedure

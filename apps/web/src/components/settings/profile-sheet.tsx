@@ -4,6 +4,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { Camera, Loader2, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { ProfileAvatar } from "@/components/profile/identity";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -18,54 +19,50 @@ import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
 import { SettingsSheet } from "./settings-primitives";
 
-function getInitials(name?: string | null) {
-	return (name ?? "?")
-		.split(" ")
-		.map((part) => part[0])
-		.filter(Boolean)
-		.slice(0, 2)
-		.join("")
-		.toUpperCase();
-}
-
 export function ProfileSheet({
+	user,
 	open,
 	onOpenChange,
 }: {
+	user: { name: string; email: string; image?: string | null };
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 }) {
 	const { t } = useTranslation("app");
-	const { data: session } = authClient.useSession();
-	const [name, setName] = useState(session?.user?.name ?? "");
+	const [name, setName] = useState(user.name);
 	const [isUpdatingProfile, setIsUpdatingProfile] = useState(false);
 	const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
 	const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
 	const fileInputRef = useRef<HTMLInputElement>(null);
 
 	useEffect(() => {
-		if (open) {
-			setName(session?.user?.name ?? "");
-			setAvatarPreview(null);
-		}
-	}, [open, session?.user?.name]);
+		if (open) setName(user.name);
+		else setAvatarPreview(null);
+	}, [open, user.name]);
+
+	useEffect(() => {
+		if (!avatarPreview) return;
+		return () => URL.revokeObjectURL(avatarPreview);
+	}, [avatarPreview]);
 
 	const trimmedName = name.trim();
-	const hasNameChanges =
-		trimmedName.length > 0 && trimmedName !== (session?.user?.name ?? "");
+	const hasNameChanges = trimmedName !== user.name;
+	const nameMissing = hasNameChanges && !trimmedName;
 
 	const handleUpdateProfile = async (e: React.FormEvent) => {
 		e.preventDefault();
-		if (!trimmedName) {
-			toast.error(t("settings.profile.toasts.nameRequired"));
+		if (
+			!hasNameChanges ||
+			nameMissing ||
+			isUpdatingProfile ||
+			isUploadingAvatar
+		)
 			return;
-		}
 
 		setIsUpdatingProfile(true);
 		try {
-			await authClient.updateUser({
-				name: trimmedName,
-			});
+			const { error } = await authClient.updateUser({ name: trimmedName });
+			if (error) throw error;
 			toast.success(t("settings.profile.toasts.profileUpdated"));
 			onOpenChange(false);
 		} catch (error) {
@@ -91,11 +88,7 @@ export function ProfileSheet({
 			return;
 		}
 
-		const reader = new FileReader();
-		reader.onload = (event) => {
-			setAvatarPreview(event.target?.result as string);
-		};
-		reader.readAsDataURL(file);
+		setAvatarPreview(URL.createObjectURL(file));
 
 		setIsUploadingAvatar(true);
 		try {
@@ -117,9 +110,8 @@ export function ProfileSheet({
 
 			const { publicUrl } = (await response.json()) as { publicUrl: string };
 
-			await authClient.updateUser({
-				image: publicUrl,
-			});
+			const { error } = await authClient.updateUser({ image: publicUrl });
+			if (error) throw error;
 
 			toast.success(t("settings.profile.toasts.avatarUpdated"));
 		} catch (error) {
@@ -135,7 +127,7 @@ export function ProfileSheet({
 		}
 	};
 
-	const currentAvatar = avatarPreview || session?.user?.image;
+	const currentAvatar = avatarPreview || user.image;
 
 	return (
 		<SettingsSheet
@@ -157,7 +149,12 @@ export function ProfileSheet({
 						type="submit"
 						form="settings-profile-form"
 						variant="gradientBlue"
-						disabled={!hasNameChanges || isUpdatingProfile}
+						disabled={
+							!hasNameChanges ||
+							nameMissing ||
+							isUpdatingProfile ||
+							isUploadingAvatar
+						}
 						className="rounded-xl"
 					>
 						{isUpdatingProfile ? (
@@ -177,21 +174,16 @@ export function ProfileSheet({
 					<button
 						type="button"
 						onClick={() => fileInputRef.current?.click()}
-						disabled={isUploadingAvatar}
+						disabled={isUploadingAvatar || isUpdatingProfile}
+						aria-label={t("settings.profile.avatarHelp")}
 						className="group relative size-14 shrink-0 cursor-pointer overflow-hidden rounded-full ring-1 ring-[rgba(23,32,51,0.08)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#28A4FE]"
 					>
-						{currentAvatar ? (
-							<img
-								src={currentAvatar}
-								alt={session?.user?.name ?? t("settings.profile.avatarAlt")}
-								className="size-full object-cover"
-							/>
-						) : (
-							<div className="flex size-full select-none items-center justify-center bg-[#172033] font-semibold text-base text-white">
-								{getInitials(session?.user?.name)}
-							</div>
-						)}
-						<div className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 transition-opacity group-hover:opacity-100">
+						<ProfileAvatar
+							name={user.name}
+							image={currentAvatar}
+							className="size-full"
+						/>
+						<div className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 transition-opacity group-hover:opacity-100 group-disabled:opacity-100">
 							{isUploadingAvatar ? (
 								<Loader2 className="size-5 animate-spin text-white" />
 							) : (
@@ -210,8 +202,8 @@ export function ProfileSheet({
 						<button
 							type="button"
 							onClick={() => fileInputRef.current?.click()}
-							disabled={isUploadingAvatar}
-							className="cursor-pointer font-medium text-[#1D92FB] text-sm hover:underline disabled:opacity-60"
+							disabled={isUploadingAvatar || isUpdatingProfile}
+							className="cursor-pointer font-medium text-[#0062CC] text-sm hover:underline disabled:opacity-60"
 						>
 							{t("settings.profile.avatarHelp")}
 						</button>
@@ -227,11 +219,23 @@ export function ProfileSheet({
 					</Label>
 					<Input
 						id="settings-name"
+						disabled={isUpdatingProfile}
+						aria-invalid={nameMissing}
+						aria-describedby={nameMissing ? "settings-name-error" : undefined}
 						value={name}
 						onChange={(e) => setName(e.target.value)}
 						placeholder={t("settings.profile.namePlaceholder")}
 						className="h-10 rounded-xl border-[rgba(23,32,51,0.12)] shadow-none"
 					/>
+					{nameMissing && (
+						<p
+							id="settings-name-error"
+							role="alert"
+							className="text-red-700 text-sm"
+						>
+							{t("settings.profile.toasts.nameRequired")}
+						</p>
+					)}
 				</div>
 
 				<div className="space-y-2">
@@ -240,8 +244,8 @@ export function ProfileSheet({
 					</Label>
 					<Input
 						id="settings-email"
-						value={session?.user?.email ?? ""}
-						disabled
+						value={user.email}
+						readOnly
 						className="h-10 rounded-xl border-[rgba(23,32,51,0.08)] bg-[#F5F7FA] text-[#5B6478] shadow-none"
 					/>
 					<p className="text-[#5B6478] text-xs">

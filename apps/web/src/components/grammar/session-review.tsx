@@ -162,11 +162,11 @@ export default function SessionReview({
 					<Button
 						type="button"
 						variant="outline"
-						onClick={() => navigate({ to: "/grammar/review" })}
+						onClick={() => navigate({ to: "/mistake-bank" })}
 						className="h-10 rounded-xl"
 					>
 						<Sparkles className="size-4" />
-						{t("grammar.review.bank")}
+						{t("bank.open")}
 					</Button>
 				</div>
 			</div>

@@ -7,12 +7,10 @@ import { Path } from "@/components/journey/path";
 import { Practice } from "@/components/journey/practice";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { createTitle, PAGE_TITLE } from "@/utils/title";
 import { useTRPC } from "@/utils/trpc";
 
 export const Route = createFileRoute("/_dashboard/journey")({
 	component: Journey,
-	head: () => ({ meta: [{ title: createTitle(PAGE_TITLE.journey) }] }),
 });
 
 export function Journey() {

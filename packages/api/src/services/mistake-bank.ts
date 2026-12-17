@@ -1,15 +1,27 @@
 import { createHash } from "node:crypto";
-import type { BankProgress, ConversationReviewProblem } from "@english.now/db";
+import type {
+	BankProgress,
+	BankSourceType,
+	ConversationReviewProblem,
+} from "@english.now/db";
 import { applySm2Review, SM2_INITIAL_EASE_FACTOR } from "./sm-2";
 
+export type BankSourceMeta = {
+	label?: string;
+	lessonId?: string;
+	topicSlug?: string;
+};
+
 export type BankReport = {
+	sourceType?: BankSourceType;
 	sessionId: string;
 	date: Date;
 	problems: ConversationReviewProblem[];
 	partial?: boolean;
+	sourceMeta?: BankSourceMeta;
 };
 
-function normalize(text = "") {
+export function normalizeBankText(text = "") {
 	return (
 		text
 			.normalize("NFKC")
@@ -20,18 +32,27 @@ function normalize(text = "") {
 	);
 }
 
+const normalize = normalizeBankText;
+
 const labels = new Map([
 	["past simple", "Past tense"],
 	["simple past", "Past tense"],
 	["simple past tense", "Past tense"],
 	["past simple tense", "Past tense"],
+	["present simple", "Present simple"],
+	["simple present", "Present simple"],
+	["present continuous", "Present continuous"],
+	["present progressive", "Present continuous"],
+	["present perfect", "Present perfect"],
 	["article", "Articles"],
+	["articles a an the", "Articles"],
 	["article usage", "Articles"],
 	["article use", "Articles"],
 	["preposition", "Prepositions"],
 	["preposition use", "Prepositions"],
 	["preposition usage", "Prepositions"],
 	["subject verb agreement", "Subject–verb agreement"],
+	["verb to be", "Verb to be"],
 ]);
 
 // Keep private expressions out of the progress table and request keys.
@@ -103,9 +124,15 @@ function exampleFor(report: BankReport, problem: ConversationReviewProblem) {
 			subtype ||
 			(problem.type === "grammar" ? "Grammar" : "Word choice");
 	const kind = phrase ? "phrase" : problem.type;
+	const sourceType: BankSourceType = report.sourceType ?? "conversation";
 	return {
 		key: digest(phrase ? "phrase" : "pattern", normalize(name)),
-		sourceId: digest(report.sessionId, problem.id),
+		sourceId:
+			sourceType === "conversation"
+				? digest(report.sessionId, problem.id)
+				: digest(sourceType, report.sessionId, problem.id),
+		sourceType,
+		sourceMeta: report.sourceMeta,
 		sessionId: report.sessionId,
 		seenAt: report.date,
 		kind,
@@ -196,9 +223,11 @@ export function buildMistakeBank(
 		}
 	}
 	const saved = new Map(progress.map((p) => [p.itemKey, p]));
-	// Only full reports can support an inference that an error didn't recur.
+	// Only full conversation reports can support an inference that an error didn't recur.
 	const thirdLatestTalk = reports
-		.filter((r) => !r.partial)
+		.filter(
+			(r) => (r.sourceType ?? "conversation") === "conversation" && !r.partial,
+		)
 		.map((r) => r.date)
 		.sort((a, b) => b.getTime() - a.getTime())[2];
 	const items = Array.from(groups.values(), ({ example, count }) =>

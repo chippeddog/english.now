@@ -1,0 +1,1 @@
+DROP TABLE "grammar_mistake" CASCADE;

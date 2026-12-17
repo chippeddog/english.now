@@ -94,7 +94,7 @@ export function WeeklyFocus({ items }: { items: Item[] }) {
 								{item.name}
 							</h3>
 							<p className="mt-0.5 text-[#5B6478] text-[13px]">
-								{t("bank.talks", { count: item.count })}
+								{t("bank.occurrences", { count: item.count })}
 							</p>
 						</div>
 						<PatternProgress item={item} />

@@ -32,6 +32,9 @@ export const mistakeBankRouter = router({
 			z.object({
 				key: z.string().length(64),
 				sourceId: z.string().length(64),
+				sourceType: z
+					.enum(["conversation", "grammar", "journey", "lesson"])
+					.optional(),
 				sessionId: z.string().min(1).max(256),
 				revision: z.number().int().nonnegative(),
 				answer: z.union([
@@ -61,6 +64,7 @@ export const mistakeBankRouter = router({
 			);
 			if (
 				!item ||
+				item.sourceType !== (input.sourceType ?? "conversation") ||
 				item.sessionId !== input.sessionId ||
 				item.sourceId !== input.sourceId ||
 				input.revision !== item.revision

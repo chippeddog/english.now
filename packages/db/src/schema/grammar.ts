@@ -558,41 +558,6 @@ export const grammarAttempt = pgTable(
 	}),
 );
 
-export const grammarMistake = pgTable(
-	"grammar_mistake",
-	{
-		id: text("id").primaryKey(),
-		userId: text("user_id")
-			.notNull()
-			.references(() => user.id, { onDelete: "cascade" }),
-		grammarTopicId: text("grammar_topic_id")
-			.notNull()
-			.references(() => grammarTopic.id, { onDelete: "cascade" }),
-		ruleTitle: text("rule_title").notNull(),
-		fingerprint: text("fingerprint").notNull(),
-		itemSnapshot: jsonb("item_snapshot").$type<GrammarSessionItem>().notNull(),
-		lastUserAnswer: text("last_user_answer"),
-		timesWrong: integer("times_wrong").notNull().default(1),
-		timesRight: integer("times_right").notNull().default(0),
-		easeFactor: real("ease_factor").notNull().default(2.5),
-		intervalDays: integer("interval_days").notNull().default(0),
-		repetitions: integer("repetitions").notNull().default(0),
-		nextReviewAt: timestamp("next_review_at").notNull(),
-		lastAttemptAt: timestamp("last_attempt_at").notNull().defaultNow(),
-		retiredAt: timestamp("retired_at"),
-		createdAt: timestamp("created_at").notNull().defaultNow(),
-		updatedAt: timestamp("updated_at").notNull().defaultNow(),
-	},
-	(t) => ({
-		userIdx: index("grammar_mistake_user_idx").on(t.userId, t.nextReviewAt),
-		topicIdx: index("grammar_mistake_topic_idx").on(t.grammarTopicId),
-		fingerprintUq: uniqueIndex("grammar_mistake_fingerprint_uq").on(
-			t.userId,
-			t.fingerprint,
-		),
-	}),
-);
-
 export type GrammarTopic = typeof grammarTopic.$inferSelect;
 export type NewGrammarTopic = typeof grammarTopic.$inferInsert;
 export type GrammarTopicRelation = typeof grammarTopicRelation.$inferSelect;
@@ -609,5 +574,3 @@ export type GrammarSession = typeof grammarSession.$inferSelect;
 export type NewGrammarSession = typeof grammarSession.$inferInsert;
 export type GrammarAttempt = typeof grammarAttempt.$inferSelect;
 export type NewGrammarAttempt = typeof grammarAttempt.$inferInsert;
-export type GrammarMistake = typeof grammarMistake.$inferSelect;
-export type NewGrammarMistake = typeof grammarMistake.$inferInsert;

@@ -124,11 +124,16 @@ export function LessonExercise({
 	const mutation = useMutation(
 		trpc.mistakeBank.answer.mutationOptions({
 			gcTime: 0,
-			onSettled: () =>
-				client.invalidateQueries({
+			onSettled: () => {
+				void client.invalidateQueries({
 					queryKey: trpc.mistakeBank.pathKey(),
 					refetchType: mounted.current ? "none" : "active",
-				}),
+				});
+				void client.invalidateQueries({
+					queryKey: trpc.journey.pathKey(),
+					refetchType: mounted.current ? "none" : "active",
+				});
+			},
 		}),
 	);
 	const result = mutation.data;
@@ -160,6 +165,7 @@ export function LessonExercise({
 			{
 				key: item.key,
 				sourceId: item.sourceId,
+				sourceType: item.sourceType,
 				sessionId: item.sessionId,
 				revision,
 				answer,

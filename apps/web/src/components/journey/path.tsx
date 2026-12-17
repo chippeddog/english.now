@@ -1,5 +1,6 @@
 import type { AppRouter } from "@english.now/api/routers/index";
 import { useTranslation } from "@english.now/i18n";
+import { Link } from "@tanstack/react-router";
 import type { inferRouterOutputs } from "@trpc/server";
 import {
 	BookOpen,
@@ -17,7 +18,6 @@ import {
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { GrammarBank } from "./grammar-bank";
 
 export type Course = inferRouterOutputs<AppRouter>["journey"]["get"];
 export type Lesson = inferRouterOutputs<AppRouter>["journey"]["start"];
@@ -116,8 +116,7 @@ function PersonalPractice({ personal }: { personal: Course["personal"] }) {
 	const { t } = useTranslation("app");
 	const items = [
 		[BookOpen, personal.word, t("journey.word")],
-		[MessagesSquare, personal.correction, t("journey.conversation")],
-		[NotebookPen, personal.grammar, t("journey.bank")],
+		[NotebookPen, personal.correction, t("bank.title")],
 	] as const;
 	if (!items.some(([, value]) => value)) return null;
 	return (
@@ -329,7 +328,6 @@ export function Path({
 				<h1 className="font-geist-serif text-[32px] leading-tight tracking-[-0.035em] sm:text-4xl">
 					{t("journey.title")}
 				</h1>
-				<GrammarBank due={course.due} />
 			</header>
 			<LevelBanner
 				course={course}

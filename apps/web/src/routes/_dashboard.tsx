@@ -8,6 +8,7 @@ import { AppMobileNav, AppSidebar } from "@/components/app/sidebar";
 import RouteLoader from "@/components/loader";
 import { getProfile } from "@/functions/get-profile";
 import { getUser } from "@/functions/get-user";
+import { dashboardHead } from "@/utils/title";
 
 export const Route = createFileRoute("/_dashboard")({
 	beforeLoad: async ({ context }) => {
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/_dashboard")({
 
 		return { session };
 	},
+	head: dashboardHead,
 	component: DashboardLayout,
 	pendingComponent: DashboardPending,
 });

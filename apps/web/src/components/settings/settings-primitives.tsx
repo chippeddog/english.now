@@ -1,7 +1,7 @@
 import { useTranslation } from "@english.now/i18n";
 import { Loader2 } from "lucide-react";
 import type * as React from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -43,146 +43,54 @@ function useIsMobileSheet() {
 	return isMobile;
 }
 
-export function SettingsGroup({
-	id,
-	title,
-	children,
-	className,
-}: {
-	id?: string;
-	title?: string;
-	children: React.ReactNode;
-	className?: string;
-}) {
-	return (
-		<section id={id} className={cn("scroll-mt-8", className)}>
-			{title ? (
-				<h2 className="mb-2 px-1 font-medium text-[#5B6478] text-[13px] leading-none">
-					{title}
-				</h2>
-			) : null}
-			<div className="divide-y divide-[rgba(23,32,51,0.06)] overflow-hidden rounded-2xl border border-[rgba(23,32,51,0.08)] bg-white shadow-[0_1px_2px_rgba(23,32,51,0.04)]">
-				{children}
-			</div>
-		</section>
-	);
-}
-
 export function SettingsRow({
-	icon,
 	label,
-	description,
 	value,
-	valueLeading,
-	trailing,
 	onClick,
-	href,
-	external = false,
-	destructive = false,
-	isLoading = false,
-	showChevron,
-	disabled = false,
-	className,
+	disabled,
 }: {
-	icon?: React.ReactNode;
 	label: string;
-	description?: string;
 	value?: React.ReactNode;
-	valueLeading?: React.ReactNode;
-	trailing?: React.ReactNode;
 	onClick?: () => void;
-	href?: string;
-	external?: boolean;
-	destructive?: boolean;
-	isLoading?: boolean;
-	showChevron?: boolean;
 	disabled?: boolean;
-	className?: string;
 }) {
-	const isInteractive = Boolean(onClick || href);
-	const shouldShowChevron = showChevron ?? (isInteractive && !destructive);
-
-	const rowClassName = cn(
-		"group flex min-h-[54px] w-full touch-manipulation items-center gap-3.5 px-4 py-3 text-left transition-colors [-webkit-tap-highlight-color:transparent]",
-		isInteractive &&
-			!disabled &&
-			"cursor-pointer hover:bg-[#F5F7FA] focus-visible:bg-[#F5F7FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28A4FE]/40 focus-visible:ring-inset active:bg-[#EEF2F7]",
-		disabled && "cursor-not-allowed opacity-60",
-		className,
+	const layout = cn(
+		"flex min-h-[50px] w-full items-center gap-3 px-4 py-3 text-start text-[#172033] text-sm [overflow-wrap:anywhere] sm:px-5",
+		value != null &&
+			"grid grid-cols-[35%_minmax(0,1fr)_auto] sm:grid-cols-[9rem_minmax(0,1fr)_auto]",
 	);
-
 	const content = (
 		<>
-			{icon ? (
-				<span
+			<span className={value == null ? "flex-1 font-medium" : "text-[#5B6478]"}>
+				{label}
+			</span>
+			{value != null && (
+				<span className={cn("min-w-0", !onClick && "col-span-2")}>{value}</span>
+			)}
+			{onClick && (
+				<ChevronRightIcon
 					aria-hidden="true"
-					className={cn(
-						"flex size-5 shrink-0 items-center justify-center",
-						destructive ? "text-red-600" : "text-[#5B6478]",
-					)}
-				>
-					{icon}
-				</span>
-			) : null}
-
-			<span className="min-w-0 flex-1">
-				<span
-					className={cn(
-						"block truncate font-medium text-[15px] leading-snug",
-						destructive ? "text-red-600" : "text-[#172033]",
-					)}
-				>
-					{label}
-				</span>
-				{description ? (
-					<span className="mt-0.5 block truncate text-[#5B6478] text-[13px] leading-snug">
-						{description}
-					</span>
-				) : null}
-			</span>
-
-			<span className="flex max-w-[52%] shrink-0 items-center gap-2">
-				{valueLeading}
-				{value !== undefined && value !== null && value !== "" ? (
-					<span className="truncate text-[#5B6478] text-sm">{value}</span>
-				) : null}
-				{trailing}
-				{isLoading ? (
-					<Loader2 className="size-4 shrink-0 animate-spin text-[#8892A4]" />
-				) : shouldShowChevron ? (
-					<ChevronRightIcon className="size-4 shrink-0 text-[#8892A4] transition-transform duration-150 group-hover:translate-x-0.5" />
-				) : null}
-			</span>
+					className="size-4 shrink-0 text-[#8892A4] group-hover:text-[#172033] rtl:rotate-180"
+				/>
+			)}
 		</>
 	);
 
-	if (href) {
-		return (
-			<a
-				href={href}
-				target={external ? "_blank" : undefined}
-				rel={external ? "noopener noreferrer" : undefined}
-				className={rowClassName}
-			>
-				{content}
-			</a>
-		);
-	}
+	if (!onClick) return <div className={layout}>{content}</div>;
 
-	if (onClick) {
-		return (
-			<button
-				type="button"
-				onClick={onClick}
-				disabled={disabled || isLoading}
-				className={rowClassName}
-			>
-				{content}
-			</button>
-		);
-	}
-
-	return <div className={rowClassName}>{content}</div>;
+	return (
+		<button
+			type="button"
+			onClick={onClick}
+			disabled={disabled}
+			className={cn(
+				layout,
+				"group cursor-pointer touch-manipulation transition-colors hover:bg-[#F5F7FA] focus-visible:bg-[#F5F7FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-inset active:bg-[#EEF1F5] disabled:cursor-wait",
+			)}
+		>
+			{content}
+		</button>
+	);
 }
 
 export function SettingsSheet({
@@ -203,17 +111,45 @@ export function SettingsSheet({
 	className?: string;
 }) {
 	const isMobile = useIsMobileSheet();
+	const trigger = useRef<HTMLElement | null>(null);
+
+	// Sheets are opened by controlled rows, outside Radix's trigger context.
+	function rememberTrigger(event: Event) {
+		trigger.current =
+			document.activeElement instanceof HTMLElement
+				? document.activeElement
+				: null;
+		const content = event.currentTarget;
+		if (!(content instanceof HTMLElement) || content.querySelector("input"))
+			return;
+		const selected = content.querySelector<HTMLElement>(
+			'[aria-pressed="true"]',
+		);
+		if (selected) {
+			event.preventDefault();
+			selected.focus();
+		}
+	}
+
+	function restoreFocus(event: Event) {
+		if (trigger.current?.isConnected) {
+			event.preventDefault();
+			trigger.current.focus({ preventScroll: true });
+		}
+	}
 
 	if (isMobile) {
 		return (
 			<Drawer open={open} onOpenChange={onOpenChange}>
 				<DrawerContent
+					onOpenAutoFocus={rememberTrigger}
+					onCloseAutoFocus={restoreFocus}
 					className={cn(
 						"max-h-[88dvh] rounded-t-3xl bg-white pb-[calc(1rem+env(safe-area-inset-bottom))]",
 						className,
 					)}
 				>
-					<DrawerHeader className="px-5 pt-4 pb-2 text-left">
+					<DrawerHeader className="px-5 pt-4 pb-2 text-start">
 						<DrawerTitle className="font-semibold text-[#172033] text-lg">
 							{title}
 						</DrawerTitle>
@@ -239,12 +175,14 @@ export function SettingsSheet({
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent
+				onOpenAutoFocus={rememberTrigger}
+				onCloseAutoFocus={restoreFocus}
 				className={cn(
-					"flex max-h-[85dvh] flex-col gap-0 overflow-hidden rounded-3xl border border-[rgba(23,32,51,0.08)] bg-white p-0 shadow-[0_24px_60px_-15px_rgba(23,32,51,0.18)] sm:max-w-[440px]",
+					"flex max-h-[85dvh] flex-col gap-0 overflow-hidden rounded-3xl border border-[rgba(23,32,51,0.08)] bg-white p-0 shadow-[0_24px_60px_-15px_rgba(23,32,51,0.18)] sm:max-w-[440px] rtl:[&>button]:right-auto rtl:[&>button]:left-4",
 					className,
 				)}
 			>
-				<DialogHeader className="px-6 pt-6 pb-3 text-left">
+				<DialogHeader className="ps-6 pe-14 pt-6 pb-3 text-start sm:text-start">
 					<DialogTitle className="font-semibold text-[#172033] text-lg">
 						{title}
 					</DialogTitle>
@@ -312,12 +250,14 @@ export function OptionPickerSheet({
 	const { t } = useTranslation("app");
 	const [query, setQuery] = useState("");
 	const [draft, setDraft] = useState<string[]>(selected);
+	const wasOpen = useRef(false);
 
 	useEffect(() => {
-		if (open) {
+		if (open && !wasOpen.current) {
 			setDraft(selected);
 			setQuery("");
 		}
+		wasOpen.current = open;
 	}, [open, selected]);
 
 	const filteredOptions = useMemo(() => {
@@ -333,7 +273,6 @@ export function OptionPickerSheet({
 	const toggleItem = (id: string) => {
 		if (!multiple) {
 			onSelectSingle?.(id);
-			onOpenChange(false);
 			return;
 		}
 		setDraft((current) =>
@@ -381,11 +320,14 @@ export function OptionPickerSheet({
 			description={description}
 			footer={footer}
 		>
-			<div className="space-y-3">
+			<div className="space-y-3" aria-busy={isSaving}>
 				{searchable ? (
 					<div className="relative">
 						<SearchIcon className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3 size-4 text-[#8892A4]" />
 						<Input
+							aria-label={
+								searchPlaceholder ?? t("settings.common.searchPlaceholder")
+							}
 							value={query}
 							onChange={(event) => setQuery(event.target.value)}
 							placeholder={
@@ -420,10 +362,13 @@ export function OptionPickerSheet({
 								<button
 									key={option.id}
 									type="button"
+									aria-pressed={isSelected}
+									disabled={isSaving}
 									onClick={() => toggleItem(option.id)}
 									className={cn(
-										"flex min-h-[50px] w-full cursor-pointer touch-manipulation items-center gap-3 px-3.5 py-2.5 text-left transition-colors [-webkit-tap-highlight-color:transparent] hover:bg-[#F5F7FA] active:bg-[#EEF2F7]",
+										"flex min-h-[50px] w-full cursor-pointer touch-manipulation items-center gap-3 px-3.5 py-2.5 text-start transition-colors [-webkit-tap-highlight-color:transparent] hover:bg-[#F5F7FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-inset active:bg-[#EEF2F7]",
 										isSelected && "bg-[#F5FAFF] hover:bg-[#EEF7FF]",
+										isSaving && "cursor-wait opacity-70",
 									)}
 								>
 									{option.leading ? (
@@ -432,11 +377,11 @@ export function OptionPickerSheet({
 										</span>
 									) : null}
 									<span className="min-w-0 flex-1">
-										<span className="block truncate font-medium text-[#172033] text-sm">
+										<span className="block font-medium text-[#172033] text-sm">
 											{option.label}
 										</span>
 										{option.description ? (
-											<span className="mt-0.5 block truncate text-[#5B6478] text-xs">
+											<span className="mt-0.5 block text-[#5B6478] text-xs">
 												{option.description}
 											</span>
 										) : null}

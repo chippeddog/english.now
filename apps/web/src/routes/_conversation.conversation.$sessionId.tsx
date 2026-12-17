@@ -7,14 +7,12 @@ import { toast } from "sonner";
 import PracticeView from "@/components/conversation/practice-view";
 import { ConversationReviewScreen } from "@/components/conversation/review/conversation-review-screen";
 import { Button } from "@/components/ui/button";
-import { createTitle } from "@/utils/title";
 import { useTRPC } from "@/utils/trpc";
 
 export const Route = createFileRoute("/_conversation/conversation/$sessionId")({
 	component: ConversationPage,
 	validateSearch: (search: Record<string, unknown>): { voice?: boolean } =>
 		search.voice === true || search.voice === "true" ? { voice: true } : {},
-	head: () => ({ meta: [{ title: createTitle("AI tutor") }] }),
 });
 
 function ConversationPage() {

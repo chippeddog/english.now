@@ -488,12 +488,6 @@ function AccountSwitcher({
 				<DropdownMenuSeparator className="mx-1 my-1.5 bg-[rgba(23,32,51,0.07)]" />
 				<div className="flex flex-col gap-0.5">
 					<DropdownMenuItem asChild className={PROFILE_MENU_ITEM_CLASS}>
-						<Link to="/profile">
-							<UserIcon className="size-4 text-[#5B6478]" />
-							{t("nav.profile")}
-						</Link>
-					</DropdownMenuItem>
-					<DropdownMenuItem asChild className={PROFILE_MENU_ITEM_CLASS}>
 						<Link to="/settings">
 							<SettingsIcon className="size-4 text-[#5B6478]" />
 							{t("nav.settings")}
@@ -515,9 +509,6 @@ function AccountSwitcher({
 						>
 							<LanguagesIcon className="size-4 text-[#5B6478]" />
 							<span className="flex-1 truncate">{t("nav.language")}</span>
-							<span className="max-w-[76px] truncate text-[#5B6478] text-xs">
-								{languageNames[language]}
-							</span>
 						</DropdownMenuSubTrigger>
 						<DropdownMenuSubContent
 							sideOffset={8}
@@ -543,6 +534,7 @@ function AccountSwitcher({
 							))}
 						</DropdownMenuSubContent>
 					</DropdownMenuSub>
+					<DropdownMenuSeparator className="mx-1 my-1.5 bg-[rgba(23,32,51,0.07)]" />
 					<DropdownMenuItem
 						onSelect={onOpenFeedback}
 						className={PROFILE_MENU_ITEM_CLASS}

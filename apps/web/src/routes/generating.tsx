@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { getProfile } from "@/functions/get-profile";
 import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
+import { dashboardHead } from "@/utils/title";
 import { useTRPC } from "@/utils/trpc";
 
 export const Route = createFileRoute("/generating")({
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/generating")({
 		}
 		return { profile };
 	},
+	head: dashboardHead,
 	component: GeneratingPage,
 });
 

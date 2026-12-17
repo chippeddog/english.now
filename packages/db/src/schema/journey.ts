@@ -7,6 +7,7 @@ import {
 	timestamp,
 } from "drizzle-orm/pg-core";
 import { user } from "./auth";
+import type { BankSourceType } from "./mistake-bank";
 
 // Personal content stays with its owner. Re-resolve these references with
 // current permissions whenever a learner resumes a lesson.
@@ -14,8 +15,11 @@ export type JourneyPlan = {
 	scene: string;
 	focus: string;
 	vocabulary?: { kind: "word" | "phrase"; id: string };
-	correction?: { sessionId: string; sourceId: string };
-	reviewId?: string;
+	correction?: {
+		sourceType?: BankSourceType;
+		sessionId: string;
+		sourceId: string;
+	};
 };
 
 export const journeyProgress = pgTable(

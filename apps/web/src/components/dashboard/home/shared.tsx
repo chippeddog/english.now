@@ -23,11 +23,7 @@ const CEFR_BADGE: Record<string, string> = {
 export function Panel({ className, ...props }: ComponentProps<"section">) {
 	return (
 		<section
-			className={cn(
-				"rounded-2xl border bg-white shadow-[0_1px_2px_rgba(23,32,51,0.04)]",
-				RULE,
-				className,
-			)}
+			className={cn("rounded-2xl border bg-white", RULE, className)}
 			{...props}
 		/>
 	);
@@ -51,6 +47,38 @@ export function PanelHeader({
 		>
 			<h2 className="font-semibold text-[#172033] text-[15px]">{title}</h2>
 			{action}
+		</div>
+	);
+}
+
+export function PanelGroup({
+	id,
+	title,
+	className,
+	action,
+	children,
+}: {
+	id?: string;
+	title?: string;
+	className?: string;
+	action?: ReactNode;
+	children: ReactNode;
+}) {
+	return (
+		<div
+			id={id}
+			className={cn("min-w-0 scroll-mt-20 lg:scroll-mt-8", className)}
+		>
+			{title && (
+				<PanelHeader
+					title={title}
+					action={action}
+					className="mb-2.5 p-0 tracking-[-0.012em]"
+				/>
+			)}
+			<Panel className="divide-y divide-[rgba(23,32,51,0.08)] overflow-hidden">
+				{children}
+			</Panel>
 		</div>
 	);
 }

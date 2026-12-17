@@ -7,7 +7,6 @@ import { toast } from "sonner";
 import DailyReviewCards from "@/components/dashboard/home/daily-review-cards";
 import PracticeHub from "@/components/dashboard/home/practice-hub";
 import TutorPractice from "@/components/dashboard/home/tutor-practice";
-import { createTitle, PAGE_TITLE } from "@/utils/title";
 import { useTRPC } from "@/utils/trpc";
 import UpgradeSuccessOverlay from "../components/dashboard/upgrade-success-overlay";
 
@@ -17,13 +16,6 @@ export const Route = createFileRoute("/_dashboard/dashboard")({
 			search.paddle === true || search.paddle === "true" ? true : undefined,
 	}),
 	component: RouteComponent,
-	head: () => ({
-		meta: [
-			{
-				title: createTitle(PAGE_TITLE.dashboard),
-			},
-		],
-	}),
 });
 
 function getGreetingKey(timezone: string) {

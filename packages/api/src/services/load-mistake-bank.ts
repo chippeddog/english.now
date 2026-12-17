@@ -1,26 +1,54 @@
 import {
 	and,
+	asc,
+	type BankSourceType,
 	bankProgress,
 	type ConversationReviewProblem,
 	conversationSession,
+	curriculumLesson,
 	db,
 	desc,
+	type ExerciseItem,
 	eq,
+	type GrammarSessionItem,
+	grammarAttempt,
+	grammarSession,
+	grammarTopic,
+	inArray,
 	isNull,
+	journeyProgress,
+	lessonAttempt,
 	or,
 	sql,
 } from "@english.now/db";
 import { previewProblems } from "./conversation-review";
 import { getReportAccessSummary } from "./feature-gating";
 import { getUserDayContext, getWeekDayKeys } from "./feature-usage";
-import { buildMistakeBank } from "./mistake-bank";
+import { type BankReport, buildMistakeBank } from "./mistake-bank";
+import {
+	grammarSessionToBankReport,
+	journeyProgressToBankReports,
+	lessonAttemptToBankReport,
+} from "./mistake-bank-sources";
+
+export type BankSourceRef = {
+	sourceType?: BankSourceType;
+	sessionId: string;
+	key?: string;
+};
 
 export async function loadBank(
 	userId: string,
-	source?: { sessionId: string; key?: string },
+	source?: BankSourceRef,
 	limit?: number,
 ) {
-	const query = db
+	const targetType = source ? (source.sourceType ?? "conversation") : undefined;
+	const includeConversation = !targetType || targetType === "conversation";
+	const includeGrammar = !targetType || targetType === "grammar";
+	const includeJourney = !targetType || targetType === "journey";
+	const includeLesson = !targetType || targetType === "lesson";
+
+	const conversationQuery = db
 		.select({
 			sessionId: conversationSession.id,
 			date: conversationSession.createdAt,
@@ -37,7 +65,9 @@ export async function loadBank(
 			and(
 				eq(conversationSession.userId, userId),
 				eq(conversationSession.status, "completed"),
-				source ? eq(conversationSession.id, source.sessionId) : undefined,
+				source && targetType === "conversation"
+					? eq(conversationSession.id, source.sessionId)
+					: undefined,
 				or(
 					eq(conversationSession.reviewStatus, "completed"),
 					and(
@@ -49,8 +79,91 @@ export async function loadBank(
 			),
 		)
 		.orderBy(desc(conversationSession.createdAt), desc(conversationSession.id));
-	const [reports, progress, access, day] = await Promise.all([
-		limit ? query.limit(limit) : query,
+
+	const grammarQuery = db
+		.select({
+			sessionId: grammarSession.id,
+			date: grammarSession.completedAt,
+			createdAt: grammarSession.createdAt,
+			items: grammarSession.items,
+			topicTitle: grammarTopic.title,
+			topicSlug: grammarTopic.slug,
+		})
+		.from(grammarSession)
+		.leftJoin(grammarTopic, eq(grammarSession.grammarTopicId, grammarTopic.id))
+		.where(
+			and(
+				eq(grammarSession.userId, userId),
+				eq(grammarSession.status, "completed"),
+				source && targetType === "grammar"
+					? eq(grammarSession.id, source.sessionId)
+					: undefined,
+				isNull(grammarSession.deletedAt),
+			),
+		)
+		.orderBy(
+			desc(grammarSession.completedAt),
+			desc(grammarSession.createdAt),
+			desc(grammarSession.id),
+		);
+
+	const lessonQuery = db
+		.select({
+			attemptId: lessonAttempt.id,
+			lessonId: lessonAttempt.lessonId,
+			date: lessonAttempt.completedAt,
+			createdAt: lessonAttempt.createdAt,
+			exercises: lessonAttempt.exercises,
+			lessonTitle: curriculumLesson.title,
+			lessonType: curriculumLesson.lessonType,
+		})
+		.from(lessonAttempt)
+		.leftJoin(curriculumLesson, eq(lessonAttempt.lessonId, curriculumLesson.id))
+		.where(
+			and(
+				eq(lessonAttempt.userId, userId),
+				eq(lessonAttempt.status, "completed"),
+				source && targetType === "lesson"
+					? eq(lessonAttempt.id, source.sessionId)
+					: undefined,
+			),
+		)
+		.orderBy(
+			desc(lessonAttempt.completedAt),
+			desc(lessonAttempt.createdAt),
+			desc(lessonAttempt.id),
+		);
+
+	const [
+		conversationRows,
+		grammarRows,
+		journeyRows,
+		lessonRows,
+		progress,
+		access,
+		day,
+	] = await Promise.all([
+		includeConversation
+			? limit
+				? conversationQuery.limit(limit)
+				: conversationQuery
+			: Promise.resolve([]),
+		includeGrammar
+			? limit
+				? grammarQuery.limit(limit)
+				: grammarQuery
+			: Promise.resolve([]),
+		includeJourney
+			? db
+					.select()
+					.from(journeyProgress)
+					.where(eq(journeyProgress.userId, userId))
+			: Promise.resolve([]),
+		includeLesson
+			? limit
+				? lessonQuery.limit(limit)
+				: lessonQuery
+			: Promise.resolve([]),
 		db
 			.select()
 			.from(bankProgress)
@@ -60,27 +173,113 @@ export async function loadBank(
 					source?.key ? eq(bankProgress.itemKey, source.key) : undefined,
 				),
 			),
-		getReportAccessSummary(userId),
+		includeConversation
+			? getReportAccessSummary(userId)
+			: Promise.resolve({ locked: false }),
 		getUserDayContext(userId),
 	]);
+
+	const grammarSessionIds = grammarRows.map((row) => row.sessionId);
+	const grammarAttempts =
+		grammarSessionIds.length > 0
+			? await db
+					.select({
+						id: grammarAttempt.id,
+						sessionId: grammarAttempt.sessionId,
+						itemIndex: grammarAttempt.itemIndex,
+						prompt: grammarAttempt.prompt,
+						expectedAnswer: grammarAttempt.expectedAnswer,
+						userAnswer: grammarAttempt.userAnswer,
+						isCorrect: grammarAttempt.isCorrect,
+						hintUsed: grammarAttempt.hintUsed,
+						phase: grammarAttempt.phase,
+						itemType: grammarAttempt.itemType,
+						ruleTitle: grammarAttempt.ruleTitle,
+					})
+					.from(grammarAttempt)
+					.where(
+						and(
+							inArray(grammarAttempt.sessionId, grammarSessionIds),
+							or(
+								eq(grammarAttempt.isCorrect, false),
+								eq(grammarAttempt.hintUsed, true),
+							),
+						),
+					)
+					.orderBy(asc(grammarAttempt.itemIndex))
+			: [];
+
+	const attemptsBySessionId = new Map<string, typeof grammarAttempts>();
+	for (const attempt of grammarAttempts) {
+		const list = attemptsBySessionId.get(attempt.sessionId) ?? [];
+		list.push(attempt);
+		attemptsBySessionId.set(attempt.sessionId, list);
+	}
+
 	const week = getWeekDayKeys(day.dayKey)[0] ?? day.dayKey;
-	const visible = reports.flatMap(
+
+	const conversationReports: BankReport[] = conversationRows.flatMap(
 		({ problems, status, availability, ...report }) => {
 			if (
 				status !== "completed" ||
 				availability === "not_enough_messages" ||
 				!Array.isArray(problems)
-			)
+			) {
 				return [];
+			}
 			const shown = access.locked ? previewProblems(problems) : problems;
 			return [
-				{ ...report, problems: shown, partial: shown.length < problems.length },
+				{
+					...report,
+					sourceType: "conversation" as const,
+					problems: shown,
+					partial: shown.length < problems.length,
+				},
 			];
 		},
 	);
+
+	const grammarReports: BankReport[] = grammarRows.flatMap((row) => {
+		const report = grammarSessionToBankReport({
+			sessionId: row.sessionId,
+			date: row.date ?? row.createdAt,
+			topicTitle: row.topicTitle,
+			topicSlug: row.topicSlug,
+			items: (row.items ?? []) as GrammarSessionItem[],
+			attempts: attemptsBySessionId.get(row.sessionId) ?? [],
+		});
+		return report ? [report] : [];
+	});
+
+	const journeyReports = journeyProgressToBankReports(
+		journeyRows,
+		source && targetType === "journey" ? source.sessionId : undefined,
+	);
+
+	const lessonReports: BankReport[] = lessonRows.flatMap((row) => {
+		const report = lessonAttemptToBankReport({
+			attemptId: row.attemptId,
+			lessonId: row.lessonId,
+			lessonTitle: row.lessonTitle,
+			lessonType: row.lessonType,
+			date: row.date ?? row.createdAt,
+			exercises: (row.exercises ?? []) as ExerciseItem[],
+		});
+		return report ? [report] : [];
+	});
+
+	const allReports = [
+		...conversationReports,
+		...grammarReports,
+		...journeyReports,
+		...lessonReports,
+	].sort((a, b) => b.date.getTime() - a.date.getTime());
+
 	return {
-		bank: buildMistakeBank(visible, progress, week, new Date()),
-		processing: reports.some((report) => report.status === "processing"),
+		bank: buildMistakeBank(allReports, progress, week, new Date()),
+		processing: conversationRows.some(
+			(report) => report.status === "processing",
+		),
 		progress,
 		week,
 	};
