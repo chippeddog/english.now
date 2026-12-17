@@ -1,6 +1,7 @@
 {
 	"nav": {
 		"home": "Dashboard",
+		"journey": "Lernpfad",
 		"lessons": "Lernpfad",
 		"practice": "Üben",
 		"vocabulary": "Wortschatz",

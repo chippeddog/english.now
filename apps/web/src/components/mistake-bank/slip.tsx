@@ -1,5 +1,5 @@
 import { changedWords } from "@/lib/conversation-review-ui";
-import type { Item } from "./practice";
+import type { Item } from "./lesson";
 
 export function Slip({ item }: { item: Item }) {
 	const { start, end } = changedWords(item.source, item.correction);

@@ -15,6 +15,7 @@ export * from "./schema/daily-suggestion";
 export * from "./schema/feature-usage";
 export * from "./schema/grammar";
 export * from "./schema/issue-report";
+export * from "./schema/journey";
 export * from "./schema/lesson-attempt";
 export * from "./schema/mistake-bank";
 export * from "./schema/profile";

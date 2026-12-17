@@ -100,7 +100,6 @@ Schema files in `packages/db/src/schema/`. Key tables: `user_profile`, `curricul
 - shadcn/ui component patterns from `components/ui/`
 - CEFR badges are color-coded: A1=emerald → A2=teal → B1=blue → B2=indigo → C1=purple → C2=rose
 - Drawer panels slide from right
-- ReactFlow for graph visualizations (learning path/topic prerequisites)
 
 ## Sensitive Areas
 

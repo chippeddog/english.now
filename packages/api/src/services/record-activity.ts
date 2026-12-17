@@ -1,13 +1,16 @@
 import { db, eq, userActivity, userProfile } from "@english.now/db";
 
+import type { DbExecutor } from "./feature-usage";
+
 export async function recordActivity(
 	userId: string,
 	activityType: string,
 	durationSeconds?: number,
+	executor: DbExecutor = db,
 ) {
 	const now = new Date();
 
-	await db.insert(userActivity).values({
+	await executor.insert(userActivity).values({
 		id: crypto.randomUUID(),
 		userId,
 		activityType,
@@ -16,7 +19,7 @@ export async function recordActivity(
 		activityAt: now,
 	});
 
-	const [profile] = await db
+	const [profile] = await executor
 		.select({
 			currentStreak: userProfile.currentStreak,
 			longestStreak: userProfile.longestStreak,
@@ -65,7 +68,7 @@ export async function recordActivity(
 
 	const newLongest = Math.max(newStreak, profile.longestStreak);
 
-	await db
+	await executor
 		.update(userProfile)
 		.set({
 			currentStreak: newStreak,

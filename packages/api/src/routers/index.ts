@@ -5,6 +5,7 @@ import { conversationRouter } from "./conversation";
 import { feedbackRouter } from "./feedback";
 import { grammarRouter } from "./grammar";
 import { issueReportRouter } from "./issue-report";
+import { journeyRouter } from "./journey";
 import { metaRouter } from "./meta";
 import { mistakeBankRouter } from "./mistake-bank";
 import { practiceRouter } from "./practice";
@@ -24,6 +25,7 @@ export const appRouter = router({
 	conversation: conversationRouter,
 	feedback: feedbackRouter,
 	issueReport: issueReportRouter,
+	journey: journeyRouter,
 	meta: metaRouter,
 	mistakeBank: mistakeBankRouter,
 	practice: practiceRouter,

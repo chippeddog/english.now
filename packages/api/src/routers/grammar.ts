@@ -38,8 +38,11 @@ import {
 } from "../services/feature-usage";
 import { generateGrammarDrill } from "../services/generate-grammar-drill";
 import { gradeGrammarFreeAnswer } from "../services/grade-grammar-free-answer";
+import {
+	reviewGrammarMistake,
+	saveGrammarMistake,
+} from "../services/grammar-bank";
 import { recordActivity } from "../services/record-activity";
-import { applySm2Review, SM2_INITIAL_EASE_FACTOR } from "../services/sm-2";
 
 type GrammarTopicStatus =
 	| "completed"
@@ -206,15 +209,6 @@ function deriveDiagnoseMix(correct: number, total: number) {
 	}
 
 	return { controlled: 3, semi: 3, freer: 3 };
-}
-
-function buildGrammarFingerprint(item: GrammarSessionItem) {
-	return JSON.stringify([
-		item.ruleTitle,
-		item.type,
-		item.prompt,
-		stringifyCorrectAnswer(item.correctAnswer ?? item.answer ?? ""),
-	]);
 }
 
 function calculatePhaseBreakdown(items: GrammarSessionItem[]) {
@@ -454,6 +448,24 @@ function getPhaseAttemptQuality(input: {
 	return input.hintUsed ? 4 : 5;
 }
 
+async function isMistakeReview(userId: string, items: GrammarSessionItem[]) {
+	const itemIds = items.map((item) => item.id);
+	const linkedMistakes =
+		itemIds.length > 0
+			? await db
+					.select({ id: grammarMistake.id })
+					.from(grammarMistake)
+					.where(
+						and(
+							eq(grammarMistake.userId, userId),
+							inArray(grammarMistake.id, itemIds),
+						),
+					)
+			: [];
+
+	return itemIds.length > 0 && linkedMistakes.length === itemIds.length;
+}
+
 async function upsertMistakeBankEntries(input: {
 	userId: string;
 	session: GrammarSession;
@@ -461,7 +473,6 @@ async function upsertMistakeBankEntries(input: {
 	attempts: GrammarAttempt[];
 }) {
 	let count = 0;
-	const now = new Date();
 
 	for (const attempt of input.attempts) {
 		const item = input.items[attempt.itemIndex];
@@ -475,44 +486,12 @@ async function upsertMistakeBankEntries(input: {
 
 		count += 1;
 
-		await db
-			.insert(grammarMistake)
-			.values({
-				id: crypto.randomUUID(),
-				userId: input.userId,
-				grammarTopicId: input.session.grammarTopicId,
-				ruleTitle: item.ruleTitle,
-				fingerprint: buildGrammarFingerprint(item),
-				itemSnapshot: item,
-				lastUserAnswer: attempt.userAnswer,
-				timesWrong: 1,
-				timesRight: 0,
-				easeFactor: SM2_INITIAL_EASE_FACTOR,
-				intervalDays: 0,
-				repetitions: 0,
-				nextReviewAt: now,
-				lastAttemptAt: now,
-				retiredAt: null,
-				updatedAt: now,
-			})
-			.onConflictDoUpdate({
-				target: [grammarMistake.userId, grammarMistake.fingerprint],
-				set: {
-					grammarTopicId: input.session.grammarTopicId,
-					ruleTitle: item.ruleTitle,
-					itemSnapshot: item,
-					lastUserAnswer: attempt.userAnswer,
-					timesWrong: sql`${grammarMistake.timesWrong} + 1`,
-					timesRight: 0,
-					easeFactor: SM2_INITIAL_EASE_FACTOR,
-					intervalDays: 0,
-					repetitions: 0,
-					nextReviewAt: now,
-					lastAttemptAt: now,
-					retiredAt: null,
-					updatedAt: now,
-				},
-			});
+		await saveGrammarMistake(
+			input.userId,
+			input.session.grammarTopicId,
+			item,
+			attempt.userAnswer,
+		);
 	}
 
 	return count;
@@ -1071,29 +1050,13 @@ export const grammarRouter = router({
 				.limit(1);
 
 			const nativeLanguage = await getUserNativeLanguage(userId);
-			const itemIds = ((session.items ?? []) as GrammarSessionItem[]).map(
-				(item) => item.id,
-			);
-			const linkedMistakes =
-				itemIds.length > 0
-					? await db
-							.select({ id: grammarMistake.id })
-							.from(grammarMistake)
-							.where(
-								and(
-									eq(grammarMistake.userId, userId),
-									inArray(grammarMistake.id, itemIds),
-								),
-							)
-					: [];
 
 			return {
 				...session,
 				topic: topic ?? null,
 				attempts,
 				nativeLanguage,
-				isMistakeReview:
-					itemIds.length > 0 && linkedMistakes.length === itemIds.length,
+				isMistakeReview: await isMistakeReview(userId, session.items ?? []),
 			};
 		}),
 
@@ -1441,12 +1404,17 @@ export const grammarRouter = router({
 
 			const total = practiceItems.length;
 			const scorePercent = total > 0 ? Math.round((correct / total) * 100) : 0;
-			const mistakeBankCount = await upsertMistakeBankEntries({
-				userId,
-				session,
-				items,
-				attempts,
-			});
+			// Review answers are already scheduled individually. Re-inserting them here
+			// would count each miss twice and assign it to the first card’s topic.
+			const reviewing = await isMistakeReview(userId, items);
+			const mistakeBankCount = reviewing
+				? 0
+				: await upsertMistakeBankEntries({
+						userId,
+						session,
+						items,
+						attempts,
+					});
 			const hintsUsed = attempts.filter((attempt) => attempt.hintUsed).length;
 
 			const summary: GrammarSessionSummary = {
@@ -1482,12 +1450,13 @@ export const grammarRouter = router({
 				})
 				.where(eq(grammarSession.id, session.id));
 
-			await updateProgress({
-				userId,
-				topicId: session.grammarTopicId,
-				scorePercent,
-				passed: scorePercent >= PASSING_SCORE,
-			});
+			if (!reviewing)
+				await updateProgress({
+					userId,
+					topicId: session.grammarTopicId,
+					scorePercent,
+					passed: scorePercent >= PASSING_SCORE,
+				});
 
 			recordActivity(userId, "grammar", input.durationSeconds).catch(
 				console.error,
@@ -1604,53 +1573,11 @@ export const grammarRouter = router({
 			}),
 		)
 		.mutation(async ({ ctx, input }) => {
-			const [mistake] = await db
-				.select()
-				.from(grammarMistake)
-				.where(
-					and(
-						eq(grammarMistake.id, input.mistakeId),
-						eq(grammarMistake.userId, ctx.session.user.id),
-					),
-				)
-				.limit(1);
-
-			if (!mistake) {
-				throw new TRPCError({
-					code: "NOT_FOUND",
-					message: "Grammar mistake not found",
-				});
-			}
-
-			const review = applySm2Review({
-				repetition: mistake.repetitions,
-				intervalDays: mistake.intervalDays,
-				easeFactor: mistake.easeFactor,
-				lapses: mistake.timesWrong,
-				quality: input.quality,
-			});
-			const nextTimesRight = input.quality >= 3 ? mistake.timesRight + 1 : 0;
-			const shouldRetire = input.quality >= 4 && nextTimesRight >= 3;
-
-			await db
-				.update(grammarMistake)
-				.set({
-					timesWrong: review.lapses,
-					timesRight: nextTimesRight,
-					easeFactor: review.easeFactor,
-					intervalDays: review.intervalDays,
-					repetitions: review.repetition,
-					nextReviewAt: review.nextReviewAt,
-					lastAttemptAt: review.lastReviewedAt,
-					retiredAt: shouldRetire ? new Date() : null,
-					updatedAt: new Date(),
-				})
-				.where(eq(grammarMistake.id, mistake.id));
-
-			return {
-				nextReviewAt: review.nextReviewAt,
-				retired: shouldRetire,
-			};
+			return reviewGrammarMistake(
+				ctx.session.user.id,
+				input.mistakeId,
+				input.quality,
+			);
 		}),
 
 	getHistory: protectedProcedure

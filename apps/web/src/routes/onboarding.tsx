@@ -293,7 +293,7 @@ function OnboardingPage() {
 					}
 				}
 
-				navigate({ to: "/generating" });
+				navigate({ to: "/journey" });
 			} catch (err) {
 				const message =
 					err instanceof Error

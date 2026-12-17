@@ -25,7 +25,6 @@ import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as DashboardCoursesRouteImport } from './routes/_dashboard.courses'
 import { Route as DashboardDashboardRouteImport } from './routes/_dashboard.dashboard'
-import { Route as DashboardGrammar2RouteImport } from './routes/_dashboard.grammar2'
 import { Route as DashboardJourneyRouteImport } from './routes/_dashboard.journey'
 import { Route as DashboardLessonsRouteImport } from './routes/_dashboard.lessons'
 import { Route as DashboardMistakeBankRouteImport } from './routes/_dashboard.mistake-bank'
@@ -54,6 +53,7 @@ import { Route as PublicTermsRouteImport } from './routes/_public.terms'
 import { Route as PublicToolsRouteImport } from './routes/_public.tools'
 import { Route as BusinessIndexRouteImport } from './routes/business.index'
 import { Route as BusinessMembersRouteImport } from './routes/business.members'
+import { Route as MistakeBankPracticeRouteImport } from './routes/mistake-bank.practice'
 import { Route as CallCallSessionIdRouteImport } from './routes/_call.call.$sessionId'
 import { Route as ConversationConversationIndexRouteImport } from './routes/_conversation.conversation.index'
 import { Route as ConversationConversationSessionIdRouteImport } from './routes/_conversation.conversation.$sessionId'
@@ -142,11 +142,6 @@ const DashboardCoursesRoute = DashboardCoursesRouteImport.update({
 const DashboardDashboardRoute = DashboardDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardGrammar2Route = DashboardGrammar2RouteImport.update({
-  id: '/grammar2',
-  path: '/grammar2',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardJourneyRoute = DashboardJourneyRouteImport.update({
@@ -289,6 +284,11 @@ const BusinessMembersRoute = BusinessMembersRouteImport.update({
   path: '/members',
   getParentRoute: () => BusinessRoute,
 } as any)
+const MistakeBankPracticeRoute = MistakeBankPracticeRouteImport.update({
+  id: '/mistake-bank/practice',
+  path: '/mistake-bank/practice',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CallCallSessionIdRoute = CallCallSessionIdRouteImport.update({
   id: '/call/$sessionId',
   path: '/call/$sessionId',
@@ -397,7 +397,6 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/courses': typeof DashboardCoursesRouteWithChildren
   '/dashboard': typeof DashboardDashboardRoute
-  '/grammar2': typeof DashboardGrammar2Route
   '/journey': typeof DashboardJourneyRoute
   '/lessons': typeof DashboardLessonsRoute
   '/mistake-bank': typeof DashboardMistakeBankRoute
@@ -424,6 +423,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof PublicTermsRoute
   '/tools': typeof PublicToolsRoute
   '/business/members': typeof BusinessMembersRoute
+  '/mistake-bank/practice': typeof MistakeBankPracticeRoute
   '/business/': typeof BusinessIndexRoute
   '/call/$sessionId': typeof CallCallSessionIdRoute
   '/conversation/$sessionId': typeof ConversationConversationSessionIdRoute
@@ -451,7 +451,6 @@ export interface FileRoutesByTo {
   '/onboarding': typeof OnboardingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/dashboard': typeof DashboardDashboardRoute
-  '/grammar2': typeof DashboardGrammar2Route
   '/journey': typeof DashboardJourneyRoute
   '/lessons': typeof DashboardLessonsRoute
   '/mistake-bank': typeof DashboardMistakeBankRoute
@@ -477,6 +476,7 @@ export interface FileRoutesByTo {
   '/terms': typeof PublicTermsRoute
   '/tools': typeof PublicToolsRoute
   '/business/members': typeof BusinessMembersRoute
+  '/mistake-bank/practice': typeof MistakeBankPracticeRoute
   '/business': typeof BusinessIndexRoute
   '/call/$sessionId': typeof CallCallSessionIdRoute
   '/conversation/$sessionId': typeof ConversationConversationSessionIdRoute
@@ -515,7 +515,6 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_dashboard/courses': typeof DashboardCoursesRouteWithChildren
   '/_dashboard/dashboard': typeof DashboardDashboardRoute
-  '/_dashboard/grammar2': typeof DashboardGrammar2Route
   '/_dashboard/journey': typeof DashboardJourneyRoute
   '/_dashboard/lessons': typeof DashboardLessonsRoute
   '/_dashboard/mistake-bank': typeof DashboardMistakeBankRoute
@@ -542,6 +541,7 @@ export interface FileRoutesById {
   '/_public/terms': typeof PublicTermsRoute
   '/_public/tools': typeof PublicToolsRoute
   '/business/members': typeof BusinessMembersRoute
+  '/mistake-bank/practice': typeof MistakeBankPracticeRoute
   '/_public/': typeof PublicIndexRoute
   '/business/': typeof BusinessIndexRoute
   '/_call/call/$sessionId': typeof CallCallSessionIdRoute
@@ -574,7 +574,6 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/courses'
     | '/dashboard'
-    | '/grammar2'
     | '/journey'
     | '/lessons'
     | '/mistake-bank'
@@ -601,6 +600,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/tools'
     | '/business/members'
+    | '/mistake-bank/practice'
     | '/business/'
     | '/call/$sessionId'
     | '/conversation/$sessionId'
@@ -628,7 +628,6 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/sitemap.xml'
     | '/dashboard'
-    | '/grammar2'
     | '/journey'
     | '/lessons'
     | '/mistake-bank'
@@ -654,6 +653,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/tools'
     | '/business/members'
+    | '/mistake-bank/practice'
     | '/business'
     | '/call/$sessionId'
     | '/conversation/$sessionId'
@@ -691,7 +691,6 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/_dashboard/courses'
     | '/_dashboard/dashboard'
-    | '/_dashboard/grammar2'
     | '/_dashboard/journey'
     | '/_dashboard/lessons'
     | '/_dashboard/mistake-bank'
@@ -718,6 +717,7 @@ export interface FileRouteTypes {
     | '/_public/terms'
     | '/_public/tools'
     | '/business/members'
+    | '/mistake-bank/practice'
     | '/_public/'
     | '/business/'
     | '/_call/call/$sessionId'
@@ -755,6 +755,7 @@ export interface RootRouteChildren {
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   OnboardingRoute: typeof OnboardingRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  MistakeBankPracticeRoute: typeof MistakeBankPracticeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -869,13 +870,6 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardDashboardRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/grammar2': {
-      id: '/_dashboard/grammar2'
-      path: '/grammar2'
-      fullPath: '/grammar2'
-      preLoaderRoute: typeof DashboardGrammar2RouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/journey': {
@@ -1074,6 +1068,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BusinessMembersRouteImport
       parentRoute: typeof BusinessRoute
     }
+    '/mistake-bank/practice': {
+      id: '/mistake-bank/practice'
+      path: '/mistake-bank/practice'
+      fullPath: '/mistake-bank/practice'
+      preLoaderRoute: typeof MistakeBankPracticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_call/call/$sessionId': {
       id: '/_call/call/$sessionId'
       path: '/call/$sessionId'
@@ -1258,7 +1259,6 @@ const DashboardPracticeGrammarRouteWithChildren =
 interface DashboardRouteChildren {
   DashboardCoursesRoute: typeof DashboardCoursesRouteWithChildren
   DashboardDashboardRoute: typeof DashboardDashboardRoute
-  DashboardGrammar2Route: typeof DashboardGrammar2Route
   DashboardJourneyRoute: typeof DashboardJourneyRoute
   DashboardLessonsRoute: typeof DashboardLessonsRoute
   DashboardMistakeBankRoute: typeof DashboardMistakeBankRoute
@@ -1274,7 +1274,6 @@ interface DashboardRouteChildren {
 const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardCoursesRoute: DashboardCoursesRouteWithChildren,
   DashboardDashboardRoute: DashboardDashboardRoute,
-  DashboardGrammar2Route: DashboardGrammar2Route,
   DashboardJourneyRoute: DashboardJourneyRoute,
   DashboardLessonsRoute: DashboardLessonsRoute,
   DashboardMistakeBankRoute: DashboardMistakeBankRoute,
@@ -1441,6 +1440,7 @@ const rootRouteChildren: RootRouteChildren = {
   LlmsDottxtRoute: LlmsDottxtRoute,
   OnboardingRoute: OnboardingRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  MistakeBankPracticeRoute: MistakeBankPracticeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -8,7 +8,7 @@ import {
 	Layers,
 	PenLine,
 } from "lucide-react";
-import { type Item, useBankPractice } from "@/components/mistake-bank/practice";
+import type { Item } from "@/components/mistake-bank/lesson";
 import {
 	focusSummary,
 	PatternProgress,
@@ -117,13 +117,7 @@ function FocusStatus({ bank }: { bank: ReturnType<typeof useBankSummary> }) {
 	);
 }
 
-function FocusPreview({
-	items,
-	start,
-}: {
-	items: Item[];
-	start: (items: Item[]) => void;
-}) {
+function FocusPreview({ items }: { items: Item[] }) {
 	const { t } = useTranslation("app");
 	const { minutes, started } = focusSummary(items);
 	const time = (
@@ -156,19 +150,21 @@ function FocusPreview({
 			</ul>
 			{minutes > 0 ? (
 				<Button
-					onClick={() => start(items)}
+					asChild
 					className={cn(
 						ACTION,
 						"cursor-pointer bg-[#172033] text-white hover:bg-[#253248]",
 					)}
 				>
-					<span className="max-sm:sr-only">{label}</span>
-					<span className="flex items-center gap-2 sm:hidden">
-						<span aria-hidden>
-							{t(started ? "bank.resumeShort" : "bank.startShort")}
+					<Link to="/mistake-bank/practice" search={{ from: "dashboard" }}>
+						<span className="max-sm:sr-only">{label}</span>
+						<span className="flex items-center gap-2 sm:hidden">
+							<span aria-hidden>
+								{t(started ? "bank.resumeShort" : "bank.startShort")}
+							</span>
+							{time}
 						</span>
-						{time}
-					</span>
+					</Link>
 				</Button>
 			) : (
 				<p className="flex min-h-10 items-center justify-center gap-1.5 rounded-[10px] bg-emerald-50 px-1.5 text-center font-medium text-emerald-800 text-xs sm:text-sm">
@@ -183,7 +179,6 @@ function FocusPreview({
 export default function DailyReviewCards() {
 	const { t } = useTranslation("app");
 	const trpc = useTRPC();
-	const practice = useBankPractice();
 	const bank = useBankSummary();
 	const vocab = useQuery({
 		...trpc.vocabulary.getReviewCounts.queryOptions(),
@@ -245,7 +240,7 @@ export default function DailyReviewCards() {
 			<Panel className={card}>
 				<div className={BODY}>
 					{bank.data?.focus.length ? (
-						<FocusPreview items={bank.data.focus} start={practice.start} />
+						<FocusPreview items={bank.data.focus} />
 					) : (
 						<>
 							<h2 className={TITLE}>{t("bank.focus")}</h2>
@@ -255,7 +250,6 @@ export default function DailyReviewCards() {
 				</div>
 				<LibraryLink due={bank.data?.patternsDue} />
 			</Panel>
-			{practice.dialog}
 		</section>
 	);
 }

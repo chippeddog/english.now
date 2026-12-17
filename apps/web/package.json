@@ -34,7 +34,6 @@
 		"@trpc/client": "catalog:",
 		"@trpc/server": "catalog:",
 		"@trpc/tanstack-react-query": "^11.36.9",
-		"@xyflow/react": "^12.9.3",
 		"better-auth": "catalog:",
 		"canvas-confetti": "^1.9.4",
 		"class-variance-authority": "^0.7.1",

@@ -35,7 +35,8 @@ export const PAGE_TITLE = {
 	verifyEmail: "Verify Email",
 	//Dashboard
 	dashboard: "Dashboard",
-	lessons: "Journey",
+	journey: "Journey",
+	lessons: "Lessons",
 	pronunciation: "Pronunciation",
 	vocabulary: "Vocabulary",
 	profile: "Profile",

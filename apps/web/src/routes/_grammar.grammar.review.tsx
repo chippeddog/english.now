@@ -1,6 +1,6 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { type MouseEvent, useEffect, useState } from "react";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
 import DrillPlayer, {
 	type DrillItem,
 	type InitialAttempt,
@@ -35,6 +35,7 @@ function GrammarMistakeReviewPage() {
 	const [sessionId, setSessionId] = useState<string | null>(null);
 	const [translationEnabled, setTranslationEnabled] = useState(false);
 
+	const opening = useRef(false);
 	const startReview = useMutation(
 		trpc.grammar.startMistakeReview.mutationOptions({
 			onSuccess: (data) => {
@@ -47,7 +48,8 @@ function GrammarMistakeReviewPage() {
 	);
 
 	useEffect(() => {
-		if (!sessionId && !startReview.isPending && !startReview.data) {
+		if (!opening.current && !sessionId && startReview.isIdle) {
+			opening.current = true;
 			startReview.mutate({ size: 8 });
 		}
 	}, [sessionId, startReview]);
@@ -69,6 +71,7 @@ function GrammarMistakeReviewPage() {
 	const {
 		data: sessionData,
 		isLoading,
+		isError: loadFailed,
 		refetch,
 	} = useQuery({
 		...trpc.grammar.getSession.queryOptions({ sessionId: sessionId ?? "" }),
@@ -80,14 +83,27 @@ function GrammarMistakeReviewPage() {
 		setLeaveDialogOpen(true);
 	};
 
-	if (startReview.error?.message === "NO_MISTAKES_DUE") {
+	if (startReview.isError || loadFailed) {
 		return (
 			<div className="container mx-auto max-w-2xl px-4 py-10">
 				<div className="rounded-3xl border border-border/50 bg-white p-8 text-center shadow-sm">
 					<h1 className="font-bold font-lyon text-3xl">Grammar review</h1>
 					<p className="mt-3 text-muted-foreground">
-						You do not have any due grammar mistakes right now.
+						{startReview.error?.message === "NO_MISTAKES_DUE"
+							? "You do not have any due grammar mistakes right now."
+							: "Couldn’t start grammar review. Please try again."}
 					</p>
+					{startReview.error?.message !== "NO_MISTAKES_DUE" && (
+						<Button
+							className="me-2 mt-6"
+							variant="outline"
+							onClick={() =>
+								sessionId ? void refetch() : startReview.mutate({ size: 8 })
+							}
+						>
+							Try again
+						</Button>
+					)}
 					<Button
 						type="button"
 						onClick={() => navigate({ to: "/dashboard" })}
@@ -104,25 +120,23 @@ function GrammarMistakeReviewPage() {
 		return <SessionLoader />;
 	}
 
-	const items = ((sessionData.items ?? []) as Array<Partial<DrillItem>>).map(
-		(item, index) => ({
-			id: item.id ?? crypto.randomUUID(),
-			sessionItemIndex: index,
-			phase: item.phase ?? "controlled",
-			type: item.type ?? "fill_in_the_blank",
-			difficulty: item.difficulty ?? "easy",
-			prompt: item.prompt ?? "",
-			instruction: item.instruction,
-			options: item.options,
-			items: item.items,
-			correctAnswer: item.correctAnswer ?? item.answer ?? "",
-			answer: item.answer,
-			hint: item.hint,
-			ruleTitle: item.ruleTitle ?? "Grammar",
-			explanation: item.explanation ?? "",
-			l1: item.l1,
-		}),
-	);
+	const items: DrillItem[] = (sessionData.items ?? []).map((item, index) => ({
+		id: item.id ?? crypto.randomUUID(),
+		sessionItemIndex: index,
+		phase: item.phase === "diagnose" ? "controlled" : item.phase,
+		type: "multiple_choice" as const,
+		difficulty: item.difficulty ?? "easy",
+		prompt: item.prompt ?? "",
+		instruction: item.instruction,
+		options: item.options,
+		correctAnswer: Array.isArray(item.correctAnswer)
+			? item.correctAnswer.join(" / ")
+			: (item.correctAnswer ?? item.answer ?? ""),
+		hint: item.hint,
+		ruleTitle: item.ruleTitle ?? "Grammar",
+		explanation: item.explanation ?? "",
+		l1: item.l1,
+	}));
 	const attempts = sessionData.attempts ?? [];
 	const initialAttempts: InitialAttempt[] = attempts.map((attempt) => ({
 		itemIndex: attempt.itemIndex,
@@ -154,8 +168,6 @@ function GrammarMistakeReviewPage() {
 			{sessionData.status !== "completed" ? (
 				<DrillPlayer
 					sessionId={sessionId}
-					topicTitle="Grammar review"
-					topicLevel={null}
 					items={items}
 					initialAttempts={initialAttempts}
 					translationEnabled={translationEnabled}

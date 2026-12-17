@@ -1,9 +1,10 @@
 import { useTranslation } from "@english.now/i18n";
+import { Link } from "@tanstack/react-router";
 import { Check, Clock3, Languages, PenLine } from "lucide-react";
 import { Panel, SKILL_TINT } from "@/components/dashboard/home/shared";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import type { Item } from "./practice";
+import type { Item } from "./lesson";
 
 export function focusSummary(items: Item[]) {
 	const remaining = items.reduce(
@@ -54,13 +55,7 @@ export function PatternProgress({
 	);
 }
 
-export function WeeklyFocus({
-	items,
-	start,
-}: {
-	items: Item[];
-	start: (items: Item[]) => void;
-}) {
+export function WeeklyFocus({ items }: { items: Item[] }) {
 	const { t } = useTranslation("app");
 	if (!items.length) return null;
 	const { minutes, started } = focusSummary(items);
@@ -110,9 +105,11 @@ export function WeeklyFocus({
 				<Button
 					size="lg"
 					className="mt-1 h-11 w-full cursor-pointer bg-[#172033] text-[15px] text-white hover:bg-[#253248]"
-					onClick={() => start(items)}
+					asChild
 				>
-					{t(started ? "bank.resume" : "bank.start")}
+					<Link to="/mistake-bank/practice">
+						{t(started ? "bank.resume" : "bank.start")}
+					</Link>
 				</Button>
 			) : (
 				<p className="flex items-center gap-1.5 pt-1 text-[#5B6478] text-sm">

@@ -8,7 +8,7 @@ import {
 	Listen,
 	ReportAudio,
 } from "@/components/conversation/review/report-audio";
-import { type Item, useBankPractice } from "@/components/mistake-bank/practice";
+import { duePhrases, type Item } from "@/components/mistake-bank/lesson";
 import { Slip } from "@/components/mistake-bank/slip";
 import { WeeklyFocus } from "@/components/mistake-bank/weekly-focus";
 import { Button } from "@/components/ui/button";
@@ -35,7 +35,6 @@ function MistakeBankPage() {
 		refetchInterval: (query) => (query.state.data?.processing ? 10000 : false),
 		retry: 1,
 	});
-	const practice = useBankPractice();
 	const phrases = tab === "phrases";
 	const data = bank.data;
 	return (
@@ -66,9 +65,7 @@ function MistakeBankPage() {
 			) : (
 				data && (
 					<>
-						{!phrases && (
-							<WeeklyFocus items={data.focus} start={practice.start} />
-						)}
+						{!phrases && <WeeklyFocus items={data.focus} />}
 						<nav
 							aria-label={t("bank.title")}
 							className={cn(
@@ -106,7 +103,6 @@ function MistakeBankPage() {
 								key={tab ?? "patterns"}
 								items={phrases ? data.phrases : data.patterns}
 								phrases={phrases}
-								start={practice.start}
 							/>
 						)}
 					</>
@@ -121,20 +117,11 @@ function MistakeBankPage() {
 					<ChevronRight className="size-4 rtl:rotate-180" />
 				</Link>
 			)}
-			{practice.dialog}
 		</div>
 	);
 }
 
-function BankList({
-	items,
-	phrases,
-	start,
-}: {
-	items: Item[];
-	phrases: boolean;
-	start: (items: Item[]) => void;
-}) {
+function BankList({ items, phrases }: { items: Item[]; phrases: boolean }) {
 	const { t, i18n } = useTranslation("app");
 	const [limit, setLimit] = useState(20);
 	if (!items.length)
@@ -151,16 +138,14 @@ function BankList({
 				</Button>
 			</div>
 		);
-	const ready = items.filter((item) => item.due).slice(0, 10);
+	const ready = phrases ? duePhrases(items) : [];
 	return (
 		<ReportAudio>
 			{phrases && ready.length > 0 && (
-				<Button
-					size="lg"
-					className="mt-5 h-11 w-full cursor-pointer"
-					onClick={() => start(ready)}
-				>
-					{t("bank.reviewPhrases", { count: ready.length })}
+				<Button size="lg" className="mt-5 h-11 w-full cursor-pointer" asChild>
+					<Link to="/mistake-bank/practice" search={{ deck: "phrases" }}>
+						{t("bank.reviewPhrases", { count: ready.length })}
+					</Link>
 				</Button>
 			)}
 			{items.slice(0, limit).map((item) => (
@@ -257,9 +242,14 @@ function BankList({
 										size="lg"
 										variant="outline"
 										className="cursor-pointer px-3"
-										onClick={() => start([item])}
+										asChild
 									>
-										{t("bank.practice")}
+										<Link
+											to="/mistake-bank/practice"
+											search={{ pattern: item.key }}
+										>
+											{t("bank.practice")}
+										</Link>
 									</Button>
 								)
 							)}

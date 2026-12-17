@@ -1,270 +1,192 @@
-import type { AppRouter } from "@english.now/api/routers/index";
 import { useTranslation } from "@english.now/i18n";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { inferRouterInputs, inferRouterOutputs } from "@trpc/server";
-import { CheckCircle2, Loader2 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import {
-	Listen,
-	ReportAudio,
-} from "@/components/conversation/review/report-audio";
-import { ProgressBar } from "@/components/dashboard/home/shared";
+import { CircleCheck, RotateCcw, X } from "lucide-react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { ReportAudio } from "@/components/conversation/review/report-audio";
+import { LogoMark } from "@/components/logo";
 import { Button } from "@/components/ui/button";
-import {
-	Dialog,
-	DialogContent,
-	DialogDescription,
-	DialogTitle,
-} from "@/components/ui/dialog";
-import { useTRPC } from "@/utils/trpc";
+import { cn } from "@/lib/utils";
+import { LessonExercise, RetryExercise } from "./exercise";
+import { Correction, primary } from "./exercise-ui";
+import { buildLesson, type Item, type Result } from "./lesson";
 
-type Bank = inferRouterOutputs<AppRouter>["mistakeBank"];
-type Answer = inferRouterInputs<AppRouter>["mistakeBank"]["answer"]["answer"];
-export type Item = Bank["get"]["patterns"][number];
+type Progress = { current: number; total: number };
 
-function tasksFor(items: Item[]) {
-	const tasks = ["choose", "fill", "speak"] as const;
-	// Interleave the two patterns so each recall follows a different example.
-	const total = items.reduce(
-		(sum, item) => sum + (item.kind === "phrase" ? 1 : 3),
-		0,
-	);
-	return tasks.flatMap((task, step) =>
-		items.flatMap((item) => {
-			if (!item.due || step < item.step || (item.kind === "phrase" && step > 0))
-				return [];
-			return [
-				{
-					item,
-					total,
-					task: item.kind === "phrase" ? ("recall" as const) : task,
-					revision: item.revision + step - item.step,
-				},
-			];
-		}),
-	);
-}
-
-export function useBankPractice() {
-	const [queue, setQueue] = useState<ReturnType<typeof tasksFor>>([]);
-	const trpc = useTRPC();
-	const client = useQueryClient();
-	const trigger = useRef<HTMLElement | null>(null);
-	function close() {
-		setQueue([]);
-		requestAnimationFrame(() =>
-			trigger.current?.focus({ preventScroll: true }),
-		);
-		void client.invalidateQueries({ queryKey: trpc.mistakeBank.pathKey() });
-	}
-	return {
-		start: (items: Item[]) => {
-			trigger.current =
-				document.activeElement instanceof HTMLElement
-					? document.activeElement
-					: null;
-			setQueue(tasksFor(items));
-		},
-		dialog: queue.length > 0 && <Practice queue={queue} close={close} />,
-	};
-}
-
-function Practice({
-	queue,
+export function LessonPage({
+	children,
 	close,
+	progress,
 }: {
-	queue: ReturnType<typeof tasksFor>;
+	children: ReactNode;
 	close: () => void;
+	progress?: Progress;
 }) {
 	const { t } = useTranslation("app");
-	const [index, setIndex] = useState(0);
-	const current = queue[index];
-	const { total } = current;
-	const position = total - queue.length + index + 1;
-	const title = useRef<HTMLHeadingElement>(null);
-	useEffect(() => {
-		if (current) title.current?.focus();
-	}, [current]);
 	return (
-		<Dialog
-			open
-			onOpenChange={(open) => {
-				if (!open) close();
-			}}
-		>
-			<DialogContent className="max-h-[90dvh] overflow-y-auto text-[#172033] [overflow-wrap:anywhere] sm:p-7">
-				<DialogTitle
-					ref={title}
-					tabIndex={-1}
-					className="pe-8 text-lg outline-none"
-					dir="auto"
-				>
-					{current.task === "recall" ? t("bank.phrases") : current.item.name}
-				</DialogTitle>
-				<DialogDescription
-					className="-mt-2 text-[#5B6478] tabular-nums"
-					aria-live="polite"
-				>
-					{t("bank.task", { current: position, total })}
-				</DialogDescription>
-				<ProgressBar label={t("bank.title")} value={(position / total) * 100} />
-				<ReportAudio key={index}>
-					<Exercise
-						{...current}
-						last={index === queue.length - 1}
-						next={() =>
-							index === queue.length - 1 ? close() : setIndex(index + 1)
-						}
-					/>
-				</ReportAudio>
-			</DialogContent>
-		</Dialog>
+		<div className="min-h-dvh bg-white text-[#172033]">
+			<header className="sticky top-0 z-10 border-[#172033]/10 border-b bg-white">
+				<div className="mx-auto flex min-h-16 max-w-5xl items-center justify-between gap-4 ps-5 pe-2 sm:min-h-[76px] sm:ps-6 sm:pe-4">
+					<LogoMark className="size-9 shrink-0 sm:size-9" />
+					{progress && (
+						<div className="flex min-w-0 max-w-md flex-1 items-center gap-3">
+							<div
+								role="progressbar"
+								aria-label={t("bank.title")}
+								aria-valuenow={progress.current}
+								aria-valuemin={0}
+								aria-valuemax={progress.total}
+								aria-valuetext={t("bank.task", progress)}
+								className="flex flex-1 gap-1 sm:gap-1.5"
+							>
+								{Array.from({ length: progress.total }, (_, i) => (
+									<span
+										// biome-ignore lint/suspicious/noArrayIndexKey: Each segment represents a fixed position.
+										key={i}
+										className={cn(
+											"h-1.5 flex-1 rounded-full motion-safe:transition-colors sm:h-2",
+											i < progress.current ? "bg-[#0062CC]" : "bg-[#172033]/15",
+										)}
+									/>
+								))}
+							</div>
+							<span
+								dir="ltr"
+								aria-live="polite"
+								className="shrink-0 font-medium text-[#5B6478] text-sm tabular-nums sm:text-base"
+							>
+								{progress.current} / {progress.total}
+							</span>
+						</div>
+					)}
+					<Button
+						variant="ghost"
+						size="icon"
+						aria-label={t("vocabulary.session.close")}
+						className="size-9 cursor-pointer rounded-xl text-[#5B6478]"
+						onClick={close}
+					>
+						<X className="size-5" />
+					</Button>
+				</div>
+			</header>
+			<main className="mx-auto w-full max-w-3xl px-5 pt-8 pb-[max(3rem,env(safe-area-inset-bottom))] [overflow-wrap:anywhere] sm:px-8 sm:pt-[clamp(3rem,8.5dvh,7rem)]">
+				{children}
+			</main>
+		</div>
 	);
 }
 
-function Exercise({
-	item,
-	task,
-	revision,
-	last,
-	next,
-}: ReturnType<typeof tasksFor>[number] & {
-	last: boolean;
-	next: () => void;
+export function Practice({
+	items,
+	close,
+}: {
+	items: Item[];
+	close: () => void;
+}) {
+	// Keep the starting order and revisions stable while individual answers save.
+	const [{ queue, total }] = useState(() => buildLesson(items));
+	const [answers, setAnswers] = useState<AnswerRecord[]>([]);
+	const [retryIndex, setRetryIndex] = useState<number | null>(null);
+	const exercise = queue[answers.length];
+	const position = total - queue.length + answers.length + 1;
+	const missed = new Set(
+		answers.filter(({ result }) => !result.correct).map(({ item }) => item),
+	);
+	const retry =
+		retryIndex === null ? undefined : Array.from(missed)[retryIndex];
+	if (retry && retryIndex !== null) {
+		return (
+			<LessonPage
+				close={close}
+				progress={{ current: retryIndex + 1, total: missed.size }}
+			>
+				<ReportAudio key={retry.key}>
+					<RetryExercise
+						item={retry}
+						next={() => setRetryIndex(retryIndex + 1)}
+					/>
+				</ReportAudio>
+			</LessonPage>
+		);
+	}
+	return (
+		<LessonPage
+			close={close}
+			progress={{ current: Math.min(position, total), total }}
+		>
+			<ReportAudio key={answers.length}>
+				{exercise ? (
+					<LessonExercise
+						exercise={exercise}
+						close={close}
+						next={(result) =>
+							setAnswers([...answers, { item: exercise.item, result }])
+						}
+					/>
+				) : (
+					<LessonSummary
+						reviews={answers.filter(({ result }) => result.finished)}
+						missed={missed}
+						review={() => setRetryIndex(0)}
+						close={close}
+					/>
+				)}
+			</ReportAudio>
+		</LessonPage>
+	);
+}
+
+type AnswerRecord = { item: Item; result: Result };
+
+function LessonSummary({
+	reviews,
+	missed,
+	review,
+	close,
+}: {
+	reviews: AnswerRecord[];
+	missed: Set<Item>;
+	review: () => void;
+	close: () => void;
 }) {
 	const { t, i18n } = useTranslation("app");
-	const trpc = useTRPC();
-	const client = useQueryClient();
-	const active = useRef(true);
+	const heading = useRef<HTMLHeadingElement>(null);
 	useEffect(() => {
-		active.current = true;
-		return () => {
-			active.current = false;
-		};
+		window.scrollTo(0, 0);
+		heading.current?.focus({ preventScroll: true });
 	}, []);
-	const [text, setText] = useState("");
-	const [revealed, setRevealed] = useState(false);
-	const [options] = useState(() =>
-		Math.random() < 0.5
-			? [item.source, item.correction]
-			: [item.correction, item.source],
-	);
-	const mutation = useMutation(
-		trpc.mistakeBank.answer.mutationOptions({
-			gcTime: 0,
-			onSettled: () =>
-				client.invalidateQueries({
-					queryKey: trpc.mistakeBank.pathKey(),
-					refetchType: active.current ? "none" : "active",
-				}),
-		}),
-	);
-	const result = mutation.data;
-	const conflict = mutation.error?.data?.code === "CONFLICT";
-	const disabled = mutation.isPending || conflict;
-	const nextButton = useRef<HTMLButtonElement>(null);
-	useEffect(() => {
-		if (result) nextButton.current?.focus();
-	}, [result]);
-
-	function submit(answer: Answer) {
-		if (disabled || result) return;
-		mutation.mutate({
-			key: item.key,
-			sourceId: item.sourceId,
-			sessionId: item.sessionId,
-			revision,
-			answer,
-		});
-	}
-	const selfCheck = task === "speak" || task === "recall";
 	return (
 		<>
-			<h3 className="font-semibold text-xl leading-tight tracking-tight">
-				{t(`bank.${task}`)}
-			</h3>
-			{!result && task === "choose" && (
-				<div className="grid gap-2.5">
-					{options.map((option) => (
-						<Button
-							key={option}
-							variant="outline"
-							disabled={disabled}
-							className="h-auto min-h-14 justify-start whitespace-normal rounded-xl p-4 text-start text-base hover:bg-[#EEF7FF]"
-							dir="ltr"
-							onClick={() => submit({ task, text: option })}
-						>
-							{option}
-						</Button>
-					))}
-				</div>
-			)}
-			{!result && task === "fill" && (
-				<form
-					className="grid gap-4"
-					onSubmit={(event) => {
-						event.preventDefault();
-						if (text.trim()) submit({ task, text });
-					}}
-				>
-					<p dir="ltr" className="text-lg leading-relaxed">
-						{item.gap.before}
-						<span className="text-[#0062CC]">_____</span>
-						{item.gap.after}
-					</p>
-					<input
-						className="h-12 w-full min-w-0 rounded-xl border border-[#172033]/20 px-3 text-base outline-none focus:ring-2 focus:ring-[#0062CC]"
-						dir="ltr"
-						autoComplete="off"
-						autoCapitalize="off"
-						spellCheck={false}
-						aria-label={t("bank.answer")}
-						placeholder={t("bank.answer")}
-						value={text}
-						maxLength={5000}
-						onChange={(e) => setText(e.target.value)}
-						disabled={disabled}
-					/>
-					<Button size="lg" disabled={!text.trim() || disabled}>
-						{t("bank.check")}
-					</Button>
-				</form>
-			)}
-			{selfCheck && !revealed && (
-				<>
-					<p dir="ltr" className="text-lg">
-						“{item.source}”
-					</p>
-					<p className="text-[#5B6478] text-sm">{t("bank.selfCheck")}</p>
-					<Button size="lg" onClick={() => setRevealed(true)}>
-						{t("bank.reveal")}
-					</Button>
-				</>
-			)}
-			{(revealed || result) && (
-				<div aria-live="polite" className="space-y-3">
-					{result && !selfCheck && (
-						<p className="font-semibold">
-							{result.correct ? t("bank.correct") : t("bank.correction")}
-						</p>
-					)}
-					<div className="flex items-center justify-between gap-3 rounded-xl bg-[#EEF7FF] p-3.5 text-[#0062CC]">
-						<p dir="ltr" className="font-semibold text-lg">
-							{item.correction}
-						</p>
-						<Listen
-							id={item.key}
-							text={item.correction}
-							label={t("bank.listen")}
-							className="bg-white"
-						/>
-					</div>
-					<p className="text-[#5B6478] text-[15px]" dir="auto">
-						{item.explanation}
-					</p>
-					{result?.finished && (
-						<div className="flex items-center gap-2 text-sm">
-							<CheckCircle2 className="size-4 shrink-0 text-emerald-700" />
+			<h1
+				ref={heading}
+				tabIndex={-1}
+				className="font-geist-serif text-4xl tracking-[-0.03em] outline-none"
+			>
+				{t("vocabulary.session.completeTitle")}
+			</h1>
+			<p className="mt-2 text-[#5B6478]">
+				{t("vocabulary.session.completeSubtitle", { count: reviews.length })}
+			</p>
+			<ul className="mt-3 divide-y divide-[#172033]/10">
+				{reviews.map(({ item, result }) => (
+					<li key={item.key} className="space-y-3 py-6">
+						<div className="flex flex-wrap items-center justify-between gap-2">
+							<h2 dir="auto" className="font-semibold text-lg">
+								{item.name}
+							</h2>
+							{missed.has(item) ? (
+								<span className="flex items-center gap-1.5 text-[#5B6478] text-sm">
+									<RotateCcw className="size-4" aria-hidden />
+									{t("vocabulary.session.needsWork")}
+								</span>
+							) : (
+								<span className="flex items-center gap-1.5 text-emerald-700 text-sm">
+									<CircleCheck className="size-4" aria-hidden />
+									{t("vocabulary.session.remembered")}
+								</span>
+							)}
+						</div>
+						<Correction item={item} />
+						<p className="text-[#5B6478] text-sm">
 							{result.nextReviewAt
 								? t("bank.next", {
 										date: new Date(result.nextReviewAt).toLocaleString(
@@ -278,48 +200,30 @@ function Exercise({
 										),
 									})
 								: t("bank.mastered")}
-						</div>
-					)}
-				</div>
-			)}
-			{mutation.error && (
-				<p role="alert" className="text-destructive text-sm">
-					{t(conflict ? "bank.changed" : "bank.saveError")}
-				</p>
-			)}
-			{mutation.isPending && (
-				<Loader2
-					aria-label={t("bank.title")}
-					className="mx-auto size-5 motion-safe:animate-spin"
-				/>
-			)}
-			{result ? (
-				<Button size="lg" ref={nextButton} onClick={next}>
-					{t(last ? "bank.done" : "bank.continue")}
+						</p>
+					</li>
+				))}
+			</ul>
+			<div className="flex flex-wrap justify-end gap-3">
+				{missed.size > 0 && (
+					<Button
+						size="lg"
+						variant="outline"
+						className="min-h-12 cursor-pointer whitespace-normal text-base max-sm:w-full"
+						onClick={review}
+					>
+						<RotateCcw aria-hidden />
+						{t("vocabulary.session.reviewMissed", { count: missed.size })}
+					</Button>
+				)}
+				<Button
+					size="lg"
+					className={cn(primary, "min-w-40 max-sm:w-full")}
+					onClick={close}
+				>
+					{t("bank.done")}
 				</Button>
-			) : (
-				revealed &&
-				selfCheck && (
-					<div className="grid grid-cols-2 gap-2">
-						<Button
-							size="lg"
-							variant="outline"
-							className="h-auto min-h-11 whitespace-normal px-2"
-							disabled={disabled}
-							onClick={() => submit({ task, remembered: false })}
-						>
-							{t("bank.again")}
-						</Button>
-						<Button
-							size="lg"
-							disabled={disabled}
-							onClick={() => submit({ task, remembered: true })}
-						>
-							{t("bank.remembered")}
-						</Button>
-					</div>
-				)
-			)}
+			</div>
 		</>
 	);
 }
