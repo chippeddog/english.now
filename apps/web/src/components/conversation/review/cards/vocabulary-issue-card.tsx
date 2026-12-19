@@ -1,6 +1,10 @@
 import { useTranslation } from "@english.now/i18n";
-import { Bookmark, BookmarkCheck, Loader2 } from "lucide-react";
 import { useState } from "react";
+import {
+	BookmarkCheckIcon,
+	BookmarkIcon,
+	LoaderIcon,
+} from "@/components/ui/icons";
 import { useConversationVocabulary } from "@/hooks/use-conversation-vocabulary";
 import type { ReviewProblem } from "@/types/conversation-review";
 import { Listen } from "../report-audio";
@@ -30,11 +34,11 @@ export function SavePhrase({
 			}
 		>
 			{isPending ? (
-				<Loader2 className="size-4 shrink-0 motion-safe:animate-spin" />
+				<LoaderIcon className="size-4 shrink-0 motion-safe:animate-spin" />
 			) : saved === text ? (
-				<BookmarkCheck className="size-4 shrink-0" />
+				<BookmarkCheckIcon className="size-4 shrink-0" />
 			) : (
-				<Bookmark className="size-4 shrink-0" />
+				<BookmarkIcon className="size-4 shrink-0" />
 			)}
 			{saved === text ? t("report.queued") : t("report.save")}
 		</button>

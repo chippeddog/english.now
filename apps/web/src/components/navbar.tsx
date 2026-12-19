@@ -60,27 +60,17 @@ export default function Navbar() {
 						))}
 					</div>
 					<div className="relative z-50 flex items-center justify-end gap-2">
+						<Button asChild variant="ghost" size="sm">
+							<Link to="/login">{t("auth.signIn")}</Link>
+						</Button>
+						<Button asChild size="sm">
+							<Link to="/signup">{t("auth.signUp")}</Link>
+						</Button>
 						<Button
-							asChild
 							variant="ghost"
-							size="sm"
-							className="px-2.5 py-2 font-medium hover:bg-neutral-200/60"
-						>
-							<Link to="/login" className="text-sm">
-								{t("auth.signIn")}
-							</Link>
-						</Button>
-						<Button
-							asChild
-							size="sm"
-							className="relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 overflow-hidden whitespace-nowrap text-white outline-none transition-all hover:opacity-90 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40 has-[>svg]:px-2.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:from-[rgb(192,192,192)] dark:to-[rgb(255,255,255)] dark:shadow-[inset_0_1px_4px_0_rgba(128,128,128,0.2)] dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none"
-						>
-							<Link to="/signup">{t("auth.signUp")} </Link>
-						</Button>
-						<button
-							type="button"
+							size="icon-lg"
 							onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-							className="inline-flex items-center justify-center rounded-xl p-2 transition-colors hover:bg-neutral-200/60 md:hidden"
+							className="md:hidden"
 							aria-label="Toggle menu"
 							aria-expanded={isMobileMenuOpen}
 						>
@@ -100,9 +90,9 @@ export default function Navbar() {
 										y2="7"
 										fill="none"
 										stroke="currentColor"
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										stroke-width="2"
+										strokeLinecap="round"
+										strokeLinejoin="round"
+										strokeWidth="2"
 									/>
 									<line
 										x1="17"
@@ -111,13 +101,13 @@ export default function Navbar() {
 										y2="13"
 										fill="none"
 										stroke="currentColor"
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										stroke-width="2"
+										strokeLinecap="round"
+										strokeLinejoin="round"
+										strokeWidth="2"
 									/>
 								</svg>
 							)}
-						</button>
+						</Button>
 					</div>
 				</nav>
 

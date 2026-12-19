@@ -33,7 +33,7 @@ export default function DeleteSessionDialog({
 
 	return (
 		<AlertDialog open={target !== null} onOpenChange={onOpenChange}>
-			<AlertDialogContent className="w-sm">
+			<AlertDialogContent>
 				<AlertDialogHeader>
 					<AlertDialogTitle>{t("practice.deleteSession")}</AlertDialogTitle>
 					<AlertDialogDescription>
@@ -43,15 +43,9 @@ export default function DeleteSessionDialog({
 					</AlertDialogDescription>
 				</AlertDialogHeader>
 				<AlertDialogFooter>
-					<AlertDialogCancel
-						variant="ghost"
-						className="flex-1 rounded-xl text-sm italic sm:flex-none"
-					>
-						{t("practice.cancel")}
-					</AlertDialogCancel>
+					<AlertDialogCancel>{t("practice.cancel")}</AlertDialogCancel>
 					<AlertDialogAction
-						className="rounded-xl text-sm italic"
-						variant="gradientRed"
+						variant="destructive"
 						disabled={isPending}
 						onClick={() => {
 							if (target) {

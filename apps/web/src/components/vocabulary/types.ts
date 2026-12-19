@@ -1,3 +1,7 @@
+import {
+	compareReviewOrder,
+	selectPracticeCards,
+} from "@english.now/api/services/vocabulary-practice";
 export type VocabMastery = "new" | "learning" | "reviewing" | "mastered";
 
 export type VocabTab = "all" | "words" | "phrases";
@@ -68,6 +72,11 @@ export interface VocabPhraseItem {
 
 export type VocabItem = VocabWordItem | VocabPhraseItem;
 
+// New cards are ready to practice, but have no previous review to repeat.
+export function isReviewDue(item: VocabItem) {
+	return item.isDue && item.mastery !== "new";
+}
+
 export interface FlashcardItem {
 	id: string;
 	type: "word" | "phrase";
@@ -85,6 +94,7 @@ export interface FlashcardItem {
 	intervalDays: number;
 	easeFactor: number;
 	lapses: number;
+	lastReviewedAt: string | null;
 	nextReviewAt: string | null;
 	isDue: boolean;
 }
@@ -115,126 +125,8 @@ export function toIsoString(
 	return Number.isNaN(d.getTime()) ? null : d.toISOString();
 }
 
-export function isItemReadyForReview(
-	item: Pick<VocabItem, "isDue" | "lastReviewedAt" | "mastery">,
-): boolean {
-	return item.isDue || !item.lastReviewedAt || item.mastery === "new";
-}
-
-/**
- * Pure mirror of packages/api/src/services/sm-2.ts so the flashcard rating
- * buttons display honest, exact next-interval previews.
- */
-const SM2_MIN_EASE_FACTOR = 1.3;
-const SM2_INITIAL_EASE_FACTOR = 2.5;
-const FAILURE_RETRY_HOURS = 4;
-
-export function previewSm2NextInterval(
-	card: Pick<FlashcardItem, "repetition" | "intervalDays" | "easeFactor">,
-	quality: number,
-): { unit: "hours" | "days"; count: number } {
-	const currentEase = card.easeFactor || SM2_INITIAL_EASE_FACTOR;
-	const delta = 0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02);
-	const easeFactor = Math.max(
-		SM2_MIN_EASE_FACTOR,
-		Number((currentEase + delta).toFixed(2)),
-	);
-
-	if (quality < 3) {
-		return { unit: "hours", count: FAILURE_RETRY_HOURS };
-	}
-
-	const repetition = card.repetition + 1;
-	let intervalDays = 1;
-	if (repetition === 2) {
-		intervalDays = 6;
-	} else if (repetition > 2) {
-		const previousInterval = Math.max(card.intervalDays, 1);
-		intervalDays = Math.max(1, Math.round(previousInterval * easeFactor));
-	}
-
-	return { unit: "days", count: intervalDays };
-}
-
-function escapeRegExp(str: string) {
-	return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function buildTargetMatcher(target: string): RegExp | null {
-	const trimmed = target.trim();
-	if (!trimmed) return null;
-
-	const escaped = escapeRegExp(trimmed);
-	// For single words, allow common inflections (e.g., plural -s, -ed, -ing)
-	if (!/\s/.test(trimmed) && trimmed.length >= 3) {
-		const stem = trimmed.endsWith("e")
-			? escapeRegExp(trimmed.slice(0, -1))
-			: escaped;
-		return new RegExp(
-			`\\b(${escaped}\\w*|${stem}(?:ing|ed|es|er|est))\\b`,
-			"gi",
-		);
-	}
-	return new RegExp(`(${escaped})`, "gi");
-}
-
-/**
- * Masks the target word/phrase inside an example sentence so learners can use
- * context as a genuine recall hint without spoiling the answer.
- */
-export function maskTargetInSentence(sentence: string, target: string): string {
-	const regex = buildTargetMatcher(target);
-	if (!regex) return sentence;
-	const masked = sentence.replace(regex, "_____");
-	return masked;
-}
-
-/**
- * Splits an example sentence into plain & highlighted segments so the target
- * word/phrase stands out cleanly in context.
- */
-export function splitHighlightTarget(
-	sentence: string,
-	target: string,
-): Array<{ text: string; highlight: boolean }> {
-	const regex = buildTargetMatcher(target);
-	if (!regex) return [{ text: sentence, highlight: false }];
-
-	const parts: Array<{ text: string; highlight: boolean }> = [];
-	let lastIndex = 0;
-	let match = regex.exec(sentence);
-
-	while (match !== null) {
-		const start = match.index;
-		if (start > lastIndex) {
-			parts.push({
-				text: sentence.slice(lastIndex, start),
-				highlight: false,
-			});
-		}
-		parts.push({
-			text: match[0],
-			highlight: true,
-		});
-		lastIndex = start + match[0].length;
-		if (match[0].length === 0) {
-			regex.lastIndex += 1;
-		}
-		match = regex.exec(sentence);
-	}
-
-	if (lastIndex < sentence.length) {
-		parts.push({
-			text: sentence.slice(lastIndex),
-			highlight: false,
-		});
-	}
-
-	return parts.length > 0 ? parts : [{ text: sentence, highlight: false }];
-}
-
 export function itemToFlashcard(item: VocabItem): FlashcardItem {
-	const isDue = isItemReadyForReview(item);
+	const { isDue } = item;
 	if (item.kind === "word") {
 		return {
 			id: item.id,
@@ -253,6 +145,7 @@ export function itemToFlashcard(item: VocabItem): FlashcardItem {
 			intervalDays: item.intervalDays,
 			easeFactor: item.easeFactor,
 			lapses: item.lapses,
+			lastReviewedAt: item.lastReviewedAt,
 			nextReviewAt: item.nextReviewAt,
 			isDue,
 		};
@@ -275,20 +168,10 @@ export function itemToFlashcard(item: VocabItem): FlashcardItem {
 		intervalDays: item.intervalDays,
 		easeFactor: item.easeFactor,
 		lapses: item.lapses,
+		lastReviewedAt: item.lastReviewedAt,
 		nextReviewAt: item.nextReviewAt,
 		isDue,
 	};
-}
-
-function shuffle<T>(arr: T[]): T[] {
-	const copy = [...arr];
-	for (let i = copy.length - 1; i > 0; i--) {
-		const j = Math.floor(Math.random() * (i + 1));
-		const tmp = copy[i];
-		copy[i] = copy[j] as T;
-		copy[j] = tmp as T;
-	}
-	return copy;
 }
 
 export function buildPracticeDeck({
@@ -304,26 +187,7 @@ export function buildPracticeDeck({
 }): FlashcardItem[] {
 	const kindSet = new Set(includeKinds);
 	const eligible = items.filter((item) => kindSet.has(item.kind));
-	const scoped =
-		scope === "due"
-			? eligible.filter((item) => isItemReadyForReview(item))
-			: eligible;
-
-	const pool = scoped.length > 0 ? scoped : scope === "due" ? [] : eligible;
-
-	const sorted = [...pool].sort((a, b) => {
-		const aDue = isItemReadyForReview(a) ? 0 : 1;
-		const bDue = isItemReadyForReview(b) ? 0 : 1;
-		if (aDue !== bDue) return aDue - bDue;
-
-		const masteryDiff =
-			(MASTERY_PRIORITY[a.mastery] ?? 4) - (MASTERY_PRIORITY[b.mastery] ?? 4);
-		if (masteryDiff !== 0) return masteryDiff;
-
-		return (a.intervalDays ?? 0) - (b.intervalDays ?? 0);
-	});
-
-	return shuffle(sorted.slice(0, maxCards)).map(itemToFlashcard);
+	return selectPracticeCards(eligible, scope, maxCards).map(itemToFlashcard);
 }
 
 export function sortVocabItems(
@@ -351,29 +215,7 @@ export function sortVocabItems(
 			return a.easeFactor - b.easeFactor;
 		}
 
-		// Default: "due" — overdue/due items first, then new items, then soonest upcoming
-		const aReady = isItemReadyForReview(a);
-		const bReady = isItemReadyForReview(b);
-		if (aReady !== bReady) return aReady ? -1 : 1;
-
-		if (aReady && bReady) {
-			// Due reviews before brand-new unreviewed items
-			const aIsDueReview = a.mastery !== "new" && a.isDue;
-			const bIsDueReview = b.mastery !== "new" && b.isDue;
-			if (aIsDueReview !== bIsDueReview) return aIsDueReview ? -1 : 1;
-		}
-
-		const aNext = a.nextReviewAt
-			? new Date(a.nextReviewAt).getTime()
-			: Number.MAX_SAFE_INTEGER;
-		const bNext = b.nextReviewAt
-			? new Date(b.nextReviewAt).getTime()
-			: Number.MAX_SAFE_INTEGER;
-		if (aNext !== bNext) return aNext - bNext;
-
-		const aAdded = a.addedAt ? new Date(a.addedAt).getTime() : 0;
-		const bAdded = b.addedAt ? new Date(b.addedAt).getTime() : 0;
-		return bAdded - aAdded;
+		return compareReviewOrder(a, b);
 	});
 }
 

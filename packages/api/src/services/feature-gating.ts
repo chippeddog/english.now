@@ -10,6 +10,7 @@ import {
 } from "@english.now/shared/feature-limit-config";
 import {
 	consumeFeatureUsage,
+	type DbExecutor,
 	type FeatureUsageLimit,
 	getDailyFeatureUsageTotal,
 	getLatestWeeklyFeatureUsage,
@@ -274,17 +275,21 @@ async function consumeWithLimit(
 	feature: FeatureUsageType,
 	freeLimit: FeatureUsageLimit,
 	options: ConsumeOptions & { freeIfResourceUsedToday?: boolean } = {},
+	onRecord?: (tx: DbExecutor) => Promise<void>,
 ): Promise<ConsumedAccess> {
 	const subscription = await getSubscriptionSummaryForUser(userId);
-	const result = await consumeFeatureUsage({
-		userId,
-		feature,
-		resourceId: options.resourceId,
-		metadata: options.metadata,
-		count: options.count,
-		limit: subscription.isPro ? null : freeLimit,
-		freeIfResourceUsedToday: options.freeIfResourceUsedToday,
-	});
+	const result = await consumeFeatureUsage(
+		{
+			userId,
+			feature,
+			resourceId: options.resourceId,
+			metadata: options.metadata,
+			count: options.count,
+			limit: subscription.isPro ? null : freeLimit,
+			freeIfResourceUsedToday: options.freeIfResourceUsedToday,
+		},
+		onRecord,
+	);
 
 	return {
 		consumed: result.consumed,
@@ -345,12 +350,14 @@ export function consumeVocabularyAdd(
 export function consumeVocabularyReview(
 	userId: string,
 	options: ConsumeOptions = {},
+	onRecord?: (tx: DbExecutor) => Promise<void>,
 ) {
 	return consumeWithLimit(
 		userId,
 		"vocabulary_review",
 		{ period: "day", max: FREE_DAILY_VOCAB_REVIEW_LIMIT },
 		options,
+		onRecord,
 	);
 }
 

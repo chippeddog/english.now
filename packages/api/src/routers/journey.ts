@@ -4,6 +4,7 @@ import {
 	db,
 	desc,
 	eq,
+	isNull,
 	type JourneyPlan,
 	journeyProgress,
 	or,
@@ -60,7 +61,7 @@ async function loadTerms(userId: string, plan?: JourneyPlan): Promise<Term[]> {
 							ref
 								? eq(userWord.id, ref.id)
 								: or(
-										eq(userWord.mastery, "new"),
+										isNull(userWord.lastReviewedAt),
 										lte(userWord.nextReviewAt, now),
 									),
 						),
@@ -87,7 +88,7 @@ async function loadTerms(userId: string, plan?: JourneyPlan): Promise<Term[]> {
 							ref
 								? eq(userPhrase.id, ref.id)
 								: or(
-										eq(userPhrase.mastery, "new"),
+										isNull(userPhrase.lastReviewedAt),
 										lte(userPhrase.nextReviewAt, now),
 									),
 						),

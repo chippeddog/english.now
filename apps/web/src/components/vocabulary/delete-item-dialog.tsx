@@ -27,29 +27,18 @@ export default function DeleteItemDialog({
 
 	return (
 		<AlertDialog open={open} onOpenChange={onOpenChange}>
-			<AlertDialogContent className="w-full max-w-sm rounded-3xl border-[rgba(23,32,51,0.08)] p-6">
+			<AlertDialogContent>
 				<AlertDialogHeader>
-					<AlertDialogTitle className="font-geist-serif font-normal text-2xl text-[#172033] tracking-[-0.025em]">
-						{t("vocabulary.itemRow.deleteTitle")}
-					</AlertDialogTitle>
-					<AlertDialogDescription className="text-[#5B6478] text-sm leading-relaxed">
+					<AlertDialogTitle>{t("vocabulary.itemRow.deleteTitle")}</AlertDialogTitle>
+					<AlertDialogDescription>
 						{itemLabel
 							? t("vocabulary.itemRow.deleteDescription", { text: itemLabel })
 							: t("vocabulary.itemRow.deleteDescriptionFallback")}
 					</AlertDialogDescription>
 				</AlertDialogHeader>
-				<AlertDialogFooter className="mt-2">
-					<AlertDialogCancel
-						variant="outline"
-						className="cursor-pointer rounded-xl border-[rgba(23,32,51,0.12)] bg-white font-medium text-[#172033] text-sm hover:bg-[#F5F7FA]"
-					>
-						{t("vocabulary.itemRow.cancel")}
-					</AlertDialogCancel>
-					<AlertDialogAction
-						className="cursor-pointer rounded-xl font-medium text-sm"
-						variant="destructive"
-						onClick={onConfirm}
-					>
+				<AlertDialogFooter>
+					<AlertDialogCancel>{t("vocabulary.itemRow.cancel")}</AlertDialogCancel>
+					<AlertDialogAction variant="destructive" onClick={onConfirm}>
 						{t("vocabulary.itemRow.delete")}
 					</AlertDialogAction>
 				</AlertDialogFooter>

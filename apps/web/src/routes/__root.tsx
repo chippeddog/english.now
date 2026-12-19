@@ -162,7 +162,7 @@ function RootDocument() {
 						<UpgradeDialogProvider>
 							<PostHogSessionIdentify />
 							<Outlet />
-							<Toaster richColors />
+							<Toaster />
 						</UpgradeDialogProvider>
 					</ThemeProvider>
 				</PostHogProvider>

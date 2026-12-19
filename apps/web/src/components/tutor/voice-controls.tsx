@@ -1,17 +1,17 @@
 import { useTranslation } from "@english.now/i18n";
-import {
-	AudioLines,
-	Captions,
-	Check,
-	Lightbulb,
-	Loader2,
-	Mic,
-	MicOff,
-	PhoneOff,
-	X,
-} from "lucide-react";
 import { type ReactNode, useEffect, useId, useRef } from "react";
 import { Button } from "@/components/ui/button";
+import {
+	CaptionsIcon,
+	CheckIcon,
+	LightbulbIcon,
+	LoaderIcon,
+	MicIcon,
+	MicOffIcon,
+	PhoneOffIcon,
+	WaveformIcon,
+	XIcon,
+} from "@/components/ui/icons";
 import { Switch } from "@/components/ui/switch";
 import type { useRealtimeCall } from "@/hooks/use-realtime-call";
 import { cn } from "@/lib/utils";
@@ -90,7 +90,7 @@ export function VoiceControls({
 						aria-label={t("tutor.dismiss")}
 						onClick={onDismissPrompt}
 					>
-						<X />
+						<XIcon />
 					</Button>
 				</div>
 			)}
@@ -127,9 +127,9 @@ export function VoiceControls({
 						disabled={call.turn === "idle" || finishing}
 					>
 						{finishing ? (
-							<Loader2 className="motion-safe:animate-spin" />
+							<LoaderIcon className="motion-safe:animate-spin" />
 						) : (
-							<Check />
+							<CheckIcon />
 						)}
 						{t("tutorHelp.done")}
 					</Button>
@@ -176,9 +176,9 @@ function VoiceActions({
 							className="bg-[#0062CC] hover:bg-[#0056B3]"
 						>
 							{pending ? (
-								<Loader2 className="motion-safe:animate-spin" />
+								<LoaderIcon className="motion-safe:animate-spin" />
 							) : (
-								<AudioLines />
+								<WaveformIcon />
 							)}
 							{t(
 								pending
@@ -213,29 +213,29 @@ function VoiceActions({
 	const controls = [
 		{
 			label: t(call.isMuted ? "call.unmute" : "call.mute"),
-			icon: call.isMuted ? MicOff : Mic,
+			icon: call.isMuted ? MicOffIcon : MicIcon,
 			action: call.toggleMute,
 			active: call.isMuted,
 		},
 		{
 			label: t("call.captions"),
-			icon: Captions,
+			icon: CaptionsIcon,
 			action: onCaptions,
 			active: captions,
 		},
 		{
 			label: t("call.help"),
-			icon: Lightbulb,
+			icon: LightbulbIcon,
 			action: call.requestHint,
 			disabled: !call.canRequestHint,
 		},
-		{ label: t("call.end"), icon: PhoneOff, action: onFinish, end: true },
+		{ label: t("call.end"), icon: PhoneOffIcon, action: onFinish, end: true },
 	];
 	return (
 		<div>
 			<div className="mb-4 flex items-center justify-center gap-2 text-sm">
 				{call.paused ? (
-					<MicOff className="size-4" />
+					<MicOffIcon className="size-4" />
 				) : (
 					<VoiceMeter
 						read={

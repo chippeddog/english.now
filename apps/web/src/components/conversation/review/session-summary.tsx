@@ -1,12 +1,12 @@
 import type { CallTutor } from "@english.now/api/services/call-tutors";
 import { useTranslation } from "@english.now/i18n";
 import {
-	CheckCircle2,
-	Clock3,
-	MessageCircle,
-	Mic,
-	WholeWord,
-} from "lucide-react";
+	CheckCircleIcon,
+	ClockIcon,
+	MessageIcon,
+	MicIcon,
+	WholeWordIcon,
+} from "@/components/ui/icons";
 import type { ReviewData, ReviewResponse } from "@/types/conversation-review";
 
 const ticks = Array.from({ length: 32 }, (_, index) => index + 1);
@@ -88,7 +88,7 @@ export function ScoreSummary({
 			{strength && (
 				<div className="mt-5 border-[#172033]/10 border-t pt-4">
 					<h3 className="flex items-center gap-2 font-semibold text-[15px]">
-						<CheckCircle2 className="size-5 text-emerald-600" />
+						<CheckCircleIcon className="size-5 text-emerald-600" />
 						{t("report.wellSaid")}
 					</h3>
 					<button
@@ -118,7 +118,7 @@ export function ScoreSummary({
 							onClick={onPractice}
 							className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0062CC] px-3 py-2 font-semibold text-[16px] text-white hover:bg-[#0056B3]"
 						>
-							<Mic className="size-[18px]" />
+							<MicIcon className="size-[18px]" />
 							{t("report.startPractice", {
 								count: progress.totalTasks - progress.completedTasks,
 							})}
@@ -178,16 +178,16 @@ export function SessionHeading({
 				</span>
 				{duration != null && duration > 0 && (
 					<span className="flex items-center gap-1.5">
-						<Clock3 className="size-4" />
+						<ClockIcon className="size-4" />
 						{Math.floor(duration / 60)}:{String(duration % 60).padStart(2, "0")}
 					</span>
 				)}
 				<span className="flex items-center gap-1.5">
-					<WholeWord className="size-4" />
+					<WholeWordIcon className="size-4" />
 					{t("report.words", { count })}
 				</span>
 				<span className="hidden items-center gap-1.5 sm:flex">
-					<MessageCircle className="size-4" />
+					<MessageIcon className="size-4" />
 					{t("report.replies", { count: learner.length })}
 				</span>
 			</div>

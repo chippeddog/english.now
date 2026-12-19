@@ -14,9 +14,16 @@ import {
 	useNavigate,
 } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import { type ReactNode, useEffect, useState } from "react";
+import {
+	type ReactNode,
+	type PointerEvent as ReactPointerEvent,
+	useEffect,
+	useRef,
+	useState,
+} from "react";
 import { FeedbackDialog } from "@/components/app/feedback-dialog";
 import Streak from "@/components/app/navbar/streak";
+import { UpgradeMascot } from "@/components/app/upgrade-mascot";
 import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
 import VoicesDialog from "@/components/dashboard/voices-dialog";
 import Logo from "@/components/logo";
@@ -372,31 +379,77 @@ function UpgradeCard({
 	className?: string;
 }) {
 	const { t } = useTranslation("app");
+	const cardRef = useRef<HTMLDivElement | null>(null);
+	const [isCardHovered, setIsCardHovered] = useState(false);
+	const [isButtonHovered, setIsButtonHovered] = useState(false);
+	const [isButtonFocused, setIsButtonFocused] = useState(false);
+	const [burstKey, setBurstKey] = useState(0);
+	const [pointerOffset, setPointerOffset] = useState<{
+		x: number;
+		y: number;
+	} | null>(null);
+
+	const isButtonActive = isButtonHovered || isButtonFocused;
+	const isCardActive = isCardHovered || isButtonFocused;
+
+	const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+		const el = cardRef.current;
+		if (!el) return;
+		const rect = el.getBoundingClientRect();
+		const isRtl =
+			typeof window !== "undefined" &&
+			window.getComputedStyle(el).direction === "rtl";
+		// Approximate mascot face center inside the card
+		const mascotX = isRtl ? rect.left + 16 : rect.right - 16;
+		const mascotY = rect.bottom - 62;
+		const rawDx = event.clientX - mascotX;
+		const dx = isRtl ? -rawDx : rawDx;
+		const dy = event.clientY - mascotY;
+		const dist = Math.hypot(dx, dy) || 1;
+		const strength = Math.min(dist / 110, 1);
+
+		setPointerOffset({
+			x: (dx / dist) * strength,
+			y: (dy / dist) * strength,
+		});
+	};
+
+	const handlePointerLeave = () => {
+		setIsCardHovered(false);
+		setIsButtonHovered(false);
+		setPointerOffset(null);
+	};
 
 	return (
 		<div
+			ref={cardRef}
 			style={UPGRADE_CARD_SURFACE}
+			onPointerEnter={() => setIsCardHovered(true)}
+			onPointerMove={handlePointerMove}
+			onPointerLeave={handlePointerLeave}
 			className={cn(
-				"relative isolate overflow-hidden rounded-2xl border border-[#28A4FE]/28 p-3.5 text-left",
+				"group/upgrade relative isolate overflow-hidden rounded-2xl border border-[#28A4FE]/28 p-3.5 text-left transition-[border-color,box-shadow] duration-200 hover:border-[#28A4FE]/44",
 				className,
 			)}
 		>
 			<div
 				aria-hidden="true"
-				className="-z-10 pointer-events-none absolute inset-0 bg-[radial-gradient(80%_75%_at_92%_6%,rgba(40,164,254,0.22)_0%,rgba(40,164,254,0)_72%)]"
+				className="-z-10 pointer-events-none absolute inset-0 bg-[radial-gradient(80%_75%_at_92%_6%,rgba(40,164,254,0.22)_0%,rgba(40,164,254,0)_72%)] opacity-85 transition-opacity duration-300 group-hover/upgrade:opacity-100"
 			/>
-			<img
-				src="/logo-upgrade.svg"
-				alt=""
-				className="-top-2 -rotate-10 absolute inset-0 left-[165px] size-18 object-contain"
+			<UpgradeMascot
+				isCardActive={isCardActive}
+				isButtonActive={isButtonActive}
+				pointerOffset={pointerOffset}
+				burstKey={burstKey}
+				className="-end-3 absolute bottom-[43px] z-[5] h-[57px] w-[50px]"
 			/>
-			<div className="flex items-start justify-between gap-2">
+			<div className="relative z-10 flex items-start justify-between gap-2 pe-9">
 				<div className="font-semibold text-[#172033] text-[15px] leading-[1.2] tracking-[-0.02em]">
 					{t("nav.upgradeCard.title")}
 				</div>
 			</div>
 
-			<div className="mt-2.5 flex flex-wrap items-baseline gap-x-1 text-[#172033] tabular-nums leading-tight">
+			<div className="relative z-10 mt-2.5 flex flex-wrap items-baseline gap-x-1 pe-11 text-[#172033] tabular-nums leading-tight">
 				<span className="font-semibold text-[15px] tracking-[-0.015em]">
 					{t("nav.upgradeCard.trialPrice")}
 				</span>
@@ -406,8 +459,15 @@ function UpgradeCard({
 			</div>
 			<button
 				type="button"
-				onClick={onUpgrade}
-				className="mt-3 inline-flex h-9 w-full cursor-pointer touch-manipulation items-center justify-center rounded-xl border border-[#28A4FE]/22 bg-white px-3 font-semibold text-[#172033] text-[13px] shadow-[0_2px_0_rgba(23,32,51,0.06),0_4px_12px_-4px_rgba(29,146,251,0.2)] outline-none transition-all duration-150 [-webkit-tap-highlight-color:transparent] hover:border-[#28A4FE]/38 hover:bg-[#FCFEFF] hover:shadow-[0_2px_0_rgba(29,146,251,0.14),0_6px_14px_-4px_rgba(29,146,251,0.26)] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[3px] active:translate-y-px active:shadow-[0_1px_0_rgba(23,32,51,0.06)]"
+				onPointerEnter={() => setIsButtonHovered(true)}
+				onPointerLeave={() => setIsButtonHovered(false)}
+				onFocus={() => setIsButtonFocused(true)}
+				onBlur={() => setIsButtonFocused(false)}
+				onClick={() => {
+					setBurstKey((k) => k + 1);
+					onUpgrade();
+				}}
+				className="relative z-10 mt-3 inline-flex h-9 w-full cursor-pointer touch-manipulation items-center justify-center overflow-hidden rounded-xl border border-[#28A4FE]/22 bg-white px-3 font-semibold text-[#172033] text-[13px] shadow-[0_2px_0_rgba(23,32,51,0.06),0_4px_12px_-4px_rgba(29,146,251,0.2)] outline-none transition-all duration-150 [-webkit-tap-highlight-color:transparent] hover:border-[#28A4FE]/38 hover:bg-[#FCFEFF] hover:shadow-[0_2px_0_rgba(29,146,251,0.14),0_6px_14px_-4px_rgba(29,146,251,0.26)] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[3px] active:translate-y-px active:shadow-[0_1px_0_rgba(23,32,51,0.06)]"
 			>
 				{t("nav.upgrade")}
 			</button>
@@ -571,64 +631,68 @@ export function AppSidebar() {
 		: { type: "spring" as const, stiffness: 480, damping: 36, mass: 0.85 };
 
 	return (
-		<aside className="sticky top-0 hidden h-dvh w-60 shrink-0 overflow-y-auto border-[rgba(23,32,51,0.08)] border-r bg-white lg:block">
-			<div className="flex h-full flex-col gap-6 px-3 py-5">
-				<div className="px-1.5">
-					<Logo link="/dashboard" />
-				</div>
-
-				<nav aria-label="Primary" className="flex flex-col gap-1">
-					{navItems.map((item) => (
-						<Link
-							key={item.to}
-							to={item.to}
-							className={NAV_LINK_CLASS}
-							inactiveProps={{
-								className: "hover:bg-[#F5F7FA] hover:text-[#172033]",
-							}}
-							activeProps={{ className: "font-semibold text-[#172033]" }}
-						>
-							{({ isActive }) => (
-								<>
-									{isActive ? (
-										<motion.span
-											layoutId="sidebar-nav-pill"
-											transition={pillTransition}
-											style={SIDEBAR_ACTIVE_PILL}
-											aria-hidden="true"
-											className="pointer-events-none absolute inset-0 rounded-xl"
-										/>
-									) : null}
-									<item.icon
-										variant={isActive ? "filled" : "outlined"}
-										className={cn(
-											"relative z-10 size-[19px] transition-colors duration-150",
-											isActive
-												? "text-[#1D92FB]"
-												: "text-[#687387] group-hover:text-[#172033]",
-										)}
-									/>
-									<span className="relative z-10 truncate">{item.label}</span>
-								</>
-							)}
-						</Link>
-					))}
-				</nav>
-
-				<div className="mt-auto flex flex-col gap-2.5">
-					<div className="flex items-center justify-between px-1">
-						<Streak {...streak} variant="stat" />
-						<DailyGoalStat
-							todayMinutes={streak.todayMinutes}
-							dailyGoal={streak.dailyGoal}
-							isLoading={streak.isLoading}
-						/>
+		<aside className="sticky top-0 hidden h-dvh w-60 shrink-0 overflow-y-auto overflow-x-hidden border-[rgba(23,32,51,0.08)] border-r bg-white lg:block">
+			<div className="flex min-h-full flex-col">
+				<div className="flex flex-1 flex-col gap-6 px-3 pt-5 pb-3.5">
+					<div className="px-1.5">
+						<Logo link="/dashboard" />
 					</div>
 
-					{!isProfilePending && !isPro ? (
-						<UpgradeCard onUpgrade={openDialog} />
-					) : null}
+					<nav aria-label="Primary" className="flex flex-col gap-1">
+						{navItems.map((item) => (
+							<Link
+								key={item.to}
+								to={item.to}
+								className={NAV_LINK_CLASS}
+								inactiveProps={{
+									className: "hover:bg-[#F5F7FA] hover:text-[#172033]",
+								}}
+								activeProps={{ className: "font-semibold text-[#172033]" }}
+							>
+								{({ isActive }) => (
+									<>
+										{isActive ? (
+											<motion.span
+												layoutId="sidebar-nav-pill"
+												transition={pillTransition}
+												style={SIDEBAR_ACTIVE_PILL}
+												aria-hidden="true"
+												className="pointer-events-none absolute inset-0 rounded-xl"
+											/>
+										) : null}
+										<item.icon
+											variant={isActive ? "filled" : "outlined"}
+											className={cn(
+												"relative z-10 size-[19px] transition-colors duration-150",
+												isActive
+													? "text-[#1D92FB]"
+													: "text-[#687387] group-hover:text-[#172033]",
+											)}
+										/>
+										<span className="relative z-10 truncate">{item.label}</span>
+									</>
+								)}
+							</Link>
+						))}
+					</nav>
 
+					<div className="mt-auto flex flex-col gap-2.5">
+						<div className="flex items-center justify-between px-1">
+							<Streak {...streak} variant="stat" />
+							<DailyGoalStat
+								todayMinutes={streak.todayMinutes}
+								dailyGoal={streak.dailyGoal}
+								isLoading={streak.isLoading}
+							/>
+						</div>
+
+						{!isProfilePending && !isPro ? (
+							<UpgradeCard onUpgrade={openDialog} />
+						) : null}
+					</div>
+				</div>
+
+				<div className="shrink-0 border-[rgba(23,32,51,0.08)] border-t px-3 py-3">
 					<AccountSwitcher
 						onOpenVoices={() => setVoicesOpen(true)}
 						onOpenFeedback={() => setFeedbackOpen(true)}

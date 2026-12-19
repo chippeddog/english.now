@@ -2,6 +2,13 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { XIcon } from "lucide-react";
 import type * as React from "react";
 import { Button } from "@/components/ui/button";
+import {
+	modalCenteredMotionClassName,
+	modalCloseButtonClassName,
+	modalDescriptionClassName,
+	modalOverlayClassName,
+	modalSurfaceClassName,
+} from "@/components/ui/modal-styles";
 import { cn } from "@/lib/utils";
 
 function Dialog({
@@ -35,10 +42,7 @@ function DialogOverlay({
 	return (
 		<DialogPrimitive.Overlay
 			data-slot="dialog-overlay"
-			className={cn(
-				"data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-neutral-950/40 data-[state=closed]:animate-out data-[state=open]:animate-in",
-				className,
-			)}
+			className={cn(modalOverlayClassName, className)}
 			{...props}
 		/>
 	);
@@ -57,8 +61,11 @@ function DialogContent({
 			<DialogOverlay />
 			<DialogPrimitive.Content
 				data-slot="dialog-content"
+				data-close-button={showCloseButton}
 				className={cn(
-					"data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-3xl bg-background p-6 shadow-lg outline-none duration-200 data-[state=closed]:animate-out data-[state=open]:animate-in sm:max-w-lg",
+					"group/dialog fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-5 rounded-3xl p-6 outline-none sm:max-w-lg",
+					modalSurfaceClassName,
+					modalCenteredMotionClassName,
 					className,
 				)}
 				{...props}
@@ -67,9 +74,9 @@ function DialogContent({
 				{showCloseButton && (
 					<DialogPrimitive.Close
 						data-slot="dialog-close"
-						className="absolute top-4 right-4 flex size-8 cursor-pointer items-center justify-center rounded-full bg-neutral-100 text-neutral-500 transition-colors hover:bg-neutral-200 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground"
+						className={modalCloseButtonClassName}
 					>
-						<XIcon className="size-4" />
+						<XIcon />
 						<span className="sr-only">Close</span>
 					</DialogPrimitive.Close>
 				)}
@@ -82,7 +89,10 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
 	return (
 		<div
 			data-slot="dialog-header"
-			className={cn("flex flex-col gap-2 text-center sm:text-left", className)}
+			className={cn(
+				"flex flex-col gap-1.5 text-start",
+				className,
+			)}
 			{...props}
 		/>
 	);
@@ -100,7 +110,7 @@ function DialogFooter({
 		<div
 			data-slot="dialog-footer"
 			className={cn(
-				"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
+				"flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end",
 				className,
 			)}
 			{...props}
@@ -108,7 +118,9 @@ function DialogFooter({
 			{children}
 			{showCloseButton && (
 				<DialogPrimitive.Close asChild>
-					<Button variant="outline">Close</Button>
+					<Button variant="outline" size="lg">
+						Close
+					</Button>
 				</DialogPrimitive.Close>
 			)}
 		</div>
@@ -122,7 +134,12 @@ function DialogTitle({
 	return (
 		<DialogPrimitive.Title
 			data-slot="dialog-title"
-			className={cn("font-semibold text-lg leading-none", className)}
+			className={cn(
+				"text-balance font-semibold text-[1.125rem] text-ink leading-[1.3] tracking-[-0.015em] dark:text-[#F1F5F9]",
+				// Keep long titles clear of the close button.
+				"group-data-[close-button=true]/dialog:pe-10",
+				className,
+			)}
 			{...props}
 		/>
 	);
@@ -135,7 +152,7 @@ function DialogDescription({
 	return (
 		<DialogPrimitive.Description
 			data-slot="dialog-description"
-			className={cn("text-muted-foreground text-sm", className)}
+			className={cn(modalDescriptionClassName, className)}
 			{...props}
 		/>
 	);

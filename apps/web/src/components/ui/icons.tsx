@@ -180,6 +180,26 @@ export const BookTextIcon = createIcon(
 	),
 );
 
+export const BookPlusIcon = createIcon(
+	"BookPlusIcon",
+	() => (
+		<>
+			<path d="M5 19V5A2 2 0 0 1 7 3H17A2 2 0 0 1 19 5V17H7A2 2 0 0 0 5 19A2 2 0 0 0 7 21H19" />
+			<path d="M12 7.5V12.5" />
+			<path d="M9.5 10H14.5" />
+		</>
+	),
+	() => (
+		<path
+			fill="currentColor"
+			fillRule="evenodd"
+			clipRule="evenodd"
+			stroke="none"
+			d="M6.5 2.5H18A2 2 0 0 1 20 4.5V16.5A1 1 0 0 1 19 17.5H7.2A1.2 1.2 0 0 0 7.2 19.9H19A1 1 0 0 1 20 20.9A0.6 0.6 0 0 1 19.4 21.5H6.8A2.8 2.8 0 0 1 4 18.7V5A2.5 2.5 0 0 1 6.5 2.5ZM11 7.5A1 1 0 0 1 13 7.5V9H14.5A1 1 0 1 1 14.5 11H13V12.5A1 1 0 1 1 11 12.5V11H9.5A1 1 0 1 1 9.5 9H11V7.5Z"
+		/>
+	),
+);
+
 export const WaveformIcon = createIcon(
 	"WaveformIcon",
 	() => (
@@ -375,6 +395,13 @@ export const ArrowRightIcon = createIcon("ArrowRightIcon", () => (
 	</>
 ));
 
+export const ArrowUpIcon = createIcon("ArrowUpIcon", () => (
+	<>
+		<path d="M12 19V5" />
+		<path d="M6 11L12 5L18 11" />
+	</>
+));
+
 export const ChevronLeftIcon = createIcon("ChevronLeftIcon", () => (
 	<path d="M15 6L9 12L15 18" />
 ));
@@ -540,6 +567,25 @@ export const BookmarkIcon = createIcon(
 			fill="currentColor"
 			stroke="none"
 			d="M5 5A2.5 2.5 0 0 1 7.5 2.5H16.5A2.5 2.5 0 0 1 19 5V20.2C19 21.05 18.08 21.56 17.36 21.1L12 17.7L6.64 21.1C5.92 21.56 5 21.05 5 20.2V5Z"
+		/>
+	),
+);
+
+export const BookmarkCheckIcon = createIcon(
+	"BookmarkCheckIcon",
+	() => (
+		<>
+			<path d="M6 5A2 2 0 0 1 8 3H16A2 2 0 0 1 18 5V20L12 16.5L6 20V5Z" />
+			<path d="M9.25 10L11 11.75L14.75 8" />
+		</>
+	),
+	() => (
+		<path
+			fill="currentColor"
+			fillRule="evenodd"
+			clipRule="evenodd"
+			stroke="none"
+			d="M5 5A2.5 2.5 0 0 1 7.5 2.5H16.5A2.5 2.5 0 0 1 19 5V20.2C19 21.05 18.08 21.56 17.36 21.1L12 17.7L6.64 21.1C5.92 21.56 5 21.05 5 20.2V5ZM15.46 7.29A1 1 0 0 0 14.04 7.29L11 10.34L9.96 9.29A1 1 0 1 0 8.54 10.71L10.29 12.46A1 1 0 0 0 11.71 12.46L15.46 8.71A1 1 0 0 0 15.46 7.29Z"
 		/>
 	),
 );
@@ -726,6 +772,22 @@ export const PauseIcon = createIcon(
 	),
 );
 
+export const StopIcon = createIcon(
+	"StopIcon",
+	() => <rect x="5.5" y="5.5" width="13" height="13" rx="2" />,
+	() => (
+		<rect
+			x="4.5"
+			y="4.5"
+			width="15"
+			height="15"
+			rx="2.5"
+			fill="currentColor"
+			stroke="none"
+		/>
+	),
+);
+
 export const SkipForwardIcon = createIcon(
 	"SkipForwardIcon",
 	() => (
@@ -751,6 +813,20 @@ export const SkipForwardIcon = createIcon(
 				stroke="none"
 			/>
 		</>
+	),
+);
+
+export const MessageIcon = createIcon(
+	"MessageIcon",
+	() => (
+		<path d="M5 3.5H19A2 2 0 0 1 21 5.5V15.5A2 2 0 0 1 19 17.5H8.5L4.6 20.4C3.95 20.9 3 20.43 3 19.6V5.5A2 2 0 0 1 5 3.5Z" />
+	),
+	() => (
+		<path
+			fill="currentColor"
+			stroke="none"
+			d="M4.5 3H19.5A2 2 0 0 1 21.5 5V16A2 2 0 0 1 19.5 18H8.6L4.3 21.1C3.55 21.65 2.5 21.1 2.5 20.15V5A2 2 0 0 1 4.5 3Z"
+		/>
 	),
 );
 
@@ -917,6 +993,16 @@ export const LanguagesIcon = createIcon("LanguagesIcon", () => (
 	</>
 ));
 
+export const WholeWordIcon = createIcon("WholeWordIcon", () => (
+	<>
+		<circle cx="7.25" cy="11" r="2.75" />
+		<path d="M10 8.25V13.75" />
+		<circle cx="16.75" cy="11" r="2.75" />
+		<path d="M14 6V13.75" />
+		<path d="M21 17V18A1.5 1.5 0 0 1 19.5 19.5H4.5A1.5 1.5 0 0 1 3 18V17" />
+	</>
+));
+
 export const GlobeIcon = createIcon("GlobeIcon", () => (
 	<>
 		<circle cx="12" cy="12" r="9" />
@@ -977,6 +1063,14 @@ export const ClockIcon = createIcon(
 		/>
 	),
 );
+
+export const HistoryIcon = createIcon("HistoryIcon", () => (
+	<>
+		<path d="M4 12A8 8 0 1 0 6.5 6.2L4 8.5" />
+		<path d="M4 4.5V8.5H8" />
+		<path d="M12 8V12L14.75 13.75" />
+	</>
+));
 
 export const LightbulbIcon = createIcon(
 	"LightbulbIcon",

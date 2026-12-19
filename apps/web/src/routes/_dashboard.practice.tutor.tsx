@@ -1,7 +1,7 @@
 import { useTranslation } from "@english.now/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronLeft, History } from "lucide-react";
 import { TutorPicker } from "@/components/tutor/tutor-picker";
+import { ChevronLeftIcon, HistoryIcon } from "@/components/ui/icons";
 
 export const Route = createFileRoute("/_dashboard/practice/tutor")({
 	component: TutorPracticePage,
@@ -16,7 +16,7 @@ function TutorPracticePage() {
 					to="/dashboard"
 					className="hidden min-h-10 items-center gap-1 hover:text-[#0062CC] md:flex"
 				>
-					<ChevronLeft className="size-4 rtl:rotate-180" />
+					<ChevronLeftIcon className="size-4 rtl:rotate-180" />
 					{t("nav.home")}
 				</Link>
 				<h1 className="font-geist-serif text-2xl text-[#172033] leading-tight tracking-tight md:hidden">
@@ -28,7 +28,7 @@ function TutorPracticePage() {
 					search={{ type: "conversation" }}
 					className="flex min-h-10 min-w-10 items-center justify-center gap-2 hover:text-[#0062CC]"
 				>
-					<History className="size-5 md:size-4" />
+					<HistoryIcon className="size-5 md:size-4" />
 					<span className="hidden md:inline">{t("tutor.history")}</span>
 				</Link>
 			</div>

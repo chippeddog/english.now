@@ -1,13 +1,22 @@
+import {
+	loadVocabularyPages,
+	VOCABULARY_SESSION_SIZE,
+} from "@english.now/api/services/vocabulary-practice";
 import { useTranslation } from "@english.now/i18n";
 import { usePostHog } from "@posthog/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
-	ArrowUpDown,
+	ArrowDownAZ,
+	CalendarClock,
+	CalendarPlus,
+	Clock3,
+	Layers,
 	ListFilter,
 	Plus,
 	RotateCcw,
 	Search,
+	Target,
 	X,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
@@ -37,6 +46,7 @@ import LexiconItemRow, {
 	formatReviewTimeLabel,
 	LexiconListSkeleton,
 } from "@/components/vocabulary/lexicon-item-row";
+import MasteryIndicator from "@/components/vocabulary/mastery-indicator";
 import PracticeSession from "@/components/vocabulary/practice-session";
 import PracticeSetupDialog from "@/components/vocabulary/practice-setup-dialog";
 import ReviewDeckCard, {
@@ -46,7 +56,7 @@ import {
 	buildPracticeDeck,
 	type FlashcardItem,
 	getNextUpcomingReviewAt,
-	isItemReadyForReview,
+	isReviewDue,
 	itemToFlashcard,
 	normalizeMastery,
 	type PracticeDirection,
@@ -67,7 +77,7 @@ import {
 	VocabularyOnboardingEmpty,
 } from "@/components/vocabulary/vocabulary-empty-state";
 import { cn } from "@/lib/utils";
-import { useTRPC } from "@/utils/trpc";
+import { useTRPC, useTRPCClient } from "@/utils/trpc";
 
 const VALID_TABS: readonly VocabTab[] = ["all", "words", "phrases"];
 
@@ -95,8 +105,16 @@ const FILTER_OPTIONS: readonly VocabFilter[] = [
 	"mastered",
 ];
 
+const SORT_OPTIONS = [
+	{ value: "due", icon: CalendarClock },
+	{ value: "recent", icon: CalendarPlus },
+	{ value: "alpha", icon: ArrowDownAZ },
+	{ value: "weakest", icon: Target },
+] as const;
+
 function VocabularyPage() {
 	const trpc = useTRPC();
+	const trpcClient = useTRPCClient();
 	const posthog = usePostHog();
 	const queryClient = useQueryClient();
 	const navigate = useNavigate();
@@ -108,6 +126,7 @@ function VocabularyPage() {
 
 	// Lexicon state
 	const [searchQuery, setSearchQuery] = useState("");
+	const [listLimit, setListLimit] = useState(50);
 	const [statusFilter, setStatusFilter] = useState<VocabFilter>("all");
 	const [sortBy, setSortBy] = useState<VocabSort>("due");
 
@@ -136,32 +155,35 @@ function VocabularyPage() {
 		cards: FlashcardItem[];
 		direction: PracticeDirection;
 		key: number;
-		lastConfig: {
-			includeKinds: Array<"word" | "phrase">;
-			scope: PracticeScope;
-			maxCards: number;
-			direction: PracticeDirection;
-		};
+		remaining: number | null;
+		kinds: Array<"word" | "phrase">;
 	} | null>(null);
 
-	const {
-		activeId: activeAudioId,
-		loadingId: loadingAudioId,
-		play: playAudio,
-		stop: stopAudio,
-	} = useVocabularyAudio();
+	const audio = useVocabularyAudio();
 
 	// Queries
-	const wordsQuery = useQuery(
-		trpc.vocabulary.getWords.queryOptions({ limit: 200 }),
-	);
-	const phrasesQuery = useQuery(
-		trpc.vocabulary.getPhrases.queryOptions({ limit: 100 }),
-	);
+	const wordsQuery = useQuery({
+		queryKey: [...trpc.vocabulary.getWords.queryKey(), "library"],
+		queryFn: ({ signal }) =>
+			loadVocabularyPages(
+				(input) => trpcClient.vocabulary.getWords.query(input, { signal }),
+				200,
+			),
+	});
+	const phrasesQuery = useQuery({
+		queryKey: [...trpc.vocabulary.getPhrases.queryKey(), "library"],
+		queryFn: ({ signal }) =>
+			loadVocabularyPages(
+				(input) => trpcClient.vocabulary.getPhrases.query(input, { signal }),
+				100,
+			),
+	});
 	const accessQuery = useQuery(trpc.vocabulary.getAccess.queryOptions());
 
-	const isLoading = wordsQuery.isLoading || phrasesQuery.isLoading;
-	const hasError = wordsQuery.isError || phrasesQuery.isError;
+	const isLoading =
+		wordsQuery.isLoading || phrasesQuery.isLoading || accessQuery.isLoading;
+	const hasError =
+		wordsQuery.isError || phrasesQuery.isError || accessQuery.isError;
 
 	const isPro = accessQuery.data?.isPro ?? false;
 	const addsRemaining = accessQuery.data?.adds.remaining ?? null;
@@ -246,13 +268,10 @@ function VocabularyPage() {
 
 		for (const item of allItems) {
 			masteryCounts[item.mastery] += 1;
-			const ready = isItemReadyForReview(item);
-			if (ready) {
+			if (isReviewDue(item)) dueReviewCount += 1;
+			if (item.isDue) {
 				if (item.kind === "word") wordsReady += 1;
 				else phrasesReady += 1;
-				if (item.mastery !== "new") {
-					dueReviewCount += 1;
-				}
 			}
 		}
 
@@ -272,6 +291,20 @@ function VocabularyPage() {
 		};
 	}, [allItems, wordItems.length, phraseItems.length]);
 
+	useEffect(() => {
+		if (!stats.nextUpcomingIso) return;
+		const delay = new Date(stats.nextUpcomingIso).getTime() - Date.now();
+		if (delay > 2_147_000_000) return;
+		const timer = window.setTimeout(
+			() =>
+				void queryClient.invalidateQueries({
+					queryKey: trpc.vocabulary.pathKey(),
+				}),
+			Math.max(delay, 0) + 500,
+		);
+		return () => window.clearTimeout(timer);
+	}, [stats.nextUpcomingIso, queryClient, trpc]);
+
 	const nextUpcomingLabel = useMemo(
 		() => formatReviewTimeLabel(t, stats.nextUpcomingIso, false),
 		[stats.nextUpcomingIso, t],
@@ -284,7 +317,7 @@ function VocabularyPage() {
 		return allItems;
 	}, [activeTab, allItems, wordItems, phraseItems]);
 
-	// Counts per status chip inside the active tab
+	// Counts for the status filter inside the active tab
 	const filterCounts = useMemo(() => {
 		const counts: Record<VocabFilter, number> = {
 			all: tabItems.length,
@@ -296,9 +329,7 @@ function VocabularyPage() {
 		};
 		for (const item of tabItems) {
 			counts[item.mastery] += 1;
-			if (isItemReadyForReview(item)) {
-				counts.due += 1;
-			}
+			if (isReviewDue(item)) counts.due += 1;
 		}
 		return counts;
 	}, [tabItems]);
@@ -309,7 +340,7 @@ function VocabularyPage() {
 
 		const filtered = tabItems.filter((item) => {
 			if (statusFilter === "due") {
-				if (!isItemReadyForReview(item)) return false;
+				if (!isReviewDue(item)) return false;
 			} else if (statusFilter !== "all" && item.mastery !== statusFilter) {
 				return false;
 			}
@@ -375,6 +406,12 @@ function VocabularyPage() {
 				});
 				setAddOpen(false);
 				setAddValue("");
+				setSearchQuery("");
+				if (
+					(addKind === "word" && activeTab === "phrases") ||
+					(addKind === "phrase" && activeTab === "words")
+				)
+					handleTabChange("all");
 				if (
 					statusFilter !== "all" &&
 					statusFilter !== "new" &&
@@ -389,7 +426,7 @@ function VocabularyPage() {
 					openUpgradeDialog();
 					return;
 				}
-				toast.error(error.message);
+				if (error.data?.code !== "BAD_REQUEST") toast.error(error.message);
 			},
 		}),
 	);
@@ -405,6 +442,12 @@ function VocabularyPage() {
 				});
 				setAddOpen(false);
 				setAddValue("");
+				setSearchQuery("");
+				if (
+					(addKind === "word" && activeTab === "phrases") ||
+					(addKind === "phrase" && activeTab === "words")
+				)
+					handleTabChange("all");
 				if (
 					statusFilter !== "all" &&
 					statusFilter !== "new" &&
@@ -419,10 +462,16 @@ function VocabularyPage() {
 					openUpgradeDialog();
 					return;
 				}
-				toast.error(error.message);
+				if (error.data?.code !== "BAD_REQUEST") toast.error(error.message);
 			},
 		}),
 	);
+
+	const addMutation = addKind === "word" ? addWordMutation : addPhraseMutation;
+	const resetAddError = () => {
+		if (addWordMutation.isError) addWordMutation.reset();
+		if (addPhraseMutation.isError) addPhraseMutation.reset();
+	};
 
 	const updateWordMutation = useMutation(
 		trpc.vocabulary.updateWord.mutationOptions({
@@ -494,18 +543,33 @@ function VocabularyPage() {
 	const openAddDialog = (kind?: AddVocabKind, initialValue = "") => {
 		const defaultKind: AddVocabKind =
 			kind ?? (activeTab === "phrases" ? "phrase" : "word");
+		resetAddError();
 		setAddKind(defaultKind);
 		setAddValue(initialValue);
 		setAddOpen(true);
 	};
 
-	const handleSubmitAdd = () => {
-		const trimmed = addValue.trim();
-		if (!trimmed) return;
+	const handleSubmitAdd = (source: "manual" | "explore") => {
+		const trimmed = addValue.trim().replace(/\s+/g, " ");
+		if (!trimmed || addWordMutation.isPending || addPhraseMutation.isPending)
+			return;
+		const existing = allItems.find(
+			(item) =>
+				item.kind === addKind &&
+				item.primaryText.toLowerCase() === trimmed.toLowerCase(),
+		);
+		if (existing) {
+			setAddOpen(false);
+			handleTabChange("all");
+			setStatusFilter("all");
+			setSearchQuery(existing.primaryText);
+			toast.info(t("vocabulary.add.alreadySaved"));
+			return;
+		}
 		if (addKind === "word") {
-			addWordMutation.mutate({ word: trimmed, source: "manual" });
+			addWordMutation.mutate({ word: trimmed, source });
 		} else {
-			addPhraseMutation.mutate({ phrase: trimmed, source: "manual" });
+			addPhraseMutation.mutate({ phrase: trimmed, source });
 		}
 	};
 
@@ -513,166 +577,61 @@ function VocabularyPage() {
 		openAddDialog(kind, query);
 	};
 
-	const launchSession = ({
-		cards,
-		direction,
-		includeKinds,
-		scope,
-		maxCards,
-	}: {
-		cards: FlashcardItem[];
-		direction: PracticeDirection;
-		includeKinds: Array<"word" | "phrase">;
-		scope: PracticeScope;
-		maxCards: number;
-	}) => {
-		if (!isPro && !hasReviewAccess) {
-			openUpgradeDialog();
-			return;
-		}
-		if (cards.length === 0) return;
+	const remaining = isPro ? null : reviewsRemaining;
+	const quickCount = Math.min(
+		stats.readyTotal || Math.min(10, stats.totalCount),
+		VOCABULARY_SESSION_SIZE,
+		remaining ?? Number.POSITIVE_INFINITY,
+	);
+	const filteredCount = Math.min(
+		visibleItems.length,
+		VOCABULARY_SESSION_SIZE,
+		remaining ?? Number.POSITIVE_INFINITY,
+	);
 
-		stopAudio();
-		posthog.capture("vocabulary_practice_started", {
-			card_count: cards.length,
-			focus: includeKinds.map((k) => (k === "word" ? "words" : "phrases")),
-		});
-
+	function launchSession(cards: FlashcardItem[], allowance = remaining) {
 		setSetupOpen(false);
-		setSessionState((prev) => ({
-			cards,
-			direction,
-			key: (prev?.key ?? 0) + 1,
-			lastConfig: { includeKinds, scope, maxCards, direction },
-		}));
-	};
-
-	const handleQuickReview = () => {
-		const scope: PracticeScope = stats.readyTotal > 0 ? "due" : "all";
-		const includeKinds: Array<"word" | "phrase"> = ["word", "phrase"];
-		const desired =
-			scope === "due" ? Math.min(20, Math.max(1, stats.readyTotal)) : 10;
-		const maxCards =
-			!isPro && reviewsRemaining != null
-				? Math.min(desired, reviewsRemaining)
-				: desired;
-
-		const cards = buildPracticeDeck({
-			items: allItems,
-			includeKinds,
-			scope,
-			maxCards: Math.max(1, maxCards),
-		});
-
-		launchSession({
-			cards,
-			direction: practiceDirection,
-			includeKinds,
-			scope,
-			maxCards,
-		});
-	};
-
-	const handleStartCustomPractice = () => {
-		const maxCards =
-			!isPro && reviewsRemaining != null
-				? Math.min(practiceCount, reviewsRemaining)
-				: practiceCount;
-
-		const cards = buildPracticeDeck({
-			items: allItems,
-			includeKinds: practiceKinds,
-			scope: practiceScope,
-			maxCards: Math.max(1, maxCards),
-		});
-
-		launchSession({
-			cards,
-			direction: practiceDirection,
-			includeKinds: practiceKinds,
-			scope: practiceScope,
-			maxCards,
-		});
-	};
-
-	const handlePracticeSingleItem = (item: VocabItem) => {
-		launchSession({
-			cards: [itemToFlashcard(item)],
-			direction: practiceDirection,
-			includeKinds: [item.kind],
-			scope: "all",
-			maxCards: 1,
-		});
-	};
-
-	const handleRestartSession = () => {
-		if (!sessionState) return;
-		const { includeKinds, scope, maxCards, direction } =
-			sessionState.lastConfig;
-
-		if (!isPro && !hasReviewAccess) {
+		if (!hasReviewAccess || allowance === 0) {
 			setSessionState(null);
 			openUpgradeDialog();
 			return;
 		}
-
-		const capped =
-			!isPro && reviewsRemaining != null
-				? Math.min(maxCards, reviewsRemaining)
-				: maxCards;
-
-		const nextCards = buildPracticeDeck({
-			items: allItems,
-			includeKinds,
-			scope,
-			maxCards: Math.max(1, capped),
+		const batch = cards.slice(0, allowance ?? cards.length);
+		if (!batch.length) return;
+		audio.stop();
+		const kinds = Array.from(new Set(batch.map((card) => card.type)));
+		posthog.capture("vocabulary_practice_started", {
+			card_count: batch.length,
+			focus: kinds.map((k) => (k === "word" ? "words" : "phrases")),
 		});
+		setSessionState((prev) => ({
+			cards: batch,
+			direction: practiceDirection,
+			key: (prev?.key ?? 0) + 1,
+			remaining: allowance,
+			kinds,
+		}));
+	}
 
-		if (nextCards.length === 0) {
-			const fallbackCards = buildPracticeDeck({
+	const handleQuickReview = () =>
+		launchSession(
+			buildPracticeDeck({
 				items: allItems,
-				includeKinds,
-				scope: "all",
-				maxCards: Math.max(1, capped),
-			});
-			if (fallbackCards.length === 0) {
-				setSessionState(null);
-				return;
-			}
-			setSessionState((prev) => ({
-				cards: fallbackCards,
-				direction,
-				key: (prev?.key ?? 0) + 1,
-				lastConfig: { includeKinds, scope: "all", maxCards: capped, direction },
-			}));
-			return;
-		}
-
-		setSessionState((prev) => ({
-			cards: nextCards,
-			direction,
-			key: (prev?.key ?? 0) + 1,
-			lastConfig: { includeKinds, scope, maxCards: capped, direction },
-		}));
-	};
-
-	const handleReviewMissed = (missedCards: FlashcardItem[]) => {
-		if (!sessionState || missedCards.length === 0) return;
-		if (!isPro && !hasReviewAccess) {
-			setSessionState(null);
-			openUpgradeDialog();
-			return;
-		}
-		setSessionState((prev) =>
-			prev
-				? {
-						...prev,
-						cards: missedCards,
-						key: prev.key + 1,
-					}
-				: null,
+				includeKinds: ["word", "phrase"],
+				scope: stats.readyTotal ? "due" : "all",
+				maxCards: quickCount,
+			}),
 		);
-	};
+
+	const handleStartCustomPractice = () =>
+		launchSession(
+			buildPracticeDeck({
+				items: allItems,
+				includeKinds: practiceKinds,
+				scope: practiceScope,
+				maxCards: practiceCount,
+			}),
+		);
 
 	const handleSaveEditWord = (values: EditWordValues) => {
 		if (!editWordTarget) return;
@@ -716,26 +675,26 @@ function VocabularyPage() {
 		<>
 			<div className="container relative z-10 mx-auto max-w-2xl px-4 pt-4 pb-16 md:pt-6">
 				<header className="mb-6 flex items-center justify-between gap-4">
-					<h1 className="font-geist-serif font-normal text-3xl text-[#172033] leading-[1.1] tracking-[-0.03em] sm:text-4xl">
+					<h1 className="font-geist-serif font-normal text-3xl leading-[1.1] tracking-[-0.03em] sm:text-4xl">
 						{t("vocabulary.title")}
 					</h1>
 
-					<button
+					<Button
 						type="button"
+						variant="outline"
 						onClick={() => openAddDialog()}
-						className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-[rgba(23,32,51,0.1)] bg-white px-3.5 font-medium text-[#172033] text-sm shadow-[0_1px_2px_rgba(23,32,51,0.04)] outline-none transition-colors hover:bg-[#F5F7FA] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[2px] active:scale-[0.98]"
 					>
-						<Plus className="size-4 text-[#5B6478]" />
+						<Plus className="size-4" />
 						<span>{t("vocabulary.addButton")}</span>
-					</button>
+					</Button>
 				</header>
 
 				{hasError ? (
 					<Panel className="p-6 text-center sm:p-8">
-						<p className="font-semibold text-[#172033] text-base">
+						<p className="font-semibold text-base">
 							{t("vocabulary.errorTitle")}
 						</p>
-						<p className="mx-auto mt-1.5 max-w-[40ch] text-[#5B6478] text-sm leading-relaxed">
+						<p className="mx-auto mt-1.5 max-w-[40ch] text-sm leading-relaxed">
 							{t("vocabulary.errorBody")}
 						</p>
 						<Button
@@ -744,6 +703,7 @@ function VocabularyPage() {
 							onClick={() => {
 								void wordsQuery.refetch();
 								void phrasesQuery.refetch();
+								void accessQuery.refetch();
 							}}
 							className="mt-5 cursor-pointer rounded-xl border-[rgba(23,32,51,0.12)] bg-white font-medium text-[#172033] hover:bg-[#F5F7FA]"
 						>
@@ -774,22 +734,30 @@ function VocabularyPage() {
 				) : (
 					<div className="flex flex-col gap-5">
 						<ReviewDeckCard
+							sessionCount={quickCount}
+							totalCount={stats.totalCount}
+							masteredCount={stats.masteryCounts.mastered}
 							newCount={stats.newCount}
 							dueReviewCount={stats.dueReviewCount}
 							nextUpcomingLabel={nextUpcomingLabel}
 							reviewsRemaining={reviewsRemaining}
 							isPro={isPro}
 							onQuickReview={handleQuickReview}
-							onCustomize={() => setSetupOpen(true)}
+							onCustomize={() => {
+								if (!hasReviewAccess) {
+									openUpgradeDialog();
+									return;
+								}
+								setSetupOpen(true);
+							}}
 						/>
 
 						<Panel className="flex flex-col overflow-hidden">
 							{/* Type tabs + filter & sort selects */}
 							<div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-3.5 pb-2.5">
-								<div
-									role="tablist"
+								<fieldset
 									aria-label={t("vocabulary.title")}
-									className="flex items-center gap-1"
+									className="flex max-w-full items-center gap-0.5 overflow-x-auto sm:gap-1"
 								>
 									{(
 										[
@@ -815,13 +783,12 @@ function VocabularyPage() {
 											<button
 												key={option.id}
 												type="button"
-												role="tab"
-												aria-selected={isActive}
+												aria-pressed={isActive}
 												onClick={() => handleTabChange(option.id)}
 												className={cn(
-													"inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 font-medium text-xs outline-none transition-colors focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[2px]",
+													"inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg px-2 font-medium text-sm outline-none transition-colors focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[2px]",
 													isActive
-														? "bg-[#EAF2FF] text-[#2458D3]"
+														? "bg-[#EEF7FF] text-[#0062CC]"
 														: "text-[#5B6478] hover:bg-[#F5F7FA] hover:text-[#172033]",
 												)}
 											>
@@ -829,7 +796,7 @@ function VocabularyPage() {
 												<span
 													className={cn(
 														"tabular-nums",
-														isActive ? "text-[#2458D3]/80" : "text-[#8892A4]",
+														isActive ? "text-[#0062CC]" : "text-[#5B6478]",
 													)}
 												>
 													{option.count}
@@ -837,9 +804,9 @@ function VocabularyPage() {
 											</button>
 										);
 									})}
-								</div>
+								</fieldset>
 
-								<div className="flex items-center gap-1.5">
+								<div className="flex max-w-full flex-wrap items-center gap-1.5">
 									<Select
 										value={statusFilter}
 										onValueChange={(value) =>
@@ -850,39 +817,48 @@ function VocabularyPage() {
 											size="sm"
 											aria-label={t("vocabulary.filters.label")}
 											className={cn(
-												"h-8 gap-1.5 rounded-lg border-[rgba(23,32,51,0.1)] bg-white px-2.5 text-xs shadow-none hover:bg-[#F5F7FA] hover:text-[#172033]",
+												"gap-1.5 rounded-lg border-[rgba(23,32,51,0.1)] bg-white px-2.5 text-xs shadow-none hover:bg-[#F5F7FA] hover:text-[#172033] data-[size=sm]:h-10 sm:data-[size=sm]:h-9",
 												statusFilter !== "all"
 													? "border-[#28A4FE]/35 bg-[#EEF7FF] text-[#0062CC] hover:bg-[#E1F1FF] hover:text-[#0062CC]"
 													: "text-[#5B6478]",
 											)}
 										>
-											<ListFilter
-												className={cn(
-													"size-3.5 shrink-0",
-													statusFilter !== "all"
-														? "text-[#0062CC]"
-														: "text-[#8892A4]",
-												)}
-											/>
 											<SelectValue />
 										</SelectTrigger>
 										<SelectContent
 											align="end"
 											position="popper"
-											className="rounded-xl"
+											className="min-w-44 rounded-2xl"
 										>
 											{FILTER_OPTIONS.map((option) => {
 												const count = filterCounts[option];
 												return (
-													<SelectItem key={option} value={option}>
-														<span className="flex items-center gap-1.5">
-															<span>{t(`vocabulary.filters.${option}`)}</span>
-															{option !== "all" && count > 0 ? (
-																<span className="text-[#8892A4] text-xs tabular-nums">
-																	{count}
-																</span>
-															) : null}
+													<SelectItem
+														key={option}
+														value={option}
+														className="min-h-10 cursor-pointer"
+													>
+														<span
+															aria-hidden
+															className="flex size-4 items-center justify-center"
+														>
+															{option === "all" ? (
+																<ListFilter className="size-4 text-[#5B6478]" />
+															) : option === "due" ? (
+																<Clock3 className="size-4 text-[#9A4506]" />
+															) : (
+																<MasteryIndicator
+																	mastery={option}
+																	className="size-4"
+																/>
+															)}
 														</span>
+														<span>{t(`vocabulary.filters.${option}`)}</span>
+														{option !== "all" && count > 0 ? (
+															<span className="text-[#5B6478] text-xs tabular-nums">
+																{count}
+															</span>
+														) : null}
 													</SelectItem>
 												);
 											})}
@@ -896,28 +872,25 @@ function VocabularyPage() {
 										<SelectTrigger
 											size="sm"
 											aria-label={t("vocabulary.sort.label")}
-											className="h-8 gap-1.5 rounded-lg border-[rgba(23,32,51,0.1)] bg-white px-2.5 text-[#5B6478] text-xs shadow-none hover:bg-[#F5F7FA] hover:text-[#172033]"
+											className="gap-1.5 rounded-lg border-[rgba(23,32,51,0.1)] bg-white px-2.5 text-[#5B6478] text-xs shadow-none hover:bg-[#F5F7FA] hover:text-[#172033] data-[size=sm]:h-10 sm:data-[size=sm]:h-9"
 										>
-											<ArrowUpDown className="size-3.5 shrink-0 text-[#8892A4]" />
 											<SelectValue />
 										</SelectTrigger>
 										<SelectContent
 											align="end"
 											position="popper"
-											className="rounded-xl"
+											className="min-w-44 rounded-2xl"
 										>
-											<SelectItem value="due">
-												{t("vocabulary.sort.due")}
-											</SelectItem>
-											<SelectItem value="recent">
-												{t("vocabulary.sort.recent")}
-											</SelectItem>
-											<SelectItem value="alpha">
-												{t("vocabulary.sort.alpha")}
-											</SelectItem>
-											<SelectItem value="weakest">
-												{t("vocabulary.sort.weakest")}
-											</SelectItem>
+											{SORT_OPTIONS.map(({ value, icon: Icon }) => (
+												<SelectItem
+													key={value}
+													value={value}
+													className="min-h-10 cursor-pointer"
+												>
+													<Icon className="size-4 text-[#5B6478]" />
+													{t(`vocabulary.sort.${value}`)}
+												</SelectItem>
+											))}
 										</SelectContent>
 									</Select>
 								</div>
@@ -936,7 +909,7 @@ function VocabularyPage() {
 										onChange={(e) => setSearchQuery(e.target.value)}
 										placeholder={t("vocabulary.searchPlaceholder")}
 										aria-label={t("vocabulary.searchPlaceholder")}
-										className="h-9.5 w-full rounded-[10px] border border-[rgba(23,32,51,0.08)] bg-[#F5F7FA] pr-9 pl-9 text-[#172033] text-sm outline-none transition-colors placeholder:text-[#8892A4] focus:border-[#28A4FE] focus:bg-white focus:ring-[#28A4FE]/20 focus:ring-[3px] [&::-webkit-search-cancel-button]:hidden"
+										className="h-11 w-full rounded-[10px] border border-[rgba(23,32,51,0.08)] bg-[#F5F7FA] pr-9 pl-9 text-[#172033] text-base outline-none transition-colors placeholder:text-[#5B6478] focus:border-[#28A4FE] focus:bg-white focus:ring-[#28A4FE]/20 focus:ring-[3px] sm:text-sm [&::-webkit-search-cancel-button]:hidden"
 									/>
 									{searchQuery ? (
 										<button
@@ -950,6 +923,39 @@ function VocabularyPage() {
 									) : null}
 								</div>
 							</div>
+
+							{(hasActiveFilters ||
+								activeTab !== "all" ||
+								sortBy === "weakest") &&
+							filteredCount > 0 ? (
+								<div className="flex flex-wrap items-center justify-between gap-1 px-4 pb-2">
+									<button
+										type="button"
+										className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg px-2 font-medium text-[#0062CC] text-sm outline-none hover:bg-[#EEF7FF] focus-visible:ring-2 focus-visible:ring-[#0062CC]"
+										onClick={() =>
+											launchSession(
+												visibleItems
+													.slice(0, filteredCount)
+													.map(itemToFlashcard),
+											)
+										}
+									>
+										<Layers className="size-4" />
+										{t("vocabulary.practiceSelection", {
+											count: filteredCount,
+										})}
+									</button>
+									{hasActiveFilters ? (
+										<button
+											type="button"
+											onClick={resetFilters}
+											className="min-h-10 cursor-pointer rounded-lg px-2 text-[#5B6478] text-sm hover:bg-[#F5F7FA]"
+										>
+											{t("vocabulary.empty.resetFilters")}
+										</button>
+									) : null}
+								</div>
+							) : null}
 
 							{/* Rows or filtered empty state */}
 							{visibleItems.length === 0 ? (
@@ -975,17 +981,17 @@ function VocabularyPage() {
 										"divide-[rgba(23,32,51,0.06)]",
 									)}
 								>
-									{visibleItems.map((item) => {
+									{visibleItems.slice(0, listLimit).map((item) => {
 										const itemKey = `${item.kind}:${item.id}`;
 										return (
 											<LexiconItemRow
 												key={itemKey}
 												item={item}
 												showKindTag={activeTab === "all"}
-												activeAudioId={activeAudioId}
-												loadingAudioId={loadingAudioId}
-												onPlayAudio={playAudio}
-												onPracticeSingle={() => handlePracticeSingleItem(item)}
+												audio={audio}
+												onPracticeSingle={() =>
+													launchSession([itemToFlashcard(item)])
+												}
 												onEdit={() => {
 													if (item.kind === "word") {
 														setEditWordTarget({
@@ -1030,6 +1036,15 @@ function VocabularyPage() {
 									})}
 								</ul>
 							)}
+							{visibleItems.length > listLimit ? (
+								<button
+									type="button"
+									className="min-h-12 cursor-pointer border-[rgba(23,32,51,0.08)] border-t font-medium text-[#0062CC] text-sm hover:bg-[#F5F7FA]"
+									onClick={() => setListLimit((n) => n + 50)}
+								>
+									{t("vocabulary.showMore")}
+								</button>
+							) : null}
 						</Panel>
 					</div>
 				)}
@@ -1038,11 +1053,19 @@ function VocabularyPage() {
 			{/* Unified Add Dialog */}
 			<AddVocabularyDialog
 				open={addOpen}
+				items={allItems}
 				onOpenChange={setAddOpen}
 				kind={addKind}
-				onKindChange={setAddKind}
+				onKindChange={(kind) => {
+					resetAddError();
+					setAddKind(kind);
+				}}
 				value={addValue}
-				onValueChange={setAddValue}
+				onValueChange={(value) => {
+					resetAddError();
+					setAddValue(value);
+				}}
+				invalid={addMutation.error?.data?.code === "BAD_REQUEST"}
 				onSubmit={handleSubmitAdd}
 				isPending={addWordMutation.isPending || addPhraseMutation.isPending}
 				addsRemaining={addsRemaining}
@@ -1098,8 +1121,18 @@ function VocabularyPage() {
 					cards={sessionState.cards}
 					direction={sessionState.direction}
 					onClose={() => setSessionState(null)}
-					onRestart={handleRestartSession}
-					onReviewMissed={handleReviewMissed}
+					reviewsRemaining={sessionState.remaining}
+					onRestart={(cards) =>
+						launchSession(
+							cards,
+							sessionState.remaining === null
+								? null
+								: Math.max(
+										0,
+										sessionState.remaining - sessionState.cards.length,
+									),
+						)
+					}
 					onLimitReached={() => {
 						setSessionState(null);
 						openUpgradeDialog();
@@ -1107,7 +1140,7 @@ function VocabularyPage() {
 					onComplete={() => {
 						posthog.capture("vocabulary_practice_completed", {
 							card_count: sessionState.cards.length,
-							focus: sessionState.lastConfig.includeKinds.map((k) =>
+							focus: sessionState.kinds.map((k) =>
 								k === "word" ? "words" : "phrases",
 							),
 						});

@@ -1,7 +1,6 @@
 import { MAX_TUTOR_QUESTION } from "@english.now/api/prompts/conversation/ask";
 import { useTranslation } from "@english.now/i18n";
 import { useMutation } from "@tanstack/react-query";
-import { Languages, Loader2, Mic, Square, Trash2 } from "lucide-react";
 import { type RefObject, useId, useRef, useState } from "react";
 import {
 	Listen,
@@ -16,6 +15,13 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+	LanguagesIcon,
+	LoaderIcon,
+	MicIcon,
+	StopIcon,
+	TrashIcon,
+} from "@/components/ui/icons";
 import useAudioRecorder from "@/hooks/use-audio-recoder";
 import { useTRPC } from "@/utils/trpc";
 import { duration } from "./voice-controls";
@@ -47,7 +53,7 @@ export function AskTutor({
 					className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg px-1 text-[#0062CC] hover:bg-[#EEF7FF] focus-visible:ring-2 focus-visible:ring-[#0062CC] disabled:opacity-50"
 					disabled={disabled}
 				>
-					<Languages className="size-[18px] shrink-0 xl:size-[1.2em]" />
+					<LanguagesIcon className="size-[18px] shrink-0 xl:size-[1.2em]" />
 					{t("tutorHelp.ask")}
 				</button>
 			</DialogTrigger>
@@ -152,7 +158,7 @@ function Question({
 									aria-label={t("tutor.discard")}
 									onClick={recorder.cancelRecording}
 								>
-									<Trash2 />
+									<TrashIcon />
 								</Button>
 								<span className="size-2 rounded-full bg-red-600" />
 								<span className="flex-1 text-sm tabular-nums">
@@ -164,7 +170,7 @@ function Question({
 									className="h-10 rounded-xl bg-[#0062CC] hover:bg-[#0056B3]"
 									onClick={recorder.stopRecording}
 								>
-									<Square className="size-3 fill-current" />
+									<StopIcon variant="filled" className="size-3.5" />
 									{t("tutor.stopRecording")}
 								</Button>
 							</>
@@ -181,9 +187,9 @@ function Question({
 									}}
 								>
 									{processing ? (
-										<Loader2 className="motion-safe:animate-spin" />
+										<LoaderIcon className="motion-safe:animate-spin" />
 									) : (
-										<Mic />
+										<MicIcon />
 									)}
 									{t("tutorHelp.record")}
 								</Button>
@@ -194,7 +200,7 @@ function Question({
 										className="ms-auto h-11 rounded-xl bg-[#0062CC] hover:bg-[#0056B3]"
 									>
 										{ask.isPending && (
-											<Loader2 className="motion-safe:animate-spin" />
+											<LoaderIcon className="motion-safe:animate-spin" />
 										)}
 										{t(ask.isError ? "tutor.retry" : "tutorHelp.submit")}
 									</Button>

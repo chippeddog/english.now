@@ -1,6 +1,6 @@
 import { useTranslation } from "@english.now/i18n";
 import { useNavigate } from "@tanstack/react-router";
-import { CheckIcon, Loader2 } from "lucide-react";
+import { CheckIcon } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -155,21 +155,12 @@ export function PlanCtaButton({
 		<Button
 			size={size}
 			disabled={checkoutTier !== null}
-			variant={tier.isPopular ? "gradientBlue" : "outline"}
+			loading={checkoutTier === tier.key}
+			variant={tier.isPopular ? "brand" : "outline"}
 			onClick={() => onSelect(tier)}
-			className={cn(
-				"w-full",
-				size === "sm" &&
-					"h-auto min-h-8 whitespace-normal py-1.5 leading-tight",
-				!tier.isPopular &&
-					"border-[rgba(23,32,51,0.14)] text-[#172033] shadow-none dark:text-white",
-			)}
+			className="w-full"
 		>
-			{checkoutTier === tier.key ? (
-				<Loader2 className="size-4 animate-spin" />
-			) : (
-				getCtaLabel()
-			)}
+			{getCtaLabel()}
 		</Button>
 	);
 }

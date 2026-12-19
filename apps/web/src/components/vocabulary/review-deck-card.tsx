@@ -143,6 +143,9 @@ export function SegmentedDeckRing({
 }
 
 export interface ReviewDeckCardProps {
+	sessionCount: number;
+	totalCount: number;
+	masteredCount: number;
 	newCount: number;
 	dueReviewCount: number;
 	nextUpcomingLabel: string | null;
@@ -153,6 +156,9 @@ export interface ReviewDeckCardProps {
 }
 
 export default function ReviewDeckCard({
+	sessionCount,
+	totalCount,
+	masteredCount,
 	newCount,
 	dueReviewCount,
 	nextUpcomingLabel,
@@ -178,8 +184,8 @@ export default function ReviewDeckCard({
 			aria-label={t("vocabulary.deck.ariaLabel")}
 			className="overflow-hidden"
 		>
-			<div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-				<div className="flex min-w-0 items-center gap-4">
+			<div className="flex flex-col gap-4 p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-5">
+				<div className="flex min-w-0 flex-1 items-center gap-4">
 					<SegmentedDeckRing
 						newCount={newCount}
 						dueCount={dueReviewCount}
@@ -218,12 +224,12 @@ export default function ReviewDeckCard({
 				</div>
 
 				<div className="flex shrink-0 items-center gap-2">
-					{caughtUp ? (
+					{caughtUp && sessionCount > 0 ? (
 						<Button
 							type="button"
 							variant="outline"
 							onClick={onQuickReview}
-							className="h-10 flex-1 cursor-pointer rounded-full border-[rgba(23,32,51,0.12)] bg-white px-5 font-semibold text-[#172033] text-sm shadow-[0_1px_2px_rgba(23,32,51,0.04)] hover:bg-[#F5F7FA] focus-visible:ring-[#28A4FE]/40 active:scale-[0.98] sm:flex-none"
+							className="h-11 flex-1 cursor-pointer rounded-full border-[rgba(23,32,51,0.12)] bg-white px-5 font-semibold text-[#172033] text-sm shadow-[0_1px_2px_rgba(23,32,51,0.04)] hover:bg-[#F5F7FA] focus-visible:ring-[#28A4FE]/40 active:scale-[0.98] sm:flex-none"
 						>
 							{t("vocabulary.deck.practiceAnyway")}
 						</Button>
@@ -232,9 +238,11 @@ export default function ReviewDeckCard({
 							type="button"
 							size="lg"
 							onClick={onQuickReview}
-							className="flex-1 cursor-pointer rounded-full bg-[#0062CC] text-white tabular-nums shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)] hover:bg-[#0056B3] focus-visible:ring-[#28A4FE]/40 active:scale-[0.98] sm:flex-none"
+							className="h-11 flex-1 cursor-pointer rounded-full bg-[#0062CC] text-white tabular-nums shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)] hover:bg-[#0056B3] focus-visible:ring-[#28A4FE]/40 active:scale-[0.98] sm:flex-none"
 						>
-							{t("vocabulary.deck.reviewCta", { count: readyCount })}
+							{sessionCount === 0
+								? t("vocabulary.deck.upgrade")
+								: t("vocabulary.deck.reviewCta", { count: sessionCount })}
 						</Button>
 					)}
 
@@ -243,18 +251,39 @@ export default function ReviewDeckCard({
 						onClick={onCustomize}
 						aria-label={t("vocabulary.deck.customize")}
 						title={t("vocabulary.deck.customize")}
-						className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[rgba(23,32,51,0.1)] bg-white text-[#5B6478] shadow-[0_1px_2px_rgba(23,32,51,0.04)] outline-none transition-colors hover:bg-[#F5F7FA] hover:text-[#172033] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[3px] active:scale-[0.97]"
+						className="flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[rgba(23,32,51,0.1)] bg-white px-3 text-[#5B6478] shadow-[0_1px_2px_rgba(23,32,51,0.04)] outline-none transition-colors hover:bg-[#F5F7FA] hover:text-[#172033] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[3px] active:scale-[0.97]"
 					>
 						<SlidersHorizontal className="size-4" />
+						<span className="font-medium text-sm sm:hidden">
+							{t("vocabulary.deck.customizeShort")}
+						</span>
 					</button>
 				</div>
 			</div>
 
-			{reviewNote ? (
-				<div className={cn("border-t bg-[#FAFBFD] px-4 py-2.5 sm:px-5", RULE)}>
-					<p className="text-[#5B6478] text-xs">{reviewNote}</p>
+			<div
+				className={cn(
+					"flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t bg-[#FAFBFD] px-4 py-3 text-[#5B6478] text-sm sm:px-5",
+					RULE,
+				)}
+			>
+				<span className="tabular-nums">
+					{t("vocabulary.deck.masteredCount", {
+						mastered: masteredCount,
+						total: totalCount,
+					})}
+				</span>
+				<div
+					aria-hidden="true"
+					className="h-1.5 min-w-14 flex-1 overflow-hidden rounded-full bg-[#EEF1F5]"
+				>
+					<div
+						className="h-full rounded-full bg-[#16A34A]"
+						style={{ width: `${(100 * masteredCount) / totalCount}%` }}
+					/>
 				</div>
-			) : null}
+				{reviewNote ? <p className="text-xs">{reviewNote}</p> : null}
+			</div>
 		</Panel>
 	);
 }
@@ -262,7 +291,7 @@ export default function ReviewDeckCard({
 export function ReviewDeckSkeleton() {
 	return (
 		<Panel className="overflow-hidden">
-			<div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+			<div className="flex flex-col gap-4 p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-5">
 				<div className="flex items-center gap-4">
 					<Skeleton className="size-16 shrink-0 rounded-full" />
 					<div className="space-y-2">
@@ -278,6 +307,7 @@ export function ReviewDeckSkeleton() {
 					<Skeleton className="size-10 rounded-xl" />
 				</div>
 			</div>
+			<Skeleton className="mx-5 mb-4 h-5 rounded-lg" />
 		</Panel>
 	);
 }

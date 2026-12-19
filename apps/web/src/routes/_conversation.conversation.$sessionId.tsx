@@ -2,11 +2,11 @@ import { env } from "@english.now/env/client";
 import { useTranslation } from "@english.now/i18n";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronLeft, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import PracticeView from "@/components/conversation/practice-view";
 import { ConversationReviewScreen } from "@/components/conversation/review/conversation-review-screen";
 import { Button } from "@/components/ui/button";
+import { ChevronLeftIcon, LoaderIcon } from "@/components/ui/icons";
 import { useTRPC } from "@/utils/trpc";
 
 export const Route = createFileRoute("/_conversation/conversation/$sessionId")({
@@ -92,12 +92,12 @@ function ConversationPage() {
 						to="/practice/tutor"
 						className="flex min-h-10 items-center gap-1 text-[#5B6478] text-sm hover:text-[#0062CC]"
 					>
-						<ChevronLeft className="size-4 rtl:rotate-180" />
+						<ChevronLeftIcon className="size-4 rtl:rotate-180" />
 						{t("call.backToPractice")}
 					</Link>
 				</>
 			) : (
-				<Loader2 className="size-6 text-[#0062CC] motion-safe:animate-spin" />
+				<LoaderIcon className="size-6 text-[#0062CC] motion-safe:animate-spin" />
 			)}
 		</div>
 	);

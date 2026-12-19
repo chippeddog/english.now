@@ -1,5 +1,4 @@
 import { useMutation } from "@tanstack/react-query";
-import { Check, FlagIcon, Loader } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -13,6 +12,7 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
+import { CheckIcon, FlagIcon, LoaderIcon } from "@/components/ui/icons";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { useTRPC } from "@/utils/trpc";
@@ -106,18 +106,18 @@ export default function ReportIssueDialog({
 			<DialogTrigger asChild>
 				<Button
 					aria-label="Report an issue"
-					variant="outline"
+					variant="ghost"
 					size="icon"
-					className="size-9 cursor-pointer rounded-xl shadow-none"
+					className="rounded-xl xl:size-11"
 				>
-					<FlagIcon className="size-4" strokeWidth={2} />
+					<FlagIcon className="size-4 xl:size-5" />
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-md">
 				{submitted ? (
 					<div className="flex flex-col items-center gap-3 py-8">
 						<div className="flex size-10 items-center justify-center rounded-full border border-[#C6F64D] bg-radial from-[#EFFF9B] to-[#D8FF76]">
-							<Check className="size-5 text-lime-700" />
+							<CheckIcon className="size-5 text-lime-700" />
 						</div>
 						<p className="font-medium text-zinc-900">
 							Thanks for your feedback!
@@ -171,7 +171,7 @@ export default function ReportIssueDialog({
 								className="relative flex shrink-0 cursor-pointer items-center justify-center gap-1.5 overflow-hidden whitespace-nowrap rounded-xl bg-linear-to-t from-[#202020] to-[#2F2F2F] font-base text-white italic shadow-[inset_0_1px_4px_0_rgba(255,255,255,0.4)] outline-none backdrop-blur transition-all hover:opacity-90 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:from-[rgb(192,192,192)] dark:to-[rgb(255,255,255)] dark:shadow-[inset_0_1px_4px_0_rgba(128,128,128,0.2)] dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none"
 							>
 								{submitReport.isPending ? (
-									<Loader className="size-4 animate-spin" />
+									<LoaderIcon className="size-4 animate-spin" />
 								) : (
 									"Submit"
 								)}

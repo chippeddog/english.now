@@ -34,8 +34,7 @@ function clampEaseFactor(easeFactor: number): number {
 }
 
 function calculateNextEaseFactor(easeFactor: number, quality: number): number {
-	const delta =
-		0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02);
+	const delta = 0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02);
 	return clampEaseFactor(easeFactor + delta);
 }
 
@@ -77,10 +76,53 @@ export function applySm2Review(input: Sm2ReviewInput): Sm2ReviewResult {
 	};
 }
 
+// Vocabulary has four ratings. Keep the standard Good steps and the
+// mistake bank's SM-2 schedule, but distinguish effort on the first two passes.
+export function applyVocabularyReview(input: Sm2ReviewInput): Sm2ReviewResult {
+	const review = applySm2Review(input);
+	if (review.repetition === 1 && input.quality === 3) {
+		return {
+			...review,
+			intervalDays: 0,
+			nextReviewAt: addHours(review.lastReviewedAt, 12),
+		};
+	}
+	if (review.repetition === 2 && input.quality === 3) {
+		return {
+			...review,
+			intervalDays: 3,
+			nextReviewAt: addDays(review.lastReviewedAt, 3),
+		};
+	}
+	if (input.quality === 5 && review.repetition <= 2) {
+		const intervalDays = review.repetition === 1 ? 3 : 9;
+		return {
+			...review,
+			intervalDays,
+			nextReviewAt: addDays(review.lastReviewedAt, intervalDays),
+		};
+	}
+	return review;
+}
+
+export function previewVocabularyInterval(state: Sm2State, quality: number) {
+	const review = applyVocabularyReview({
+		...state,
+		quality,
+		reviewedAt: new Date(0),
+	});
+	return review.intervalDays > 0
+		? { unit: "days" as const, count: review.intervalDays }
+		: {
+				unit: "hours" as const,
+				count: review.nextReviewAt.getTime() / 3_600_000,
+			};
+}
+
 export function deriveVocabularyMastery(
-	state: Pick<Sm2State, "repetition" | "intervalDays">,
+	state: Pick<Sm2State, "repetition" | "intervalDays"> & { lapses?: number },
 ): VocabularyMastery {
-	if (state.repetition === 0) return "new";
+	if (state.repetition === 0) return state.lapses ? "learning" : "new";
 	if (state.repetition === 1 || state.intervalDays <= 1) return "learning";
 	if (state.intervalDays >= 21) return "mastered";
 	return "reviewing";

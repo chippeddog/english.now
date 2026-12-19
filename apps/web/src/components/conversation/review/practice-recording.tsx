@@ -1,8 +1,8 @@
 import { useTranslation } from "@english.now/i18n";
-import { Loader2, Mic, Square } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { LoaderIcon, MicIcon, StopIcon } from "@/components/ui/icons";
 import useVoiceRecorder from "@/hooks/use-voice-recorder";
 import { Listen, useReportAudio } from "./report-audio";
 
@@ -86,11 +86,11 @@ export function PracticeRecording({
 				onClick={() => void record()}
 			>
 				{busy ? (
-					<Loader2 className="motion-safe:animate-spin" />
+					<LoaderIcon className="motion-safe:animate-spin" />
 				) : isRecording ? (
-					<Square className="size-4 fill-current" />
+					<StopIcon variant="filled" className="size-4" />
 				) : (
-					<Mic className="size-4" />
+					<MicIcon className="size-4" />
 				)}
 				{t(
 					isRecording

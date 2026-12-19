@@ -1,5 +1,4 @@
 import { useTranslation } from "@english.now/i18n";
-import { Loader2 } from "lucide-react";
 import type * as React from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -293,20 +292,17 @@ export function OptionPickerSheet({
 				type="button"
 				variant="outline"
 				onClick={() => onOpenChange(false)}
-				className="rounded-xl"
 			>
 				{t("settings.common.cancel")}
 			</Button>
 			<Button
 				type="button"
-				variant="gradientBlue"
-				disabled={isSaving}
+				variant="brand"
+				loading={isSaving}
 				onClick={() => {
 					onSaveMultiple?.(draft);
 				}}
-				className="rounded-xl"
 			>
-				{isSaving ? <Loader2 className="size-4 animate-spin" /> : null}
 				{t("settings.common.save")}
 			</Button>
 		</div>

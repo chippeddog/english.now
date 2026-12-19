@@ -3,17 +3,17 @@ import { getConversationSessionMeta } from "@english.now/api/services/conversati
 import { useTranslation } from "@english.now/i18n";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import {
-	ChevronLeft,
-	ChevronRight,
-	Loader2,
-	LockKeyhole,
-	Plus,
-} from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
 import { Button } from "@/components/ui/button";
+import {
+	ChevronLeftIcon,
+	ChevronRightIcon,
+	LoaderIcon,
+	LockIcon,
+	PlusIcon,
+} from "@/components/ui/icons";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
 	anchorFeedback,
@@ -203,7 +203,7 @@ export function ConversationReviewScreen({
 						aria-label={t("call.backToPractice")}
 						className="flex min-h-11 min-w-11 items-center justify-center gap-1 justify-self-start rounded-full bg-white text-[#5B6478] text-sm hover:text-[#0062CC] sm:bg-transparent"
 					>
-						<ChevronLeft className="size-5 rtl:rotate-180" />
+						<ChevronLeftIcon className="size-5 rtl:rotate-180" />
 						<span className="hidden sm:inline">{t("call.backToPractice")}</span>
 					</Link>
 					<TabsList
@@ -225,7 +225,7 @@ export function ConversationReviewScreen({
 						aria-label={t("tutor.new")}
 						className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 justify-self-end rounded-full border border-[#172033]/10 bg-white font-medium text-[#172033] text-sm hover:text-[#0062CC] sm:px-4"
 					>
-						<Plus className="size-[18px]" />
+						<PlusIcon className="size-[18px]" />
 						<span className="hidden sm:inline">{t("tutor.new")}</span>
 					</Link>
 				</div>
@@ -265,7 +265,7 @@ export function ConversationReviewScreen({
 													className="flex min-h-10 items-center gap-1 font-medium text-[#0062CC] text-sm hover:underline"
 												>
 													{t("bank.open")}
-													<ChevronRight className="size-4 rtl:rotate-180" />
+													<ChevronRightIcon className="size-4 rtl:rotate-180" />
 												</Link>
 											)}
 											{groups.rephrases.length > 0 && (
@@ -275,7 +275,7 @@ export function ConversationReviewScreen({
 													className="flex min-h-10 items-center gap-1 font-medium text-[#0062CC] text-sm hover:underline"
 												>
 													{t("bank.viewDeck")}
-													<ChevronRight className="size-4 rtl:rotate-180" />
+													<ChevronRightIcon className="size-4 rtl:rotate-180" />
 												</Link>
 											)}
 										</div>
@@ -294,7 +294,7 @@ export function ConversationReviewScreen({
 													className="flex min-h-11 w-full cursor-pointer items-center justify-between rounded-xl px-3 font-medium text-[#5B6478] text-[15px] hover:bg-white hover:text-[#0062CC]"
 												>
 													{s.title}
-													<ChevronRight className="size-4 rtl:rotate-180" />
+													<ChevronRightIcon className="size-4 rtl:rotate-180" />
 												</button>
 											))}
 										</div>
@@ -305,7 +305,7 @@ export function ConversationReviewScreen({
 								{pending ? (
 									<div aria-live="polite" className="rounded-3xl bg-white p-6">
 										<p className="flex items-center gap-2 font-medium">
-											<Loader2 className="size-5 text-[#0062CC] motion-safe:animate-spin" />
+											<LoaderIcon className="size-5 text-[#0062CC] motion-safe:animate-spin" />
 											{t("call.preparingReview")}
 										</p>
 										<div
@@ -333,7 +333,7 @@ export function ConversationReviewScreen({
 											{failed && (
 												<Button onClick={onRetry} disabled={retrying}>
 													{retrying && (
-														<Loader2 className="size-4 motion-safe:animate-spin" />
+														<LoaderIcon className="size-4 motion-safe:animate-spin" />
 													)}
 													{t("tutor.retry")}
 												</Button>
@@ -412,7 +412,7 @@ export function ConversationReviewScreen({
 												onClick={() => openDialog()}
 												className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#0062CC] p-4 font-medium text-white hover:bg-[#0056B3]"
 											>
-												<LockKeyhole className="size-4" />
+												<LockIcon className="size-4" />
 												{t("report.unlock")}
 											</button>
 										)}

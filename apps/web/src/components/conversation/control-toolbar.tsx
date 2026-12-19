@@ -1,15 +1,5 @@
 import { useTranslation } from "@english.now/i18n";
 import { useMutation } from "@tanstack/react-query";
-import {
-	ArrowUp,
-	Bookmark,
-	Lightbulb,
-	Loader2,
-	Mic,
-	RefreshCw,
-	Trash2,
-	X,
-} from "lucide-react";
 import { type ReactNode, type Ref, useState } from "react";
 import type { VocabularyMode } from "@/components/tutor/transcript";
 import { duration } from "@/components/tutor/voice-controls";
@@ -21,6 +11,16 @@ import {
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+	ArrowUpIcon,
+	BookmarkIcon,
+	LightbulbIcon,
+	LoaderIcon,
+	MicIcon,
+	RefreshIcon,
+	TrashIcon,
+	XIcon,
+} from "@/components/ui/icons";
 import type useAudioRecorder from "@/hooks/use-audio-recoder";
 import type { useTutorMessages } from "@/hooks/use-tutor-messages";
 import { cn } from "@/lib/utils";
@@ -66,7 +66,7 @@ export function ControlToolbar({
 			{showHint && (
 				<div className="mb-2 max-h-[24dvh] overflow-auto rounded-2xl bg-[#EEF7FF] p-4 text-sm">
 					<div className="flex items-center gap-2 text-[#0062CC]">
-						<Lightbulb className="size-4" />
+						<LightbulbIcon className="size-4" />
 						<span className="flex-1 font-semibold">{t("tutor.try")}</span>
 						<Button
 							variant="ghost"
@@ -75,7 +75,7 @@ export function ControlToolbar({
 							aria-label={t("tutor.newHint")}
 							onClick={getHint}
 						>
-							<RefreshCw
+							<RefreshIcon
 								className={cn(hint.isPending && "motion-safe:animate-spin")}
 							/>
 						</Button>
@@ -85,7 +85,7 @@ export function ControlToolbar({
 							aria-label={t("tutor.dismiss")}
 							onClick={() => setHintFor(undefined)}
 						>
-							<X />
+							<XIcon />
 						</Button>
 					</div>
 					{hint.data && (
@@ -110,7 +110,7 @@ export function ControlToolbar({
 					aria-expanded={showHint}
 					className="flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg px-1 hover:bg-[#EEF7FF] disabled:opacity-50"
 				>
-					<Lightbulb className="size-[18px] xl:size-6" />
+					<LightbulbIcon className="size-[18px] xl:size-6" />
 					<span className="max-[364px]:sr-only">{t("tutor.hint")}</span>
 				</button>
 				{askTutor}
@@ -125,11 +125,9 @@ export function ControlToolbar({
 							}
 							className="ms-auto flex min-h-10 min-w-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-1 hover:bg-[#EEF7FF] sm:ms-0"
 						>
-							<Bookmark
-								className={cn(
-									"size-[18px] xl:size-6",
-									vocabMode !== "off" && "fill-current",
-								)}
+							<BookmarkIcon
+								variant={vocabMode !== "off" ? "filled" : "outlined"}
+								className="size-[18px] xl:size-6"
 							/>
 							<span className="hidden sm:inline">
 								{vocabMode === "off"
@@ -173,7 +171,7 @@ export function ControlToolbar({
 							aria-label={t("tutor.discard")}
 							onClick={recorder.cancelRecording}
 						>
-							<Trash2 />
+							<TrashIcon />
 						</Button>
 					</>
 				) : (
@@ -196,7 +194,7 @@ export function ControlToolbar({
 						disabled={busy}
 						className="size-11 rounded-full bg-[#0062CC] hover:bg-[#0056B3] xl:size-[60px]"
 					>
-						<ArrowUp className="size-5 xl:size-6" />
+						<ArrowUpIcon className="size-5 xl:size-6" />
 					</Button>
 				) : (
 					<Button
@@ -212,11 +210,11 @@ export function ControlToolbar({
 						className="size-11 rounded-full bg-[#0062CC] hover:bg-[#0056B3] xl:size-[60px]"
 					>
 						{busy ? (
-							<Loader2 className="size-5 motion-safe:animate-spin" />
+							<LoaderIcon className="size-5 motion-safe:animate-spin" />
 						) : recording ? (
-							<ArrowUp className="size-5 xl:size-6" />
+							<ArrowUpIcon className="size-5 xl:size-6" />
 						) : (
-							<Mic className="size-5 xl:size-6" />
+							<MicIcon className="size-5 xl:size-6" />
 						)}
 					</Button>
 				)}

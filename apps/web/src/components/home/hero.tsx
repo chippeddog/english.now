@@ -853,19 +853,10 @@ export default function Hero() {
 					</p>
 
 					<div className="mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:mt-8">
-						<Button
-							size="lg"
-							asChild
-							className="text-white dark:bg-white dark:text-[#172033] dark:hover:bg-white/90"
-						>
+						<Button size="lg" asChild>
 							<Link to="/login">{t("hero.getStarted")}</Link>
 						</Button>
-						<Button
-							size="lg"
-							variant="outline"
-							asChild
-							className="border-[rgba(23,32,51,0.14)] px-4 text-[#172033] shadow-none hover:bg-[#F5F7FA] focus-visible:ring-[#007AFF]/40 dark:text-white"
-						>
+						<Button size="lg" variant="outline" asChild>
 							<Link to="/book-a-demo">Book a demo</Link>
 						</Button>
 					</div>

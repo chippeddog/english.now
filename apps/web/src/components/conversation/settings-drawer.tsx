@@ -7,7 +7,6 @@ import {
 	useTranslation,
 } from "@english.now/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Loader, Volume2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,6 +16,7 @@ import {
 	DrawerHeader,
 	DrawerTitle,
 } from "@/components/ui/drawer";
+import { LoaderIcon, VolumeIcon, XIcon } from "@/components/ui/icons";
 import { Label } from "@/components/ui/label";
 import {
 	Select,
@@ -159,7 +159,7 @@ export default function ConversationSettingsDrawer({
 							className="absolute top-4 right-4 flex size-8 items-center justify-center rounded-full bg-neutral-100 text-neutral-500 transition-colors hover:bg-neutral-200 hover:text-neutral-700"
 							aria-label="Close settings"
 						>
-							<X className="size-4" />
+							<XIcon className="size-4" />
 						</button>
 					</DrawerClose>
 				</DrawerHeader>
@@ -294,9 +294,9 @@ export default function ConversationSettingsDrawer({
 								aria-label={`Preview ${VOICE_OPTIONS.find((v) => v.id === voiceSelectValue)?.name ?? "voice"}`}
 							>
 								{playingVoiceId === voiceSelectValue ? (
-									<Loader className="size-4 animate-spin" />
+									<LoaderIcon className="size-4 animate-spin" />
 								) : (
-									<Volume2 className="size-4" />
+									<VolumeIcon className="size-4" />
 								)}
 							</Button>
 						</div>

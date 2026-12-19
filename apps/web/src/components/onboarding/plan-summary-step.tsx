@@ -1,5 +1,5 @@
 import { useTranslation } from "@english.now/i18n";
-import { ArrowRight, Loader2, Pencil, Sparkles } from "lucide-react";
+import { ArrowRight, Pencil, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -146,22 +146,16 @@ export default function PlanSummaryStep({
 
 				<div className="mt-6">
 					<Button
-						size="lg"
-						variant="gradientBlue"
-						className="h-12 w-full cursor-pointer rounded-xl font-medium text-[15px]"
-						disabled={isSubmitting}
+						size="xl"
+						variant="brand"
+						className="w-full"
+						loading={isSubmitting}
 						onClick={onNext}
 					>
-						{isSubmitting ? (
-							<Loader2 className="size-4 animate-spin" />
-						) : (
-							<>
-								{hasPaywall
-									? t("planSummary.startLearning")
-									: t("planSummary.startNow")}
-								<ArrowRight className="size-4" />
-							</>
-						)}
+						{hasPaywall
+							? t("planSummary.startLearning")
+							: t("planSummary.startNow")}
+						<ArrowRight className="rtl:rotate-180" />
 					</Button>
 				</div>
 			</div>

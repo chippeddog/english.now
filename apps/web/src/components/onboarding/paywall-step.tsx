@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query";
 import {
 	ArrowRight,
 	Check,
-	Loader2,
 	RefreshCw,
 	ShieldCheck,
 	Sparkles,
@@ -186,14 +185,11 @@ export default function PaywallStep({
 						size="lg"
 						variant="outline"
 						disabled={isBusy}
+						loading={submittingPlan === "free"}
 						onClick={onSelectFree}
-						className="mt-6 h-11 w-full cursor-pointer rounded-xl border-[rgba(23,32,51,0.14)] font-medium text-[#172033] shadow-none hover:bg-[#F5F7FA]"
+						className="mt-6 min-h-11 w-full"
 					>
-						{submittingPlan === "free" ? (
-							<Loader2 className="size-4 animate-spin" />
-						) : (
-							t("paywall.getStarted")
-						)}
+						{t("paywall.getStarted")}
 					</Button>
 
 					<ul className="mt-6 space-y-2.5 text-[#172033] text-sm">
@@ -251,19 +247,16 @@ export default function PaywallStep({
 
 					<Button
 						size="lg"
-						variant="gradientBlue"
+						variant="brand"
 						disabled={isBusy}
+						loading={
+							submittingPlan === "monthly" || submittingPlan === "yearly"
+						}
 						onClick={() => onSelectPro(billingPeriod)}
-						className="mt-6 h-11 w-full cursor-pointer rounded-xl font-medium text-[15px]"
+						className="mt-6 min-h-11 w-full"
 					>
-						{submittingPlan === "monthly" || submittingPlan === "yearly" ? (
-							<Loader2 className="size-4 animate-spin" />
-						) : (
-							<>
-								{t("paywall.startTrial")}
-								<ArrowRight className="size-4" />
-							</>
-						)}
+						{t("paywall.startTrial")}
+						<ArrowRight className="rtl:rotate-180" />
 					</Button>
 
 					<ul className="mt-6 space-y-2.5 text-[#172033] text-sm">

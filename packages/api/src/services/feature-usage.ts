@@ -275,6 +275,8 @@ export async function consumeFeatureUsage(
 		/** Usage already recorded for this resource today is free (e.g. reopening a lesson). */
 		freeIfResourceUsedToday?: boolean;
 	},
+	// A dependent write can share the usage transaction and roll back its charge.
+	onRecord?: (tx: DbExecutor) => Promise<void>,
 ): Promise<ConsumeFeatureUsageResult> {
 	const { limit, freeIfResourceUsedToday, ...record } = options;
 	const count = record.count ?? 1;
@@ -304,6 +306,7 @@ export async function consumeFeatureUsage(
 
 		if (!limit) {
 			await recordDailyFeatureUsage(record, tx);
+			await onRecord?.(tx);
 			return { consumed: true, recorded: true, used: 0, limit: null };
 		}
 
@@ -317,6 +320,7 @@ export async function consumeFeatureUsage(
 		}
 
 		await recordDailyFeatureUsage(record, tx);
+		await onRecord?.(tx);
 		return {
 			consumed: true,
 			recorded: true,

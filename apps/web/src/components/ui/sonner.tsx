@@ -1,25 +1,92 @@
 "use client";
 
+import { LoaderCircle, XIcon } from "lucide-react";
+import type * as React from "react";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
 import { useTheme } from "@/components/theme-provider";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-/** Shared elevated shadow (set on toaster as `--toast-elevated-shadow`, inherited by toasts) */
-const toastElevatedShadow = "![box-shadow:var(--toast-elevated-shadow)]";
-const toastElevatedShadowOnDefault =
-	"group-[.toaster]:![box-shadow:var(--toast-elevated-shadow)]";
+/*
+ * Toasts are the app speaking up for a moment: a white "lifted fragment" with
+ * Ink text, and the meaning carried by a small tinted chip (like the skill-area
+ * chips on the dashboard) instead of a full-color fill. The glyph inside the
+ * chip draws itself once when the toast arrives (see `.toast-glyph-*` in
+ * index.css). Sonner runs unstyled so none of its default chrome leaks through.
+ *
+ * Sonner injects its own CSS outside Tailwind's layers, so the few properties
+ * it still sets on unstyled toasts (focus shadow, dark description and close
+ * button colors) need `!` to be overridden.
+ */
 
-/** Rich toast shell: same shadow + padding for all semantic types */
-const richToastSurfaceCore =
-	"!rounded-2xl !border !px-5 !py-3.5 !text-sm !font-medium " +
-	toastElevatedShadow;
+function ToastGlyph({ children }: { children: React.ReactNode }) {
+	return (
+		<svg
+			viewBox="0 0 20 20"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth={2.25}
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			aria-hidden="true"
+			className="size-4"
+		>
+			{children}
+		</svg>
+	);
+}
 
-const richToastCloseButton =
-	"group-data-[rich-colors=true]:group-data-[type=error]:!top-3 group-data-[rich-colors=true]:group-data-[type=error]:!right-3 group-data-[rich-colors=true]:group-data-[type=error]:!size-7 group-data-[rich-colors=true]:group-data-[type=error]:!rounded-full group-data-[rich-colors=true]:group-data-[type=error]:!border group-data-[rich-colors=true]:group-data-[type=error]:!border-white/25 group-data-[rich-colors=true]:group-data-[type=error]:!bg-white/15 group-data-[rich-colors=true]:group-data-[type=error]:!text-white group-data-[rich-colors=true]:group-data-[type=error]:!shadow-none group-data-[rich-colors=true]:group-data-[type=error]:hover:!bg-white/25 " +
-	"group-data-[rich-colors=true]:group-data-[type=success]:!top-3 group-data-[rich-colors=true]:group-data-[type=success]:!right-3 group-data-[rich-colors=true]:group-data-[type=success]:!size-7 group-data-[rich-colors=true]:group-data-[type=success]:!rounded-full group-data-[rich-colors=true]:group-data-[type=success]:!border group-data-[rich-colors=true]:group-data-[type=success]:!border-lime-800/20 group-data-[rich-colors=true]:group-data-[type=success]:!bg-lime-900/10 group-data-[rich-colors=true]:group-data-[type=success]:!text-lime-800 group-data-[rich-colors=true]:group-data-[type=success]:!shadow-none group-data-[rich-colors=true]:group-data-[type=success]:hover:!bg-lime-900/15 " +
-	"group-data-[rich-colors=true]:group-data-[type=info]:!top-3 group-data-[rich-colors=true]:group-data-[type=info]:!right-3 group-data-[rich-colors=true]:group-data-[type=info]:!size-7 group-data-[rich-colors=true]:group-data-[type=info]:!rounded-full group-data-[rich-colors=true]:group-data-[type=info]:!border group-data-[rich-colors=true]:group-data-[type=info]:!border-white/25 group-data-[rich-colors=true]:group-data-[type=info]:!bg-white/15 group-data-[rich-colors=true]:group-data-[type=info]:!text-white group-data-[rich-colors=true]:group-data-[type=info]:!shadow-none group-data-[rich-colors=true]:group-data-[type=info]:hover:!bg-white/25 " +
-	"group-data-[rich-colors=true]:group-data-[type=warning]:!top-3 group-data-[rich-colors=true]:group-data-[type=warning]:!right-3 group-data-[rich-colors=true]:group-data-[type=warning]:!size-7 group-data-[rich-colors=true]:group-data-[type=warning]:!rounded-full group-data-[rich-colors=true]:group-data-[type=warning]:!border group-data-[rich-colors=true]:group-data-[type=warning]:!border-white/25 group-data-[rich-colors=true]:group-data-[type=warning]:!bg-white/15 group-data-[rich-colors=true]:group-data-[type=warning]:!text-white group-data-[rich-colors=true]:group-data-[type=warning]:!shadow-none group-data-[rich-colors=true]:group-data-[type=warning]:hover:!bg-white/25";
+const toastIcons: ToasterProps["icons"] = {
+	success: (
+		<ToastGlyph>
+			<path className="toast-glyph-stroke" pathLength={1} d="M5 10.5 8.4 14 15 6.75" />
+		</ToastGlyph>
+	),
+	error: (
+		<ToastGlyph>
+			<path className="toast-glyph-stroke" pathLength={1} d="m6.5 6.5 7 7" />
+			<path className="toast-glyph-stroke" pathLength={1} d="m13.5 6.5-7 7" />
+		</ToastGlyph>
+	),
+	warning: (
+		<ToastGlyph>
+			<path className="toast-glyph-stroke" pathLength={1} d="M10 5v6" />
+			<path className="toast-glyph-dot" d="M10 14.75h.01" />
+		</ToastGlyph>
+	),
+	info: (
+		<ToastGlyph>
+			<path className="toast-glyph-dot" d="M10 5.5h.01" />
+			<path className="toast-glyph-stroke" pathLength={1} d="M10 9v6" />
+		</ToastGlyph>
+	),
+	loading: (
+		<LoaderCircle
+			aria-hidden="true"
+			strokeWidth={2.5}
+			className="size-4 motion-safe:animate-spin"
+		/>
+	),
+	close: <XIcon aria-hidden="true" strokeWidth={2.5} className="size-3" />,
+};
+
+const toastShadow =
+	"0 0 0 1px rgb(23 32 51 / 0.07), 0 1px 2px rgb(23 32 51 / 0.04), 0 12px 24px -8px rgb(23 32 51 / 0.12), 0 28px 44px -20px rgb(23 32 51 / 0.16)";
+const toastShadowDark =
+	"0 0 0 1px rgb(255 255 255 / 0.08), 0 16px 40px -12px rgb(0 0 0 / 0.6)";
+
+/* Each type only sets the chip's tone; the surface stays white. */
+const tone = {
+	neutral:
+		"[--toast-tone:#5B6478] [--toast-tone-bg:#F5F7FA] dark:[--toast-tone:#94A3B8] dark:[--toast-tone-bg:rgb(255_255_255/0.06)]",
+	success:
+		"[--toast-tone:#16A34A] [--toast-tone-bg:#E8F8EE] dark:[--toast-tone:#4ADE80] dark:[--toast-tone-bg:rgb(34_197_94/0.16)]",
+	error:
+		"[--toast-tone:#DC2626] [--toast-tone-bg:#FEEFEF] dark:[--toast-tone:#F87171] dark:[--toast-tone-bg:rgb(239_68_68/0.16)]",
+	warning:
+		"[--toast-tone:#C2690A] [--toast-tone-bg:#FFF4DC] dark:[--toast-tone:#FBBF24] dark:[--toast-tone-bg:rgb(245_158_11/0.16)]",
+	info: "[--toast-tone:#1D92FB] [--toast-tone-bg:#EEF7FF] dark:[--toast-tone:#28A4FE] dark:[--toast-tone-bg:rgb(40_164_254/0.16)]",
+};
 
 const Toaster = ({
 	className,
@@ -28,91 +95,79 @@ const Toaster = ({
 	...props
 }: ToasterProps) => {
 	const { resolvedTheme } = useTheme();
+	const classNames = toastOptions?.classNames;
 
 	return (
 		<Sonner
 			theme={resolvedTheme as ToasterProps["theme"]}
-			className={cn("toaster group", className)}
+			position="top-center"
+			gap={10}
+			offset={{ top: 20 }}
+			mobileOffset={{
+				top: "max(12px, env(safe-area-inset-top))",
+				left: 12,
+				right: 12,
+			}}
+			closeButton
+			icons={toastIcons}
+			className={cn("toaster", className)}
 			toastOptions={{
 				...toastOptions,
+				unstyled: true,
 				classNames: {
+					...classNames,
 					toast: cn(
-						"group toast group-[.toaster]:rounded-2xl group-[.toaster]:border group-[.toaster]:border-border/60 group-[.toaster]:bg-background/95 group-[.toaster]:px-4 group-[.toaster]:py-3 group-[.toaster]:text-foreground group-[.toaster]:backdrop-blur-md",
-						toastElevatedShadowOnDefault,
-						"group-[.toaster]:data-[state=closed]:fade-out-0 group-[.toaster]:data-[state=open]:slide-in-from-top-2 group-[.toaster]:sm:data-[state=open]:slide-in-from-right-3 group-[.toaster]:data-[state=closed]:animate-out group-[.toaster]:data-[state=open]:animate-in",
-						"group-[.toaster]:data-[swipe=cancel]:translate-x-0 group-[.toaster]:data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] group-[.toaster]:data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)]",
-						"group-[.toaster]:has-[button]:items-start",
-						toastOptions?.classNames?.toast,
+						"group/toast flex w-full items-start gap-3 rounded-2xl bg-white p-3 ps-4 font-sans text-ink has-[>[data-icon]]:ps-3",
+						"[box-shadow:var(--toast-shadow)] focus-visible:![box-shadow:var(--toast-shadow)] dark:bg-[#121A2B] dark:text-[#F1F5F9] dark:[--toast-shadow:var(--toast-shadow-dark)]",
+						"focus-visible:!outline-2 focus-visible:!outline-signal focus-visible:!outline-offset-2",
+						// Only the front toast shows its content while the stack is collapsed.
+						"[&[data-expanded=false][data-front=false]>*]:opacity-0",
+						tone.neutral,
+						classNames?.toast,
+					),
+					success: cn(tone.success, classNames?.success),
+					error: cn(tone.error, classNames?.error),
+					warning: cn(tone.warning, classNames?.warning),
+					info: cn(tone.info, classNames?.info),
+					icon: cn(
+						"relative flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-(--toast-tone-bg) text-(--toast-tone)",
+						classNames?.icon,
+					),
+					content: cn(
+						"flex min-w-0 flex-1 flex-col gap-0.5 py-1.5",
+						classNames?.content,
 					),
 					title: cn(
-						"font-semibold text-sm tracking-[-0.01em]",
-						toastOptions?.classNames?.title,
+						"font-medium text-[0.875rem] leading-5 tracking-[-0.006em] group-has-[[data-description]]/toast:font-semibold",
+						classNames?.title,
 					),
 					description: cn(
-						"text-[13px] text-muted-foreground leading-5",
-						"group-data-[rich-colors=true]:group-data-[type=error]:!text-white/90 group-data-[rich-colors=true]:group-data-[type=success]:!text-lime-800/85 group-data-[rich-colors=true]:group-data-[type=info]:!text-white/90 group-data-[rich-colors=true]:group-data-[type=warning]:!text-white/90",
-						toastOptions?.classNames?.description,
+						"text-[0.8125rem] text-[#5B6478] leading-[1.125rem] dark:!text-[#94A3B8]",
+						classNames?.description,
 					),
 					actionButton: cn(
-						buttonVariants({ variant: "gradientblack", size: "sm" }),
-						"!mt-3 !h-8 !rounded-xl !px-3 !text-xs",
-						toastOptions?.classNames?.actionButton,
+						buttonVariants({ variant: "secondary", size: "sm" }),
+						"shrink-0 self-center rounded-[10px] px-3 font-semibold text-[0.8125rem]",
+						classNames?.actionButton,
 					),
 					cancelButton: cn(
-						buttonVariants({ variant: "outline", size: "sm" }),
-						"!mt-3 !h-8 !rounded-xl !border-border/60 !bg-background/80 !px-3 !text-xs hover:!bg-muted/80",
-						toastOptions?.classNames?.cancelButton,
+						buttonVariants({ variant: "ghost", size: "sm" }),
+						"shrink-0 self-center rounded-[10px] px-2.5 text-[#5B6478] text-[0.8125rem] hover:text-ink",
+						classNames?.cancelButton,
 					),
 					closeButton: cn(
-						"!top-3 !right-3 !size-7 !rounded-full !border !border-border/60 !bg-background/80 !text-muted-foreground !shadow-none hover:!bg-muted hover:!text-foreground backdrop-blur-sm transition-colors",
-						richToastCloseButton,
-						toastOptions?.classNames?.closeButton,
-					),
-					success: cn(
-						richToastSurfaceCore,
-						"!text-lime-700",
-						toastOptions?.classNames?.success,
-					),
-					error: cn(
-						richToastSurfaceCore,
-						"!text-white",
-						toastOptions?.classNames?.error,
-					),
-					warning: cn(
-						richToastSurfaceCore,
-						"!text-white",
-						toastOptions?.classNames?.warning,
-					),
-					info: cn(
-						richToastSurfaceCore,
-						"!text-white",
-						toastOptions?.classNames?.info,
+						"absolute -top-2 -start-2 z-10 flex size-5 cursor-pointer items-center justify-center rounded-full bg-white text-[#5B6478] opacity-0 shadow-[0_0_0_1px_rgb(23_32_51/0.1),0_2px_4px_rgb(23_32_51/0.08)] outline-none transition-opacity duration-150",
+						"hover:text-ink focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-signal/40 group-hover/toast:opacity-100 [@media(hover:none)]:hidden",
+						"dark:!bg-[#1B2438] dark:!text-[#94A3B8] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.12)]",
+						classNames?.closeButton,
 					),
 				},
 			}}
 			style={
 				{
-					"--toast-elevated-shadow":
-						"rgba(0, 0, 0, 0.06) 0px 0px 0px 1px, rgba(0, 0, 0, 0.063) 0px 1px 1px, rgb(255, 255, 255) 0px 1px inset, rgba(255, 255, 255, 0.2) 0px -1px 1px inset, rgba(255, 255, 255, 0.2) 0px 1px 4px 1px inset, rgba(0, 0, 0, 0.06) 0px -2px 1px 1px inset, rgba(0, 0, 0, 0.008) 0px 20px 20px inset",
-					"--normal-bg":
-						"color-mix(in oklab, var(--background) 92%, var(--secondary))",
-					"--normal-text": "var(--popover-foreground)",
-					"--normal-border":
-						"color-mix(in oklab, var(--border) 78%, transparent)",
-					/* Brand lime success (matches primary CTA gradient: #EFFF9B → #D8FF76 → #C6F64D) */
-					"--success-bg": "#E4FE9E",
-					"--success-border": "#C6F64D",
-					/* Tailwind default `lime-700` */
-					"--success-text": "#4d7c0f",
-					"--info-bg": "#3b82f6",
-					"--info-border": "#1d4ed8",
-					"--info-text": "#ffffff",
-					"--warning-bg": "#f59e0b",
-					"--warning-border": "#b45309",
-					"--warning-text": "#ffffff",
-					"--error-bg": "#db524e",
-					"--error-border": "#b93a36",
-					"--error-text": "#ffffff",
+					"--width": "372px",
+					"--toast-shadow": toastShadow,
+					"--toast-shadow-dark": toastShadowDark,
 					...style,
 				} as React.CSSProperties
 			}

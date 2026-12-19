@@ -84,14 +84,14 @@ export default function FocusAreasStep({
 
 			<div className="mt-7 flex flex-col items-center gap-2.5">
 				<Button
-					size="lg"
-					variant="gradientBlue"
-					className="h-12 w-full cursor-pointer rounded-xl font-medium text-[15px]"
+					size="xl"
+					variant="brand"
+					className="w-full"
 					disabled={!canProceed}
 					onClick={onNext}
 				>
 					{ctaLabel ?? tCommon("actions.continue")}
-					<ArrowRight className="size-4" />
+					<ArrowRight className="rtl:rotate-180" />
 				</Button>
 				{selected.length > 0 ? (
 					<span className="font-medium text-[#5B6478] text-xs tabular-nums">

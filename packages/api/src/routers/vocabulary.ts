@@ -1,5 +1,6 @@
 import {
 	and,
+	asc,
 	db,
 	eq,
 	phrase,
@@ -21,7 +22,7 @@ import {
 } from "../services/feature-gating";
 import { releaseFeatureUsage } from "../services/feature-usage";
 import {
-	applySm2Review,
+	applyVocabularyReview,
 	deriveVocabularyMastery,
 	isVocabularyItemDue,
 } from "../services/sm-2";
@@ -61,10 +62,81 @@ async function reserveVocabularyAdd(
 	}
 }
 
-async function reserveVocabularyReview(userId: string, resourceId: string) {
-	const { consumed, access } = await consumeVocabularyReview(userId, {
-		resourceId,
+type VocabularyTable = typeof userWord | typeof userPhrase;
+
+// Older clients stored a failed review as "new" despite having a retry time.
+function currentMastery(table: VocabularyTable) {
+	return sql<string>`case when ${table.lastReviewedAt} is null then 'new' when ${table.mastery} = 'new' then 'learning' else ${table.mastery} end`;
+}
+
+const ratingInput = z.object({
+	quality: z.number().int().min(0).max(5),
+	// Optional for installed clients that predate review version checks.
+	expectedLastReviewedAt: z.iso.datetime().nullish(),
+});
+
+function reviewConflict() {
+	return new TRPCError({
+		code: "CONFLICT",
+		message: "VOCABULARY_REVIEW_CHANGED",
 	});
+}
+
+async function saveReview(
+	userId: string,
+	kind: "word" | "phrase",
+	id: string,
+	input: z.infer<typeof ratingInput>,
+) {
+	const table = kind === "word" ? userWord : userPhrase;
+	const owned = and(eq(table.id, id), eq(table.userId, userId));
+	const [current] = await db
+		.select({
+			repetition: table.repetition,
+			intervalDays: table.intervalDays,
+			easeFactor: table.easeFactor,
+			lapses: table.lapses,
+			lastReviewedAt: table.lastReviewedAt,
+			// Keep the original microseconds for the concurrent update check.
+			version: sql<string | null>`${table.lastReviewedAt}::text`,
+		})
+		.from(table)
+		.where(owned)
+		.limit(1);
+	if (!current) {
+		throw new TRPCError({
+			code: "NOT_FOUND",
+			message: `Vocabulary ${kind} not found.`,
+		});
+	}
+
+	// Retrying after a lost response must not schedule the same card twice.
+	if (
+		input.expectedLastReviewedAt !== undefined &&
+		input.expectedLastReviewedAt !==
+			(current.lastReviewedAt?.toISOString() ?? null)
+	) {
+		throw reviewConflict();
+	}
+	const review = applyVocabularyReview({ ...current, quality: input.quality });
+	const mastery = deriveVocabularyMastery(review);
+	const { consumed, access } = await consumeVocabularyReview(
+		userId,
+		{ resourceId: `${kind}:${id}` },
+		async (tx) => {
+			const [saved] = await tx
+				.update(table)
+				.set({ mastery, ...review })
+				.where(
+					and(
+						owned,
+						sql`${table.lastReviewedAt} is not distinct from ${current.version}::timestamp`,
+					),
+				)
+				.returning({ id: table.id });
+			if (!saved) throw reviewConflict();
+		},
+	);
 	if (!consumed) {
 		throw new TRPCError({
 			code: "FORBIDDEN",
@@ -72,15 +144,16 @@ async function reserveVocabularyReview(userId: string, resourceId: string) {
 			cause: access,
 		});
 	}
+	return { success: true, mastery, ...review };
 }
 
 export const vocabularyRouter = router({
 	getReviewCounts: protectedProcedure.query(async ({ ctx }) => {
-		const count = (table: typeof userWord | typeof userPhrase) =>
+		const count = (table: VocabularyTable) =>
 			db
 				.select({
-					fresh: sql<number>`count(*) filter (where ${table.mastery} = 'new')::int`,
-					due: sql<number>`count(*) filter (where ${table.mastery} <> 'new' and (${table.nextReviewAt} <= ${new Date().toISOString()} or ${table.lastReviewedAt} is null))::int`,
+					fresh: sql<number>`count(*) filter (where ${table.lastReviewedAt} is null)::int`,
+					due: sql<number>`count(*) filter (where ${table.lastReviewedAt} is not null and ${table.nextReviewAt} <= ${new Date().toISOString()})::int`,
 				})
 				.from(table)
 				.where(eq(table.userId, ctx.session.user.id));
@@ -112,10 +185,11 @@ export const vocabularyRouter = router({
 			const userId = ctx.session.user.id;
 			const language = await getUserLanguage(userId);
 
+			const mastery = currentMastery(userWord);
 			const rows = await db
 				.select({
 					userWordId: userWord.id,
-					mastery: userWord.mastery,
+					mastery: mastery.as("mastery"),
 					source: userWord.source,
 					notes: userWord.notes,
 					repetition: userWord.repetition,
@@ -164,29 +238,23 @@ export const vocabularyRouter = router({
 						eq(wordTranslation.language, language),
 					),
 				)
-				.where(eq(userWord.userId, userId))
+				.where(
+					and(
+						eq(userWord.userId, userId),
+						input.level ? eq(word.level, input.level) : undefined,
+						input.mastery ? eq(mastery, input.mastery) : undefined,
+						input.search
+							? sql`(strpos(lower(${word.lemma}), lower(${input.search})) > 0 or strpos(lower(coalesce(${userWord.customDefinition}, ${word.definition})), lower(${input.search})) > 0)`
+							: undefined,
+					),
+				)
+				.orderBy(asc(userWord.createdAt), asc(userWord.id))
 				.limit(input.limit)
 				.offset(input.offset);
 
-			let filtered = rows;
-			if (input.level) {
-				filtered = filtered.filter((r) => r.level === input.level);
-			}
-			if (input.mastery) {
-				filtered = filtered.filter((r) => r.mastery === input.mastery);
-			}
-			if (input.search) {
-				const s = input.search.toLowerCase();
-				filtered = filtered.filter(
-					(r) =>
-						r.lemma.toLowerCase().includes(s) ||
-						r.definition.toLowerCase().includes(s),
-				);
-			}
-
-			return filtered.map((row) => ({
+			return rows.map((row) => ({
 				...row,
-				isDue: isVocabularyItemDue(row.nextReviewAt),
+				isDue: !row.lastReviewedAt || isVocabularyItemDue(row.nextReviewAt),
 			}));
 		}),
 
@@ -387,78 +455,10 @@ export const vocabularyRouter = router({
 		}),
 
 	reviewWord: protectedProcedure
-		.input(
-			z.object({
-				userWordId: z.string(),
-				quality: z.number().int().min(0).max(5),
-			}),
-		)
-		.mutation(async ({ ctx, input }) => {
-			const [existingWord] = await db
-				.select({
-					repetition: userWord.repetition,
-					intervalDays: userWord.intervalDays,
-					easeFactor: userWord.easeFactor,
-					lapses: userWord.lapses,
-				})
-				.from(userWord)
-				.where(
-					and(
-						eq(userWord.id, input.userWordId),
-						eq(userWord.userId, ctx.session.user.id),
-					),
-				)
-				.limit(1);
-
-			if (!existingWord) {
-				throw new TRPCError({
-					code: "NOT_FOUND",
-					message: "Vocabulary word not found.",
-				});
-			}
-
-			await reserveVocabularyReview(
-				ctx.session.user.id,
-				`word:${input.userWordId}`,
-			);
-
-			const review = applySm2Review({
-				repetition: existingWord.repetition,
-				intervalDays: existingWord.intervalDays,
-				easeFactor: existingWord.easeFactor,
-				lapses: existingWord.lapses,
-				quality: input.quality,
-			});
-			const mastery = deriveVocabularyMastery(review);
-
-			await db
-				.update(userWord)
-				.set({
-					mastery,
-					repetition: review.repetition,
-					intervalDays: review.intervalDays,
-					easeFactor: review.easeFactor,
-					lapses: review.lapses,
-					lastReviewedAt: review.lastReviewedAt,
-					nextReviewAt: review.nextReviewAt,
-				})
-				.where(
-					and(
-						eq(userWord.id, input.userWordId),
-						eq(userWord.userId, ctx.session.user.id),
-					),
-				);
-			return {
-				success: true,
-				mastery,
-				repetition: review.repetition,
-				intervalDays: review.intervalDays,
-				easeFactor: review.easeFactor,
-				lapses: review.lapses,
-				lastReviewedAt: review.lastReviewedAt,
-				nextReviewAt: review.nextReviewAt,
-			};
-		}),
+		.input(ratingInput.extend({ userWordId: z.string() }))
+		.mutation(({ ctx, input }) =>
+			saveReview(ctx.session.user.id, "word", input.userWordId, input),
+		),
 
 	getPhrases: protectedProcedure
 		.input(
@@ -473,10 +473,11 @@ export const vocabularyRouter = router({
 			const userId = ctx.session.user.id;
 			const language = await getUserLanguage(userId);
 
+			const mastery = currentMastery(userPhrase);
 			const rows = await db
 				.select({
 					userPhraseId: userPhrase.id,
-					mastery: userPhrase.mastery,
+					mastery: mastery.as("mastery"),
 					source: userPhrase.source,
 					notes: userPhrase.notes,
 					repetition: userPhrase.repetition,
@@ -524,21 +525,20 @@ export const vocabularyRouter = router({
 						eq(phraseTranslation.language, language),
 					),
 				)
-				.where(eq(userPhrase.userId, userId))
+				.where(
+					and(
+						eq(userPhrase.userId, userId),
+						input.level ? eq(phrase.level, input.level) : undefined,
+						input.mastery ? eq(mastery, input.mastery) : undefined,
+					),
+				)
+				.orderBy(asc(userPhrase.createdAt), asc(userPhrase.id))
 				.limit(input.limit)
 				.offset(input.offset);
 
-			let filtered = rows;
-			if (input.level) {
-				filtered = filtered.filter((r) => r.level === input.level);
-			}
-			if (input.mastery) {
-				filtered = filtered.filter((r) => r.mastery === input.mastery);
-			}
-
-			return filtered.map((row) => ({
+			return rows.map((row) => ({
 				...row,
-				isDue: isVocabularyItemDue(row.nextReviewAt),
+				isDue: !row.lastReviewedAt || isVocabularyItemDue(row.nextReviewAt),
 			}));
 		}),
 
@@ -682,78 +682,10 @@ export const vocabularyRouter = router({
 		}),
 
 	reviewPhrase: protectedProcedure
-		.input(
-			z.object({
-				userPhraseId: z.string(),
-				quality: z.number().int().min(0).max(5),
-			}),
-		)
-		.mutation(async ({ ctx, input }) => {
-			const [existingPhrase] = await db
-				.select({
-					repetition: userPhrase.repetition,
-					intervalDays: userPhrase.intervalDays,
-					easeFactor: userPhrase.easeFactor,
-					lapses: userPhrase.lapses,
-				})
-				.from(userPhrase)
-				.where(
-					and(
-						eq(userPhrase.id, input.userPhraseId),
-						eq(userPhrase.userId, ctx.session.user.id),
-					),
-				)
-				.limit(1);
-
-			if (!existingPhrase) {
-				throw new TRPCError({
-					code: "NOT_FOUND",
-					message: "Vocabulary phrase not found.",
-				});
-			}
-
-			await reserveVocabularyReview(
-				ctx.session.user.id,
-				`phrase:${input.userPhraseId}`,
-			);
-
-			const review = applySm2Review({
-				repetition: existingPhrase.repetition,
-				intervalDays: existingPhrase.intervalDays,
-				easeFactor: existingPhrase.easeFactor,
-				lapses: existingPhrase.lapses,
-				quality: input.quality,
-			});
-			const mastery = deriveVocabularyMastery(review);
-
-			await db
-				.update(userPhrase)
-				.set({
-					mastery,
-					repetition: review.repetition,
-					intervalDays: review.intervalDays,
-					easeFactor: review.easeFactor,
-					lapses: review.lapses,
-					lastReviewedAt: review.lastReviewedAt,
-					nextReviewAt: review.nextReviewAt,
-				})
-				.where(
-					and(
-						eq(userPhrase.id, input.userPhraseId),
-						eq(userPhrase.userId, ctx.session.user.id),
-					),
-				);
-			return {
-				success: true,
-				mastery,
-				repetition: review.repetition,
-				intervalDays: review.intervalDays,
-				easeFactor: review.easeFactor,
-				lapses: review.lapses,
-				lastReviewedAt: review.lastReviewedAt,
-				nextReviewAt: review.nextReviewAt,
-			};
-		}),
+		.input(ratingInput.extend({ userPhraseId: z.string() }))
+		.mutation(({ ctx, input }) =>
+			saveReview(ctx.session.user.id, "phrase", input.userPhraseId, input),
+		),
 });
 
 export type VocabularyRouter = typeof vocabularyRouter;

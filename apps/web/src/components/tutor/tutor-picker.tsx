@@ -11,17 +11,17 @@ import { useTranslation } from "@english.now/i18n";
 import { usePostHog } from "@posthog/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import {
-	Check,
-	ChevronRight,
-	Loader2,
-	Lock,
-	RefreshCw,
-	Target,
-} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
 import { Button } from "@/components/ui/button";
+import {
+	CheckIcon,
+	ChevronRightIcon,
+	LoaderIcon,
+	LockIcon,
+	RefreshIcon,
+	TargetIcon,
+} from "@/components/ui/icons";
 import { isFreePracticeLimitError } from "@/lib/feature-gating";
 import { requestVoiceStart } from "@/lib/tutor-voice-start";
 import { cn } from "@/lib/utils";
@@ -156,7 +156,7 @@ export function TutorPicker() {
 						{t("tutor.resume")}
 					</span>
 					<span className="flex-1 truncate">{active.title}</span>
-					<ChevronRight className="size-4" />
+					<ChevronRightIcon className="size-4" />
 				</Link>
 			)}
 			<div className="grid gap-2 md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] md:gap-10 md:gap-6 lg:gap-14">
@@ -202,7 +202,7 @@ export function TutorPicker() {
 									/>
 									{person.id === tutor.id && (
 										<span className="absolute end-0 bottom-0 grid size-5 place-items-center rounded-full bg-[#0062CC] text-white ring-2 ring-white">
-											<Check className="size-3" strokeWidth={3} />
+											<CheckIcon className="size-3" strokeWidth={3} />
 										</span>
 									)}
 								</span>
@@ -259,7 +259,7 @@ export function TutorPicker() {
 									disabled={refreshing}
 									onClick={() => regenerate()}
 								>
-									<RefreshCw
+									<RefreshIcon
 										className={cn(refreshing && "motion-safe:animate-spin")}
 									/>
 								</Button>
@@ -309,7 +309,7 @@ export function TutorPicker() {
 									</p>
 								)}
 								<div className="my-3 flex gap-3 rounded-2xl bg-[#F5F7FA] p-3 md:my-5 md:p-4">
-									<Target className="mt-0.5 size-5 shrink-0 text-[#0062CC]" />
+									<TargetIcon className="mt-0.5 size-5 shrink-0 text-[#0062CC]" />
 									<div>
 										<h3 className="font-semibold text-[15px]">
 											{t("tutor.goal")}
@@ -360,9 +360,9 @@ export function TutorPicker() {
 							disabled={!input.scenario || start.isPending || access.isPending}
 						>
 							{start.isPending ? (
-								<Loader2 className="motion-safe:animate-spin" />
+								<LoaderIcon className="motion-safe:animate-spin" />
 							) : locked ? (
-								<Lock />
+								<LockIcon />
 							) : null}
 							{locked
 								? t("home.continue.unlockPro")

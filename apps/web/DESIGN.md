@@ -47,7 +47,7 @@ Cool, clear, and light-first. Ink-navy for structure, Sky Blue for brand energy 
 | Slate | `#5B6478` (`#8892A4` muted) | Second clause of headlines, subtitles, secondary copy, icons |
 | Paper | `#FFFFFF` | Page canvas, cards, sidebar, lifted fragments |
 | Mist | `#F5F7FA` (`#FAFBFD` hover, `#EEF1F5` track) | Recessed bento tiles, secondary fills, progress tracks, hover surfaces |
-| Sky | `#28A4FE` → `#1D92FB` | Brand mark backdrop, forward-action CTAs (`gradientBlue`), active nav icons, progress fills |
+| Sky | `#28A4FE` → `#1D92FB` | Brand mark backdrop, forward-action CTAs (`brand`), active nav icons, progress fills |
 | Night | `#0B111D` (`#0E1524` tiles) | Dark focal surfaces: closing CTA card, live call phone screen, scenario showcase |
 
 ### Supporting & semantic colors
@@ -67,7 +67,7 @@ Cool, clear, and light-first. Ink-navy for structure, Sky Blue for brand energy 
 
 ### Rules
 
-- **Ink anchors marketing; Sky Blue drives action.** On the marketing hero and navbar, primary buttons are solid Ink (`bg-primary`). Sky Blue (`variant="gradientBlue"`) is reserved for high-intent momentum: starting a tutor call, advancing onboarding, upgrading to Pro, and the closing CTA.
+- **Ink anchors marketing; Sky Blue drives action.** On the marketing hero and navbar, primary buttons are solid Ink (`bg-primary`). Sky Blue (`variant="brand"`) is reserved for high-intent momentum: starting a tutor call, advancing onboarding, upgrading to Pro, and the closing CTA.
 - **Blue chat grammar:** Signal blue (`#007AFF`) means **you** (the learner's own spoken or typed bubble). Neutral light (`#E9E9EB` / `#F2F4F7`) means the **tutor**. Never flip this mapping.
 - **Correction grammar:** Rose wavy underline marks the slip; an Ice callout (`bg-[#EEF7FF] border-[#28A4FE]/25`) with Cobalt (`#0062CC`, weight 600) shows the better phrasing. Errors in forms use `destructive`, never rose.
 - **Night is rare:** use `#0B111D` / `#0E1524` sparingly (closing CTA, live voice-call screen, dark scenario bento) lit with a single restrained azure radial glow (`rgba(40,164,254,0.22–0.32)`). Never turn the whole marketing page dark.
@@ -253,16 +253,40 @@ A whisper-faint monochrome SVG line backdrop (`5–7%` Ink opacity, radial edge 
 | Variant | Appearance | Use |
 | --- | --- | --- |
 | `default` | Solid Ink (`bg-primary text-primary-foreground`) | Primary marketing actions (Navbar Sign up, Hero Get started) |
-| `gradientBlue` | Sky Blue gradient (`from-[#1D92FB] to-[#28A4FE]`, subtle inner top highlight) | High-intent forward actions: Start call, onboarding Continue, popular Pro CTA, closing CTA |
+| `brand` | Sky Blue gradient, Night label and subtle inner highlight | Start call, onboarding Continue, popular Pro CTA, closing CTA |
 | `outline` | White fill, `border-[rgba(23,32,51,0.14)]`, Ink text, Mist hover | Secondary actions ("Book a demo", non-popular pricing tiers) |
 | `ghost` | Transparent, subtle neutral hover | Navbar "Sign in", secondary toolbar actions |
-| `destructive` | Red fill / text | Sign out, irreversible deletion |
+| `secondary` | Mist fill with Ink text | Supporting actions in a toolbar or panel |
+| `link` | Cobalt text with underline on hover | Text navigation and inline actions |
+| `destructive` | Red fill | Sign out, irreversible deletion |
 
 Rules:
 
-- **One primary CTA per viewport.** Hero uses `default` + `outline`; Closing CTA uses `gradientBlue` + translucent dark outline (`bg-white/[0.06] border-white/15`). Never place two filled primaries side by side.
+- **One primary CTA per viewport.** Hero uses `default` + `outline`; Closing CTA uses `brand` + translucent dark outline (`bg-white/[0.06] border-white/15`). Never place two filled primaries side by side.
 - **Tactile press feedback** on high-touch app buttons: `active:scale-[0.97]` to `active:scale-[0.985]`.
 - **Visible keyboard focus** on every interactive element: `focus-visible:ring-[3px] focus-visible:ring-[#28A4FE]/40` (or `#007AFF]/40`).
+
+#### Reusing the button
+
+Choose the variant for the action and the size for the surrounding layout. Use `sm` (32px) for compact toolbars, `default` (36px) for forms, `lg` (40px) for prominent actions and `xl` (48px) for touch-first steps. Text buttons can grow taller when translations wrap. The matching square sizes are `icon-sm`, `icon`, `icon-lg` and `icon-xl`. Give each icon-only control an accessible name.
+
+```tsx
+<Button type="submit" loading={isSaving}>{t("settings.common.save")}</Button>
+<Button variant="brand" size="xl" className="w-full" onClick={onNext}>
+	{t("actions.continue")}
+	<ArrowRight className="rtl:rotate-180" />
+</Button>
+<Button variant="outline" asChild>
+	<Link to="/login">{t("auth.signIn")}</Link>
+</Button>
+<Button variant="ghost" size="icon" aria-label={closeLabel} onClick={onClose}>
+	<X />
+</Button>
+```
+
+Native buttons default to `type="button"`. Set `type="submit"` explicitly for form submission. Use `asChild` with one link or Radix control to keep its semantics. Leave the label in place while `loading` is true so the spinner preserves the button's width and accessible name. Use `disabled` for unavailable actions.
+
+Existing calls using `gradientBlue` or `progress` resolve to `brand`, `gradientblack` to `default`, and `gradientRed` to `destructive`.
 
 ### Navigation
 
@@ -367,9 +391,9 @@ When editing older screens, migrate away from these holdovers instead of repeati
 
 | Legacy pattern | Found in | Replace with |
 | --- | --- | --- |
-| Lime brand accent (`#D8FF76`, `bg-now-gradient`, `variant="progress"`) | Old sidebar SVGs, some practice modals & badges | Sky Blue (`variant="gradientBlue"`, `#28A4FE` → `#1D92FB`) and Ice/Cobalt (`#EEF7FF` / `#0062CC`) |
+| Lime brand accent (`#D8FF76`, `bg-now-gradient`, `variant="progress"`) | Old sidebar SVGs, some practice modals & badges | Sky Blue (`variant="brand"`, `#28A4FE` → `#1D92FB`) and Ice/Cobalt (`#EEF7FF` / `#0062CC`) |
 | `font-lyon` + italic tabs/buttons | `vocabulary.tsx`, practice dialogs (`conversation.tsx`, `pronunciation.tsx`) | `font-geist-serif font-normal` for headings; upright `font-sans` for tabs and buttons |
 | `font-bold font-geist-serif` | `home/pricing.tsx`, `home/faq.tsx`, `pricing/plan-cards.tsx` | `font-geist-serif font-normal` (avoids faux-bolding) |
-| `gradientblack` dark charcoal buttons | Practice dialogs, legacy forms | `default` (Ink) or `gradientBlue` (Sky Blue) |
+| `gradientblack` dark charcoal buttons | Practice dialogs, legacy forms | `default` (Ink) or `brand` (Sky Blue) |
 | Uppercase tracked eyebrows (`COURSE`, `SCENARIOS`) | Optional card chrome in `home/features.tsx` | Sentence-case labels or omit the eyebrow |
 | Old `components/sidebar.tsx` | Deprecated legacy sidebar | `components/app/sidebar.tsx` (`AppSidebar` + `AppMobileNav`) |

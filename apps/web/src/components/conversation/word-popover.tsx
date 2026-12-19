@@ -1,6 +1,10 @@
 import * as PopoverPrimitive from "@radix-ui/react-popover";
-import { BookPlus, Loader, MessageSquarePlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+	BookPlusIcon,
+	LoaderIcon,
+	MessagePlusIcon,
+} from "@/components/ui/icons";
 import { useConversationVocabulary } from "@/hooks/use-conversation-vocabulary";
 import { cn } from "@/lib/utils";
 
@@ -67,9 +71,9 @@ export function WordPopover({
 								disabled={isPending}
 							>
 								{isPending ? (
-									<Loader className="size-3.5 animate-spin" />
+									<LoaderIcon className="size-3.5 animate-spin" />
 								) : (
-									<BookPlus className="size-3.5" />
+									<BookPlusIcon className="size-3.5" />
 								)}
 								Add word
 							</Button>
@@ -94,9 +98,9 @@ export function WordPopover({
 								disabled={!canSavePhrase || isPending}
 							>
 								{isPending ? (
-									<Loader className="size-3.5 animate-spin" />
+									<LoaderIcon className="size-3.5 animate-spin" />
 								) : (
-									<MessageSquarePlus className="size-3.5" />
+									<MessagePlusIcon className="size-3.5" />
 								)}
 								Add phrase
 							</Button>

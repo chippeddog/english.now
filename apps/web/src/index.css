@@ -44,6 +44,15 @@
 		"Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 	--font-allo: "Allo", sans-serif;
 	--font-arabic: "Noto Sans Arabic", sans-serif;
+	--color-ink: #172033;
+	--color-night: #0b111d;
+	--color-mist: #f5f7fa;
+	--color-track: #eef1f5;
+	--color-rule-strong: rgb(23 32 51 / 0.14);
+	--color-sky-top: #28a4fe;
+	--color-sky-bottom: #1d92fb;
+	--color-cobalt: #0062cc;
+	--color-signal: #007aff;
 	--color-now: #d8ff76;
 	--color-now-deep: #3f6212;
 	--animate-marquee: marquee var(--marquee-duration, 60s) linear infinite;
@@ -274,5 +283,43 @@ a:focus-visible .logo-mark .logo-eye-lag {
 @media (prefers-reduced-motion: reduce) {
 	.mascot-rim-shimmer {
 		animation: none;
+	}
+}
+
+/* Toast glyphs draw themselves once when a toast arrives (components/ui/sonner.tsx). */
+.toast-glyph-stroke {
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	animation: toast-glyph-draw 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s
+		forwards;
+}
+
+.toast-glyph-stroke + .toast-glyph-stroke {
+	animation-delay: 0.24s;
+}
+
+.toast-glyph-dot {
+	opacity: 0;
+	animation: toast-glyph-dot 0.2s ease-out 0.3s forwards;
+}
+
+@keyframes toast-glyph-draw {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes toast-glyph-dot {
+	to {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toast-glyph-stroke,
+	.toast-glyph-dot {
+		animation: none;
+		stroke-dashoffset: 0;
+		opacity: 1;
 	}
 }

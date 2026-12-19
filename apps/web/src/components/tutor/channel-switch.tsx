@@ -1,5 +1,5 @@
 import { useTranslation } from "@english.now/i18n";
-import { AudioLines, MessageSquare } from "lucide-react";
+import { MessageIcon, WaveformIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 export type TutorChannel = "live" | "messages";
@@ -17,7 +17,7 @@ export function ChannelSwitch({
 	return (
 		<div className="flex w-full min-w-0 max-w-sm gap-1 rounded-2xl bg-[#EEF1F5] p-1 xl:max-w-[480px]">
 			{(["live", "messages"] as const).map((channel) => {
-				const Icon = channel === "live" ? AudioLines : MessageSquare;
+				const Icon = channel === "live" ? WaveformIcon : MessageIcon;
 				return (
 					<button
 						key={channel}

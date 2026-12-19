@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
-import { Loader } from "lucide-react";
+import { LoaderIcon } from "@/components/ui/icons";
 import { getUser } from "@/functions/get-user";
 import { dashboardHead } from "@/utils/title";
 
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/_conversation")({
 function ConversationPending() {
 	return (
 		<div className="flex h-dvh w-full items-center justify-center">
-			<Loader className="size-5 animate-spin text-muted-foreground" />
+			<LoaderIcon className="size-5 animate-spin text-muted-foreground" />
 		</div>
 	);
 }

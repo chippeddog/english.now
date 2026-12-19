@@ -1,6 +1,6 @@
 import { useTranslation } from "@english.now/i18n";
-import { CheckCircle2, MessagesSquare } from "lucide-react";
 import { toast } from "sonner";
+import { CheckCircleIcon, MessagesIcon } from "@/components/ui/icons";
 import { usePronunciationAssess } from "@/hooks/use-pronunciation-assess";
 import { cn } from "@/lib/utils";
 import { PracticeRecording } from "../practice-recording";
@@ -131,7 +131,7 @@ export function PronunciationIssueCard({
 									aria-label={t("report.transcript")}
 									className="ms-auto grid size-10 cursor-pointer place-items-center rounded-full text-[#5B6478] hover:bg-[#F5F7FA]"
 								>
-									<MessagesSquare className="size-4" />
+									<MessagesIcon className="size-4" />
 								</button>
 							)}
 						</div>
@@ -143,7 +143,7 @@ export function PronunciationIssueCard({
 									practiced >= goal ? "text-emerald-800" : "text-[#5B6478]",
 								)}
 							>
-								{practiced >= goal && <CheckCircle2 className="size-4" />}
+								{practiced >= goal && <CheckCircleIcon className="size-4" />}
 								{t("report.lastScore", { score: practiced })}
 							</p>
 						)}

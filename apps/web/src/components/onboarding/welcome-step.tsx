@@ -242,15 +242,15 @@ export default function WelcomeStep({
 			{/* Clean bottom action bar */}
 			<div className="relative z-10 mt-6 flex w-full max-w-[380px] flex-col items-center gap-3">
 				<Button
-					size="lg"
-					variant="gradientBlue"
-					className="h-12 w-full cursor-pointer rounded-xl px-7 font-medium text-[15px] active:scale-[0.985]"
+					size="xl"
+					variant="brand"
+					className="w-full"
 					onClick={handleAdvance}
 				>
 					{isLastBeat ? (
 						<>
 							{t("welcome.cta")}
-							<ArrowRight className="size-4" />
+							<ArrowRight className="rtl:rotate-180" />
 						</>
 					) : (
 						tCommon("actions.continue")

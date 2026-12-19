@@ -151,9 +151,9 @@ export default function EditPhraseDialog({
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="rounded-3xl border-[rgba(23,32,51,0.08)] p-6 sm:max-w-md">
+			<DialogContent className="max-h-[90dvh] overflow-y-auto rounded-3xl border-[rgba(23,32,51,0.08)] p-6 sm:max-w-md">
 				<DialogHeader className="text-left">
-					<DialogTitle className="font-geist-serif font-normal text-2xl text-[#172033] leading-[1.15] tracking-[-0.025em]">
+					<DialogTitle className="font-geist-serif font-normal text-2xl text-[#172033] leading-[1.15] tracking-[-0.025em] [overflow-wrap:anywhere]">
 						{t("vocabulary.edit.phraseTitle", { text: target.text })}
 					</DialogTitle>
 				</DialogHeader>

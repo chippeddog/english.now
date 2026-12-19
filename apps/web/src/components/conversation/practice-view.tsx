@@ -9,7 +9,6 @@ import { useTranslation } from "@english.now/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import type { inferRouterOutputs } from "@trpc/server";
-import { ChevronLeft, Loader2, Settings, Target } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import ReportIssueDialog from "@/components/session/report-issue-dialog";
@@ -30,6 +29,12 @@ import {
 	AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import {
+	ChevronLeftIcon,
+	LoaderIcon,
+	SettingsIcon,
+	TargetIcon,
+} from "@/components/ui/icons";
 import {
 	Popover,
 	PopoverContent,
@@ -260,7 +265,7 @@ export default function PracticeView({
 
 	const goal = (
 		<div className="flex items-start gap-3 text-start">
-			<Target className="mt-0.5 size-6 shrink-0 text-[#0062CC] xl:size-8" />
+			<TargetIcon className="mt-0.5 size-6 shrink-0 text-[#0062CC] xl:size-8" />
 			<div className="min-w-0">
 				<h2 className="font-semibold text-[17px] xl:text-2xl">
 					{t("tutor.goal")}
@@ -293,7 +298,7 @@ export default function PracticeView({
 						disabled={busy}
 						className="flex min-h-10 min-w-9 cursor-pointer items-center gap-1 rounded-lg font-medium text-[17px] hover:text-[#0062CC] disabled:opacity-60 sm:justify-self-start xl:text-xl"
 					>
-						<ChevronLeft className="size-6 rtl:rotate-180" />
+						<ChevronLeftIcon className="size-6 rtl:rotate-180" />
 						<span className="hidden sm:inline">{t("practice.title")}</span>
 					</button>
 					<h1
@@ -302,7 +307,7 @@ export default function PracticeView({
 					>
 						{meta.title}
 					</h1>
-					<div className="flex items-center gap-1 sm:gap-3 sm:justify-self-end">
+					<div className="flex items-center gap-1 sm:gap-2 sm:justify-self-end">
 						<ReportIssueDialog
 							sessionType="conversation"
 							sessionId={sessionId}
@@ -314,7 +319,7 @@ export default function PracticeView({
 							className="rounded-xl xl:size-11"
 							onClick={() => setSettingsOpen(true)}
 						>
-							<Settings className="size-5 xl:size-6" />
+							<SettingsIcon className="size-4 xl:size-5" />
 						</Button>
 						<Button
 							disabled={busy}
@@ -447,7 +452,7 @@ export default function PracticeView({
 					if (!open && !saving) setDialog(null);
 				}}
 			>
-				<AlertDialogContent className="max-w-md rounded-2xl">
+				<AlertDialogContent>
 					<AlertDialogHeader>
 						<AlertDialogTitle>
 							{t(dialog === "leave" ? "tutor.leaveTitle" : "tutor.finishTitle")}
@@ -469,8 +474,8 @@ export default function PracticeView({
 						<AlertDialogCancel disabled={saving}>
 							{t("practice.cancel")}
 						</AlertDialogCancel>
-						<Button disabled={saving} onClick={() => void exit()}>
-							{saving && <Loader2 className="motion-safe:animate-spin" />}
+						<Button size="lg" disabled={saving} onClick={() => void exit()}>
+							{saving && <LoaderIcon className="motion-safe:animate-spin" />}
 							{t(
 								call.saveFailed
 									? "tutor.discardTurns"

@@ -1,10 +1,15 @@
 import { env } from "@english.now/env/client";
 import { useTranslation } from "@english.now/i18n";
 import { useMutation } from "@tanstack/react-query";
-import { Languages, Loader2, Pause, Volume2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import ClickableMessage from "@/components/conversation/clickable-message";
+import {
+	LanguagesIcon,
+	LoaderIcon,
+	PauseIcon,
+	VolumeIcon,
+} from "@/components/ui/icons";
 import useAudioPlayback from "@/hooks/use-audio-playback";
 import type { TutorMessage } from "@/hooks/use-tutor-messages";
 import { cn } from "@/lib/utils";
@@ -53,11 +58,11 @@ function TutorReply({
 						aria-label={t(playing ? "tutor.stop" : "tutor.listen")}
 					>
 						{loading ? (
-							<Loader2 className="size-[18px] motion-safe:animate-spin" />
+							<LoaderIcon className="size-[18px] motion-safe:animate-spin" />
 						) : playing ? (
-							<Pause className="size-[18px]" />
+							<PauseIcon className="size-[18px]" />
 						) : (
-							<Volume2 className="size-[19px] xl:size-6" />
+							<VolumeIcon className="size-[19px] xl:size-6" />
 						)}
 					</button>
 				)}
@@ -78,9 +83,9 @@ function TutorReply({
 					}}
 				>
 					{isPending ? (
-						<Loader2 className="size-4 motion-safe:animate-spin" />
+						<LoaderIcon className="size-4 motion-safe:animate-spin" />
 					) : (
-						<Languages className="size-[19px] xl:size-6" />
+						<LanguagesIcon className="size-[19px] xl:size-6" />
 					)}
 				</button>
 			</div>
@@ -248,7 +253,7 @@ export function Transcript({
 									{t(learner ? "tutor.you" : "tutor.ai")}{" "}
 								</span>
 								{message.pending && !message.content ? (
-									<Loader2 className="size-5 motion-safe:animate-spin" />
+									<LoaderIcon className="size-5 motion-safe:animate-spin" />
 								) : (
 									<ClickableMessage
 										sessionId={sessionId}

@@ -1,13 +1,13 @@
 import { useTranslation } from "@english.now/i18n";
-import {
-	Check,
-	CheckCircle2,
-	ChevronDown,
-	MessagesSquare,
-	Mic,
-	SkipForward,
-} from "lucide-react";
 import { useState } from "react";
+import {
+	CheckCircleIcon,
+	CheckIcon,
+	ChevronDownIcon,
+	MessagesIcon,
+	MicIcon,
+	SkipForwardIcon,
+} from "@/components/ui/icons";
 import {
 	feedbackKind,
 	messageIdForProblemFocus,
@@ -116,12 +116,14 @@ export function ReviewTaskCard(
 								)}
 							>
 								{complete ? (
-									<CheckCircle2 className="size-4" />
+									<CheckCircleIcon className="size-4" />
 								) : (
-									<Mic className="size-4" />
+									<MicIcon className="size-4" />
 								)}
 								{t(attempt ? `report.${attempt.status}` : "report.practice")}
-								<ChevronDown className={cn("size-3.5", open && "rotate-180")} />
+								<ChevronDownIcon
+									className={cn("size-3.5", open && "rotate-180")}
+								/>
 							</button>
 						)}
 						{problem.type === "vocabulary" && (
@@ -133,7 +135,7 @@ export function ReviewTaskCard(
 								className="ms-auto inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full px-2 font-medium text-[#5B6478] text-sm hover:bg-[#F5F7FA] hover:text-[#0062CC]"
 								onClick={() => onTranscript(messageId)}
 							>
-								<MessagesSquare className="size-4" />
+								<MessagesIcon className="size-4" />
 								{t("report.transcript")}
 							</button>
 						)}
@@ -188,7 +190,7 @@ export function ReviewTaskCard(
 										setOpen(false);
 									}}
 								>
-									<Check className="size-4" />
+									<CheckIcon className="size-4" />
 									{t(complete ? "report.reopen" : "report.done")}
 								</button>
 								{!complete && attempt?.status !== "skipped" && (
@@ -201,7 +203,7 @@ export function ReviewTaskCard(
 											setOpen(false);
 										}}
 									>
-										<SkipForward className="size-4" />
+										<SkipForwardIcon className="size-4" />
 										{t("report.skip")}
 									</button>
 								)}

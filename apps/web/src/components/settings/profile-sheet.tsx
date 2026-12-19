@@ -141,25 +141,16 @@ export function ProfileSheet({
 						type="button"
 						variant="outline"
 						onClick={() => onOpenChange(false)}
-						className="rounded-xl"
 					>
 						{t("settings.common.cancel")}
 					</Button>
 					<Button
 						type="submit"
 						form="settings-profile-form"
-						variant="gradientBlue"
-						disabled={
-							!hasNameChanges ||
-							nameMissing ||
-							isUpdatingProfile ||
-							isUploadingAvatar
-						}
-						className="rounded-xl"
+						variant="brand"
+						disabled={!hasNameChanges || nameMissing || isUploadingAvatar}
+						loading={isUpdatingProfile}
 					>
-						{isUpdatingProfile ? (
-							<Loader2 className="size-4 animate-spin" />
-						) : null}
 						{t("settings.common.save")}
 					</Button>
 				</div>
@@ -346,7 +337,6 @@ export function DeleteAccountDialog({
 					<Button
 						type="button"
 						variant="outline"
-						className="rounded-xl"
 						onClick={() => onOpenChange(false)}
 					>
 						{t("settings.profile.deleteDialog.cancel")}
@@ -354,15 +344,11 @@ export function DeleteAccountDialog({
 					<Button
 						type="button"
 						variant="destructive"
-						className="rounded-xl"
 						onClick={handleDeleteAccount}
-						disabled={deleteConfirmation !== deleteKeyword || isDeleting}
+						disabled={deleteConfirmation !== deleteKeyword}
+						loading={isDeleting}
 					>
-						{isDeleting ? (
-							<Loader2 className="size-4 animate-spin" />
-						) : (
-							<Trash2 className="size-4" />
-						)}
+						<Trash2 />
 						{t("settings.profile.deleteDialog.confirmButton")}
 					</Button>
 				</DialogFooter>

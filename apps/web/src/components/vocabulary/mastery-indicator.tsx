@@ -43,7 +43,11 @@ export default function MasteryIndicator({
 				title={label}
 				aria-label={label}
 			>
-				<Check className="size-3" strokeWidth={2.75} aria-hidden="true" />
+				<Check
+					className="size-3 text-white"
+					strokeWidth={2.75}
+					aria-hidden="true"
+				/>
 			</span>
 		);
 	}
@@ -66,7 +70,7 @@ export default function MasteryIndicator({
 			title={label}
 			aria-label={label}
 		>
-			<svg className="size-5" viewBox="0 0 20 20" aria-hidden="true">
+			<svg className="size-full" viewBox="0 0 20 20" aria-hidden="true">
 				<circle
 					cx="10"
 					cy="10"

@@ -1,7 +1,7 @@
 import type { CallTutor } from "@english.now/api/services/call-tutors";
 import { useTranslation } from "@english.now/i18n";
-import { ChevronRight } from "lucide-react";
 import { useMemo } from "react";
+import { ChevronRightIcon } from "@/components/ui/icons";
 import { highlightsForUserMessage } from "@/lib/conversation-review-ui";
 import { cn } from "@/lib/utils";
 import type {
@@ -116,7 +116,7 @@ export function TranscriptReviewRail({
 											: kind === "rephrase"
 												? t("report.native")
 												: t("tutor.scores.pronunciation")}
-										<ChevronRight className="size-4 rtl:rotate-180" />
+										<ChevronRightIcon className="size-4 rtl:rotate-180" />
 									</button>
 								))}
 							</div>
