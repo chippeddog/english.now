@@ -162,6 +162,53 @@
 		"words": "単語",
 		"phrases": "フレーズ",
 		"progress": "進捗",
+		"addButton": "追加",
+		"clearSearch": "検索をクリア",
+		"explore": {
+			"library": "マイ単語帳",
+			"title": "見つける",
+			"level": "英語レベル",
+			"create": "AIでリストを作成",
+			"description": "テーマを選ぶと、{{level}}レベルのカードを10枚作成し、リストを「見つける」に保存します。",
+			"topic": "テーマ",
+			"example": "例：ホテルでのチェックイン",
+			"include": "内容",
+			"both": "両方",
+			"generate": "リストを作成",
+			"creating": "リストを作成中…",
+			"myLists": "マイリスト",
+			"createError": "リストを作成できませんでした。もう一度お試しください。",
+			"rateLimit": "次のリストを作成する前に1分お待ちください。",
+			"retryLists": "マイリストを再読み込み",
+			"remove": "「{{title}}」を削除しますか？",
+			"removeHint": "追加したカードは単語帳に残ります。",
+			"deleteError": "リストを削除できませんでした。もう一度お試しください。",
+			"saved": "{{total}}枚中{{count}}枚を保存済み",
+			"add": "「{{text}}」を単語帳に追加",
+			"addAll": "すべて追加（{{count}}）",
+			"practice": "練習（{{count}}）",
+			"remaining": "今日はあと{{count}}枚を無料で追加できます。",
+			"saveError": "カードを保存できませんでした。もう一度お試しください。",
+			"topics": {
+				"travel": "旅行",
+				"food": "食べ物と飲み物",
+				"conversation": "雑談",
+				"work": "仕事",
+				"home": "家での生活",
+				"entertainment": "映画と音楽",
+				"shopping": "買い物",
+				"sports": "スポーツ",
+				"nature": "自然"
+			}
+		},
+		"add": {
+			"limitReached": "本日の無料追加の上限に達しました。",
+			"alreadySaved": "単語帳に追加済み"
+		},
+		"detail": {
+			"listen": "「{{text}}」を聞く",
+			"stopAudio": "音声を停止"
+		},
 		"itemRow": {
 			"dueNow": "今すぐ",
 			"inHours": "{{count}}時間後",

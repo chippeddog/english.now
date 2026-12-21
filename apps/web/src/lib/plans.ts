@@ -39,7 +39,7 @@ const _plans = [
 			"First unit free + 1 new lesson per day",
 			"3 AI practice sessions per week",
 			"Conversation, pronunciation, or grammar practice",
-			"10 vocab adds + 15 review cards per day",
+			"10 vocab adds per day + unlimited review cards",
 			"Basic feedback preview",
 			"Progress tracking",
 		],

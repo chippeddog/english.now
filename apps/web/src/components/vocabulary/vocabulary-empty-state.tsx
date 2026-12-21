@@ -1,7 +1,12 @@
 import { useTranslation } from "@english.now/i18n";
-import { Check, Plus, RotateCcw, Volume2 } from "lucide-react";
 import { Panel, RULE } from "@/components/dashboard/home/shared";
 import { Button } from "@/components/ui/button";
+import {
+	CheckIcon,
+	PlusIcon,
+	RotateCcwIcon,
+	VolumeIcon,
+} from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 export function VocabularyOnboardingEmpty({
@@ -37,7 +42,7 @@ export function VocabularyOnboardingEmpty({
 								{t("vocabulary.empty.sampleIpa")}
 							</span>
 							<span className="ml-auto flex size-6 items-center justify-center rounded-full bg-[#EEF7FF] text-[#0062CC]">
-								<Volume2 className="size-3.5" />
+								<VolumeIcon className="size-3.5" />
 							</span>
 						</div>
 
@@ -48,7 +53,7 @@ export function VocabularyOnboardingEmpty({
 						<div className="mt-3 flex items-center justify-between border-[rgba(23,32,51,0.06)] border-t pt-2.5 text-[11px]">
 							<span className="flex items-center gap-1.5 font-medium text-[#16A34A]">
 								<span className="flex size-3.5 items-center justify-center rounded-full bg-[#22C55E] text-white">
-									<Check className="size-2.5" strokeWidth={3} />
+									<CheckIcon className="size-2.5" strokeWidth={3} />
 								</span>
 								{t("vocabulary.empty.sampleSource")}
 							</span>
@@ -73,7 +78,7 @@ export function VocabularyOnboardingEmpty({
 						onClick={onAddWord}
 						className="h-10 cursor-pointer rounded-xl px-4 font-semibold text-sm active:scale-[0.98]"
 					>
-						<Plus className="size-4" />
+						<PlusIcon className="size-4" />
 						{t("vocabulary.empty.addWord")}
 					</Button>
 					<Button
@@ -82,7 +87,7 @@ export function VocabularyOnboardingEmpty({
 						onClick={onAddPhrase}
 						className="h-10 cursor-pointer rounded-xl border-[rgba(23,32,51,0.12)] bg-white px-4 font-medium text-[#172033] text-sm hover:bg-[#F5F7FA] active:scale-[0.98]"
 					>
-						<Plus className="size-4 text-[#5B6478]" />
+						<PlusIcon className="size-4 text-[#5B6478]" />
 						{t("vocabulary.empty.addPhrase")}
 					</Button>
 				</div>
@@ -146,7 +151,7 @@ export function LexiconFilteredEmpty({
 						onClick={() => onAddForTab(emptyTabKind)}
 						className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl bg-[#EEF7FF] px-3.5 font-medium text-[#0062CC] text-xs outline-none transition-colors hover:bg-[#E1F1FF] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[2px]"
 					>
-						<Plus className="size-3.5" />
+						<PlusIcon className="size-3.5" />
 						{emptyTabKind === "word"
 							? t("vocabulary.empty.addWord")
 							: t("vocabulary.empty.addPhrase")}
@@ -161,7 +166,7 @@ export function LexiconFilteredEmpty({
 						}
 						className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl bg-[#EEF7FF] px-3.5 font-medium text-[#0062CC] text-xs outline-none transition-colors hover:bg-[#E1F1FF] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[2px]"
 					>
-						<Plus className="size-3.5" />
+						<PlusIcon className="size-3.5" />
 						{looksLikePhrase
 							? t("vocabulary.empty.addQueryAsPhrase", { query: trimmed })
 							: t("vocabulary.empty.addQueryAsWord", { query: trimmed })}
@@ -174,7 +179,7 @@ export function LexiconFilteredEmpty({
 						onClick={onResetFilters}
 						className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-[rgba(23,32,51,0.1)] bg-white px-3.5 font-medium text-[#172033] text-xs outline-none transition-colors hover:bg-[#F5F7FA] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[2px]"
 					>
-						<RotateCcw className="size-3.5 text-[#5B6478]" />
+						<RotateCcwIcon className="size-3.5 text-[#5B6478]" />
 						{t("vocabulary.empty.resetFilters")}
 					</button>
 				) : null}

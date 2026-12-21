@@ -162,6 +162,53 @@
 		"words": "Parole",
 		"phrases": "Frasi",
 		"progress": "Progresso",
+		"addButton": "Aggiungi",
+		"clearSearch": "Cancella ricerca",
+		"explore": {
+			"library": "Il mio vocabolario",
+			"title": "Esplora",
+			"level": "Livello di inglese",
+			"create": "Crea lista con l’IA",
+			"description": "Scegli un argomento per 10 schede di livello {{level}}. La lista sarà salvata in Esplora.",
+			"topic": "Argomento",
+			"example": "Ad esempio, fare il check-in in hotel",
+			"include": "Includi",
+			"both": "Entrambi",
+			"generate": "Genera lista",
+			"creating": "Creazione lista…",
+			"myLists": "Le mie liste",
+			"createError": "Impossibile creare la lista. Riprova.",
+			"rateLimit": "Attendi un minuto prima di creare un’altra lista.",
+			"retryLists": "Ricarica le mie liste",
+			"remove": "Eliminare «{{title}}»?",
+			"removeHint": "Le schede aggiunte resteranno nel tuo vocabolario.",
+			"deleteError": "Impossibile eliminare la lista. Riprova.",
+			"saved": "{{count}} di {{total}} salvate",
+			"add": "Aggiungi «{{text}}» al mio vocabolario",
+			"addAll": "Aggiungi tutte ({{count}})",
+			"practice": "Ripassa ({{count}})",
+			"remaining": "Oggi puoi aggiungerne ancora {{count}} gratis.",
+			"saveError": "Impossibile salvare la scheda. Riprova.",
+			"topics": {
+				"travel": "Viaggi",
+				"food": "Cibo e bevande",
+				"conversation": "Chiacchiere",
+				"work": "Lavoro",
+				"home": "A casa",
+				"entertainment": "Cinema e musica",
+				"shopping": "Acquisti",
+				"sports": "Sport",
+				"nature": "Natura"
+			}
+		},
+		"add": {
+			"limitReached": "Hai raggiunto il limite gratuito di oggi.",
+			"alreadySaved": "Già nel tuo vocabolario"
+		},
+		"detail": {
+			"listen": "Ascolta «{{text}}»",
+			"stopAudio": "Interrompi audio"
+		},
 		"itemRow": {
 			"dueNow": "Scade ora",
 			"inHours": "Tra {{count}}h",

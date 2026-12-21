@@ -1,5 +1,4 @@
 import { useTranslation } from "@english.now/i18n";
-import { Loader2, RotateCcw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,6 +9,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import { LoaderIcon, RotateCcwIcon } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -194,7 +194,7 @@ export default function EditWordDialog({
 									onClick={() => toggleReset("partOfSpeech")}
 									className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#0062CC] text-xs hover:underline"
 								>
-									<RotateCcw className="size-3" />
+									<RotateCcwIcon className="size-3" />
 									{resetFields.has("partOfSpeech")
 										? t("vocabulary.edit.undoReset")
 										: t("vocabulary.edit.resetDefault")}
@@ -246,7 +246,7 @@ export default function EditWordDialog({
 									onClick={() => toggleReset("translation")}
 									className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#0062CC] text-xs hover:underline"
 								>
-									<RotateCcw className="size-3" />
+									<RotateCcwIcon className="size-3" />
 									{resetFields.has("translation")
 										? t("vocabulary.edit.undoReset")
 										: t("vocabulary.edit.resetDefault")}
@@ -284,7 +284,7 @@ export default function EditWordDialog({
 									onClick={() => toggleReset("definition")}
 									className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#0062CC] text-xs hover:underline"
 								>
-									<RotateCcw className="size-3" />
+									<RotateCcwIcon className="size-3" />
 									{resetFields.has("definition")
 										? t("vocabulary.edit.undoReset")
 										: t("vocabulary.edit.resetDefault")}
@@ -325,7 +325,7 @@ export default function EditWordDialog({
 									onClick={() => toggleReset("exampleSentence")}
 									className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#0062CC] text-xs hover:underline"
 								>
-									<RotateCcw className="size-3" />
+									<RotateCcwIcon className="size-3" />
 									{resetFields.has("exampleSentence")
 										? t("vocabulary.edit.undoReset")
 										: t("vocabulary.edit.resetDefault")}
@@ -369,7 +369,7 @@ export default function EditWordDialog({
 							className="cursor-pointer rounded-xl font-semibold"
 						>
 							{isPending ? (
-								<Loader2 className="size-4 motion-safe:animate-spin" />
+								<LoaderIcon className="size-4 motion-safe:animate-spin" />
 							) : null}
 							{isPending
 								? t("vocabulary.edit.saving")

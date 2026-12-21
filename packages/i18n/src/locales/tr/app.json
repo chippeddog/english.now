@@ -162,6 +162,53 @@
 		"words": "Kelimeler",
 		"phrases": "İfadeler",
 		"progress": "İlerleme",
+		"addButton": "Ekle",
+		"clearSearch": "Aramayı temizle",
+		"explore": {
+			"library": "Kelimelerim",
+			"title": "Keşfet",
+			"level": "İngilizce seviyesi",
+			"create": "Yapay zekâyla liste oluştur",
+			"description": "{{level}} seviyesinde 10 kart için bir konu seç. Listen Keşfet bölümüne kaydedilecek.",
+			"topic": "Konu",
+			"example": "Örneğin, otele giriş yapmak",
+			"include": "İçerik",
+			"both": "İkisi de",
+			"generate": "Liste oluştur",
+			"creating": "Liste oluşturuluyor…",
+			"myLists": "Listelerim",
+			"createError": "Liste oluşturulamadı. Tekrar dene.",
+			"rateLimit": "Yeni bir liste oluşturmadan önce bir dakika bekle.",
+			"retryLists": "Listelerimi yeniden yükle",
+			"remove": "“{{title}}” silinsin mi?",
+			"removeHint": "Eklediğin kartlar kelime listende kalacak.",
+			"deleteError": "Liste silinemedi. Tekrar dene.",
+			"saved": "{{total}} karttan {{count}} tanesi kaydedildi",
+			"add": "“{{text}}” ifadesini sözlüğüme ekle",
+			"addAll": "Tümünü ekle ({{count}})",
+			"practice": "Pratik yap ({{count}})",
+			"remaining": "Bugün {{count}} kart daha ücretsiz ekleyebilirsin.",
+			"saveError": "Kart kaydedilemedi. Tekrar dene.",
+			"topics": {
+				"travel": "Seyahat",
+				"food": "Yiyecek ve içecek",
+				"conversation": "Sohbet",
+				"work": "İş",
+				"home": "Evde",
+				"entertainment": "Film ve müzik",
+				"shopping": "Alışveriş",
+				"sports": "Spor",
+				"nature": "Doğa"
+			}
+		},
+		"add": {
+			"limitReached": "Bugünkü ücretsiz ekleme sınırına ulaştın.",
+			"alreadySaved": "Zaten sözlüğünde"
+		},
+		"detail": {
+			"listen": "“{{text}}” sesini dinle",
+			"stopAudio": "Sesi durdur"
+		},
 		"itemRow": {
 			"dueNow": "Şimdi vadesi doldu",
 			"inHours": "{{count}} saat içinde",

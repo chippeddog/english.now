@@ -1,7 +1,7 @@
 import { useTranslation } from "@english.now/i18n";
-import { Layers, SquarePen, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DialogClose, DialogTitle } from "@/components/ui/dialog";
+import { LayersIcon, SquarePenIcon, XIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import type { ClipControls } from "./card-example";
 import { CardAnswer, CardLabel } from "./learning-card";
@@ -39,7 +39,7 @@ export default function CardPreview({
 						className="ms-auto size-11 cursor-pointer rounded-full text-[#5B6478] hover:bg-[#F5F7FA]"
 						onClick={onEdit}
 					>
-						<SquarePen className="size-[18px]" />
+						<SquarePenIcon className="size-[18px]" />
 					</Button>
 				</DialogClose>
 				<DialogClose asChild>
@@ -50,7 +50,7 @@ export default function CardPreview({
 						aria-label={t("actions.close", { ns: "common" })}
 						className="size-11 cursor-pointer rounded-full text-[#5B6478] hover:bg-[#F5F7FA]"
 					>
-						<X className="size-5" />
+						<XIcon className="size-5" />
 					</Button>
 				</DialogClose>
 			</div>
@@ -84,7 +84,7 @@ export default function CardPreview({
 						onClick={onPractice}
 						className="h-auto min-h-11 max-w-full cursor-pointer whitespace-normal rounded-xl bg-[#0062CC] font-semibold text-white hover:bg-[#0056B3] min-[360px]:has-[>svg]:px-4"
 					>
-						<Layers className="size-[18px]" />
+						<LayersIcon className="size-[18px]" />
 						{t("vocabulary.detail.practiceCard")}
 					</Button>
 				</DialogClose>

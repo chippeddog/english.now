@@ -162,6 +162,53 @@
 		"words": "单词",
 		"phrases": "短语",
 		"progress": "进度",
+		"addButton": "添加",
+		"clearSearch": "清空搜索",
+		"explore": {
+			"library": "我的词汇",
+			"title": "探索",
+			"level": "英语水平",
+			"create": "用 AI 创建列表",
+			"description": "选择一个主题，生成 10 张 {{level}} 级别的卡片。列表将保存在“探索”中。",
+			"topic": "主题",
+			"example": "例如：办理酒店入住手续",
+			"include": "包含内容",
+			"both": "两者",
+			"generate": "生成列表",
+			"creating": "正在创建列表…",
+			"myLists": "我的列表",
+			"createError": "无法创建列表，请重试。",
+			"rateLimit": "请等待一分钟后再创建新列表。",
+			"retryLists": "重新加载我的列表",
+			"remove": "要删除“{{title}}”吗？",
+			"removeHint": "已添加的卡片将保留在你的词汇表中。",
+			"deleteError": "无法删除列表，请重试。",
+			"saved": "已保存 {{count}} 张，共 {{total}} 张",
+			"add": "将“{{text}}”添加到我的词汇",
+			"addAll": "全部添加（{{count}}）",
+			"practice": "练习（{{count}}）",
+			"remaining": "今天还可以免费添加 {{count}} 张卡片。",
+			"saveError": "无法保存此卡片，请重试。",
+			"topics": {
+				"travel": "旅行",
+				"food": "餐饮",
+				"conversation": "闲聊",
+				"work": "工作",
+				"home": "居家",
+				"entertainment": "电影与音乐",
+				"shopping": "购物",
+				"sports": "运动",
+				"nature": "自然"
+			}
+		},
+		"add": {
+			"limitReached": "已达到今天的免费添加上限。",
+			"alreadySaved": "已在你的词汇中"
+		},
+		"detail": {
+			"listen": "听“{{text}}”的发音",
+			"stopAudio": "停止播放"
+		},
 		"itemRow": {
 			"dueNow": "现在到期",
 			"inHours": "{{count}}小时后",

@@ -1,99 +1,78 @@
 import { useTranslation } from "@english.now/i18n";
-import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { VocabMastery } from "./types";
+import type { VocabFilter, VocabMastery } from "./types";
 
-const RING_STYLE: Record<
-	Exclude<VocabMastery, "mastered">,
-	{ progress: number; stroke: string; track: string }
-> = {
-	new: { progress: 0, stroke: "#1D92FB", track: "#CFE6FF" },
-	learning: { progress: 0.32, stroke: "#28A4FE", track: "#E4E9F1" },
-	reviewing: { progress: 0.72, stroke: "#3479D7", track: "#E4E9F1" },
-};
+type Status = Exclude<VocabFilter, "all">;
 
-export default function MasteryIndicator({
-	mastery,
+const STATUS_STYLE = {
+	due: { progress: 0.5, color: "text-[#D97706]" },
+	new: { progress: 0, color: "text-[#91B6DE]" },
+	learning: { progress: 0.32, color: "text-sky-bottom" },
+	reviewing: { progress: 0.72, color: "text-cobalt" },
+	mastered: { progress: 1, color: "text-[#16A34A]" },
+} satisfies Record<Status, { progress: number; color: string }>;
+
+export function VocabularyStatusIcon({
+	status,
 	isDue = false,
 	className,
 }: {
-	mastery: string;
+	status: Status;
 	isDue?: boolean;
 	className?: string;
 }) {
-	const { t } = useTranslation("app");
-	const key =
-		mastery === "new" ||
-		mastery === "learning" ||
-		mastery === "reviewing" ||
-		mastery === "mastered"
-			? mastery
-			: "new";
-	const label = t(`vocabulary.mastery.${key}`);
-
-	if (key === "mastered") {
-		return (
-			<span
-				role="img"
-				className={cn(
-					"flex size-5 shrink-0 items-center justify-center rounded-full text-white",
-					isDue ? "bg-[#F59E0B]" : "bg-[#22C55E]",
-					className,
-				)}
-				title={label}
-				aria-label={label}
-			>
-				<Check
-					className="size-3 text-white"
-					strokeWidth={2.75}
-					aria-hidden="true"
-				/>
-			</span>
-		);
-	}
-
-	const style = RING_STYLE[key];
-	const progress = style.progress;
-	const stroke = isDue ? "#F59E0B" : style.stroke;
-	const track = isDue ? "#FDE6C4" : style.track;
-	const radius = 7.5;
-	const circumference = 2 * Math.PI * radius;
-	const dashOffset = circumference * (1 - progress);
-
+	// A due card keeps its mastery slice. Only the filter has no specific stage.
+	const { progress, color } = STATUS_STYLE[status];
 	return (
-		<span
-			role="img"
+		<svg
+			aria-hidden="true"
 			className={cn(
-				"relative flex size-5 shrink-0 items-center justify-center",
+				"size-4 shrink-0",
+				isDue ? STATUS_STYLE.due.color : color,
 				className,
 			)}
-			title={label}
-			aria-label={label}
+			data-progress={progress}
+			fill="currentColor"
+			viewBox="0 0 64 64"
 		>
-			<svg className="size-full" viewBox="0 0 20 20" aria-hidden="true">
+			<circle
+				cx="32"
+				cy="32"
+				r="25"
+				fill="none"
+				stroke="currentColor"
+				strokeWidth="6"
+			/>
+			{progress > 0 && (
 				<circle
-					cx="10"
-					cy="10"
-					r={radius}
+					cx="32"
+					cy="32"
+					r="9"
 					fill="none"
-					stroke={track}
-					strokeWidth="2.2"
+					pathLength="1"
+					stroke="currentColor"
+					strokeDasharray={progress === 1 ? undefined : 1}
+					strokeDashoffset={1 - progress}
+					strokeWidth="18"
+					transform="rotate(-90 32 32)"
 				/>
-				{progress > 0 ? (
-					<circle
-						cx="10"
-						cy="10"
-						r={radius}
-						fill="none"
-						stroke={stroke}
-						strokeWidth="2.2"
-						strokeLinecap="round"
-						strokeDasharray={circumference}
-						strokeDashoffset={dashOffset}
-						transform="rotate(-90 10 10)"
-					/>
-				) : null}
-			</svg>
+			)}
+		</svg>
+	);
+}
+
+export default function MasteryIndicator({
+	mastery,
+	isDue,
+}: {
+	mastery: VocabMastery;
+	isDue?: boolean;
+}) {
+	const { t } = useTranslation("app");
+	const label = t(`vocabulary.mastery.${mastery}`);
+	return (
+		<span role="img" className="shrink-0" title={label} aria-label={label}>
+			<VocabularyStatusIcon status={mastery} isDue={isDue} className="size-5" />
 		</span>
 	);
 }

@@ -29,7 +29,6 @@ export type PracticeUsageLimits = {
 	grammar: DailyLimitSummary;
 	lessonStarts: DailyLimitSummary;
 	vocabularyAdds: DailyLimitSummary;
-	vocabularyReviews: DailyLimitSummary;
 };
 
 export function PlanSheet({
@@ -263,10 +262,6 @@ export function UsageSheet({
 		{
 			key: "vocabularyAdds",
 			label: t("settings.billingSection.usage.vocabularyAdds"),
-		},
-		{
-			key: "vocabularyReviews",
-			label: t("settings.billingSection.usage.vocabularyReviews"),
 		},
 	];
 

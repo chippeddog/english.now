@@ -1,6 +1,5 @@
 import { VOCABULARY_SESSION_SIZE } from "@english.now/api/services/vocabulary-practice";
 import { useTranslation } from "@english.now/i18n";
-import { BookOpen, Check, MessageSquareQuote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -11,6 +10,11 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import {
+	BookOpenIcon,
+	CheckIcon,
+	MessageQuoteIcon,
+} from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import type { PracticeDirection, PracticeScope } from "./types";
 
@@ -28,8 +32,6 @@ export interface PracticeSetupDialogProps {
 	wordCounts: { total: number; ready: number };
 	phraseCounts: { total: number; ready: number };
 	availableCount: number;
-	reviewsRemaining: number | null;
-	isPro: boolean;
 	onStart: () => void;
 }
 
@@ -47,19 +49,11 @@ export default function PracticeSetupDialog({
 	wordCounts,
 	phraseCounts,
 	availableCount,
-	reviewsRemaining,
-	isPro,
 	onStart,
 }: PracticeSetupDialogProps) {
 	const { t } = useTranslation("app");
 
-	const maxCount = Math.min(
-		availableCount,
-		VOCABULARY_SESSION_SIZE,
-		isPro || reviewsRemaining == null
-			? Number.POSITIVE_INFINITY
-			: reviewsRemaining,
-	);
+	const maxCount = Math.min(availableCount, VOCABULARY_SESSION_SIZE);
 	const effectiveCount = Math.min(maxCount, cardCount);
 	// Keep a previously selected non-preset count when the learner widens the pool.
 	const presets = maxCount < 10 ? [1, 3, 5] : [5, 10, 15];
@@ -68,25 +62,18 @@ export default function PracticeSetupDialog({
 		.sort((a, b) => a - b);
 	const canStart = effectiveCount > 0;
 
-	const reviewNote =
-		isPro || reviewsRemaining == null
-			? null
-			: reviewsRemaining === 0
-				? t("vocabulary.deck.limitReached")
-				: t("vocabulary.deck.reviewsLeft", { count: reviewsRemaining });
-
 	const contentOptions = [
 		{
 			id: "word" as const,
 			label: t("vocabulary.words"),
-			icon: BookOpen,
+			icon: BookOpenIcon,
 			total: wordCounts.total,
 			ready: wordCounts.ready,
 		},
 		{
 			id: "phrase" as const,
 			label: t("vocabulary.phrases"),
-			icon: MessageSquareQuote,
+			icon: MessageQuoteIcon,
 			total: phraseCounts.total,
 			ready: phraseCounts.ready,
 		},
@@ -100,7 +87,7 @@ export default function PracticeSetupDialog({
 						{t("vocabulary.setup.title")}
 					</DialogTitle>
 					<DialogDescription className="text-[#5B6478] text-sm leading-relaxed">
-						{reviewNote ?? t("vocabulary.setup.description")}
+						{t("vocabulary.setup.description")}
 					</DialogDescription>
 				</DialogHeader>
 
@@ -135,7 +122,7 @@ export default function PracticeSetupDialog({
 													: "border-[#8892A4]",
 											)}
 										>
-											{selected ? <Check className="size-3.5" /> : null}
+											{selected ? <CheckIcon className="size-3.5" /> : null}
 										</span>
 										<div className="min-w-0 flex-1">
 											<span className="flex items-center gap-1.5 font-medium text-[#172033] text-sm">

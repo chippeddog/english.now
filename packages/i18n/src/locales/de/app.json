@@ -162,6 +162,53 @@
 		"words": "Wörter",
 		"phrases": "Phrasen",
 		"progress": "Fortschritt",
+		"addButton": "Hinzufügen",
+		"clearSearch": "Suche löschen",
+		"explore": {
+			"library": "Mein Wortschatz",
+			"title": "Entdecken",
+			"level": "Englischniveau",
+			"create": "Liste mit KI erstellen",
+			"description": "Wähle ein Thema für 10 Karten auf Niveau {{level}}. Die Liste wird unter „Entdecken“ gespeichert.",
+			"topic": "Thema",
+			"example": "Zum Beispiel im Hotel einchecken",
+			"include": "Inhalt",
+			"both": "Beides",
+			"generate": "Liste erstellen",
+			"creating": "Liste wird erstellt…",
+			"myLists": "Meine Listen",
+			"createError": "Liste konnte nicht erstellt werden. Versuche es erneut.",
+			"rateLimit": "Warte eine Minute, bevor du eine weitere Liste erstellst.",
+			"retryLists": "Meine Listen erneut laden",
+			"remove": "„{{title}}“ entfernen?",
+			"removeHint": "Hinzugefügte Karten bleiben in deinem Wortschatz.",
+			"deleteError": "Liste konnte nicht entfernt werden. Versuche es erneut.",
+			"saved": "{{count}} von {{total}} gespeichert",
+			"add": "„{{text}}“ zum Wortschatz hinzufügen",
+			"addAll": "Alle hinzufügen ({{count}})",
+			"practice": "Üben ({{count}})",
+			"remaining": "Heute noch kostenlos verfügbar ({{count}})",
+			"saveError": "Karte konnte nicht gespeichert werden. Versuche es erneut.",
+			"topics": {
+				"travel": "Reisen",
+				"food": "Essen & Trinken",
+				"conversation": "Smalltalk",
+				"work": "Arbeit",
+				"home": "Zu Hause",
+				"entertainment": "Film & Musik",
+				"shopping": "Einkaufen",
+				"sports": "Sport",
+				"nature": "Natur"
+			}
+		},
+		"add": {
+			"limitReached": "Du hast dein kostenloses Tageslimit erreicht.",
+			"alreadySaved": "Bereits in deinem Wortschatz"
+		},
+		"detail": {
+			"listen": "„{{text}}“ anhören",
+			"stopAudio": "Audio stoppen"
+		},
 		"itemRow": {
 			"dueNow": "Fällig jetzt",
 			"inHours": "In {{count}}h",

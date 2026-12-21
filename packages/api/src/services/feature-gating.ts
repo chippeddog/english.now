@@ -3,7 +3,6 @@ import {
 	FREE_CONVERSATION_MAX_AI_REPLIES,
 	FREE_DAILY_NEW_LESSON_STARTS,
 	FREE_DAILY_VOCAB_ADDS_LIMIT,
-	FREE_DAILY_VOCAB_REVIEW_LIMIT,
 	FREE_PRONUNCIATION_MAX_ATTEMPTS,
 	FREE_WEEKLY_PRACTICE_SESSIONS,
 	PRO_PRONUNCIATION_MAX_ATTEMPTS,
@@ -166,10 +165,7 @@ export async function getVocabularyAccessSummary(
 	userId: string,
 ): Promise<VocabularyAccessSummary> {
 	const subscription = await getSubscriptionSummaryForUser(userId);
-	const [addsUsed, reviewsUsed] = await Promise.all([
-		getDailyFeatureUsageTotal(userId, "vocabulary_add"),
-		getDailyFeatureUsageTotal(userId, "vocabulary_review"),
-	]);
+	const addsUsed = await getDailyFeatureUsageTotal(userId, "vocabulary_add");
 
 	return {
 		isPro: subscription.isPro,
@@ -178,11 +174,16 @@ export async function getVocabularyAccessSummary(
 			used: addsUsed,
 			limit: FREE_DAILY_VOCAB_ADDS_LIMIT,
 		}),
-		reviews: buildDailyAccessSummary({
+		// Vocabulary reviews are unlimited on all plans; kept for older mobile clients.
+		reviews: {
 			isPro: subscription.isPro,
-			used: reviewsUsed,
-			limit: FREE_DAILY_VOCAB_REVIEW_LIMIT,
-		}),
+			limit: null,
+			used: 0,
+			remaining: null,
+			hasAccess: true,
+			reason: subscription.isPro ? "pro" : "free_available",
+			latestResourceId: null,
+		},
 	};
 }
 
@@ -344,20 +345,6 @@ export function consumeVocabularyAdd(
 		"vocabulary_add",
 		{ period: "day", max: FREE_DAILY_VOCAB_ADDS_LIMIT },
 		options,
-	);
-}
-
-export function consumeVocabularyReview(
-	userId: string,
-	options: ConsumeOptions = {},
-	onRecord?: (tx: DbExecutor) => Promise<void>,
-) {
-	return consumeWithLimit(
-		userId,
-		"vocabulary_review",
-		{ period: "day", max: FREE_DAILY_VOCAB_REVIEW_LIMIT },
-		options,
-		onRecord,
 	);
 }
 

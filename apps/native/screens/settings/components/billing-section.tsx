@@ -20,18 +20,13 @@ import { showMessage } from "@/lib/toast";
 import { trpc } from "@/lib/trpc";
 
 type UsageLimits = RouterOutputs["profile"]["getUsageLimits"];
-type LimitKey =
-	| "conversation"
-	| "lessonStarts"
-	| "vocabularyAdds"
-	| "vocabularyReviews";
+type LimitKey = "conversation" | "lessonStarts" | "vocabularyAdds";
 type DailyLimit = UsageLimits[LimitKey];
 
 const USAGE_ITEMS: { key: LimitKey; label: string }[] = [
 	{ key: "conversation", label: "AI practice" },
 	{ key: "lessonStarts", label: "New lessons" },
 	{ key: "vocabularyAdds", label: "Vocabulary adds" },
-	{ key: "vocabularyReviews", label: "Vocabulary reviews" },
 ];
 
 function PlanLabel({

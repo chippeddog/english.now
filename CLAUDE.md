@@ -85,7 +85,7 @@ Schema files in `packages/db/src/schema/`. Key tables: `user_profile`, `curricul
 
 ### Feature Gating
 
-`packages/api/src/services/feature-gating.ts` enforces free-tier limits (1 daily lesson, 1 conversation, 1 pronunciation session, 15 vocab reviews). Subscription data comes from Paddle webhooks.
+`packages/api/src/services/feature-gating.ts` enforces free-tier limits (1 daily lesson, 3 weekly AI practice sessions, 10 daily vocab adds). Subscription data comes from Paddle webhooks.
 
 ### Domain Concepts
 

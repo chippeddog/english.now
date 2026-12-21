@@ -4,7 +4,7 @@ import {
 } from "@english.now/api/services/vocabulary-practice";
 export type VocabMastery = "new" | "learning" | "reviewing" | "mastered";
 
-export type VocabTab = "all" | "words" | "phrases";
+export type VocabTab = "all" | "words" | "phrases" | "explore";
 
 export type VocabFilter = "all" | "due" | VocabMastery;
 

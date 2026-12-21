@@ -314,6 +314,47 @@ export const LayoutGridIcon = createIcon(
 	),
 );
 
+export const CompassIcon = createIcon(
+	"CompassIcon",
+	() => (
+		<>
+			<circle cx="12" cy="12" r="9" />
+			<path d="M15.8 8.2L13.8 13.8L8.2 15.8L10.2 10.2L15.8 8.2Z" />
+		</>
+	),
+	() => (
+		<path
+			fill="currentColor"
+			fillRule="evenodd"
+			clipRule="evenodd"
+			stroke="none"
+			d="M12 2.5A9.5 9.5 0 1 0 12 21.5A9.5 9.5 0 1 0 12 2.5ZM16.1 7.9L13.95 13.95L7.9 16.1L10.05 10.05L16.1 7.9Z"
+		/>
+	),
+);
+
+export const LayersIcon = createIcon(
+	"LayersIcon",
+	() => (
+		<>
+			<path d="M12 3.5L20.5 8L12 12.5L3.5 8L12 3.5Z" />
+			<path d="M3.5 12L12 16.5L20.5 12" />
+			<path d="M3.5 16L12 20.5L20.5 16" />
+		</>
+	),
+	() => (
+		<>
+			<path
+				fill="currentColor"
+				stroke="none"
+				d="M11.15 2.95A1.8 1.8 0 0 1 12.85 2.95L20.85 7.2C21.55 7.57 21.55 8.53 20.85 8.9L12.85 13.15A1.8 1.8 0 0 1 11.15 13.15L3.15 8.9C2.45 8.53 2.45 7.57 3.15 7.2L11.15 2.95Z"
+			/>
+			<path d="M3.5 12.5L12 17L20.5 12.5" />
+			<path d="M3.5 16.5L12 21L20.5 16.5" />
+		</>
+	),
+);
+
 export const MenuIcon = createIcon("MenuIcon", () => (
 	<>
 		<path d="M4 7H20" />
@@ -610,6 +651,74 @@ export const FlagIcon = createIcon(
 	),
 );
 
+export const SquarePenIcon = createIcon(
+	"SquarePenIcon",
+	() => (
+		<>
+			<path d="M12 4H6A2 2 0 0 0 4 6V18A2 2 0 0 0 6 20H18A2 2 0 0 0 20 18V12" />
+			<path d="M17.4 3.6A2.12 2.12 0 0 1 20.4 6.6L12.9 14.1L9.1 14.9L9.9 11.1L17.4 3.6Z" />
+		</>
+	),
+	() => (
+		<>
+			<path d="M12 4H6A2 2 0 0 0 4 6V18A2 2 0 0 0 6 20H18A2 2 0 0 0 20 18V12" />
+			<path
+				fill="currentColor"
+				stroke="none"
+				d="M17.1 3.1A2.4 2.4 0 0 1 20.9 6.9L13.15 14.65A1 1 0 0 1 12.65 14.92L8.95 15.72A0.85 0.85 0 0 1 7.98 14.75L8.78 11.05A1 1 0 0 1 9.05 10.55L17.1 3.1Z"
+			/>
+		</>
+	),
+);
+
+export const ListFilterIcon = createIcon("ListFilterIcon", () => (
+	<>
+		<path d="M4 7H20" />
+		<path d="M7 12H17" />
+		<path d="M10 17H14" />
+	</>
+));
+
+export const SlidersHorizontalIcon = createIcon("SlidersHorizontalIcon", () => (
+	<>
+		<path d="M4 8H7.5" />
+		<circle cx="10" cy="8" r="2.5" />
+		<path d="M12.5 8H20" />
+		<path d="M4 16H11.5" />
+		<circle cx="14" cy="16" r="2.5" />
+		<path d="M16.5 16H20" />
+	</>
+));
+
+export const ArrowDownAZIcon = createIcon("ArrowDownAZIcon", () => (
+	<>
+		<path d="M7 5V19" />
+		<path d="M4 16L7 19L10 16" />
+		<path d="M14.2 10.5L16.35 5.2C16.45 4.95 16.8 4.95 16.9 5.2L19.05 10.5" />
+		<path d="M15 8.8H18.25" />
+		<path d="M14.5 14H18.75L14.5 19H18.75" />
+	</>
+));
+
+export const EyeIcon = createIcon(
+	"EyeIcon",
+	() => (
+		<>
+			<path d="M2.5 12C4.6 7.8 8 5.5 12 5.5C16 5.5 19.4 7.8 21.5 12C19.4 16.2 16 18.5 12 18.5C8 18.5 4.6 16.2 2.5 12Z" />
+			<circle cx="12" cy="12" r="3" />
+		</>
+	),
+	() => (
+		<path
+			fill="currentColor"
+			fillRule="evenodd"
+			clipRule="evenodd"
+			stroke="none"
+			d="M12 4.8C7.6 4.8 3.9 7.3 1.8 11.55C1.65 11.83 1.65 12.17 1.8 12.45C3.9 16.7 7.6 19.2 12 19.2C16.4 19.2 20.1 16.7 22.2 12.45C22.35 12.17 22.35 11.83 22.2 11.55C20.1 7.3 16.4 4.8 12 4.8ZM12 8.75A3.25 3.25 0 1 0 12 15.25A3.25 3.25 0 1 0 12 8.75Z"
+		/>
+	),
+);
+
 export const LoaderIcon = createIcon("LoaderIcon", () => (
 	<path d="M12 3A9 9 0 1 1 3.6 15.3" />
 ));
@@ -699,6 +808,28 @@ export const VolumeIcon = createIcon(
 			/>
 			<path d="M17.5 9A4.5 4.5 0 0 1 17.5 15" />
 			<path d="M20 6.5A8 8 0 0 1 20 17.5" />
+		</>
+	),
+);
+
+export const VolumeOffIcon = createIcon(
+	"VolumeOffIcon",
+	() => (
+		<>
+			<path d="M4 10A1.5 1.5 0 0 1 5.5 8.5H8L12.6 5.2A1 1 0 0 1 14.2 6V18A1 1 0 0 1 12.6 18.8L8 15.5H5.5A1.5 1.5 0 0 1 4 14V10Z" />
+			<path d="M17 10L21 14" />
+			<path d="M21 10L17 14" />
+		</>
+	),
+	() => (
+		<>
+			<path
+				fill="currentColor"
+				stroke="none"
+				d="M3 10A2 2 0 0 1 5 8H7.8L12.7 4.4A1.2 1.2 0 0 1 14.6 5.35V18.65A1.2 1.2 0 0 1 12.7 19.6L7.8 16H5A2 2 0 0 1 3 14V10Z"
+			/>
+			<path d="M17 10L21 14" />
+			<path d="M21 10L17 14" />
 		</>
 	),
 );
@@ -846,6 +977,49 @@ export const MessagePlusIcon = createIcon(
 			clipRule="evenodd"
 			stroke="none"
 			d="M4.5 3H19.5A2 2 0 0 1 21.5 5V16A2 2 0 0 1 19.5 18H8.6L4.3 21.1C3.55 21.65 2.5 21.1 2.5 20.15V5A2 2 0 0 1 4.5 3ZM11 7.5A1 1 0 0 1 13 7.5V9.5H15A1 1 0 1 1 15 11.5H13V13.5A1 1 0 1 1 11 13.5V11.5H9A1 1 0 1 1 9 9.5H11V7.5Z"
+		/>
+	),
+);
+
+export const MessageQuoteIcon = createIcon(
+	"MessageQuoteIcon",
+	() => (
+		<>
+			<path d="M5 3.5H19A2 2 0 0 1 21 5.5V15.5A2 2 0 0 1 19 17.5H8.5L4.6 20.4C3.95 20.9 3 20.43 3 19.6V5.5A2 2 0 0 1 5 3.5Z" />
+			<path d="M10.25 8.5C8.85 8.8 8.25 9.7 8.25 11V12.5H9.75" />
+			<path d="M15.75 8.5C14.35 8.8 13.75 9.7 13.75 11V12.5H15.25" />
+		</>
+	),
+	() => (
+		<path
+			fill="currentColor"
+			fillRule="evenodd"
+			clipRule="evenodd"
+			stroke="none"
+			d="M4.5 3H19.5A2 2 0 0 1 21.5 5V16A2 2 0 0 1 19.5 18H8.6L4.3 21.1C3.55 21.65 2.5 21.1 2.5 20.15V5A2 2 0 0 1 4.5 3ZM10.45 7.52C8.4 7.95 7.25 9.25 7.25 11V12.5A1 1 0 0 0 8.25 13.5H9.75A1 1 0 0 0 9.75 11.5H9.25V11C9.25 10.18 9.6 9.65 10.45 9.48A1 1 0 0 0 10.45 7.52ZM15.95 7.52C13.9 7.95 12.75 9.25 12.75 11V12.5A1 1 0 0 0 13.75 13.5H15.25A1 1 0 0 0 15.25 11.5H14.75V11C14.75 10.18 15.1 9.65 15.95 9.48A1 1 0 0 0 15.95 7.52Z"
+		/>
+	),
+);
+
+export const KeyboardIcon = createIcon(
+	"KeyboardIcon",
+	() => (
+		<>
+			<rect x="3" y="5" width="18" height="14" rx="2" />
+			<path d="M7 9.5H7.01" />
+			<path d="M10.33 9.5H10.34" />
+			<path d="M13.67 9.5H13.68" />
+			<path d="M17 9.5H17.01" />
+			<path d="M8.5 14.5H15.5" />
+		</>
+	),
+	() => (
+		<path
+			fill="currentColor"
+			fillRule="evenodd"
+			clipRule="evenodd"
+			stroke="none"
+			d="M4.5 4.5H19.5A2 2 0 0 1 21.5 6.5V17.5A2 2 0 0 1 19.5 19.5H4.5A2 2 0 0 1 2.5 17.5V6.5A2 2 0 0 1 4.5 4.5ZM7 8.5A1 1 0 1 0 7 10.5A1 1 0 1 0 7 8.5ZM10.33 8.5A1 1 0 1 0 10.33 10.5A1 1 0 1 0 10.33 8.5ZM13.67 8.5A1 1 0 1 0 13.67 10.5A1 1 0 1 0 13.67 8.5ZM17 8.5A1 1 0 1 0 17 10.5A1 1 0 1 0 17 8.5ZM8.5 13.5A1 1 0 0 0 8.5 15.5H15.5A1 1 0 0 0 15.5 13.5H8.5Z"
 		/>
 	),
 );
@@ -1063,6 +1237,28 @@ export const ClockIcon = createIcon(
 		/>
 	),
 );
+
+export const CalendarClockIcon = createIcon("CalendarClockIcon", () => (
+	<>
+		<path d="M8 3V6" />
+		<path d="M16 3V6" />
+		<path d="M4 9.5H20" />
+		<path d="M11 20H6A2 2 0 0 1 4 18V7.5A2 2 0 0 1 6 5.5H18A2 2 0 0 1 20 7.5V10.5" />
+		<circle cx="16.5" cy="16.5" r="4.5" />
+		<path d="M16.5 14.5V16.5L18 17.5" />
+	</>
+));
+
+export const CalendarPlusIcon = createIcon("CalendarPlusIcon", () => (
+	<>
+		<path d="M8 3V6" />
+		<path d="M16 3V6" />
+		<path d="M4 9.5H20" />
+		<path d="M12 20H6A2 2 0 0 1 4 18V7.5A2 2 0 0 1 6 5.5H18A2 2 0 0 1 20 7.5V12" />
+		<path d="M17.5 14.5V20.5" />
+		<path d="M14.5 17.5H20.5" />
+	</>
+));
 
 export const HistoryIcon = createIcon("HistoryIcon", () => (
 	<>

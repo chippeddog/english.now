@@ -1,6 +1,6 @@
 import { splitHighlightTarget } from "@english.now/api/services/vocabulary-practice";
 import { useTranslation } from "@english.now/i18n";
-import { Loader2, Square, Volume2 } from "lucide-react";
+import { LoaderIcon, StopIcon, VolumeIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import type { PlayVocabularyClipInput } from "./use-vocabulary-audio";
 
@@ -41,11 +41,11 @@ export function ListenButton({
 			)}
 		>
 			{loading ? (
-				<Loader2 className="size-4 motion-safe:animate-spin" />
+				<LoaderIcon className="size-4 motion-safe:animate-spin" />
 			) : active ? (
-				<Square className="size-3.5 fill-current" />
+				<StopIcon variant="filled" className="size-3.5" />
 			) : (
-				<Volume2 className="size-[18px]" />
+				<VolumeIcon className="size-[18px]" />
 			)}
 		</button>
 	);

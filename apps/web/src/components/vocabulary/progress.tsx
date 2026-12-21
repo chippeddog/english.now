@@ -1,11 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import {
-	BookOpen,
-	GraduationCap,
-	Loader,
-	Sparkles,
-	Target,
-} from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import {
 	Bar,
@@ -33,6 +26,14 @@ import {
 	ChartLegendContent,
 	ChartTooltipContent,
 } from "@/components/ui/chart";
+import {
+	type AppIcon,
+	BookOpenIcon,
+	GraduationCapIcon,
+	LoaderIcon,
+	SparklesIcon,
+	TargetIcon,
+} from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import { useTRPC } from "@/utils/trpc";
 
@@ -45,7 +46,7 @@ const MASTERY_CONFIG: Record<
 		color: string;
 		bg: string;
 		text: string;
-		icon: typeof BookOpen;
+		icon: AppIcon;
 	}
 > = {
 	new: {
@@ -53,28 +54,28 @@ const MASTERY_CONFIG: Record<
 		color: "hsl(215 14% 60%)",
 		bg: "bg-slate-100 dark:bg-slate-800",
 		text: "text-slate-600 dark:text-slate-400",
-		icon: Sparkles,
+		icon: SparklesIcon,
 	},
 	learning: {
 		label: "Learning",
 		color: "hsl(38 92% 50%)",
 		bg: "bg-amber-100 dark:bg-amber-900/30",
 		text: "text-amber-700 dark:text-amber-400",
-		icon: BookOpen,
+		icon: BookOpenIcon,
 	},
 	reviewing: {
 		label: "Reviewing",
 		color: "hsl(217 91% 60%)",
 		bg: "bg-blue-100 dark:bg-blue-900/30",
 		text: "text-blue-700 dark:text-blue-400",
-		icon: Target,
+		icon: TargetIcon,
 	},
 	mastered: {
 		label: "Mastered",
 		color: "hsl(142 71% 45%)",
 		bg: "bg-green-100 dark:bg-green-900/30",
 		text: "text-green-700 dark:text-green-400",
-		icon: GraduationCap,
+		icon: GraduationCapIcon,
 	},
 };
 
@@ -201,7 +202,7 @@ function VocabularyProgressContent() {
 	if (isLoading) {
 		return (
 			<div className="flex min-h-[200px] items-center justify-center">
-				<Loader className="size-8 animate-spin text-muted-foreground" />
+				<LoaderIcon className="size-8 animate-spin text-muted-foreground" />
 			</div>
 		);
 	}
@@ -496,7 +497,7 @@ export default function Progress() {
 	if (!mounted) {
 		return (
 			<div className="flex min-h-[200px] items-center justify-center">
-				<Loader className="size-8 animate-spin text-muted-foreground" />
+				<LoaderIcon className="size-8 animate-spin text-muted-foreground" />
 			</div>
 		);
 	}

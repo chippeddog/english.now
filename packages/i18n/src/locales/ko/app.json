@@ -162,6 +162,53 @@
 		"words": "단어",
 		"phrases": "구문",
 		"progress": "진행",
+		"addButton": "추가",
+		"clearSearch": "검색 지우기",
+		"explore": {
+			"library": "내 단어장",
+			"title": "둘러보기",
+			"level": "영어 수준",
+			"create": "AI로 목록 만들기",
+			"description": "주제를 선택하면 {{level}} 수준의 카드 10장이 생성되고 목록이 둘러보기에 저장됩니다.",
+			"topic": "주제",
+			"example": "예시: 호텔 체크인",
+			"include": "포함할 항목",
+			"both": "둘 다",
+			"generate": "목록 생성",
+			"creating": "목록 생성 중…",
+			"myLists": "내 목록",
+			"createError": "목록을 만들 수 없습니다. 다시 시도하세요.",
+			"rateLimit": "1분 후에 새 목록을 만들어 주세요.",
+			"retryLists": "내 목록 다시 불러오기",
+			"remove": "‘{{title}}’ 목록을 삭제할까요?",
+			"removeHint": "추가한 카드는 내 단어장에 남아 있습니다.",
+			"deleteError": "목록을 삭제할 수 없습니다. 다시 시도하세요.",
+			"saved": "{{total}}개 중 {{count}}개 저장됨",
+			"add": "‘{{text}}’ 단어장에 추가",
+			"addAll": "모두 추가 ({{count}})",
+			"practice": "연습 ({{count}})",
+			"remaining": "오늘 {{count}}개를 더 무료로 추가할 수 있어요.",
+			"saveError": "카드를 저장하지 못했어요. 다시 시도하세요.",
+			"topics": {
+				"travel": "여행",
+				"food": "음식과 음료",
+				"conversation": "가벼운 대화",
+				"work": "직장",
+				"home": "집에서",
+				"entertainment": "영화와 음악",
+				"shopping": "쇼핑",
+				"sports": "스포츠",
+				"nature": "자연"
+			}
+		},
+		"add": {
+			"limitReached": "오늘 무료로 추가할 수 있는 한도에 도달했어요.",
+			"alreadySaved": "이미 단어장에 있어요"
+		},
+		"detail": {
+			"listen": "‘{{text}}’ 듣기",
+			"stopAudio": "음성 중지"
+		},
 		"itemRow": {
 			"dueNow": "지금 마감",
 			"inHours": "{{count}}시간 후",

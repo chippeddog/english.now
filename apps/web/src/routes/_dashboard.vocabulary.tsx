@@ -6,24 +6,25 @@ import { useTranslation } from "@english.now/i18n";
 import { usePostHog } from "@posthog/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import {
-	ArrowDownAZ,
-	CalendarClock,
-	CalendarPlus,
-	Clock3,
-	Layers,
-	ListFilter,
-	Plus,
-	RotateCcw,
-	Search,
-	Target,
-	X,
-} from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Panel, RULE } from "@/components/dashboard/home/shared";
 import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
 import { Button } from "@/components/ui/button";
+import {
+	ArrowDownAZIcon,
+	BookmarkIcon,
+	CalendarClockIcon,
+	CalendarPlusIcon,
+	CompassIcon,
+	LayersIcon,
+	ListFilterIcon,
+	PlusIcon,
+	RotateCcwIcon,
+	SearchIcon,
+	TargetIcon,
+	XIcon,
+} from "@/components/ui/icons";
 import {
 	Select,
 	SelectContent,
@@ -31,6 +32,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 import AddVocabularyDialog, {
 	type AddVocabKind,
 } from "@/components/vocabulary/add-vocabulary-dialog";
@@ -46,7 +48,7 @@ import LexiconItemRow, {
 	formatReviewTimeLabel,
 	LexiconListSkeleton,
 } from "@/components/vocabulary/lexicon-item-row";
-import MasteryIndicator from "@/components/vocabulary/mastery-indicator";
+import { VocabularyStatusIcon } from "@/components/vocabulary/mastery-indicator";
 import PracticeSession from "@/components/vocabulary/practice-session";
 import PracticeSetupDialog from "@/components/vocabulary/practice-setup-dialog";
 import ReviewDeckCard, {
@@ -79,7 +81,10 @@ import {
 import { cn } from "@/lib/utils";
 import { useTRPC, useTRPCClient } from "@/utils/trpc";
 
-const VALID_TABS: readonly VocabTab[] = ["all", "words", "phrases"];
+const VocabularyExplore = lazy(
+	() => import("@/components/vocabulary/vocabulary-explore"),
+);
+const VALID_TABS: readonly VocabTab[] = ["all", "words", "phrases", "explore"];
 
 export const Route = createFileRoute("/_dashboard/vocabulary")({
 	component: VocabularyPage,
@@ -106,10 +111,10 @@ const FILTER_OPTIONS: readonly VocabFilter[] = [
 ];
 
 const SORT_OPTIONS = [
-	{ value: "due", icon: CalendarClock },
-	{ value: "recent", icon: CalendarPlus },
-	{ value: "alpha", icon: ArrowDownAZ },
-	{ value: "weakest", icon: Target },
+	{ value: "due", icon: CalendarClockIcon },
+	{ value: "recent", icon: CalendarPlusIcon },
+	{ value: "alpha", icon: ArrowDownAZIcon },
+	{ value: "weakest", icon: TargetIcon },
 ] as const;
 
 function VocabularyPage() {
@@ -123,6 +128,7 @@ function VocabularyPage() {
 	const { tab } = Route.useSearch();
 
 	const activeTab: VocabTab = tab ?? "all";
+	const exploring = activeTab === "explore";
 
 	// Lexicon state
 	const [searchQuery, setSearchQuery] = useState("");
@@ -155,7 +161,6 @@ function VocabularyPage() {
 		cards: FlashcardItem[];
 		direction: PracticeDirection;
 		key: number;
-		remaining: number | null;
 		kinds: Array<"word" | "phrase">;
 	} | null>(null);
 
@@ -187,8 +192,6 @@ function VocabularyPage() {
 
 	const isPro = accessQuery.data?.isPro ?? false;
 	const addsRemaining = accessQuery.data?.adds.remaining ?? null;
-	const reviewsRemaining = accessQuery.data?.reviews.remaining ?? null;
-	const hasReviewAccess = accessQuery.data?.reviews.hasAccess ?? true;
 
 	// Normalize server rows into unified VocabItem objects
 	const wordItems = useMemo<VocabWordItem[]>(() => {
@@ -533,10 +536,11 @@ function VocabularyPage() {
 
 	// Handlers
 	const handleTabChange = (nextTab: VocabTab) => {
+		audio.stop();
 		navigate({
 			to: "/vocabulary",
 			search: nextTab === "all" ? {} : { tab: nextTab },
-			replace: true,
+			replace: !exploring && nextTab !== "explore",
 		});
 	};
 
@@ -577,38 +581,25 @@ function VocabularyPage() {
 		openAddDialog(kind, query);
 	};
 
-	const remaining = isPro ? null : reviewsRemaining;
 	const quickCount = Math.min(
 		stats.readyTotal || Math.min(10, stats.totalCount),
 		VOCABULARY_SESSION_SIZE,
-		remaining ?? Number.POSITIVE_INFINITY,
 	);
-	const filteredCount = Math.min(
-		visibleItems.length,
-		VOCABULARY_SESSION_SIZE,
-		remaining ?? Number.POSITIVE_INFINITY,
-	);
+	const filteredCount = Math.min(visibleItems.length, VOCABULARY_SESSION_SIZE);
 
-	function launchSession(cards: FlashcardItem[], allowance = remaining) {
+	function launchSession(cards: FlashcardItem[]) {
 		setSetupOpen(false);
-		if (!hasReviewAccess || allowance === 0) {
-			setSessionState(null);
-			openUpgradeDialog();
-			return;
-		}
-		const batch = cards.slice(0, allowance ?? cards.length);
-		if (!batch.length) return;
+		if (!cards.length) return;
 		audio.stop();
-		const kinds = Array.from(new Set(batch.map((card) => card.type)));
+		const kinds = Array.from(new Set(cards.map((card) => card.type)));
 		posthog.capture("vocabulary_practice_started", {
-			card_count: batch.length,
+			card_count: cards.length,
 			focus: kinds.map((k) => (k === "word" ? "words" : "phrases")),
 		});
 		setSessionState((prev) => ({
-			cards: batch,
+			cards,
 			direction: practiceDirection,
 			key: (prev?.key ?? 0) + 1,
-			remaining: allowance,
 			kinds,
 		}));
 	}
@@ -674,20 +665,66 @@ function VocabularyPage() {
 	return (
 		<>
 			<div className="container relative z-10 mx-auto max-w-2xl px-4 pt-4 pb-16 md:pt-6">
-				<header className="mb-6 flex items-center justify-between gap-4">
-					<h1 className="font-geist-serif font-normal text-3xl leading-[1.1] tracking-[-0.03em] sm:text-4xl">
+				<header className="@container mb-3 flex items-center justify-between gap-4">
+					<h1 className="wrap-anywhere font-geist-serif font-normal text-3xl leading-[1.1] tracking-[-0.03em] sm:text-4xl">
 						{t("vocabulary.title")}
 					</h1>
 
 					<Button
 						type="button"
 						variant="outline"
+						className="@max-xs:size-10 @max-xs:p-0"
 						onClick={() => openAddDialog()}
 					>
-						<Plus className="size-4" />
-						<span>{t("vocabulary.addButton")}</span>
+						<PlusIcon className="size-4" />
+						<span className="@max-xs:sr-only">{t("vocabulary.addButton")}</span>
 					</Button>
 				</header>
+
+				<nav
+					aria-label={t("vocabulary.title")}
+					className={cn("mb-5 flex gap-4 border-b sm:gap-6", RULE)}
+				>
+					{(
+						[
+							{
+								id: "all",
+								icon: BookmarkIcon,
+								label: t("vocabulary.explore.library"),
+							},
+							{
+								id: "explore",
+								icon: CompassIcon,
+								label: t("vocabulary.explore.title"),
+							},
+						] as const
+					).map(({ id, icon: Icon, label }) => {
+						const selected = exploring === (id === "explore");
+						return (
+							<button
+								key={id}
+								type="button"
+								aria-pressed={selected}
+								onClick={() => {
+									if (!selected) handleTabChange(id);
+								}}
+								className={cn(
+									"-mb-px flex min-h-11 cursor-pointer items-center gap-2 border-b-2 px-1 py-2 font-medium text-sm outline-none focus-visible:ring-2 focus-visible:ring-cobalt sm:px-2 sm:text-[15px]",
+									selected
+										? "border-cobalt text-cobalt"
+										: "border-transparent text-[#5B6478] hover:text-ink",
+								)}
+							>
+								<Icon
+									variant={selected ? "filled" : "outlined"}
+									aria-hidden
+									className="size-[18px] shrink-0"
+								/>
+								{label}
+							</button>
+						);
+					})}
+				</nav>
 
 				{hasError ? (
 					<Panel className="p-6 text-center sm:p-8">
@@ -707,10 +744,24 @@ function VocabularyPage() {
 							}}
 							className="mt-5 cursor-pointer rounded-xl border-[rgba(23,32,51,0.12)] bg-white font-medium text-[#172033] hover:bg-[#F5F7FA]"
 						>
-							<RotateCcw className="size-4 text-[#5B6478]" />
+							<RotateCcwIcon className="size-4 text-[#5B6478]" />
 							{t("vocabulary.retry")}
 						</Button>
 					</Panel>
+				) : exploring ? (
+					<Suspense fallback={<ExploreSkeleton />}>
+						{isLoading ? (
+							<ExploreSkeleton />
+						) : (
+							<VocabularyExplore
+								items={allItems}
+								addsRemaining={isPro ? null : addsRemaining}
+								onPractice={(saved) =>
+									launchSession(saved.map(itemToFlashcard))
+								}
+							/>
+						)}
+					</Suspense>
 				) : isLoading ? (
 					<div className="flex flex-col gap-5">
 						<ReviewDeckSkeleton />
@@ -740,16 +791,8 @@ function VocabularyPage() {
 							newCount={stats.newCount}
 							dueReviewCount={stats.dueReviewCount}
 							nextUpcomingLabel={nextUpcomingLabel}
-							reviewsRemaining={reviewsRemaining}
-							isPro={isPro}
 							onQuickReview={handleQuickReview}
-							onCustomize={() => {
-								if (!hasReviewAccess) {
-									openUpgradeDialog();
-									return;
-								}
-								setSetupOpen(true);
-							}}
+							onCustomize={() => setSetupOpen(true)}
 						/>
 
 						<Panel className="flex flex-col overflow-hidden">
@@ -838,21 +881,14 @@ function VocabularyPage() {
 														value={option}
 														className="min-h-10 cursor-pointer"
 													>
-														<span
-															aria-hidden
-															className="flex size-4 items-center justify-center"
-														>
-															{option === "all" ? (
-																<ListFilter className="size-4 text-[#5B6478]" />
-															) : option === "due" ? (
-																<Clock3 className="size-4 text-[#9A4506]" />
-															) : (
-																<MasteryIndicator
-																	mastery={option}
-																	className="size-4"
-																/>
-															)}
-														</span>
+														{option === "all" ? (
+															<ListFilterIcon
+																aria-hidden
+																className="size-4 text-[#5B6478]"
+															/>
+														) : (
+															<VocabularyStatusIcon status={option} />
+														)}
 														<span>{t(`vocabulary.filters.${option}`)}</span>
 														{option !== "all" && count > 0 ? (
 															<span className="text-[#5B6478] text-xs tabular-nums">
@@ -899,7 +935,7 @@ function VocabularyPage() {
 							{/* Search input */}
 							<div className="px-4 pb-3.5">
 								<div className="relative">
-									<Search
+									<SearchIcon
 										aria-hidden="true"
 										className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3 size-4 text-[#8892A4]"
 									/>
@@ -909,7 +945,7 @@ function VocabularyPage() {
 										onChange={(e) => setSearchQuery(e.target.value)}
 										placeholder={t("vocabulary.searchPlaceholder")}
 										aria-label={t("vocabulary.searchPlaceholder")}
-										className="h-11 w-full rounded-[10px] border border-[rgba(23,32,51,0.08)] bg-[#F5F7FA] pr-9 pl-9 text-[#172033] text-base outline-none transition-colors placeholder:text-[#5B6478] focus:border-[#28A4FE] focus:bg-white focus:ring-[#28A4FE]/20 focus:ring-[3px] sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+										className="h-11 w-full rounded-[10px] border border-[rgba(23,32,51,0.08)] pr-9 pl-9 text-[#172033] text-base outline-none transition-colors placeholder:text-[#5B6478] focus:border-[#28A4FE] focus:bg-white focus:ring-[#28A4FE]/20 focus:ring-[3px] sm:text-sm [&::-webkit-search-cancel-button]:hidden"
 									/>
 									{searchQuery ? (
 										<button
@@ -918,7 +954,7 @@ function VocabularyPage() {
 											aria-label={t("vocabulary.clearSearch")}
 											className="-translate-y-1/2 absolute top-1/2 right-2 flex size-6 cursor-pointer items-center justify-center rounded-md text-[#8892A4] outline-none transition-colors hover:bg-[rgba(23,32,51,0.06)] hover:text-[#172033] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[2px]"
 										>
-											<X className="size-3.5" />
+											<XIcon className="size-3.5" />
 										</button>
 									) : null}
 								</div>
@@ -940,7 +976,7 @@ function VocabularyPage() {
 											)
 										}
 									>
-										<Layers className="size-4" />
+										<LayersIcon className="size-4" />
 										{t("vocabulary.practiceSelection", {
 											count: filteredCount,
 										})}
@@ -1109,8 +1145,6 @@ function VocabularyPage() {
 				wordCounts={{ total: stats.wordCount, ready: stats.wordsReady }}
 				phraseCounts={{ total: stats.phraseCount, ready: stats.phrasesReady }}
 				availableCount={setupAvailableCount}
-				reviewsRemaining={reviewsRemaining}
-				isPro={isPro}
 				onStart={handleStartCustomPractice}
 			/>
 
@@ -1121,22 +1155,7 @@ function VocabularyPage() {
 					cards={sessionState.cards}
 					direction={sessionState.direction}
 					onClose={() => setSessionState(null)}
-					reviewsRemaining={sessionState.remaining}
-					onRestart={(cards) =>
-						launchSession(
-							cards,
-							sessionState.remaining === null
-								? null
-								: Math.max(
-										0,
-										sessionState.remaining - sessionState.cards.length,
-									),
-						)
-					}
-					onLimitReached={() => {
-						setSessionState(null);
-						openUpgradeDialog();
-					}}
+					onRestart={(cards) => launchSession(cards)}
 					onComplete={() => {
 						posthog.capture("vocabulary_practice_completed", {
 							card_count: sessionState.cards.length,
@@ -1148,5 +1167,22 @@ function VocabularyPage() {
 				/>
 			) : null}
 		</>
+	);
+}
+
+function ExploreSkeleton() {
+	return (
+		<div aria-hidden>
+			<Skeleton className="mb-6 h-10 motion-reduce:animate-none" />
+			<div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
+				{Array.from({ length: 9 }, (_, index) => (
+					<div key={String(index)}>
+						<Skeleton className="aspect-2/1 rounded-2xl motion-reduce:animate-none" />
+						<Skeleton className="mt-3 h-5 w-1/2 motion-reduce:animate-none" />
+						<Skeleton className="mt-1 h-4 w-3/4 motion-reduce:animate-none" />
+					</div>
+				))}
+			</div>
+		</div>
 	);
 }

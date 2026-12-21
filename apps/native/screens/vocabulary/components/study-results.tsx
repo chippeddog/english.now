@@ -31,15 +31,11 @@ function ResultTile({
 export function StudyResults({
 	known,
 	again,
-	limitReached,
 	onDone,
-	onUpgrade,
 }: {
 	known: number;
 	again: number;
-	limitReached: boolean;
 	onDone: () => void;
-	onUpgrade: () => void;
 }) {
 	const colors = useThemeColors();
 	const total = known + again;
@@ -75,30 +71,8 @@ export function StudyResults({
 				<ResultTile value={again} label="Still learning" color={COLORS.flame} />
 			</View>
 
-			{limitReached ? (
-				<View className="mt-4 flex-row items-center gap-3 rounded-2xl bg-accent-soft p-4">
-					<Ionicons name="sparkles" size={18} color={colors.accent} />
-					<Text className="flex-1 text-[14px] text-ink leading-5">
-						You've hit today's free review limit. Pro unlocks unlimited reviews.
-					</Text>
-				</View>
-			) : null}
-
 			<View className="mt-8 gap-3">
-				{limitReached ? (
-					<Button
-						label="See Pro"
-						variant="brand"
-						size="lg"
-						onPress={onUpgrade}
-					/>
-				) : null}
-				<Button
-					label="Done"
-					variant={limitReached ? "soft" : "primary"}
-					size="lg"
-					onPress={onDone}
-				/>
+				<Button label="Done" variant="primary" size="lg" onPress={onDone} />
 			</View>
 		</View>
 	);

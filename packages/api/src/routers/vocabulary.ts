@@ -2,6 +2,7 @@ import {
 	and,
 	asc,
 	db,
+	desc,
 	eq,
 	phrase,
 	phraseTranslation,
@@ -9,6 +10,7 @@ import {
 	userPhrase,
 	userProfile,
 	userWord,
+	vocabularyList,
 	word,
 	wordTranslation,
 } from "@english.now/db";
@@ -17,10 +19,14 @@ import { z } from "zod";
 import { protectedProcedure, rateLimitedProcedure, router } from "../index";
 import {
 	consumeVocabularyAdd,
-	consumeVocabularyReview,
 	getVocabularyAccessSummary,
 } from "../services/feature-gating";
 import { releaseFeatureUsage } from "../services/feature-usage";
+import {
+	createVocabularyListInput,
+	generateVocabularyList,
+	vocabularyLevel,
+} from "../services/generate-vocabulary-list";
 import {
 	applyVocabularyReview,
 	deriveVocabularyMastery,
@@ -120,34 +126,74 @@ async function saveReview(
 	}
 	const review = applyVocabularyReview({ ...current, quality: input.quality });
 	const mastery = deriveVocabularyMastery(review);
-	const { consumed, access } = await consumeVocabularyReview(
-		userId,
-		{ resourceId: `${kind}:${id}` },
-		async (tx) => {
-			const [saved] = await tx
-				.update(table)
-				.set({ mastery, ...review })
-				.where(
-					and(
-						owned,
-						sql`${table.lastReviewedAt} is not distinct from ${current.version}::timestamp`,
-					),
-				)
-				.returning({ id: table.id });
-			if (!saved) throw reviewConflict();
-		},
-	);
-	if (!consumed) {
-		throw new TRPCError({
-			code: "FORBIDDEN",
-			message: "FREE_VOCAB_REVIEW_LIMIT_REACHED",
-			cause: access,
-		});
-	}
+	const [saved] = await db
+		.update(table)
+		.set({ mastery, ...review })
+		.where(
+			and(
+				owned,
+				sql`${table.lastReviewedAt} is not distinct from ${current.version}::timestamp`,
+			),
+		)
+		.returning({ id: table.id });
+	if (!saved) throw reviewConflict();
 	return { success: true, mastery, ...review };
 }
 
+const listFields = {
+	id: vocabularyList.id,
+	title: vocabularyList.title,
+	level: vocabularyList.level,
+	entries: vocabularyList.entries,
+};
+
 export const vocabularyRouter = router({
+	getLists: protectedProcedure
+		.input(z.object({ level: vocabularyLevel }))
+		.query(({ ctx, input }) =>
+			db
+				.select(listFields)
+				.from(vocabularyList)
+				.where(
+					and(
+						eq(vocabularyList.userId, ctx.session.user.id),
+						eq(vocabularyList.level, input.level),
+					),
+				)
+				.orderBy(desc(vocabularyList.createdAt)),
+		),
+
+	createList: rateLimitedProcedure(5, 60_000)
+		.input(createVocabularyListInput)
+		.mutation(async ({ ctx, input }) => {
+			const entries = await generateVocabularyList(input);
+			const [list] = await db
+				.insert(vocabularyList)
+				.values({
+					id: crypto.randomUUID(),
+					userId: ctx.session.user.id,
+					title: input.topic,
+					level: input.level,
+					entries,
+				})
+				.returning(listFields);
+			if (!list) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+			return list;
+		}),
+
+	deleteList: protectedProcedure
+		.input(z.object({ id: z.uuid() }))
+		.mutation(async ({ ctx, input }) => {
+			await db
+				.delete(vocabularyList)
+				.where(
+					and(
+						eq(vocabularyList.id, input.id),
+						eq(vocabularyList.userId, ctx.session.user.id),
+					),
+				);
+		}),
+
 	getReviewCounts: protectedProcedure.query(async ({ ctx }) => {
 		const count = (table: VocabularyTable) =>
 			db

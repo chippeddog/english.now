@@ -424,9 +424,11 @@ function Exercise({
 export function Practice({
 	initial,
 	close,
+	restoreFocus,
 }: {
 	initial: Lesson;
 	close: () => void;
+	restoreFocus: (event: Event) => void;
 }) {
 	const { t } = useTranslation("app");
 	const [lesson, setLesson] = useState(initial);
@@ -445,6 +447,7 @@ export function Practice({
 		>
 			<DialogContent
 				showCloseButton={false}
+				onCloseAutoFocus={restoreFocus}
 				className="max-h-[92dvh] gap-6 overflow-y-auto p-5 text-[#172033] [overflow-wrap:anywhere] motion-reduce:animate-none sm:max-w-[560px] sm:p-8"
 				dir="ltr"
 			>

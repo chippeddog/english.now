@@ -20,8 +20,8 @@
 		},
 		"upgrade": "Upgrade to Pro",
 		"upgradeCard": {
-			"title": "7 days of full access",
-			"subtitle": "Unlimited access",
+			"title": "Get Pro",
+			"subtitle": "Learn without limits",
 			"trialPrice": "$0",
 			"thenPrice": "then {{price}}/month"
 		},
@@ -575,6 +575,43 @@
 		"phrases": "Phrases",
 		"progress": "Progress",
 		"addButton": "Add",
+		"explore": {
+			"library": "My vocabulary",
+			"title": "Explore",
+			"level": "English level",
+			"create": "Create list with AI",
+			"description": "Choose a topic for 10 {{level}} cards. Your list will be saved in Explore.",
+			"topic": "Topic",
+			"example": "e.g. Checking into a hotel",
+			"include": "Include",
+			"both": "Both",
+			"generate": "Generate list",
+			"creating": "Creating list…",
+			"myLists": "My lists",
+			"createError": "Couldn’t create this list. Try again.",
+			"rateLimit": "Please wait a minute before creating another list.",
+			"retryLists": "Try loading my lists again",
+			"remove": "Remove “{{title}}”?",
+			"removeHint": "Cards you’ve added will stay in My vocabulary.",
+			"deleteError": "Couldn’t remove this list. Try again.",
+			"saved": "{{count}} of {{total}} saved",
+			"add": "Add “{{text}}” to my vocabulary",
+			"addAll": "Add all ({{count}})",
+			"practice": "Practice ({{count}})",
+			"remaining": "You can add {{count}} more today for free.",
+			"saveError": "Couldn’t save this card. Try again.",
+			"topics": {
+				"travel": "Travel",
+				"food": "Food & drink",
+				"conversation": "Small talk",
+				"work": "Work",
+				"home": "At home",
+				"entertainment": "Film & music",
+				"shopping": "Shopping",
+				"sports": "Sports",
+				"nature": "Nature"
+			}
+		},
 		"searchPlaceholder": "Search your vocabulary",
 		"practiceSelection_one": "Practice this card",
 		"practiceSelection_other": "Practice these {{count}} cards",
@@ -625,11 +662,7 @@
 			"reviewCta_other": "Review {{count}}",
 			"practiceAnyway": "Practice deck",
 			"customize": "Customize session",
-			"customizeShort": "Customize",
-			"upgrade": "See Pro",
-			"reviewsLeft_one": "1 review card left today on the free plan.",
-			"reviewsLeft_other": "{{count}} review cards left today on the free plan.",
-			"limitReached": "You reached today's free review limit."
+			"customizeShort": "Customize"
 		},
 		"empty": {
 			"title": "Save your first word or phrase",
@@ -780,8 +813,7 @@
 			"reviewMissed_one": "Review 1 missed",
 			"reviewMissed_other": "Review {{count}} missed",
 			"practiceAgainCount_one": "Practice again",
-			"practiceAgainCount_other": "Practice {{count}} again",
-			"reviewLimitToast": "Daily free review limit reached."
+			"practiceAgainCount_other": "Practice {{count}} again"
 		},
 		"itemRow": {
 			"dueNow": "Due now",
@@ -951,7 +983,6 @@
 				"aiPractice": "AI practice",
 				"newLessons": "New lessons",
 				"vocabularyAdds": "Vocabulary adds",
-				"vocabularyReviews": "Vocabulary reviews",
 				"left": "{{remaining}}/{{limit}} left",
 				"unlimitedDetail": "Unlimited access on your current plan.",
 				"exhaustedDetail": "You used all {{limit}} for this period.",

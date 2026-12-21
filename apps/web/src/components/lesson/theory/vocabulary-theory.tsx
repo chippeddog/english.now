@@ -1,5 +1,9 @@
-import { ArrowLeft, ArrowRight, Volume2 } from "lucide-react";
 import { useState } from "react";
+import {
+	ArrowLeftIcon,
+	ArrowRightIcon,
+	VolumeIcon,
+} from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import type { VocabularyLessonContent } from "@/types/lesson";
 
@@ -77,7 +81,7 @@ export default function VocabularyTheory({
 							className="flex size-10 items-center justify-center rounded-full bg-sky-100 text-sky-600 transition-colors hover:bg-sky-200"
 							aria-label="Listen to pronunciation"
 						>
-							<Volume2 className="size-5" />
+							<VolumeIcon className="size-5" />
 						</button>
 					</div>
 				</div>
@@ -178,7 +182,7 @@ export default function VocabularyTheory({
 							: "text-neutral-700 hover:bg-neutral-100",
 					)}
 				>
-					<ArrowLeft className="size-4" />
+					<ArrowLeftIcon className="size-4" />
 					Previous
 				</button>
 
@@ -193,7 +197,7 @@ export default function VocabularyTheory({
 						className="flex h-10 items-center gap-1 rounded-xl bg-blue-600 px-6 font-semibold text-sm text-white transition-colors hover:bg-blue-700"
 					>
 						Start Practice
-						<ArrowRight className="size-4" />
+						<ArrowRightIcon className="size-4" />
 					</button>
 				) : (
 					<button
@@ -204,7 +208,7 @@ export default function VocabularyTheory({
 						className="flex h-10 items-center gap-1 rounded-xl bg-neutral-900 px-4 font-medium text-sm text-white transition-colors hover:bg-neutral-800"
 					>
 						Next
-						<ArrowRight className="size-4" />
+						<ArrowRightIcon className="size-4" />
 					</button>
 				)}
 			</div>

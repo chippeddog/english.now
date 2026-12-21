@@ -50,7 +50,6 @@ type CompareValueKey =
 	| "one"
 	| "three"
 	| "ten"
-	| "fifteen"
 	| "preview"
 	| "full"
 	| "email"
@@ -152,7 +151,7 @@ const COMPARE_SECTIONS: readonly CompareSection[] = [
 			},
 			{
 				key: "vocabReviews",
-				values: { free: "fifteen", pro: "unlimited", business: "unlimited" },
+				values: { free: "unlimited", pro: "unlimited", business: "unlimited" },
 			},
 			{
 				key: "spacedRepetition",

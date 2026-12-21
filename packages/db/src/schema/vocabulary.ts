@@ -1,5 +1,7 @@
 import {
+	index,
 	integer,
+	jsonb,
 	pgTable,
 	real,
 	text,
@@ -7,6 +9,34 @@ import {
 	unique,
 } from "drizzle-orm/pg-core";
 import { user } from "./auth";
+import type { CefrLevel } from "./pronunciation";
+
+// A generated list is a set of suggestions. Only cards explicitly added to
+// user_word or user_phrase participate in scheduling and daily add limits.
+export const vocabularyList = pgTable(
+	"vocabulary_list",
+	{
+		id: text("id").primaryKey(),
+		userId: text("user_id")
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		title: text("title").notNull(),
+		level: text("level").$type<CefrLevel>().notNull(),
+		entries: jsonb("entries")
+			.$type<{ kind: "word" | "phrase"; text: string; meaning: string }[]>()
+			.notNull(),
+		createdAt: timestamp("created_at", { withTimezone: true })
+			.notNull()
+			.defaultNow(),
+	},
+	(table) => [
+		index("vocabulary_list_user_level_created_idx").on(
+			table.userId,
+			table.level,
+			table.createdAt,
+		),
+	],
+);
 
 export const word = pgTable("word", {
 	id: text("id").primaryKey(),

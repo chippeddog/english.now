@@ -8,10 +8,7 @@ import {
 	userProfile,
 } from "@english.now/db";
 import * as schema from "@english.now/db/schema/auth";
-import {
-	sendResetPasswordEmail,
-	sendVerificationEmail,
-} from "@english.now/email";
+import { sendLoopsTransactionalEmail } from "@english.now/email";
 import { capabilities, env } from "@english.now/env/server";
 import { type BetterAuthOptions, betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
@@ -119,21 +116,33 @@ export const auth = betterAuth<BetterAuthOptions>({
 		minPasswordLength: 8,
 		maxPasswordLength: 128,
 		revokeSessionsOnPasswordReset: true,
-		sendResetPassword: async ({ user, url }) => {
-			void sendResetPasswordEmail({
-				to: user.email,
-				name: user.name,
-				url,
+		sendResetPassword: async ({ user, url, token }) => {
+			void sendLoopsTransactionalEmail({
+				transactionalId: env.LOOPS_RESET_PASSWORD_TRANSACTIONAL_ID,
+				email: user.email,
+				dataVariables: {
+					resetPasswordUrl: url,
+					token,
+					...(user.name ? { name: user.name } : {}),
+				},
+			}).catch((error) => {
+				console.error("Failed to send password reset email:", error);
 			});
 		},
 	},
 	emailVerification: {
 		autoSignInAfterVerification: true,
-		sendVerificationEmail: async ({ user, url }) => {
-			void sendVerificationEmail({
-				to: user.email,
-				name: user.name,
-				url,
+		sendVerificationEmail: async ({ user, url, token }) => {
+			void sendLoopsTransactionalEmail({
+				transactionalId: env.LOOPS_VERIFY_EMAIL_TRANSACTIONAL_ID,
+				email: user.email,
+				dataVariables: {
+					verificationUrl: url,
+					token,
+					...(user.name ? { name: user.name } : {}),
+				},
+			}).catch((error) => {
+				console.error("Failed to send verification email:", error);
 			});
 		},
 	},

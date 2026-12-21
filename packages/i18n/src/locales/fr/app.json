@@ -162,6 +162,53 @@
 		"words": "Mots",
 		"phrases": "Phrases",
 		"progress": "Progrès",
+		"addButton": "Ajouter",
+		"clearSearch": "Effacer la recherche",
+		"explore": {
+			"library": "Mon vocabulaire",
+			"title": "Explorer",
+			"level": "Niveau d’anglais",
+			"create": "Créer une liste avec l’IA",
+			"description": "Choisissez un thème pour 10 cartes de niveau {{level}}. La liste sera enregistrée dans Explorer.",
+			"topic": "Thème",
+			"example": "Par exemple, l’arrivée à l’hôtel",
+			"include": "Inclure",
+			"both": "Les deux",
+			"generate": "Générer la liste",
+			"creating": "Création de la liste…",
+			"myLists": "Mes listes",
+			"createError": "Impossible de créer la liste. Réessayez.",
+			"rateLimit": "Attendez une minute avant de créer une autre liste.",
+			"retryLists": "Recharger mes listes",
+			"remove": "Supprimer « {{title}} » ?",
+			"removeHint": "Les cartes ajoutées resteront dans votre vocabulaire.",
+			"deleteError": "Impossible de supprimer la liste. Réessayez.",
+			"saved": "{{count}} sur {{total}} enregistrées",
+			"add": "Ajouter « {{text}} » à mon vocabulaire",
+			"addAll": "Tout ajouter ({{count}})",
+			"practice": "Réviser ({{count}})",
+			"remaining": "Ajouts gratuits restants aujourd’hui ({{count}})",
+			"saveError": "Impossible d’enregistrer la carte. Réessayez.",
+			"topics": {
+				"travel": "Voyages",
+				"food": "Cuisine et boissons",
+				"conversation": "Conversations",
+				"work": "Travail",
+				"home": "À la maison",
+				"entertainment": "Cinéma et musique",
+				"shopping": "Achats",
+				"sports": "Sport",
+				"nature": "Nature"
+			}
+		},
+		"add": {
+			"limitReached": "Vous avez atteint la limite gratuite du jour.",
+			"alreadySaved": "Déjà dans votre vocabulaire"
+		},
+		"detail": {
+			"listen": "Écouter « {{text}} »",
+			"stopAudio": "Arrêter l’audio"
+		},
 		"itemRow": {
 			"dueNow": "Dû maintenant",
 			"inHours": "Dans {{count}}h",

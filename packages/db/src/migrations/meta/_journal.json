@@ -379,6 +379,13 @@
       "when": 1797510675784,
       "tag": "0053_drop_grammar_mistake",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1797718048483,
+      "tag": "0054_vocabulary_list",
+      "breakpoints": true
     }
   ]
 }

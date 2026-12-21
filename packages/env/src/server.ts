@@ -52,10 +52,11 @@ export const env = createEnv({
 		R2_PUBLIC_URL: z.url().optional(),
 		LOCAL_STORAGE_DIR: z.string().default("storage"),
 
-		// Email (Cloudflare Email Sending). Without it, emails are logged to the console.
-		CLOUDFLARE_ACCOUNT_ID: z.string().optional(),
-		CLOUDFLARE_EMAIL_API_TOKEN: z.string().optional(),
-		EMAIL_FROM: z.email().default("noreply@english.now"),
+		// Email (Loops). Without it, sign-up skips email verification and emails are logged.
+		LOOPS_API_KEY: z.string().optional(),
+		LOOPS_VERIFY_EMAIL_TRANSACTIONAL_ID: z.string().optional(),
+		LOOPS_RESET_PASSWORD_TRANSACTIONAL_ID: z.string().optional(),
+		LOOPS_CONTACT_TRANSACTIONAL_ID: z.string().optional(),
 		CONTACT_INBOX_EMAIL: z.email().default("hello@english.now"),
 
 		// Web billing.
@@ -96,7 +97,11 @@ const revenueCat = !!(
 export const capabilities = {
 	googleAuth: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
 	appleAuth: !!(env.APPLE_CLIENT_ID && env.APPLE_CLIENT_SECRET),
-	email: !!(env.CLOUDFLARE_ACCOUNT_ID && env.CLOUDFLARE_EMAIL_API_TOKEN),
+	email: !!(
+		env.LOOPS_API_KEY &&
+		env.LOOPS_VERIFY_EMAIL_TRANSACTIONAL_ID &&
+		env.LOOPS_RESET_PASSWORD_TRANSACTIONAL_ID
+	),
 	billing: paddle || revenueCat,
 	paddle,
 	revenueCat,

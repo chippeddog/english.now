@@ -1,5 +1,4 @@
 import { useTranslation } from "@english.now/i18n";
-import { Loader2, RotateCcw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,6 +9,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import { LoaderIcon, RotateCcwIcon } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -179,7 +179,7 @@ export default function EditPhraseDialog({
 									onClick={() => toggleReset("meaning")}
 									className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#0062CC] text-xs hover:underline"
 								>
-									<RotateCcw className="size-3" />
+									<RotateCcwIcon className="size-3" />
 									{resetFields.has("meaning")
 										? t("vocabulary.edit.undoReset")
 										: t("vocabulary.edit.resetDefault")}
@@ -220,7 +220,7 @@ export default function EditPhraseDialog({
 									onClick={() => toggleReset("translation")}
 									className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#0062CC] text-xs hover:underline"
 								>
-									<RotateCcw className="size-3" />
+									<RotateCcwIcon className="size-3" />
 									{resetFields.has("translation")
 										? t("vocabulary.edit.undoReset")
 										: t("vocabulary.edit.resetDefault")}
@@ -258,7 +258,7 @@ export default function EditPhraseDialog({
 									onClick={() => toggleReset("literalTranslation")}
 									className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#0062CC] text-xs hover:underline"
 								>
-									<RotateCcw className="size-3" />
+									<RotateCcwIcon className="size-3" />
 									{resetFields.has("literalTranslation")
 										? t("vocabulary.edit.undoReset")
 										: t("vocabulary.edit.resetDefault")}
@@ -296,7 +296,7 @@ export default function EditPhraseDialog({
 									onClick={() => toggleReset("exampleUsage")}
 									className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#0062CC] text-xs hover:underline"
 								>
-									<RotateCcw className="size-3" />
+									<RotateCcwIcon className="size-3" />
 									{resetFields.has("exampleUsage")
 										? t("vocabulary.edit.undoReset")
 										: t("vocabulary.edit.resetDefault")}
@@ -340,7 +340,7 @@ export default function EditPhraseDialog({
 							className="cursor-pointer rounded-xl font-semibold"
 						>
 							{isPending ? (
-								<Loader2 className="size-4 motion-safe:animate-spin" />
+								<LoaderIcon className="size-4 motion-safe:animate-spin" />
 							) : null}
 							{isPending
 								? t("vocabulary.edit.saving")

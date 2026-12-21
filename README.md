@@ -73,7 +73,7 @@ The server prints the enabled integrations on startup, for example `[capabilitie
 | **OpenAI** (required) | `OPENAI_API_KEY` | — |
 | Google sign-in | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google button is hidden |
 | Apple sign-in | `APPLE_CLIENT_ID`, `APPLE_CLIENT_SECRET` | Apple button is hidden |
-| Email (Cloudflare Email Sending) | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_EMAIL_API_TOKEN` | No email verification; emails are logged |
+| Email (Loops) | `LOOPS_API_KEY`, `LOOPS_VERIFY_EMAIL_TRANSACTIONAL_ID`, `LOOPS_RESET_PASSWORD_TRANSACTIONAL_ID` (optional: `LOOPS_CONTACT_TRANSACTIONAL_ID`) | No email verification; emails are logged |
 | Deepgram | `DEEPGRAM_API_KEY` | Speech-to-text and text-to-speech use OpenAI; live read-aloud transcription is off |
 | Azure Speech | `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` | Pronunciation practice is hidden; conversation reviews skip pronunciation scores |
 | Cloudflare R2 | `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_PUBLIC_URL` | Audio and avatars are stored on local disk (`LOCAL_STORAGE_DIR`) and served from `/files` |

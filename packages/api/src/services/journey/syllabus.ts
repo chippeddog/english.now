@@ -28,10 +28,11 @@ function unit(
 	key: string,
 	level: Level,
 	title: string,
+	description: string,
 	first: Target,
 	second: Target,
 ) {
-	return { key, level, title, first, second };
+	return { key, level, title, description, first, second };
 }
 
 export const units = [
@@ -39,6 +40,7 @@ export const units = [
 		"hello",
 		"A1",
 		"Meeting someone new",
+		"Introduce yourself, say where you’re from, and tell someone a little about a friend.",
 		target(
 			"Introduce yourself",
 			"Use am with I, is with one person and are with you or a group.",
@@ -64,6 +66,7 @@ export const units = [
 		"habits",
 		"A1",
 		"A day in your life",
+		"Talk about your morning routine and find out how someone spends their weekends.",
 		target(
 			"Describe your routine",
 			"In the present simple, add -s or -es with he, she and it. Use the base verb with I, you, we and they.",
@@ -89,6 +92,7 @@ export const units = [
 		"places",
 		"A1",
 		"Exploring your neighborhood",
+		"Describe what’s near your home and ask for what you need in a local shop.",
 		target(
 			"Describe a place",
 			"Use there is for one thing and there are for more than one.",
@@ -114,6 +118,7 @@ export const units = [
 		"together",
 		"A1",
 		"Making plans together",
+		"Offer to help a friend and agree on a day and time to meet.",
 		target(
 			"Say what you can do",
 			"Use can with the base verb. Don’t add to or -s.",
@@ -139,6 +144,7 @@ export const units = [
 		"stories",
 		"A2",
 		"Telling a story",
+		"Tell a friend what happened yesterday and ask about their last trip.",
 		target(
 			"Share what happened",
 			"Use the past simple for finished events. Many common verbs have irregular past forms.",
@@ -164,6 +170,7 @@ export const units = [
 		"shopping",
 		"A2",
 		"Finding the right option",
+		"Compare your options and ask how much of something you need.",
 		target(
 			"Compare two choices",
 			"Use -er with most short adjectives, and more with longer ones. Use than before the other choice.",
@@ -189,6 +196,7 @@ export const units = [
 		"plans",
 		"A2",
 		"Looking ahead",
+		"Share your plans for next month and invite a friend to join you.",
 		target(
 			"Explain a plan",
 			"Use am, is or are followed by going to and the base verb for plans.",
@@ -214,6 +222,7 @@ export const units = [
 		"updates",
 		"A2",
 		"Sharing news",
+		"Describe what’s happening around you and talk about things you’ve tried.",
 		target(
 			"Describe what’s happening",
 			"For something happening now, use a form of be and a verb ending in -ing.",
@@ -239,6 +248,7 @@ export const units = [
 		"experiences",
 		"B1",
 		"Stories worth sharing",
+		"Set the scene for a story and explain how a past experience connects to your life now.",
 		target(
 			"Connect past and present",
 			"Use the present perfect for a period that continues now. Use “since” for a starting point and “for” for a duration.",
@@ -264,6 +274,7 @@ export const units = [
 		"possibilities",
 		"B1",
 		"Choices and possibilities",
+		"Talk through a change of plans and imagine what you’d do with a year off.",
 		target(
 			"Talk about real possibilities",
 			"Use the present simple in an if clause about a real possibility and will in the result.",
@@ -289,6 +300,7 @@ export const units = [
 		"requests",
 		"B1",
 		"Getting things done",
+		"Ask for information politely and explain which rules people need to follow.",
 		target(
 			"Ask indirect questions",
 			"After an opening such as “Do you know”, use statement word order in the rest of the question.",
@@ -314,6 +326,7 @@ export const units = [
 		"details",
 		"B1",
 		"People, places and preferences",
+		"Describe the people and places you love and talk about what you’d like to try next.",
 		target(
 			"Add useful details",
 			"Use who for people, which for things and where for places when the clause describes what happens there.",
@@ -339,6 +352,7 @@ export const units = [
 		"causes",
 		"B2",
 		"How things unfolded",
+		"Put past events in order and explain how a project has changed over time.",
 		target(
 			"Sequence past events",
 			"To make the earlier of two past events explicit, use had followed by a past participle.",
@@ -364,6 +378,7 @@ export const units = [
 		"rethink",
 		"B2",
 		"Rethinking decisions",
+		"Imagine how a different choice might have turned out and weigh up possible explanations.",
 		target(
 			"Revisit a past choice",
 			"For an imagined past result, pair if plus had and a past participle with would have and a past participle.",
@@ -389,6 +404,7 @@ export const units = [
 		"reports",
 		"B2",
 		"Sharing someone else’s account",
+		"Retell a conversation in your own words and use the passive voice to describe a process.",
 		target(
 			"Report what someone said",
 			"Use told with a listener and said without one. For indirect questions, use statement order.",
@@ -414,6 +430,7 @@ export const units = [
 		"persuasion",
 		"B2",
 		"Making a case",
+		"Weigh a drawback against a benefit and explain what your decision achieved.",
 		target(
 			"Balance two viewpoints",
 			"Use although before a clause and despite before a noun or an -ing form.",
@@ -439,6 +456,7 @@ export const units = [
 		"emphasis",
 		"C1",
 		"Making a point land",
+		"Use word order to highlight an unusual experience or correct a mistaken assumption.",
 		target(
 			"Emphasize an exception",
 			"After a fronted negative adverbial, put the auxiliary before the subject. Only invert the main clause.",
@@ -464,6 +482,7 @@ export const units = [
 		"nuance",
 		"C1",
 		"Degrees of certainty",
+		"Report someone else’s claim and show how confident you are in the evidence.",
 		target(
 			"Distance yourself from a claim",
 			"Use a reporting passive with an infinitive. Use a perfect infinitive when the reported event happened earlier.",
@@ -489,6 +508,7 @@ export const units = [
 		"hypotheses",
 		"C1",
 		"Exploring alternatives",
+		"Trace a past decision’s impact on the present and propose a change in a formal meeting.",
 		target(
 			"Connect past choices to now",
 			"For a past cause with a present consequence, combine if plus past perfect with would and a base verb.",
@@ -514,6 +534,7 @@ export const units = [
 		"precision",
 		"C1",
 		"Packing more into a sentence",
+		"Shorten descriptive clauses and make the sequence of events clear.",
 		target(
 			"Shorten descriptive clauses",
 			"Use an -ing participle for an active description and a past participle for a passive one.",
@@ -539,6 +560,7 @@ export const units = [
 		"diplomacy",
 		"C2",
 		"Diplomacy under pressure",
+		"Soften a request and negotiate a compromise while keeping a firm boundary.",
 		target(
 			"Soften a condition",
 			"Use should, were or had before the subject to introduce a formal condition without if. Use a base verb after should.",
@@ -564,6 +586,7 @@ export const units = [
 		"compression",
 		"C2",
 		"Elegant economy",
+		"Compare ideas and findings without repeating the same verbs and nouns.",
 		target(
 			"Avoid repeating a verb phrase",
 			"Use an auxiliary that agrees with the new subject and tense when the full verb phrase is understood.",
@@ -589,6 +612,7 @@ export const units = [
 		"stance",
 		"C2",
 		"Reading between the lines",
+		"Acknowledge the appeal of an idea before explaining what you’d prefer.",
 		target(
 			"Mark a concession",
 			"Front an adjective or adverb before as or though to concede a point without weakening the main claim.",
@@ -614,6 +638,7 @@ export const units = [
 		"rhetoric",
 		"C2",
 		"Shaping a persuasive argument",
+		"Build an argument with parallel phrases and use contrast to deliver a surprising ending.",
 		target(
 			"Build a parallel argument",
 			"Match the grammatical forms on both sides of a paired construction so the contrast is easy to follow.",

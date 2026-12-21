@@ -1,6 +1,5 @@
 import { useTranslation } from "@english.now/i18n";
 import type { TFunction } from "i18next";
-import { Layers, SquarePen } from "lucide-react";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import {
@@ -10,7 +9,12 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { EllipsisIcon, TrashIcon } from "@/components/ui/icons";
+import {
+	EllipsisIcon,
+	LayersIcon,
+	SquarePenIcon,
+	TrashIcon,
+} from "@/components/ui/icons";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { ListenButton } from "./card-example";
@@ -168,14 +172,14 @@ export default function LexiconItemRow({
 								onSelect={onPracticeSingle}
 								className="min-h-10 cursor-pointer gap-2.5 rounded-[10px] px-2.5 focus:bg-[#F5F7FA]"
 							>
-								<Layers className="size-4" />
+								<LayersIcon className="size-4" />
 								{t("vocabulary.detail.practiceCard")}
 							</DropdownMenuItem>
 							<DropdownMenuItem
 								onSelect={onEdit}
 								className="min-h-10 cursor-pointer gap-2.5 rounded-[10px] px-2.5 focus:bg-[#F5F7FA]"
 							>
-								<SquarePen className="size-4" />
+								<SquarePenIcon className="size-4" />
 								{t("vocabulary.itemRow.edit")}
 							</DropdownMenuItem>
 							<DropdownMenuSeparator className="mx-2 bg-[rgba(23,32,51,0.08)]" />

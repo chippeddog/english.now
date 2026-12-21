@@ -162,6 +162,53 @@
 		"words": "Palavras",
 		"phrases": "Frases",
 		"progress": "Progresso",
+		"addButton": "Adicionar",
+		"clearSearch": "Limpar pesquisa",
+		"explore": {
+			"library": "Meu vocabulário",
+			"title": "Explorar",
+			"level": "Nível de inglês",
+			"create": "Criar lista com IA",
+			"description": "Escolha um tema para 10 cartões de nível {{level}}. A lista será salva em Explorar.",
+			"topic": "Tema",
+			"example": "Por exemplo, fazer check-in no hotel",
+			"include": "Incluir",
+			"both": "Ambos",
+			"generate": "Gerar lista",
+			"creating": "Criando lista…",
+			"myLists": "Minhas listas",
+			"createError": "Não foi possível criar a lista. Tente novamente.",
+			"rateLimit": "Aguarde um minuto antes de criar outra lista.",
+			"retryLists": "Recarregar minhas listas",
+			"remove": "Excluir “{{title}}”?",
+			"removeHint": "Os cartões adicionados continuarão no seu vocabulário.",
+			"deleteError": "Não foi possível excluir a lista. Tente novamente.",
+			"saved": "{{count}} de {{total}} salvos",
+			"add": "Adicionar “{{text}}” ao meu vocabulário",
+			"addAll": "Adicionar tudo ({{count}})",
+			"practice": "Praticar ({{count}})",
+			"remaining": "Você pode adicionar mais {{count}} de graça hoje.",
+			"saveError": "Não foi possível salvar o cartão. Tente novamente.",
+			"topics": {
+				"travel": "Viagens",
+				"food": "Comida e bebida",
+				"conversation": "Bate-papo",
+				"work": "Trabalho",
+				"home": "Em casa",
+				"entertainment": "Cinema e música",
+				"shopping": "Compras",
+				"sports": "Esportes",
+				"nature": "Natureza"
+			}
+		},
+		"add": {
+			"limitReached": "Você atingiu o limite gratuito de hoje.",
+			"alreadySaved": "Já está no seu vocabulário"
+		},
+		"detail": {
+			"listen": "Ouvir “{{text}}”",
+			"stopAudio": "Parar áudio"
+		},
 		"itemRow": {
 			"dueNow": "Vence agora",
 			"inHours": "Em {{count}}h",

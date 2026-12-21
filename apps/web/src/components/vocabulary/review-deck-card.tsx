@@ -1,7 +1,7 @@
 import { useTranslation } from "@english.now/i18n";
-import { Check, SlidersHorizontal } from "lucide-react";
 import { Panel, RULE } from "@/components/dashboard/home/shared";
 import { Button } from "@/components/ui/button";
+import { CheckIcon, SlidersHorizontalIcon } from "@/components/ui/icons";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
@@ -67,7 +67,7 @@ export function SegmentedDeckRing({
 						strokeWidth={strokeWidth}
 					/>
 				</svg>
-				<Check
+				<CheckIcon
 					className="absolute size-6 text-[#16A34A]"
 					strokeWidth={2.5}
 					aria-hidden="true"
@@ -149,8 +149,6 @@ export interface ReviewDeckCardProps {
 	newCount: number;
 	dueReviewCount: number;
 	nextUpcomingLabel: string | null;
-	reviewsRemaining: number | null;
-	isPro: boolean;
 	onQuickReview: () => void;
 	onCustomize: () => void;
 }
@@ -162,8 +160,6 @@ export default function ReviewDeckCard({
 	newCount,
 	dueReviewCount,
 	nextUpcomingLabel,
-	reviewsRemaining,
-	isPro,
 	onQuickReview,
 	onCustomize,
 }: ReviewDeckCardProps) {
@@ -171,13 +167,6 @@ export default function ReviewDeckCard({
 
 	const readyCount = newCount + dueReviewCount;
 	const caughtUp = readyCount === 0;
-
-	const reviewNote =
-		isPro || reviewsRemaining == null
-			? null
-			: reviewsRemaining === 0
-				? t("vocabulary.deck.limitReached")
-				: t("vocabulary.deck.reviewsLeft", { count: reviewsRemaining });
 
 	return (
 		<Panel
@@ -240,9 +229,7 @@ export default function ReviewDeckCard({
 							onClick={onQuickReview}
 							className="h-11 flex-1 cursor-pointer rounded-full bg-[#0062CC] text-white tabular-nums shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)] hover:bg-[#0056B3] focus-visible:ring-[#28A4FE]/40 active:scale-[0.98] sm:flex-none"
 						>
-							{sessionCount === 0
-								? t("vocabulary.deck.upgrade")
-								: t("vocabulary.deck.reviewCta", { count: sessionCount })}
+							{t("vocabulary.deck.reviewCta", { count: sessionCount })}
 						</Button>
 					)}
 
@@ -253,7 +240,7 @@ export default function ReviewDeckCard({
 						title={t("vocabulary.deck.customize")}
 						className="flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[rgba(23,32,51,0.1)] bg-white px-3 text-[#5B6478] shadow-[0_1px_2px_rgba(23,32,51,0.04)] outline-none transition-colors hover:bg-[#F5F7FA] hover:text-[#172033] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[3px] active:scale-[0.97]"
 					>
-						<SlidersHorizontal className="size-4" />
+						<SlidersHorizontalIcon className="size-4" />
 						<span className="font-medium text-sm sm:hidden">
 							{t("vocabulary.deck.customizeShort")}
 						</span>
@@ -282,7 +269,6 @@ export default function ReviewDeckCard({
 						style={{ width: `${(100 * masteredCount) / totalCount}%` }}
 					/>
 				</div>
-				{reviewNote ? <p className="text-xs">{reviewNote}</p> : null}
 			</div>
 		</Panel>
 	);

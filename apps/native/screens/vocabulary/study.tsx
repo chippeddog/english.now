@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import type { ComponentProps, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
@@ -8,7 +8,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
 import { Bar } from "@/components/ui/panel";
-import { openOnWeb } from "@/lib/open-on-web";
 import { COLORS, useThemeColors } from "@/lib/theme";
 import { trpc } from "@/lib/trpc";
 import {
@@ -105,13 +104,11 @@ export function StudySession() {
 	const insets = useSafeAreaInsets();
 	const colors = useThemeColors();
 	const vocabulary = useVocabulary();
-	const accessQuery = useQuery(trpc.vocabulary.getAccess.queryOptions());
 
 	const [queue, setQueue] = useState<VocabularyEntry[] | null>(null);
 	const [index, setIndex] = useState(0);
 	const [results, setResults] = useState({ known: 0, again: 0 });
 	const [isFinished, setIsFinished] = useState(false);
-	const [limitReached, setLimitReached] = useState(false);
 
 	const cardRef = useRef<FlashcardHandle>(null);
 	const startedAt = useRef(Date.now());
@@ -120,34 +117,16 @@ export function StudySession() {
 	const recordPracticeTime = useMutation(
 		trpc.practice.recordPracticeTime.mutationOptions({}),
 	);
-	const onReviewError = (error: { message: string }) => {
-		if (error.message.includes("FREE_VOCAB_REVIEW_LIMIT_REACHED")) {
-			setLimitReached(true);
-			setIsFinished(true);
-			wrapUp();
-		}
-	};
-	const reviewWord = useMutation(
-		trpc.vocabulary.reviewWord.mutationOptions({ onError: onReviewError }),
-	);
+	const reviewWord = useMutation(trpc.vocabulary.reviewWord.mutationOptions());
 	const reviewPhrase = useMutation(
-		trpc.vocabulary.reviewPhrase.mutationOptions({ onError: onReviewError }),
+		trpc.vocabulary.reviewPhrase.mutationOptions(),
 	);
-
-	const isReady = !vocabulary.isLoading && !accessQuery.isLoading;
 
 	// Snapshot the queue once so cards don't reshuffle as reviews land.
 	useEffect(() => {
-		if (queue !== null || !isReady) return;
-		const access = accessQuery.data;
-		const remaining =
-			access && !access.isPro && access.reviews.remaining != null
-				? access.reviews.remaining
-				: STUDY_SESSION_SIZE;
-		const limit = Math.min(STUDY_SESSION_SIZE, remaining);
-		setQueue(buildStudyQueue(vocabulary.all, limit));
-		if (limit === 0) setLimitReached(true);
-	}, [queue, isReady, accessQuery.data, vocabulary.all]);
+		if (queue !== null || vocabulary.isLoading) return;
+		setQueue(buildStudyQueue(vocabulary.all, STUDY_SESSION_SIZE));
+	}, [queue, vocabulary.isLoading, vocabulary.all]);
 
 	const reviewedCount = results.known + results.again;
 
@@ -206,26 +185,8 @@ export function StudySession() {
 			<StudyResults
 				known={results.known}
 				again={results.again}
-				limitReached={limitReached}
 				onDone={close}
-				onUpgrade={() => openOnWeb("/pricing")}
 			/>
-		);
-	} else if (limitReached) {
-		body = (
-			<CenteredMessage
-				icon="lock-closed-outline"
-				title="Daily limit reached"
-				message="You've used today's free reviews. Come back tomorrow or go Pro for unlimited reviews."
-			>
-				<Button
-					label="See Pro"
-					variant="brand"
-					size="lg"
-					onPress={() => openOnWeb("/pricing")}
-				/>
-				<Button label="Close" variant="soft" size="lg" onPress={close} />
-			</CenteredMessage>
 		);
 	} else if (!card) {
 		body = (

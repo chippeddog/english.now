@@ -323,7 +323,8 @@ export default function PracticeView({
 						</Button>
 						<Button
 							disabled={busy}
-							className="rounded-[10px] bg-[#172033] px-4 text-white hover:bg-[#293650] sm:h-10 sm:px-6 sm:text-base xl:h-11 xl:text-lg"
+							size="lg"
+							variant="default"
 							onClick={() => setDialog("finish")}
 						>
 							{t("tutor.finish")}

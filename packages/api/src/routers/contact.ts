@@ -1,4 +1,4 @@
-import { sendTransactionalEmail } from "@english.now/email";
+import { sendLoopsTransactionalEmail } from "@english.now/email";
 import { env } from "@english.now/env/server";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
@@ -26,8 +26,9 @@ export const contactRouter = router({
 			}),
 		)
 		.mutation(async ({ input }) => {
-			const subject = `Contact form: ${input.name}`;
-			const text = [
+			const senderName = singleLine(input.name);
+			const subject = `Contact form: ${senderName}`;
+			const message = [
 				`Name: ${input.name}`,
 				`Email: ${input.email}`,
 				"",
@@ -36,16 +37,21 @@ export const contactRouter = router({
 			].join("\n");
 
 			try {
-				await sendTransactionalEmail({
-					to: env.CONTACT_INBOX_EMAIL,
-					subject,
-					text,
-					replyTo: { email: input.email, name: input.name },
+				await sendLoopsTransactionalEmail({
+					transactionalId: env.LOOPS_CONTACT_TRANSACTIONAL_ID,
+					email: env.CONTACT_INBOX_EMAIL,
+					dataVariables: {
+						subject,
+						message,
+						senderName,
+						replyTo: input.email,
+					},
 				});
-			} catch {
+			} catch (error) {
 				throw new TRPCError({
 					code: "INTERNAL_SERVER_ERROR",
 					message: "Failed to send your message. Please try again later.",
+					cause: error,
 				});
 			}
 
@@ -64,8 +70,9 @@ export const contactRouter = router({
 			}),
 		)
 		.mutation(async ({ input }) => {
+			const senderName = singleLine(input.name);
 			const subject = `Business inquiry: ${singleLine(input.company)} (${input.teamSize} people)`;
-			const text = [
+			const message = [
 				`Name: ${input.name}`,
 				`Work email: ${input.email}`,
 				`Company: ${input.company}`,
@@ -77,16 +84,21 @@ export const contactRouter = router({
 			].join("\n");
 
 			try {
-				await sendTransactionalEmail({
-					to: env.CONTACT_INBOX_EMAIL,
-					subject,
-					text,
-					replyTo: { email: input.email, name: singleLine(input.name) },
+				await sendLoopsTransactionalEmail({
+					transactionalId: env.LOOPS_CONTACT_TRANSACTIONAL_ID,
+					email: env.CONTACT_INBOX_EMAIL,
+					dataVariables: {
+						subject,
+						message,
+						senderName,
+						replyTo: input.email,
+					},
 				});
-			} catch {
+			} catch (error) {
 				throw new TRPCError({
 					code: "INTERNAL_SERVER_ERROR",
 					message: "Failed to send your request. Please try again later.",
+					cause: error,
 				});
 			}
 

@@ -226,6 +226,7 @@ export const journeyRouter = router({
 				units: section.chapters.map(({ unit, lessons }) => ({
 					key: unit.key,
 					title: unit.title,
+					description: unit.description,
 					lessons: lessons.map(overview),
 				})),
 			})),

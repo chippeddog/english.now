@@ -3,11 +3,16 @@ import {
 	matchesVocabularyAnswer,
 } from "@english.now/api/services/vocabulary-practice";
 import { useTranslation } from "@english.now/i18n";
-import { CheckCircle2, Keyboard, Lightbulb } from "lucide-react";
 import type { ElementType } from "react";
 import { CefrBadge } from "@/components/dashboard/home/shared";
+import {
+	CheckCircleIcon,
+	KeyboardIcon,
+	LightbulbIcon,
+} from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import { CardExample, type ClipControls, ListenButton } from "./card-example";
+import { VocabularyStatusIcon } from "./mastery-indicator";
 import type { FlashcardItem } from "./types";
 
 const focusText =
@@ -86,7 +91,7 @@ export function CardAnswer({
 			{answer.trim() ? (
 				correct ? (
 					<p className="inline-flex items-center gap-1.5 font-medium text-emerald-700 text-sm">
-						<CheckCircle2 className="size-4" />
+						<CheckCircleIcon className="size-4" />
 						{t("vocabulary.session.matched")}
 					</p>
 				) : (
@@ -194,16 +199,9 @@ export default function LearningCard({
 				<div className="flex items-center justify-between gap-2 text-sm">
 					<CardLabel card={card} />
 					<span className="flex shrink-0 items-center gap-1.5 text-[#5B6478] text-xs">
-						<span
-							aria-hidden
-							className={cn(
-								"size-2 rounded-full",
-								isNew
-									? "bg-[#1D92FB]"
-									: card.isDue
-										? "bg-[#F59E0B]"
-										: "bg-[#8892A4]",
-							)}
+						<VocabularyStatusIcon
+							status={card.currentMastery}
+							isDue={!isNew && card.isDue}
 						/>
 						{status}
 					</span>
@@ -233,7 +231,7 @@ export default function LearningCard({
 						{recall ? (
 							<div className="flex w-full max-w-sm flex-col items-center gap-2">
 								<div className="relative w-full" dir="ltr">
-									<Keyboard
+									<KeyboardIcon
 										aria-hidden
 										className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3.5 size-[18px] text-[#5B6478]"
 									/>
@@ -271,7 +269,7 @@ export default function LearningCard({
 											onClick={onToggleHint}
 											className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg px-3 font-medium text-[#0062CC] text-sm outline-none hover:bg-[#EEF7FF] focus-visible:ring-2 focus-visible:ring-[#0062CC]"
 										>
-											<Lightbulb className="size-4" />
+											<LightbulbIcon className="size-4" />
 											{hintOpen
 												? t("vocabulary.session.hideHint")
 												: t("vocabulary.session.showHint")}

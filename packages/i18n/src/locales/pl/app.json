@@ -162,6 +162,53 @@
 		"words": "Słowa",
 		"phrases": "Zwroty",
 		"progress": "Postęp",
+		"addButton": "Dodaj",
+		"clearSearch": "Wyczyść wyszukiwanie",
+		"explore": {
+			"library": "Mój słownik",
+			"title": "Odkrywaj",
+			"level": "Poziom angielskiego",
+			"create": "Utwórz listę z AI",
+			"description": "Wybierz temat dla 10 fiszek na poziomie {{level}}. Lista zostanie zapisana w sekcji Odkrywaj.",
+			"topic": "Temat",
+			"example": "Np. meldowanie się w hotelu",
+			"include": "Zawartość",
+			"both": "Oba typy",
+			"generate": "Generuj listę",
+			"creating": "Tworzenie listy…",
+			"myLists": "Moje listy",
+			"createError": "Nie udało się utworzyć listy. Spróbuj ponownie.",
+			"rateLimit": "Poczekaj minutę przed utworzeniem kolejnej listy.",
+			"retryLists": "Wczytaj moje listy ponownie",
+			"remove": "Usunąć „{{title}}”?",
+			"removeHint": "Dodane fiszki pozostaną w Twoim słowniku.",
+			"deleteError": "Nie udało się usunąć listy. Spróbuj ponownie.",
+			"saved": "Zapisano {{count}} z {{total}}",
+			"add": "Dodaj „{{text}}” do słownika",
+			"addAll": "Dodaj wszystko ({{count}})",
+			"practice": "Ćwicz ({{count}})",
+			"remaining": "Pozostałe bezpłatne dodania na dziś ({{count}})",
+			"saveError": "Nie udało się zapisać fiszki. Spróbuj ponownie.",
+			"topics": {
+				"travel": "Podróże",
+				"food": "Jedzenie i napoje",
+				"conversation": "Pogawędki",
+				"work": "Praca",
+				"home": "W domu",
+				"entertainment": "Film i muzyka",
+				"shopping": "Zakupy",
+				"sports": "Sport",
+				"nature": "Przyroda"
+			}
+		},
+		"add": {
+			"limitReached": "Wykorzystano dzisiejszy darmowy limit.",
+			"alreadySaved": "Już jest w Twoim słowniku"
+		},
+		"detail": {
+			"listen": "Odsłuchaj „{{text}}”",
+			"stopAudio": "Zatrzymaj dźwięk"
+		},
 		"itemRow": {
 			"dueNow": "Na teraz",
 			"inHours": "Za {{count}}h",

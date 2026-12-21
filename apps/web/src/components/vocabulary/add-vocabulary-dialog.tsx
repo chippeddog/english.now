@@ -1,5 +1,4 @@
 import { useTranslation } from "@english.now/i18n";
-import { Loader2, Plus } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,6 +10,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import { LoaderIcon, PlusIcon } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -221,9 +221,9 @@ export default function AddVocabularyDialog({
 							className="h-11 cursor-pointer rounded-xl bg-[#0062CC] font-semibold text-white hover:bg-[#0056B3]"
 						>
 							{isPending ? (
-								<Loader2 className="size-4 motion-safe:animate-spin" />
+								<LoaderIcon className="size-4 motion-safe:animate-spin" />
 							) : (
-								<Plus className="size-4" />
+								<PlusIcon className="size-4" />
 							)}
 							{isPending
 								? t("vocabulary.add.adding")

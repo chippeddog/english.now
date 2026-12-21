@@ -14,19 +14,13 @@ import {
 	useNavigate,
 } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-	type ReactNode,
-	type PointerEvent as ReactPointerEvent,
-	useEffect,
-	useRef,
-	useState,
-} from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { FeedbackDialog } from "@/components/app/feedback-dialog";
 import Streak from "@/components/app/navbar/streak";
-import { UpgradeMascot } from "@/components/app/upgrade-mascot";
 import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
 import VoicesDialog from "@/components/dashboard/voices-dialog";
 import Logo from "@/components/logo";
+import { Button } from "@/components/ui/button";
 import {
 	Drawer,
 	DrawerContent,
@@ -58,6 +52,7 @@ import {
 	MessagePlusIcon,
 	SettingsIcon,
 	UserIcon,
+	ZapIcon,
 } from "@/components/ui/icons";
 import {
 	Popover,
@@ -72,13 +67,6 @@ import { getTodayIndex, getWeekDates } from "@/utils/date";
 import { useTRPC } from "@/utils/trpc";
 
 const MONTHLY_PLAN_PRICE = `$${(_plans.find((plan) => plan.key === "monthly")?.price ?? 9.99).toFixed(2)}`;
-
-const UPGRADE_CARD_SURFACE = {
-	background:
-		"linear-gradient(168deg, rgba(244, 250, 255, 0.96) 0%, rgba(231, 244, 255, 0.92) 55%, rgba(219, 239, 255, 0.96) 100%)",
-	boxShadow:
-		"inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(40, 164, 254, 0.14), 0 10px 22px -16px rgba(29, 146, 251, 0.42), 0 1px 2px rgba(23, 32, 51, 0.04)",
-} as const;
 
 const NAV_LINK_CLASS =
 	"group relative flex h-10 items-center gap-3 rounded-xl px-3 font-medium text-[#525D73] text-sm outline-none transition-[color,background-color,transform] duration-150 focus-visible:ring-[#28A4FE]/35 focus-visible:ring-[2px] active:scale-[0.985]";
@@ -351,12 +339,12 @@ function DailyGoalStat({
 							size={52}
 							strokeWidth={4.5}
 						/>
-						<span className="absolute font-semibold text-[#172033] text-sm tabular-nums leading-none">
+						<span className="absolute font-semibold text-sm tabular-nums leading-none">
 							{todayMinutes}
 						</span>
 					</div>
 					<div className="min-w-0 flex-1">
-						<p className="font-semibold text-[#172033] text-sm leading-snug">
+						<p className="font-semibold text-sm leading-snug">
 							{isComplete
 								? t("home.today.goalReached")
 								: t("home.today.goalLeft", { count: minutesLeft })}
@@ -371,107 +359,27 @@ function DailyGoalStat({
 	);
 }
 
-function UpgradeCard({
-	onUpgrade,
-	className,
-}: {
-	onUpgrade: () => void;
-	className?: string;
-}) {
+function UpgradeCard({ onUpgrade }: { onUpgrade: () => void }) {
 	const { t } = useTranslation("app");
-	const cardRef = useRef<HTMLDivElement | null>(null);
-	const [isCardHovered, setIsCardHovered] = useState(false);
-	const [isButtonHovered, setIsButtonHovered] = useState(false);
-	const [isButtonFocused, setIsButtonFocused] = useState(false);
-	const [burstKey, setBurstKey] = useState(0);
-	const [pointerOffset, setPointerOffset] = useState<{
-		x: number;
-		y: number;
-	} | null>(null);
-
-	const isButtonActive = isButtonHovered || isButtonFocused;
-	const isCardActive = isCardHovered || isButtonFocused;
-
-	const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-		const el = cardRef.current;
-		if (!el) return;
-		const rect = el.getBoundingClientRect();
-		const isRtl =
-			typeof window !== "undefined" &&
-			window.getComputedStyle(el).direction === "rtl";
-		// Approximate mascot face center inside the card
-		const mascotX = isRtl ? rect.left + 16 : rect.right - 16;
-		const mascotY = rect.bottom - 62;
-		const rawDx = event.clientX - mascotX;
-		const dx = isRtl ? -rawDx : rawDx;
-		const dy = event.clientY - mascotY;
-		const dist = Math.hypot(dx, dy) || 1;
-		const strength = Math.min(dist / 110, 1);
-
-		setPointerOffset({
-			x: (dx / dist) * strength,
-			y: (dy / dist) * strength,
-		});
-	};
-
-	const handlePointerLeave = () => {
-		setIsCardHovered(false);
-		setIsButtonHovered(false);
-		setPointerOffset(null);
-	};
 
 	return (
-		<div
-			ref={cardRef}
-			style={UPGRADE_CARD_SURFACE}
-			onPointerEnter={() => setIsCardHovered(true)}
-			onPointerMove={handlePointerMove}
-			onPointerLeave={handlePointerLeave}
-			className={cn(
-				"group/upgrade relative isolate overflow-hidden rounded-2xl border border-[#28A4FE]/28 p-3.5 text-left transition-[border-color,box-shadow] duration-200 hover:border-[#28A4FE]/44",
-				className,
-			)}
+		<Button
+			variant="ghost"
+			aria-haspopup="dialog"
+			onClick={onUpgrade}
+			className="w-full touch-manipulation gap-2 rounded-xl border border-sky-top/20 bg-sky-top/8 px-2.5 py-2 text-start text-cobalt hover:border-sky-top/40 hover:bg-sky-top/12 lg:ps-3 lg:pe-2"
 		>
-			<div
-				aria-hidden="true"
-				className="-z-10 pointer-events-none absolute inset-0 bg-[radial-gradient(80%_75%_at_92%_6%,rgba(40,164,254,0.22)_0%,rgba(40,164,254,0)_72%)] opacity-85 transition-opacity duration-300 group-hover/upgrade:opacity-100"
-			/>
-			<UpgradeMascot
-				isCardActive={isCardActive}
-				isButtonActive={isButtonActive}
-				pointerOffset={pointerOffset}
-				burstKey={burstKey}
-				className="-end-3 absolute bottom-[43px] z-[5] h-[57px] w-[50px]"
-			/>
-			<div className="relative z-10 flex items-start justify-between gap-2 pe-9">
-				<div className="font-semibold text-[#172033] text-[15px] leading-[1.2] tracking-[-0.02em]">
-					{t("nav.upgradeCard.title")}
-				</div>
-			</div>
-
-			<div className="relative z-10 mt-2.5 flex flex-wrap items-baseline gap-x-1 pe-11 text-[#172033] tabular-nums leading-tight">
-				<span className="font-semibold text-[15px] tracking-[-0.015em]">
-					{t("nav.upgradeCard.trialPrice")}
+			<ZapIcon variant="filled" className="size-5 text-cobalt" />
+			<span className="min-w-0 flex-1 text-balance">
+				<span className="mb-0.5 block font-semibold leading-snug">
+					{t("nav.upgrade")}
 				</span>
-				<span className="font-medium text-[#172033]/85 text-xs">
-					{t("nav.upgradeCard.thenPrice", { price: MONTHLY_PLAN_PRICE })}
+				<span className="block text-xs tabular-nums">
+					<bdi>{t("nav.upgradeCard.subtitle")}</bdi>{" "}
 				</span>
-			</div>
-			<button
-				type="button"
-				onPointerEnter={() => setIsButtonHovered(true)}
-				onPointerLeave={() => setIsButtonHovered(false)}
-				onFocus={() => setIsButtonFocused(true)}
-				onBlur={() => setIsButtonFocused(false)}
-				onClick={() => {
-					setBurstKey((k) => k + 1);
-					onUpgrade();
-				}}
-				className="relative z-10 mt-3 inline-flex h-9 w-full cursor-pointer touch-manipulation items-center justify-center overflow-hidden rounded-xl border border-[#28A4FE]/22 bg-white px-3 font-semibold text-[#172033] text-[13px] shadow-[0_2px_0_rgba(23,32,51,0.06),0_4px_12px_-4px_rgba(29,146,251,0.2)] outline-none transition-all duration-150 [-webkit-tap-highlight-color:transparent] hover:border-[#28A4FE]/38 hover:bg-[#FCFEFF] hover:shadow-[0_2px_0_rgba(29,146,251,0.14),0_6px_14px_-4px_rgba(29,146,251,0.26)] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[3px] active:translate-y-px active:shadow-[0_1px_0_rgba(23,32,51,0.06)]"
-			>
-				{t("nav.upgrade")}
-			</button>
-		</div>
+			</span>
+			<ChevronRightIcon className="size-4 lg:hidden rtl:rotate-180" />
+		</Button>
 	);
 }
 
@@ -782,7 +690,7 @@ function AccountSheet({
 									className="size-12 text-sm"
 								/>
 								<div className="min-w-0 flex-1">
-									<div className="truncate font-semibold text-[#172033]">
+									<div className="truncate font-semibold">
 										{session.user.name}
 									</div>
 									<div className="truncate text-[#5B6478] text-sm">

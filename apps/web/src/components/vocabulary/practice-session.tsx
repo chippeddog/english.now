@@ -7,20 +7,20 @@ import {
 import { useTranslation } from "@english.now/i18n";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import {
-	Check,
-	Eye,
-	Loader2,
-	RotateCcw,
-	Volume2,
-	VolumeX,
-	X,
-} from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { type KeyboardEvent, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Panel } from "@/components/dashboard/home/shared";
 import { Button } from "@/components/ui/button";
+import {
+	CheckIcon,
+	EyeIcon,
+	LoaderIcon,
+	RotateCcwIcon,
+	VolumeIcon,
+	VolumeOffIcon,
+	XIcon,
+} from "@/components/ui/icons";
 import { usePracticeTimer } from "@/hooks/use-practice-timer";
 import { cn } from "@/lib/utils";
 import { useTRPC } from "@/utils/trpc";
@@ -129,7 +129,7 @@ function RatingActions({
 							>
 								{label}
 								{pending?.id === grade.id ? (
-									<Loader2 className="size-3.5 motion-safe:animate-spin" />
+									<LoaderIcon className="size-3.5 motion-safe:animate-spin" />
 								) : (
 									<kbd className="hidden size-4.5 items-center justify-center rounded border border-[rgba(23,32,51,0.14)] font-medium font-sans text-[#5B6478] text-[11px] sm:inline-flex">
 										{i + 1}
@@ -152,23 +152,20 @@ function Results({
 	audio,
 	onClose,
 	onRestart,
-	remaining,
 }: {
 	reviewed: ReviewedEntry[];
 	audio: ClipControls;
 	onClose: () => void;
 	onRestart: Restart;
-	remaining: number | null;
 }) {
 	const { t } = useTranslation("app");
 	const missed = reviewed.filter(({ grade }) => grade.id === "again");
 	const replay = missed.length ? missed : reviewed;
-	const available = replay.slice(0, remaining ?? replay.length);
 	return (
 		<div className="mx-auto my-auto w-full max-w-lg px-4 pt-6 pb-12">
 			<div className="text-center" aria-live="polite">
 				<div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-emerald-50">
-					<Check className="size-8 text-emerald-700" strokeWidth={2.5} />
+					<CheckIcon className="size-8 text-emerald-700" strokeWidth={2.5} />
 				</div>
 				<h2 className="font-geist-serif text-3xl text-[#172033] leading-tight tracking-[-0.03em] sm:text-4xl">
 					{t("vocabulary.session.completeTitle")}
@@ -238,11 +235,6 @@ function Results({
 					})}
 				</ul>
 			</Panel>
-			{!available.length ? (
-				<p className="mt-4 text-center text-[#5B6478] text-sm">
-					{t("vocabulary.deck.limitReached")}
-				</p>
-			) : null}
 			<div className="mt-5 flex flex-col-reverse gap-2.5 sm:flex-row">
 				<Button
 					type="button"
@@ -252,19 +244,19 @@ function Results({
 				>
 					{t("vocabulary.session.done")}
 				</Button>
-				{available.length > 0 ? (
+				{replay.length > 0 ? (
 					<Button
 						type="button"
-						onClick={() => onRestart(available.map(({ card }) => card))}
+						onClick={() => onRestart(replay.map(({ card }) => card))}
 						className="h-12 cursor-pointer rounded-xl bg-[#0062CC] text-white hover:bg-[#0056B3] sm:flex-1"
 					>
-						<RotateCcw className="size-4" />
+						<RotateCcwIcon className="size-4" />
 						{missed.length
 							? t("vocabulary.session.reviewMissed", {
-									count: available.length,
+									count: replay.length,
 								})
 							: t("vocabulary.session.practiceAgainCount", {
-									count: available.length,
+									count: replay.length,
 								})}
 					</Button>
 				) : null}
@@ -279,16 +271,12 @@ export default function PracticeSession({
 	onClose,
 	onRestart,
 	onComplete,
-	onLimitReached,
-	reviewsRemaining,
 }: {
 	cards: FlashcardItem[];
 	direction: PracticeDirection;
 	onClose: () => void;
 	onRestart: Restart;
 	onComplete: () => void;
-	onLimitReached: () => void;
-	reviewsRemaining: number | null;
 }) {
 	const trpc = useTRPC();
 	const { t } = useTranslation("app");
@@ -405,17 +393,6 @@ export default function PracticeSession({
 		} catch (error) {
 			if (
 				error instanceof Error &&
-				error.message.includes("FREE_VOCAB_REVIEW_LIMIT_REACHED")
-			) {
-				if (reviewed.length) finish();
-				else
-					void queryClient.invalidateQueries({
-						queryKey: trpc.vocabulary.getAccess.queryKey(),
-					});
-				toast.error(t("vocabulary.session.reviewLimitToast"));
-				onLimitReached();
-			} else if (
-				error instanceof Error &&
 				error.message.includes("VOCABULARY_REVIEW_CHANGED")
 			) {
 				if (reviewed.length) finish();
@@ -500,7 +477,7 @@ export default function PracticeSession({
 							aria-label={t("vocabulary.session.close")}
 							className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#5B6478] outline-none hover:bg-[rgba(23,32,51,0.06)] focus-visible:ring-2 focus-visible:ring-[#0062CC] disabled:opacity-50"
 						>
-							<X className="size-5" />
+							<XIcon className="size-5" />
 						</button>
 						{card ? (
 							<>
@@ -537,9 +514,9 @@ export default function PracticeSession({
 									)}
 								>
 									{autoPlay ? (
-										<Volume2 className="size-4" />
+										<VolumeIcon className="size-4" />
 									) : (
-										<VolumeX className="size-4" />
+										<VolumeOffIcon className="size-4" />
 									)}
 									<span className="hidden sm:inline">
 										{t("vocabulary.session.autoPlayShort")}
@@ -587,7 +564,7 @@ export default function PracticeSession({
 											onClick={reveal}
 											className="h-13 w-full cursor-pointer rounded-2xl bg-[#0062CC] font-semibold text-base text-white hover:bg-[#0056B3] focus-visible:ring-[#0062CC] sm:max-w-sm"
 										>
-											{answer.trim() ? <Check /> : <Eye />}
+											{answer.trim() ? <CheckIcon /> : <EyeIcon />}
 											{answer.trim()
 												? t("vocabulary.session.check")
 												: t("vocabulary.session.reveal")}
@@ -613,11 +590,6 @@ export default function PracticeSession({
 								audio={audio}
 								onClose={close}
 								onRestart={onRestart}
-								remaining={
-									reviewsRemaining == null
-										? null
-										: Math.max(0, reviewsRemaining - reviewed.length)
-								}
 							/>
 						)}
 					</div>
