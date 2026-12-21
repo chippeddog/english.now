@@ -1,6 +1,6 @@
 import { useTranslation } from "@english.now/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { TutorPicker } from "@/components/tutor/tutor-picker";
+import { TutorPracticeSetup } from "@/components/tutor/tutor-practice-setup";
 import { ChevronLeftIcon, HistoryIcon } from "@/components/ui/icons";
 
 export const Route = createFileRoute("/_dashboard/practice/tutor")({
@@ -35,7 +35,7 @@ function TutorPracticePage() {
 			<h1 className="mb-6 hidden font-geist-serif text-3xl leading-tight tracking-[-0.03em] sm:text-4xl md:block">
 				{t("tutor.title")}
 			</h1>
-			<TutorPicker />
+			<TutorPracticeSetup />
 		</div>
 	);
 }

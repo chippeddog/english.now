@@ -13,6 +13,7 @@ build
 .env*.local
 
 # IDEs, editors, and local agent tooling
+.agents
 .cursor
 .codex
 .vscode/*

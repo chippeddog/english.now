@@ -2,6 +2,7 @@ import { and, db, eq, sql, userActivity, userProfile } from "@english.now/db";
 import { z } from "zod";
 import { protectedProcedure, router } from "../index";
 import { timeZoneSchema } from "../lib/timezone";
+import { CALL_TUTORS } from "../services/call-tutors";
 import {
 	getLessonAccessSummary,
 	getPracticeAccessSummary,
@@ -161,6 +162,7 @@ export const profileRouter = router({
 				goal: z.string().max(200).optional(),
 				timezone: timeZoneSchema.optional(),
 				voiceModel: z.string().max(64).optional(),
+				preferredTutorId: z.enum(CALL_TUTORS.map(({ id }) => id)).optional(),
 			}),
 		)
 		.mutation(async ({ ctx, input }) => {
@@ -181,6 +183,8 @@ export const profileRouter = router({
 				);
 			}
 			if (input.voiceModel !== undefined) updates.voiceModel = input.voiceModel;
+			if (input.preferredTutorId !== undefined)
+				updates.preferredTutorId = input.preferredTutorId;
 
 			await db
 				.update(userProfile)

@@ -31,6 +31,7 @@ import {
 	SettingsRow,
 } from "@/components/settings/settings-primitives";
 import { StudyPlanRows } from "@/components/settings/study-plan-rows";
+import { TutorPreference } from "@/components/settings/tutor-preference";
 import { useUpdateProfile } from "@/components/settings/use-update-profile";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -361,6 +362,11 @@ function RouteComponent() {
 					</div>
 				)}
 			</PanelGroup>
+
+			<TutorPreference
+				preferredTutorId={profile?.preferredTutorId}
+				isLoading={isProfileLoading}
+			/>
 
 			<PanelGroup
 				id="settings-learning"

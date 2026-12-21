@@ -13,8 +13,17 @@ import { capabilities, env } from "@english.now/env/server";
 import { type BetterAuthOptions, betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError } from "better-auth/api";
+import {
+	removeDeletedUserFromLoops,
+	shouldDeleteLoopsContactOnUserDelete,
+	shouldSyncLoopsContactOnUserCreate,
+	shouldSyncLoopsContactOnUserUpdate,
+	syncSignupContactToLoops,
+	syncUpdatedNameToLoops,
+} from "./loops-contact";
 
 const isDevelopment = env.NODE_ENV === "development";
+const requireEmailVerification = capabilities.email;
 
 // Paddle keeps billing these, and the subscription row cascades away with the user.
 const BILLABLE_SUBSCRIPTION_STATUSES = [
@@ -57,7 +66,7 @@ export const auth = betterAuth<BetterAuthOptions>({
 	databaseHooks: {
 		user: {
 			create: {
-				after: async (user) => {
+				after: async (user, context) => {
 					await db
 						.insert(userProfile)
 						.values({
@@ -65,6 +74,30 @@ export const auth = betterAuth<BetterAuthOptions>({
 							userId: user.id as string,
 						})
 						.onConflictDoNothing({ target: userProfile.userId });
+
+					if (
+						shouldSyncLoopsContactOnUserCreate({
+							emailVerified: user.emailVerified,
+							requireEmailVerification,
+							path: context?.path,
+						})
+					) {
+						syncSignupContactToLoops(user, context);
+					}
+				},
+			},
+			update: {
+				after: async (user, context) => {
+					if (
+						shouldSyncLoopsContactOnUserUpdate({
+							emailVerified: user.emailVerified,
+							requireEmailVerification,
+							path: context?.path,
+							body: context?.body,
+						})
+					) {
+						syncUpdatedNameToLoops(user, context);
+					}
 				},
 			},
 		},
@@ -106,12 +139,22 @@ export const auth = betterAuth<BetterAuthOptions>({
 					});
 				}
 			},
+			afterDelete: async (user) => {
+				if (
+					shouldDeleteLoopsContactOnUserDelete({
+						emailVerified: user.emailVerified,
+						requireEmailVerification,
+					})
+				) {
+					removeDeletedUserFromLoops(user);
+				}
+			},
 		},
 	},
 	emailAndPassword: {
 		enabled: true,
 		// Without an email provider, verification links could never be delivered.
-		requireEmailVerification: capabilities.email,
+		requireEmailVerification,
 		// Keep in sync with the password rules in the web and native auth forms.
 		minPasswordLength: 8,
 		maxPasswordLength: 128,
@@ -132,6 +175,9 @@ export const auth = betterAuth<BetterAuthOptions>({
 	},
 	emailVerification: {
 		autoSignInAfterVerification: true,
+		afterEmailVerification: async (user) => {
+			syncSignupContactToLoops(user);
+		},
 		sendVerificationEmail: async ({ user, url, token }) => {
 			void sendLoopsTransactionalEmail({
 				transactionalId: env.LOOPS_VERIFY_EMAIL_TRANSACTIONAL_ID,

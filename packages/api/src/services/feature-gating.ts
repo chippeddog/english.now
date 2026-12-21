@@ -2,7 +2,6 @@ import type { FeatureUsageType } from "@english.now/db";
 import {
 	FREE_CONVERSATION_MAX_AI_REPLIES,
 	FREE_DAILY_NEW_LESSON_STARTS,
-	FREE_DAILY_VOCAB_ADDS_LIMIT,
 	FREE_PRONUNCIATION_MAX_ATTEMPTS,
 	FREE_WEEKLY_PRACTICE_SESSIONS,
 	PRO_PRONUNCIATION_MAX_ATTEMPTS,
@@ -165,25 +164,21 @@ export async function getVocabularyAccessSummary(
 	userId: string,
 ): Promise<VocabularyAccessSummary> {
 	const subscription = await getSubscriptionSummaryForUser(userId);
-	const addsUsed = await getDailyFeatureUsageTotal(userId, "vocabulary_add");
+	// Vocabulary adds and reviews are unlimited on all plans; kept for older mobile clients.
+	const unlimited: DailyLimitAccessSummary = {
+		isPro: subscription.isPro,
+		limit: null,
+		used: 0,
+		remaining: null,
+		hasAccess: true,
+		reason: subscription.isPro ? "pro" : "free_available",
+		latestResourceId: null,
+	};
 
 	return {
 		isPro: subscription.isPro,
-		adds: buildDailyAccessSummary({
-			isPro: subscription.isPro,
-			used: addsUsed,
-			limit: FREE_DAILY_VOCAB_ADDS_LIMIT,
-		}),
-		// Vocabulary reviews are unlimited on all plans; kept for older mobile clients.
-		reviews: {
-			isPro: subscription.isPro,
-			limit: null,
-			used: 0,
-			remaining: null,
-			hasAccess: true,
-			reason: subscription.isPro ? "pro" : "free_available",
-			latestResourceId: null,
-		},
+		adds: unlimited,
+		reviews: unlimited,
 	};
 }
 
@@ -333,18 +328,6 @@ export function consumeLessonStart(
 		"lesson_start",
 		{ period: "day", max: FREE_DAILY_NEW_LESSON_STARTS },
 		{ resourceId: lessonId, metadata, freeIfResourceUsedToday: true },
-	);
-}
-
-export function consumeVocabularyAdd(
-	userId: string,
-	options: ConsumeOptions = {},
-) {
-	return consumeWithLimit(
-		userId,
-		"vocabulary_add",
-		{ period: "day", max: FREE_DAILY_VOCAB_ADDS_LIMIT },
-		options,
 	);
 }
 

@@ -57,6 +57,8 @@ export const env = createEnv({
 		LOOPS_VERIFY_EMAIL_TRANSACTIONAL_ID: z.string().optional(),
 		LOOPS_RESET_PASSWORD_TRANSACTIONAL_ID: z.string().optional(),
 		LOOPS_CONTACT_TRANSACTIONAL_ID: z.string().optional(),
+		// Optional Loops mailing list ID (or comma-separated IDs) to subscribe new users to after signup.
+		LOOPS_SIGNUP_MAILING_LIST_ID: z.string().optional(),
 		CONTACT_INBOX_EMAIL: z.email().default("hello@english.now"),
 
 		// Web billing.

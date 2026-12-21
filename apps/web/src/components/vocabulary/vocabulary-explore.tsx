@@ -8,7 +8,6 @@ import {
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { CefrBadge, RULE } from "@/components/dashboard/home/shared";
-import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
 import { LEVELS } from "@/components/onboarding/onboarding-data";
 import { Button } from "@/components/ui/button";
 import {
@@ -71,12 +70,11 @@ function entryKey(kind: VocabItem["kind"], text: string) {
 	return `${kind}:${normalize(text).replace(/[.!?]+$/, "")}`;
 }
 
-function useSetSave(addsRemaining: number | null) {
+function useSetSave() {
 	const { t } = useTranslation("app");
 	const client = useTRPCClient();
 	const trpc = useTRPC();
 	const queryClient = useQueryClient();
-	const { openDialog } = useUpgradeDialog();
 	const [completed, setCompleted] = useState(0);
 	const mutationKey = [...trpc.vocabulary.pathKey(), "addSet"];
 	const busy = useIsMutating({ mutationKey }) > 0;
@@ -85,11 +83,9 @@ function useSetSave(addsRemaining: number | null) {
 		onMutate: () => {
 			toast.dismiss("vocabulary-set-error");
 			setCompleted(0);
-			return { addsRemaining };
 		},
 		mutationFn: async (entries: Entry[]) => {
-			// Each add uses the same server quota as a manual save. Stop on the
-			// first failure and refresh even a partially saved set.
+			// Stop on the first failure and refresh even a partially saved set.
 			for (const [index, entry] of entries.entries()) {
 				if (entry.kind === "word") {
 					await client.vocabulary.addWord.mutate({
@@ -105,27 +101,18 @@ function useSetSave(addsRemaining: number | null) {
 				setCompleted(index + 1);
 			}
 		},
-		onError: (error) => {
-			if (error.message.includes("FREE_VOCAB_ADD_LIMIT_REACHED")) {
-				openDialog();
-			} else {
-				toast.error(t("vocabulary.explore.saveError"), {
-					id: "vocabulary-set-error",
-				});
-			}
+		onError: () => {
+			toast.error(t("vocabulary.explore.saveError"), {
+				id: "vocabulary-set-error",
+			});
 		},
 		onSettled: () =>
 			queryClient.invalidateQueries({ queryKey: trpc.vocabulary.pathKey() }),
 	});
 	const pending = save.isPending ? save.variables : [];
-	const initialAllowance = save.isPending ? save.context?.addsRemaining : null;
 	return {
 		add: save.mutate,
 		busy,
-		remaining:
-			initialAllowance == null
-				? addsRemaining
-				: Math.max(0, initialAllowance - completed),
 		batch: pending.length > 1,
 		current: pending[completed]?.text,
 		added: new Set(pending.slice(0, completed).map(({ text }) => text)),
@@ -154,15 +141,10 @@ function Cover({
 
 type ExploreProps = {
 	items: VocabItem[];
-	addsRemaining: number | null;
 	onPractice: (items: VocabItem[]) => void;
 };
 
-export default function VocabularyExplore({
-	items,
-	addsRemaining,
-	onPractice,
-}: ExploreProps) {
+export default function VocabularyExplore({ items, onPractice }: ExploreProps) {
 	const { t } = useTranslation("app");
 	const trpc = useTRPC();
 	const { data: profile } = useQuery(trpc.profile.get.queryOptions());
@@ -179,9 +161,9 @@ export default function VocabularyExplore({
 			),
 		[items],
 	);
-	const save = useSetSave(addsRemaining);
+	const save = useSetSave();
 
-	const setProps = { save, addsRemaining, onPractice };
+	const setProps = { save, onPractice };
 	function getCards(entries: Entry[]) {
 		return entries.map((entry) => ({
 			...entry,
@@ -347,13 +329,11 @@ function SetContent({ title, position, level, ...props }: SetContentProps) {
 	);
 }
 
-function SetCards({ cards, save, addsRemaining, onPractice }: SetProps) {
+function SetCards({ cards, save, onPractice }: SetProps) {
 	const { t } = useTranslation("app");
-	const { openDialog } = useUpgradeDialog();
 	const audio = useVocabularyAudio();
 	const missing = cards.filter(({ item }) => !item);
 	const saved = cards.flatMap(({ item }) => (item ? [item] : []));
-	const canAddAll = addsRemaining === null || addsRemaining >= missing.length;
 	return (
 		<>
 			<div className="min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-5">
@@ -372,9 +352,7 @@ function SetCards({ cards, save, addsRemaining, onPractice }: SetProps) {
 										entry={entry}
 										audio={audio}
 										save={save}
-										onAdd={() =>
-											addsRemaining === 0 ? openDialog() : save.add([entry])
-										}
+										onAdd={() => save.add([entry])}
 									/>
 								))}
 							</ul>
@@ -383,19 +361,12 @@ function SetCards({ cards, save, addsRemaining, onPractice }: SetProps) {
 				})}
 			</div>
 			<div className={cn("space-y-2 border-t p-4 sm:px-5", RULE)}>
-				{save.remaining !== null && missing.length > 0 && (
-					<p className="text-center text-[#5B6478] text-sm">
-						{save.remaining === 0
-							? t("vocabulary.add.limitReached")
-							: t("vocabulary.explore.remaining", { count: save.remaining })}
-					</p>
-				)}
 				<div className="flex flex-wrap gap-2">
 					{saved.length > 0 && (
 						<DialogClose asChild>
 							<Button
 								size="lg"
-								variant={missing.length && canAddAll ? "outline" : "default"}
+								variant={missing.length ? "outline" : "default"}
 								className="flex-1"
 								disabled={save.busy}
 								onClick={() => onPractice(saved)}
@@ -405,7 +376,7 @@ function SetCards({ cards, save, addsRemaining, onPractice }: SetProps) {
 							</Button>
 						</DialogClose>
 					)}
-					{missing.length > 0 && canAddAll && (
+					{missing.length > 0 && (
 						<Button
 							size="lg"
 							className="flex-1"

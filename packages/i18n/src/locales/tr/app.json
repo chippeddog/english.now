@@ -187,7 +187,6 @@
 			"add": "“{{text}}” ifadesini sözlüğüme ekle",
 			"addAll": "Tümünü ekle ({{count}})",
 			"practice": "Pratik yap ({{count}})",
-			"remaining": "Bugün {{count}} kart daha ücretsiz ekleyebilirsin.",
 			"saveError": "Kart kaydedilemedi. Tekrar dene.",
 			"topics": {
 				"travel": "Seyahat",
@@ -202,7 +201,6 @@
 			}
 		},
 		"add": {
-			"limitReached": "Bugünkü ücretsiz ekleme sınırına ulaştın.",
 			"alreadySaved": "Zaten sözlüğünde"
 		},
 		"detail": {
@@ -552,6 +550,16 @@
 		"pickerTitle": "Bir eğitmeni ara",
 		"pickerSubtitle": "Gerçek zamanlı sesli aramada bir eğitmenle yüksek sesle konuşun. Telefonu kapattığınızda, İngilizceniz hakkında bir inceleme alırsınız.",
 		"backToPractice": "Pratiğe geri dön",
+		"myTutor": "Eğitmenim",
+		"tutorSaveError": "Seçimin kaydedilemedi. Tekrar bir eğitmen seç.",
+		"tutorPreference": "Seçimin yeni oturumlarda geçerli olur. İstediğin zaman değiştirebilirsin.",
+		"practiceWith": "{{name}} ile pratik yap",
+		"styles": {
+			"emma": "Samimi ve teşvik edici",
+			"jack": "Günlük sohbetler",
+			"priya": "Sabırlı ve anlaşılır",
+			"leo": "İş ve mülakat koçu"
+		},
 		"chooseTutor": "Eğitmenini seç",
 		"chooseTopic": "Ne hakkında konuşmak istersiniz?",
 		"anyTopic": "Herhangi bir şey",

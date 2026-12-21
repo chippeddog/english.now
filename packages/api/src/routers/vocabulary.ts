@@ -17,11 +17,7 @@ import {
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { protectedProcedure, rateLimitedProcedure, router } from "../index";
-import {
-	consumeVocabularyAdd,
-	getVocabularyAccessSummary,
-} from "../services/feature-gating";
-import { releaseFeatureUsage } from "../services/feature-usage";
+import { getVocabularyAccessSummary } from "../services/feature-gating";
 import {
 	createVocabularyListInput,
 	generateVocabularyList,
@@ -48,24 +44,6 @@ async function getUserLanguage(userId: string): Promise<string> {
 		.where(eq(userProfile.userId, userId))
 		.limit(1);
 	return profile?.nativeLanguage ?? "uk";
-}
-
-async function reserveVocabularyAdd(
-	userId: string,
-	resourceId: string,
-	metadata: Record<string, unknown>,
-) {
-	const { consumed, access } = await consumeVocabularyAdd(userId, {
-		resourceId,
-		metadata,
-	});
-	if (!consumed) {
-		throw new TRPCError({
-			code: "FORBIDDEN",
-			message: "FREE_VOCAB_ADD_LIMIT_REACHED",
-			cause: access,
-		});
-	}
 }
 
 type VocabularyTable = typeof userWord | typeof userPhrase;
@@ -372,16 +350,6 @@ export const vocabularyRouter = router({
 		)
 		.mutation(async ({ ctx, input }) => {
 			const userId = ctx.session.user.id;
-			const access = await getVocabularyAccessSummary(userId);
-
-			if (!access.isPro && !access.adds.hasAccess) {
-				throw new TRPCError({
-					code: "FORBIDDEN",
-					message: "FREE_VOCAB_ADD_LIMIT_REACHED",
-					cause: access,
-				});
-			}
-
 			const isEnglish = await validateEnglishWord(input.word);
 			if (!isEnglish) {
 				throw new TRPCError({
@@ -395,14 +363,8 @@ export const vocabularyRouter = router({
 			const wordId = await getOrCreateWord(input.word);
 			await ensureWordTranslation(wordId, language);
 
-			const resourceId = `word:${wordId}`;
-			await reserveVocabularyAdd(userId, resourceId, {
-				wordId,
-				source: input.source,
-			});
-
 			const id = crypto.randomUUID();
-			const inserted = await db
+			await db
 				.insert(userWord)
 				.values({
 					id,
@@ -411,16 +373,7 @@ export const vocabularyRouter = router({
 					mastery: "new",
 					source: input.source,
 				})
-				.onConflictDoNothing()
-				.returning({ id: userWord.id });
-
-			if (!inserted[0]) {
-				await releaseFeatureUsage({
-					userId,
-					feature: "vocabulary_add",
-					resourceId,
-				});
-			}
+				.onConflictDoNothing();
 
 			return { id, wordId };
 		}),
@@ -599,16 +552,6 @@ export const vocabularyRouter = router({
 		)
 		.mutation(async ({ ctx, input }) => {
 			const userId = ctx.session.user.id;
-			const access = await getVocabularyAccessSummary(userId);
-
-			if (!access.isPro && !access.adds.hasAccess) {
-				throw new TRPCError({
-					code: "FORBIDDEN",
-					message: "FREE_VOCAB_ADD_LIMIT_REACHED",
-					cause: access,
-				});
-			}
-
 			const isEnglish = await validateEnglishPhrase(input.phrase);
 			if (!isEnglish) {
 				throw new TRPCError({
@@ -622,14 +565,8 @@ export const vocabularyRouter = router({
 			const phraseId = await getOrCreatePhrase(input.phrase);
 			await ensurePhraseTranslation(phraseId, language);
 
-			const resourceId = `phrase:${phraseId}`;
-			await reserveVocabularyAdd(userId, resourceId, {
-				phraseId,
-				source: input.source,
-			});
-
 			const id = crypto.randomUUID();
-			const inserted = await db
+			await db
 				.insert(userPhrase)
 				.values({
 					id,
@@ -638,16 +575,7 @@ export const vocabularyRouter = router({
 					mastery: "new",
 					source: input.source,
 				})
-				.onConflictDoNothing()
-				.returning({ id: userPhrase.id });
-
-			if (!inserted[0]) {
-				await releaseFeatureUsage({
-					userId,
-					feature: "vocabulary_add",
-					resourceId,
-				});
-			}
+				.onConflictDoNothing();
 
 			return { id, phraseId };
 		}),

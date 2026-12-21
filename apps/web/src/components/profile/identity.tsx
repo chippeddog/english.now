@@ -37,7 +37,7 @@ export function ProfileAvatar({
 			aria-hidden="true"
 			className={cn(
 				style,
-				"flex select-none items-center justify-center bg-[#172033] font-semibold text-sm text-white",
+				"flex select-none items-center justify-center font-semibold text-sm",
 			)}
 		>
 			{getInitials(name) || "?"}
@@ -59,7 +59,7 @@ export function ProfileIdentity({
 	return (
 		<div className="flex flex-wrap items-center gap-3 p-4 sm:gap-x-4 sm:p-5">
 			<ProfileAvatar name={user.name} image={user.image} />
-			<div className="min-w-0 flex-1 basis-32 [overflow-wrap:anywhere]">
+			<div className="wrap-anywhere min-w-0 flex-1 basis-32">
 				<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
 					<span className="font-semibold text-base tracking-[-0.012em]">
 						{user.name}

@@ -7,7 +7,7 @@ import { ProfileIdentity } from "@/components/profile/identity";
 import DailyPracticeTime from "@/components/profile/practice-time";
 import RecentSessions from "@/components/profile/recent-sessions";
 import { Button } from "@/components/ui/button";
-import { SettingsIcon, SparklesIcon } from "@/components/ui/icons";
+import { SettingsIcon, ZapIcon } from "@/components/ui/icons";
 import { useCapabilities } from "@/hooks/use-capabilities";
 import { cn } from "@/lib/utils";
 import { useTRPC } from "@/utils/trpc";
@@ -79,14 +79,13 @@ function RouteComponent() {
 								onClick={openUpgradeDialog}
 								className="cursor-pointer rounded-[10px] bg-[#EEF7FF] text-[#0062CC] hover:bg-[#E1F1FF] hover:text-[#0062CC] max-sm:w-full"
 							>
-								<SparklesIcon className="size-4" />
+								<ZapIcon className="size-4" />
 								{t("nav.upgrade")}
 							</Button>
 						)
 					}
 				/>
 			</PanelGroup>
-
 			<DailyPracticeTime
 				practiceData={practice.data}
 				dailyGoal={profile?.dailyGoal ?? 5}

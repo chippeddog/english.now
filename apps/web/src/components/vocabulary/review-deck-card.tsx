@@ -1,9 +1,10 @@
 import { useTranslation } from "@english.now/i18n";
 import { Panel, RULE } from "@/components/dashboard/home/shared";
 import { Button } from "@/components/ui/button";
-import { CheckIcon, SlidersHorizontalIcon } from "@/components/ui/icons";
+import { SlidersHorizontalIcon } from "@/components/ui/icons";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
+import CaughtUpBadge from "./caught-up-badge";
 
 function polarToCartesian(cx: number, cy: number, radius: number, deg: number) {
 	const rad = (deg * Math.PI) / 180;
@@ -29,12 +30,10 @@ function describeArc(
 export function SegmentedDeckRing({
 	newCount,
 	dueCount,
-	caughtUp = false,
 	className,
 }: {
 	newCount: number;
 	dueCount: number;
-	caughtUp?: boolean;
 	className?: string;
 }) {
 	const ringClassName = cn(
@@ -47,34 +46,6 @@ export function SegmentedDeckRing({
 	const cy = size / 2;
 	const radius = 25.5;
 	const strokeWidth = 5.5;
-
-	if (caughtUp) {
-		return (
-			<div className={ringClassName}>
-				<svg
-					width={size}
-					height={size}
-					viewBox={`0 0 ${size} ${size}`}
-					aria-hidden="true"
-					className="size-full"
-				>
-					<circle
-						cx={cx}
-						cy={cy}
-						r={radius}
-						fill="#ECFDF5"
-						stroke="#22C55E"
-						strokeWidth={strokeWidth}
-					/>
-				</svg>
-				<CheckIcon
-					className="absolute size-6 text-[#16A34A]"
-					strokeWidth={2.5}
-					aria-hidden="true"
-				/>
-			</div>
-		);
-	}
 
 	const maxSegments = 12;
 	const segmentCount = Math.min(total, maxSegments);
@@ -175,11 +146,11 @@ export default function ReviewDeckCard({
 		>
 			<div className="flex flex-col gap-4 p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-5">
 				<div className="flex min-w-0 flex-1 items-center gap-4">
-					<SegmentedDeckRing
-						newCount={newCount}
-						dueCount={dueReviewCount}
-						caughtUp={caughtUp}
-					/>
+					{caughtUp ? (
+						<CaughtUpBadge />
+					) : (
+						<SegmentedDeckRing newCount={newCount} dueCount={dueReviewCount} />
+					)}
 					<div className="min-w-0">
 						<h2 className="font-semibold text-[#172033] text-base leading-snug tracking-[-0.015em] sm:text-[17px]">
 							{caughtUp
@@ -233,18 +204,18 @@ export default function ReviewDeckCard({
 						</Button>
 					)}
 
-					<button
-						type="button"
+					<Button
+						size="icon"
+						variant="outline"
 						onClick={onCustomize}
 						aria-label={t("vocabulary.deck.customize")}
 						title={t("vocabulary.deck.customize")}
-						className="flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[rgba(23,32,51,0.1)] bg-white px-3 text-[#5B6478] shadow-[0_1px_2px_rgba(23,32,51,0.04)] outline-none transition-colors hover:bg-[#F5F7FA] hover:text-[#172033] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[3px] active:scale-[0.97]"
 					>
 						<SlidersHorizontalIcon className="size-4" />
 						<span className="font-medium text-sm sm:hidden">
 							{t("vocabulary.deck.customizeShort")}
 						</span>
-					</button>
+					</Button>
 				</div>
 			</div>
 

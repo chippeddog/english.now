@@ -123,7 +123,7 @@ export function ReviewCard() {
 					title="Call a tutor"
 					detail="Talk out loud with an AI tutor"
 					isLast
-					onPress={() => openOnWeb("/practice/call")}
+					onPress={() => openOnWeb("/practice/tutor")}
 				/>
 			</View>
 		</Panel>

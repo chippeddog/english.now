@@ -1,6 +1,14 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
-import { Modal, Pressable, ScrollView, Text, View } from "react-native";
+import {
+	Image,
+	type ImageSourcePropType,
+	Modal,
+	Pressable,
+	ScrollView,
+	Text,
+	View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { IconName } from "@/lib/onboarding-options";
 import { useThemeColors } from "@/lib/theme";
@@ -8,6 +16,8 @@ import { useThemeColors } from "@/lib/theme";
 export type SelectOption = {
 	id: string;
 	label: string;
+	description?: string;
+	image?: ImageSourcePropType;
 	icon?: IconName;
 	flag?: string;
 };
@@ -15,6 +25,7 @@ export type SelectOption = {
 type SelectSheetProps = {
 	visible: boolean;
 	title: string;
+	description?: string;
 	options: SelectOption[];
 	selected: string[];
 	multiple?: boolean;
@@ -25,6 +36,7 @@ type SelectSheetProps = {
 export function SelectSheet({
 	visible,
 	title,
+	description,
 	options,
 	selected,
 	multiple = false,
@@ -82,8 +94,14 @@ export function SelectSheet({
 					)}
 				</View>
 				<ScrollView contentContainerClassName="p-4 gap-2">
+					{description && (
+						<Text className="mb-2 text-ink-muted text-sm">{description}</Text>
+					)}
 					{options.map((option) => {
 						const isSelected = draft.includes(option.id);
+						const selectedStyle = option.image
+							? "border-accent bg-accent-soft"
+							: "border-lime-400 bg-lime-50 dark:bg-lime-400/10";
 						return (
 							<Pressable
 								key={option.id}
@@ -92,9 +110,14 @@ export function SelectSheet({
 								accessibilityState={
 									multiple ? { checked: isSelected } : { selected: isSelected }
 								}
-								className={`flex-row items-center gap-3 rounded-2xl border px-4 py-3.5 ${isSelected ? "border-lime-400 bg-lime-50 dark:bg-lime-400/10" : "border-line bg-surface"}`}
+								className={`flex-row items-center gap-3 rounded-2xl border px-4 py-3.5 ${isSelected ? selectedStyle : "border-line bg-surface"}`}
 							>
-								{option.flag ? (
+								{option.image ? (
+									<Image
+										source={option.image}
+										className="size-16 rounded-2xl"
+									/>
+								) : option.flag ? (
 									<Text className="text-xl">{option.flag}</Text>
 								) : option.icon ? (
 									<Ionicons
@@ -103,14 +126,24 @@ export function SelectSheet({
 										color={colors.inkMuted}
 									/>
 								) : null}
-								<Text className="flex-1 text-base text-ink">
-									{option.label}
-								</Text>
+								<View className="flex-1 gap-0.5">
+									<Text
+										className={`text-base text-ink ${option.description ? "font-semibold" : ""}`}
+									>
+										{option.label}
+									</Text>
+									{option.description && (
+										<Text className="text-ink-muted text-sm">
+											{option.description}
+										</Text>
+									)}
+								</View>
 								{isSelected ? (
 									<Ionicons
 										name="checkmark-circle"
+										accessibilityElementsHidden
 										size={22}
-										color={colors.lime}
+										color={option.image ? colors.accent : colors.lime}
 									/>
 								) : null}
 							</Pressable>

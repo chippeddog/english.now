@@ -187,7 +187,6 @@
 			"add": "将“{{text}}”添加到我的词汇",
 			"addAll": "全部添加（{{count}}）",
 			"practice": "练习（{{count}}）",
-			"remaining": "今天还可以免费添加 {{count}} 张卡片。",
 			"saveError": "无法保存此卡片，请重试。",
 			"topics": {
 				"travel": "旅行",
@@ -202,7 +201,6 @@
 			}
 		},
 		"add": {
-			"limitReached": "已达到今天的免费添加上限。",
 			"alreadySaved": "已在你的词汇中"
 		},
 		"detail": {
@@ -552,6 +550,16 @@
 		"pickerTitle": "呼叫导师",
 		"pickerSubtitle": "在实时语音通话中与导师大声交谈。挂断后，您将获得英语复习。",
 		"backToPractice": "返回练习",
+		"myTutor": "我的导师",
+		"tutorSaveError": "未能保存你的选择。请重新选择导师。",
+		"tutorPreference": "你的选择将用于新会话，随时可以更改。",
+		"practiceWith": "与 {{name}} 一起练习",
+		"styles": {
+			"emma": "温暖，善于鼓励",
+			"jack": "轻松日常聊天",
+			"priya": "耐心，讲解清晰",
+			"leo": "职场与面试辅导"
+		},
 		"chooseTutor": "选择您的导师",
 		"chooseTopic": "您想谈论什么？",
 		"anyTopic": "任何话题",

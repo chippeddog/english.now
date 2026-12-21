@@ -187,7 +187,6 @@
 			"add": "「{{text}}」を単語帳に追加",
 			"addAll": "すべて追加（{{count}}）",
 			"practice": "練習（{{count}}）",
-			"remaining": "今日はあと{{count}}枚を無料で追加できます。",
 			"saveError": "カードを保存できませんでした。もう一度お試しください。",
 			"topics": {
 				"travel": "旅行",
@@ -202,7 +201,6 @@
 			}
 		},
 		"add": {
-			"limitReached": "本日の無料追加の上限に達しました。",
 			"alreadySaved": "単語帳に追加済み"
 		},
 		"detail": {
@@ -552,6 +550,16 @@
 		"pickerTitle": "チューターに電話",
 		"pickerSubtitle": "リアルタイム音声通話でチューターと声に出して話します。通話終了後、英語のレビューを受け取ります。",
 		"backToPractice": "練習に戻る",
+		"myTutor": "マイチューター",
+		"tutorSaveError": "選択を保存できませんでした。もう一度チューターを選んでください。",
+		"tutorPreference": "新しいセッションから適用されます。いつでも変更できます。",
+		"practiceWith": "{{name}}と練習する",
+		"styles": {
+			"emma": "やさしく励ましてくれる",
+			"jack": "気軽な日常会話",
+			"priya": "丁寧でわかりやすい",
+			"leo": "仕事と面接の練習"
+		},
 		"chooseTutor": "チューターを選択",
 		"chooseTopic": "何について話したいですか？",
 		"anyTopic": "何でも",

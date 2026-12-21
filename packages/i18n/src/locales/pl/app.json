@@ -187,7 +187,6 @@
 			"add": "Dodaj „{{text}}” do słownika",
 			"addAll": "Dodaj wszystko ({{count}})",
 			"practice": "Ćwicz ({{count}})",
-			"remaining": "Pozostałe bezpłatne dodania na dziś ({{count}})",
 			"saveError": "Nie udało się zapisać fiszki. Spróbuj ponownie.",
 			"topics": {
 				"travel": "Podróże",
@@ -202,7 +201,6 @@
 			}
 		},
 		"add": {
-			"limitReached": "Wykorzystano dzisiejszy darmowy limit.",
 			"alreadySaved": "Już jest w Twoim słowniku"
 		},
 		"detail": {
@@ -552,6 +550,16 @@
 		"pickerTitle": "Zadzwoń do nauczyciela",
 		"pickerSubtitle": "Rozmawiaj na głos z nauczycielem podczas rozmowy głosowej w czasie rzeczywistym. Po zakończeniu rozmowy otrzymasz przegląd swojego angielskiego.",
 		"backToPractice": "Powrót do ćwiczeń",
+		"myTutor": "Mój korepetytor",
+		"tutorSaveError": "Nie udało się zapisać wyboru. Wybierz korepetytora ponownie.",
+		"tutorPreference": "Wybór dotyczy nowych sesji. Możesz go zmienić w każdej chwili.",
+		"practiceWith": "Ćwicz z {{name}}",
+		"styles": {
+			"emma": "Ciepła i wspierająca",
+			"jack": "Swobodne rozmowy na co dzień",
+			"priya": "Cierpliwa i konkretna",
+			"leo": "Praca i rozmowy kwalifikacyjne"
+		},
 		"chooseTutor": "Wybierz swojego nauczyciela",
 		"chooseTopic": "O czym chcesz rozmawiać?",
 		"anyTopic": "Cokolwiek",

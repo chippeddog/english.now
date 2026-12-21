@@ -20,7 +20,9 @@ export function useUpdateProfile() {
 				}
 			},
 			onError: (error, variables) => {
-				if (variables.timezone !== undefined) {
+				if (variables.preferredTutorId !== undefined) {
+					toast.error(t("call.tutorSaveError"));
+				} else if (variables.timezone !== undefined) {
 					toast.error(
 						error.message || t("settings.profile.toasts.timezoneUpdateError"),
 					);

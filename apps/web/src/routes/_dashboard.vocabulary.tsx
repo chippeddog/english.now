@@ -9,7 +9,6 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Panel, RULE } from "@/components/dashboard/home/shared";
-import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
 import { Button } from "@/components/ui/button";
 import {
 	ArrowDownAZIcon,
@@ -124,7 +123,6 @@ function VocabularyPage() {
 	const queryClient = useQueryClient();
 	const navigate = useNavigate();
 	const { t } = useTranslation("app");
-	const { openDialog: openUpgradeDialog } = useUpgradeDialog();
 	const { tab } = Route.useSearch();
 
 	const activeTab: VocabTab = tab ?? "all";
@@ -183,15 +181,9 @@ function VocabularyPage() {
 				100,
 			),
 	});
-	const accessQuery = useQuery(trpc.vocabulary.getAccess.queryOptions());
 
-	const isLoading =
-		wordsQuery.isLoading || phrasesQuery.isLoading || accessQuery.isLoading;
-	const hasError =
-		wordsQuery.isError || phrasesQuery.isError || accessQuery.isError;
-
-	const isPro = accessQuery.data?.isPro ?? false;
-	const addsRemaining = accessQuery.data?.adds.remaining ?? null;
+	const isLoading = wordsQuery.isLoading || phrasesQuery.isLoading;
+	const hasError = wordsQuery.isError || phrasesQuery.isError;
 
 	// Normalize server rows into unified VocabItem objects
 	const wordItems = useMemo<VocabWordItem[]>(() => {
@@ -404,9 +396,6 @@ function VocabularyPage() {
 				queryClient.invalidateQueries({
 					queryKey: trpc.vocabulary.getWords.queryKey(),
 				});
-				queryClient.invalidateQueries({
-					queryKey: trpc.vocabulary.getAccess.queryKey(),
-				});
 				setAddOpen(false);
 				setAddValue("");
 				setSearchQuery("");
@@ -425,10 +414,6 @@ function VocabularyPage() {
 				toast.success(t("vocabulary.add.wordAdded"));
 			},
 			onError: (error) => {
-				if (error.message.includes("FREE_VOCAB_ADD_LIMIT_REACHED")) {
-					openUpgradeDialog();
-					return;
-				}
 				if (error.data?.code !== "BAD_REQUEST") toast.error(error.message);
 			},
 		}),
@@ -439,9 +424,6 @@ function VocabularyPage() {
 			onSuccess: () => {
 				queryClient.invalidateQueries({
 					queryKey: trpc.vocabulary.getPhrases.queryKey(),
-				});
-				queryClient.invalidateQueries({
-					queryKey: trpc.vocabulary.getAccess.queryKey(),
 				});
 				setAddOpen(false);
 				setAddValue("");
@@ -461,10 +443,6 @@ function VocabularyPage() {
 				toast.success(t("vocabulary.add.phraseAdded"));
 			},
 			onError: (error) => {
-				if (error.message.includes("FREE_VOCAB_ADD_LIMIT_REACHED")) {
-					openUpgradeDialog();
-					return;
-				}
 				if (error.data?.code !== "BAD_REQUEST") toast.error(error.message);
 			},
 		}),
@@ -553,7 +531,7 @@ function VocabularyPage() {
 		setAddOpen(true);
 	};
 
-	const handleSubmitAdd = (source: "manual" | "explore") => {
+	const handleSubmitAdd = () => {
 		const trimmed = addValue.trim().replace(/\s+/g, " ");
 		if (!trimmed || addWordMutation.isPending || addPhraseMutation.isPending)
 			return;
@@ -571,9 +549,9 @@ function VocabularyPage() {
 			return;
 		}
 		if (addKind === "word") {
-			addWordMutation.mutate({ word: trimmed, source });
+			addWordMutation.mutate({ word: trimmed, source: "manual" });
 		} else {
-			addPhraseMutation.mutate({ phrase: trimmed, source });
+			addPhraseMutation.mutate({ phrase: trimmed, source: "manual" });
 		}
 	};
 
@@ -671,13 +649,13 @@ function VocabularyPage() {
 					</h1>
 
 					<Button
-						type="button"
+						size="icon"
 						variant="outline"
 						className="@max-xs:size-10 @max-xs:p-0"
 						onClick={() => openAddDialog()}
 					>
 						<PlusIcon className="size-4" />
-						<span className="@max-xs:sr-only">{t("vocabulary.addButton")}</span>
+						{/* <span className="@max-xs:sr-only">{t("vocabulary.addButton")}</span> */}
 					</Button>
 				</header>
 
@@ -740,7 +718,6 @@ function VocabularyPage() {
 							onClick={() => {
 								void wordsQuery.refetch();
 								void phrasesQuery.refetch();
-								void accessQuery.refetch();
 							}}
 							className="mt-5 cursor-pointer rounded-xl border-[rgba(23,32,51,0.12)] bg-white font-medium text-[#172033] hover:bg-[#F5F7FA]"
 						>
@@ -755,7 +732,6 @@ function VocabularyPage() {
 						) : (
 							<VocabularyExplore
 								items={allItems}
-								addsRemaining={isPro ? null : addsRemaining}
 								onPractice={(saved) =>
 									launchSession(saved.map(itemToFlashcard))
 								}
@@ -1089,7 +1065,6 @@ function VocabularyPage() {
 			{/* Unified Add Dialog */}
 			<AddVocabularyDialog
 				open={addOpen}
-				items={allItems}
 				onOpenChange={setAddOpen}
 				kind={addKind}
 				onKindChange={(kind) => {
@@ -1104,8 +1079,6 @@ function VocabularyPage() {
 				invalid={addMutation.error?.data?.code === "BAD_REQUEST"}
 				onSubmit={handleSubmitAdd}
 				isPending={addWordMutation.isPending || addPhraseMutation.isPending}
-				addsRemaining={addsRemaining}
-				isPro={isPro}
 			/>
 
 			{/* Edit Word Dialog */}

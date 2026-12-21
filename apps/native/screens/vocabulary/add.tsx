@@ -1,30 +1,19 @@
 import { Ionicons } from "@expo/vector-icons";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "@/components/ui/button";
-import { openOnWeb } from "@/lib/open-on-web";
 import { useThemeColors } from "@/lib/theme";
-import { confirmAction, showMessage } from "@/lib/toast";
+import { showMessage } from "@/lib/toast";
 import { trpc } from "@/lib/trpc";
 import {
 	invalidateVocabulary,
 	useVocabulary,
 } from "@/screens/vocabulary/use-vocabulary";
 
-async function handleSaveError(error: { message: string }) {
-	if (error.message.includes("FREE_VOCAB_ADD_LIMIT_REACHED")) {
-		const confirmed = await confirmAction({
-			title: "Daily limit reached",
-			message: "Free accounts can only add a few words and phrases each day.",
-			confirmLabel: "See Pro",
-		});
-		if (confirmed) openOnWeb("/pricing");
-		return;
-	}
-
+function handleSaveError(error: { message: string }) {
 	showMessage(
 		"Couldn't save that",
 		error.message || "Check the spelling and try again.",
@@ -37,7 +26,6 @@ export function AddVocabularySheet() {
 	const colors = useThemeColors();
 	const [draft, setDraft] = useState("");
 	const vocabulary = useVocabulary();
-	const accessQuery = useQuery(trpc.vocabulary.getAccess.queryOptions());
 
 	const onSuccess = () => {
 		void invalidateVocabulary();
@@ -60,12 +48,6 @@ export function AddVocabularySheet() {
 	const isPhrase = value.includes(" ");
 	const noun = isPhrase ? "phrase" : "word";
 	const isSaving = addWord.isPending || addPhrase.isPending;
-
-	const remaining = accessQuery.data?.adds.remaining;
-	const limitHint =
-		accessQuery.data && !accessQuery.data.isPro && remaining != null
-			? `${remaining} free ${remaining === 1 ? "add" : "adds"} left today`
-			: null;
 
 	const handleAdd = () => {
 		if (!value || isSaving) return;
@@ -121,7 +103,7 @@ export function AddVocabularySheet() {
 				accessibilityLabel="Word or phrase"
 			/>
 
-			<View className="mt-2.5 mb-6 min-h-5 flex-row items-center justify-between px-1">
+			<View className="mt-2.5 mb-6 min-h-5 flex-row items-center px-1">
 				{value ? (
 					<View className="flex-row items-center gap-1.5">
 						<Ionicons
@@ -131,11 +113,6 @@ export function AddVocabularySheet() {
 						/>
 						<Text className="text-ink-muted text-xs">Saves as a {noun}</Text>
 					</View>
-				) : (
-					<View />
-				)}
-				{limitHint ? (
-					<Text className="text-ink-faint text-xs">{limitHint}</Text>
 				) : null}
 			</View>
 

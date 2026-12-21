@@ -11,8 +11,8 @@ import { z } from "zod";
 import { buildConversationSessionFromPayload } from "../prompts/conversation";
 import {
 	CALL_TUTORS,
-	DEFAULT_CALL_TUTOR_ID,
 	getCallMaxSeconds,
+	getCallTutor,
 	tutorInstructions,
 } from "./call-tutors";
 import { consumePracticeSession } from "./feature-gating";
@@ -20,7 +20,8 @@ import { releaseFeatureUsage } from "./feature-usage";
 import { resolveTutorActivity } from "./tutor-activities";
 
 export const startTutorSchema = z.object({
-	tutorId: z.string().min(1).max(40).default(DEFAULT_CALL_TUTOR_ID),
+	// Older clients send an explicit tutor for this session only.
+	tutorId: z.enum(CALL_TUTORS.map(({ id }) => id)).optional(),
 	channel: z.enum(["messages", "live"]).default("messages"),
 	scenario: z.string().trim().min(1).max(200),
 	scenarioType: z.enum(["topic", "roleplay", "preset", "custom"]),
@@ -30,13 +31,12 @@ export async function startTutorSession(
 	userId: string,
 	input: z.infer<typeof startTutorSchema>,
 ) {
-	const tutor = CALL_TUTORS.find((item) => item.id === input.tutorId);
-	if (!tutor)
-		throw new TRPCError({ code: "NOT_FOUND", message: "Tutor not found" });
-
 	const [[profile], [suggestions]] = await Promise.all([
 		db
-			.select({ level: userProfile.level })
+			.select({
+				level: userProfile.level,
+				preferredTutorId: userProfile.preferredTutorId,
+			})
 			.from(userProfile)
 			.where(eq(userProfile.userId, userId))
 			.limit(1),
@@ -55,6 +55,7 @@ export async function startTutorSession(
 			message: "CONVERSATION_SCENARIO_NOT_FOUND",
 		});
 
+	const tutor = getCallTutor(input.tutorId ?? profile?.preferredTutorId);
 	const level = profile?.level ?? "beginner";
 	const config = buildConversationSessionFromPayload(activity, level);
 	const sessionId = crypto.randomUUID();
@@ -123,6 +124,7 @@ export async function startTutorSession(
 	}
 	return {
 		sessionId,
+		tutorId: tutor.id,
 		scenario: config.scenario,
 		level,
 		initialMessage,

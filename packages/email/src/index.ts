@@ -1,5 +1,17 @@
 export {
+	type ContactProperties,
+	type ContactSuccessResponse,
+	type DeleteLoopsContactOptions,
+	deleteLoopsContact,
+	type LoopsRetryOptions,
+	type MailingLists,
+	parseLoopsMailingListIds,
 	type SendLoopsTransactionalEmailOptions,
+	type SplitContactNameResult,
 	sendLoopsTransactionalEmail,
+	splitContactName,
 	type TransactionalVariables,
+	type UpsertLoopsContactOptions,
+	upsertLoopsContact,
+	withLoopsRetry,
 } from "./loops";

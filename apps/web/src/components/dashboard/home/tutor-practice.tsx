@@ -9,6 +9,7 @@ import { useTRPC } from "@/utils/trpc";
 export default function TutorPractice() {
 	const { t } = useTranslation("app");
 	const trpc = useTRPC();
+	const { data: profile } = useQuery(trpc.profile.get.queryOptions());
 	const { data } = useQuery(
 		trpc.practice.getRecentSessions.queryOptions({
 			type: "conversation",
@@ -16,9 +17,10 @@ export default function TutorPractice() {
 		}),
 	);
 	const active = data?.items.find((item) => item.status === "active");
-	const recent = active ?? data?.items[0];
 	const tutor = getCallTutor(
-		recent?.type === "conversation" ? recent.tutorId : null,
+		active?.type === "conversation"
+			? active.tutorId
+			: profile?.preferredTutorId,
 	);
 
 	return (
@@ -55,7 +57,7 @@ export default function TutorPractice() {
 						) : (
 							<Link to="/practice/tutor">
 								<AudioLines />
-								{t("call.chooseTutor")}
+								{t("call.practiceWith", { name: tutor.name })}
 							</Link>
 						)}
 					</Button>

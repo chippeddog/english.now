@@ -1,5 +1,4 @@
 import {
-	CALL_TUTORS,
 	getCallMaxSeconds,
 	getCallTutor,
 } from "@english.now/api/services/call-tutors";
@@ -15,7 +14,6 @@ import { useEffect, useRef, useState } from "react";
 import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
 import { Button } from "@/components/ui/button";
 import {
-	CheckIcon,
 	ChevronRightIcon,
 	LoaderIcon,
 	LockIcon,
@@ -37,14 +35,14 @@ type Activity = {
 	kind: TutorActivityInput["scenarioType"];
 };
 
-export function TutorPicker() {
+export function TutorPracticeSetup() {
 	const { t } = useTranslation("app");
 	const trpc = useTRPC();
 	const queryClient = useQueryClient();
 	const navigate = useNavigate();
 	const posthog = usePostHog();
 	const { openDialog } = useUpgradeDialog();
-	const [selectedTutor, setTutor] = useState<string>();
+	const { data: profile } = useQuery(trpc.profile.get.queryOptions());
 	const [channel, setChannel] = useState<TutorChannel>("live");
 	const [tab, setTab] = useState<TopicTab>("topics");
 	const [selection, setSelection] = useState<Activity>();
@@ -57,11 +55,8 @@ export function TutorPicker() {
 			limit: 3,
 		}),
 	);
-	const last = recent?.items[0];
 	const active = recent?.items.find((item) => item.status === "active");
-	const tutor = getCallTutor(
-		selectedTutor ?? (last?.type === "conversation" ? last.tutorId : null),
-	);
+	const tutor = getCallTutor(profile?.preferredTutorId);
 	const locked = Boolean(
 		access.data && !access.data.conversation.hasAccess && !access.data.isPro,
 	);
@@ -110,10 +105,10 @@ export function TutorPicker() {
 
 	const start = useMutation(
 		trpc.conversation.start.mutationOptions({
-			onSuccess: async ({ sessionId }, variables) => {
+			onSuccess: async ({ sessionId, tutorId }, variables) => {
 				posthog.capture("conversation_started", {
 					session_id: sessionId,
-					tutor_id: variables.tutorId,
+					tutor_id: tutorId,
 					channel: variables.channel,
 					scenario_type: variables.scenarioType,
 				});
@@ -146,81 +141,44 @@ export function TutorPicker() {
 	const refreshing = refresh.isPending || suggestions.isFetching;
 	return (
 		<>
-			{active && (
+			{active?.type === "conversation" && (
 				<Link
 					to="/conversation/$sessionId"
 					params={{ sessionId: active.id }}
 					className="mb-4 flex min-w-0 items-center gap-2 rounded-xl bg-[#EEF7FF] px-4 py-3 text-sm hover:bg-[#E5F2FF] md:mb-6"
 				>
-					<span className="font-medium text-[#0062CC]">
-						{t("tutor.resume")}
+					<span className="min-w-0 flex-1 truncate font-medium text-[#0062CC]">
+						{t("tutor.resumeTopic", {
+							name: getCallTutor(active.tutorId).name,
+							topic: active.title,
+						})}
 					</span>
-					<span className="flex-1 truncate">{active.title}</span>
 					<ChevronRightIcon className="size-4" />
 				</Link>
 			)}
-			<div className="grid gap-2 md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] md:gap-10 md:gap-6 lg:gap-14">
-				<section aria-label={t("call.chooseTutor")} className="min-w-0">
-					<div className="relative isolate hidden aspect-[4/5] overflow-hidden rounded-3xl md:block">
-						<img
-							key={tutor.id}
-							className="size-full object-cover object-[50%_18%]"
-							alt={tutor.name}
-							src={`/images/home/tutor-${tutor.id}.jpg`}
-						/>
-						<div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#0B111D]/90 to-transparent px-6 pt-20 pb-6 text-white">
-							<h2 className="font-semibold text-3xl tracking-tight">
-								{tutor.name}
-							</h2>
-							<p className="mt-1 text-[15px]">{tutor.tagline}</p>
-						</div>
+			<div className="grid gap-2 md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] md:gap-10 lg:gap-14">
+				<div className="relative isolate flex min-w-0 items-center gap-3 md:aspect-[4/5] md:overflow-hidden md:rounded-3xl">
+					<img
+						className="size-14 rounded-full object-cover object-[50%_18%] md:size-full md:rounded-none"
+						alt=""
+						src={`/images/home/tutor-${tutor.id}.jpg`}
+					/>
+					<div className="md:absolute md:inset-x-0 md:bottom-0 md:bg-linear-to-t md:from-[#0B111D]/90 md:to-transparent md:px-6 md:pt-20 md:pb-6 md:text-white">
+						<h2 className="font-semibold text-lg tracking-tight md:text-3xl">
+							{tutor.name}
+						</h2>
+						<p className="text-[#5B6478] text-sm md:mt-1 md:text-[15px] md:text-white">
+							{t(`call.styles.${tutor.id}`)}
+						</p>
 					</div>
-					<div className="grid grid-cols-4 gap-3 md:mt-5">
-						{CALL_TUTORS.map((person) => (
-							<button
-								key={person.id}
-								type="button"
-								aria-pressed={person.id === tutor.id}
-								disabled={start.isPending}
-								onClick={() => setTutor(person.id)}
-								className={cn(
-									"flex cursor-pointer flex-col items-center gap-1 rounded-xl font-medium text-sm focus-visible:ring-2 focus-visible:ring-[#007AFF] md:gap-2",
-									person.id === tutor.id ? "text-[#0062CC]" : "text-[#5B6478]",
-								)}
-							>
-								<span
-									className={cn(
-										"relative aspect-square w-full max-w-14 rounded-full md:max-w-16",
-										person.id === tutor.id &&
-											"ring-2 ring-[#007AFF] ring-offset-[3px]",
-									)}
-								>
-									<img
-										className="size-full rounded-full object-cover object-top"
-										alt=""
-										src={`/images/home/tutor-${person.id}.jpg`}
-									/>
-									{person.id === tutor.id && (
-										<span className="absolute end-0 bottom-0 grid size-5 place-items-center rounded-full bg-[#0062CC] text-white ring-2 ring-white">
-											<CheckIcon className="size-3" strokeWidth={3} />
-										</span>
-									)}
-								</span>
-								{person.name}
-							</button>
-						))}
-					</div>
-					<p className="mt-1 text-center text-[#5B6478] text-sm md:hidden">
-						{tutor.tagline}
-					</p>
-				</section>
+				</div>
 				<form
 					className="flex min-w-0 flex-col"
 					onSubmit={(event) => {
 						event.preventDefault();
 						if (locked) return openDialog();
 						if (!start.isPending && input.scenario)
-							start.mutate({ ...input, tutorId: tutor.id, channel });
+							start.mutate({ ...input, channel });
 					}}
 				>
 					<fieldset disabled={start.isPending} className="min-w-0">

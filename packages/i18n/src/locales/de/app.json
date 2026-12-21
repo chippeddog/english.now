@@ -187,7 +187,6 @@
 			"add": "„{{text}}“ zum Wortschatz hinzufügen",
 			"addAll": "Alle hinzufügen ({{count}})",
 			"practice": "Üben ({{count}})",
-			"remaining": "Heute noch kostenlos verfügbar ({{count}})",
 			"saveError": "Karte konnte nicht gespeichert werden. Versuche es erneut.",
 			"topics": {
 				"travel": "Reisen",
@@ -202,7 +201,6 @@
 			}
 		},
 		"add": {
-			"limitReached": "Du hast dein kostenloses Tageslimit erreicht.",
 			"alreadySaved": "Bereits in deinem Wortschatz"
 		},
 		"detail": {
@@ -552,6 +550,16 @@
 		"pickerTitle": "Einen Tutor anrufen",
 		"pickerSubtitle": "Sprechen Sie laut mit einem Tutor in einem Echtzeit-Sprachanruf. Wenn Sie auflegen, erhalten Sie eine Überprüfung Ihres Englisch.",
 		"backToPractice": "Zurück zum Üben",
+		"myTutor": "Mein Tutor",
+		"tutorSaveError": "Die Auswahl konnte nicht gespeichert werden. Wählen Sie Ihren Tutor erneut aus.",
+		"tutorPreference": "Ihre Auswahl gilt für neue Sitzungen. Sie können sie jederzeit ändern.",
+		"practiceWith": "Mit {{name}} üben",
+		"styles": {
+			"emma": "Herzlich und ermutigend",
+			"jack": "Lockere Alltagsgespräche",
+			"priya": "Geduldig und klar",
+			"leo": "Beruf und Bewerbung"
+		},
 		"chooseTutor": "Wählen Sie Ihren Tutor",
 		"chooseTopic": "Worüber möchten Sie sprechen?",
 		"anyTopic": "Alles",

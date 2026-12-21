@@ -78,7 +78,7 @@ export type CallTutor = {
 	greetingExample: string;
 };
 
-export const CALL_TUTORS: CallTutor[] = [
+export const CALL_TUTORS = [
 	{
 		id: "emma",
 		name: "Emma",
@@ -130,15 +130,12 @@ export const CALL_TUTORS: CallTutor[] = [
 		greetingExample:
 			"Hi, Leo speaking. Great to connect! So tell me, what do you do for work or study?",
 	},
-];
+] as const satisfies readonly CallTutor[];
 
-export const DEFAULT_CALL_TUTOR_ID = "emma";
+export const DEFAULT_CALL_TUTOR_ID = CALL_TUTORS[0].id;
 
-export function getCallTutor(tutorId: string | null | undefined): CallTutor {
-	return (
-		CALL_TUTORS.find((tutor) => tutor.id === tutorId) ??
-		(CALL_TUTORS[0] as CallTutor)
-	);
+export function getCallTutor(tutorId: string | null | undefined) {
+	return CALL_TUTORS.find((tutor) => tutor.id === tutorId) ?? CALL_TUTORS[0];
 }
 
 /** Sent as a hidden system message when the learner taps "Help me". */

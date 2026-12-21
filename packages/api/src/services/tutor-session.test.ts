@@ -15,7 +15,11 @@ describe("tutor activities", () => {
 	it("keeps existing topic starts compatible and rejects empty topics", () => {
 		expect(
 			startTutorSchema.parse({ scenario: "books", scenarioType: "topic" }),
-		).toMatchObject({ channel: "messages", tutorId: "emma" });
+		).toEqual({
+			scenario: "books",
+			scenarioType: "topic",
+			channel: "messages",
+		});
 		expect(
 			startTutorSchema.safeParse({ scenario: "  ", scenarioType: "custom" })
 				.success,
@@ -95,6 +99,21 @@ describe("tutor activities", () => {
 });
 
 describe("tutor continuity", () => {
+	it("leaves the tutor to the profile unless a legacy client supplies one", () => {
+		const input = { scenario: "free", scenarioType: "preset" };
+		expect(startTutorSchema.parse(input).tutorId).toBeUndefined();
+		expect(startTutorSchema.parse({ ...input, tutorId: "jack" }).tutorId).toBe(
+			"jack",
+		);
+		expect(
+			startTutorSchema.safeParse({ ...input, tutorId: "unknown" }).success,
+		).toBe(false);
+	});
+	it("supports saved preferences and falls back for new or retired tutors", () => {
+		expect(getCallTutor("priya").name).toBe("Priya");
+		expect(getCallTutor(null).id).toBe("emma");
+		expect(getCallTutor("retired").id).toBe("emma");
+	});
 	const startedAt = new Date("2026-01-02T14:00:00Z");
 	const legacy: ConversationSessionContext = {
 		mode: "phone-call",

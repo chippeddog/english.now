@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import {
 	createFileRoute,
 	Outlet,
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/_dashboard")({
 			profile,
 		);
 
-		return { session };
+		return { session, initialProfile: profile };
 	},
 	head: dashboardHead,
 	component: DashboardLayout,
@@ -39,6 +40,11 @@ function DashboardPending() {
 }
 
 function DashboardLayout() {
+	// The browser has its own query cache on a direct page load. Seed it before
+	// the children render so the saved tutor and settings match the server.
+	const { trpc, initialProfile } = Route.useRouteContext();
+	useQuery({ ...trpc.profile.get.queryOptions(), initialData: initialProfile });
+
 	// Check if we're transitioning to a different layout (like conversation)
 	const isTransitioningAway = useRouterState({
 		select: (s) => {

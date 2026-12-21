@@ -183,7 +183,6 @@
 				"twentyMinutes": "20 minutes",
 				"one": "1",
 				"three": "3",
-				"ten": "10",
 				"preview": "Preview",
 				"full": "Full",
 				"email": "Email",
@@ -229,7 +228,7 @@
 					"First unit free + 1 lesson per day",
 					"3 AI practice sessions per week",
 					"Conversation, pronunciation, or grammar practice",
-					"10 vocab adds per day + unlimited review cards",
+					"Unlimited vocabulary saves and review cards",
 					"Basic feedback preview"
 				]
 			},
@@ -293,7 +292,7 @@
 			},
 			"doINeedToPay": {
 				"question": "Do I need to pay to use English Now?",
-				"answer": "We offer both free and premium plans. The free plan includes the first lesson unit, one new lesson per day, three AI practice sessions per week, and limited daily vocabulary practice. Our premium plan unlocks unlimited practice, full lesson access, detailed AI feedback, and personalized learning paths."
+				"answer": "We offer both free and premium plans. The free plan includes the first lesson unit, one new lesson per day, three AI practice sessions per week, and unlimited vocabulary practice. Our premium plan unlocks unlimited practice, full lesson access, detailed AI feedback, and personalized learning paths."
 			},
 			"canIPracticeSpeaking": {
 				"question": "Can I practice speaking English with the app?",

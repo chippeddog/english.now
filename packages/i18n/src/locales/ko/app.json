@@ -187,7 +187,6 @@
 			"add": "‘{{text}}’ 단어장에 추가",
 			"addAll": "모두 추가 ({{count}})",
 			"practice": "연습 ({{count}})",
-			"remaining": "오늘 {{count}}개를 더 무료로 추가할 수 있어요.",
 			"saveError": "카드를 저장하지 못했어요. 다시 시도하세요.",
 			"topics": {
 				"travel": "여행",
@@ -202,7 +201,6 @@
 			}
 		},
 		"add": {
-			"limitReached": "오늘 무료로 추가할 수 있는 한도에 도달했어요.",
 			"alreadySaved": "이미 단어장에 있어요"
 		},
 		"detail": {
@@ -552,6 +550,16 @@
 		"pickerTitle": "튜터에게 전화하기",
 		"pickerSubtitle": "실시간 음성 통화로 튜터와 크게 말하세요. 전화를 끊으면 영어에 대한 리뷰를 받습니다.",
 		"backToPractice": "연습으로 돌아가기",
+		"myTutor": "내 튜터",
+		"tutorSaveError": "선택을 저장하지 못했어요. 튜터를 다시 선택해 주세요.",
+		"tutorPreference": "새 세션부터 적용돼요. 언제든지 바꿀 수 있어요.",
+		"practiceWith": "{{name}} 튜터와 연습하기",
+		"styles": {
+			"emma": "따뜻한 격려와 응원",
+			"jack": "편안한 일상 대화",
+			"priya": "차분하고 명확한 설명",
+			"leo": "직장 영어와 면접 코칭"
+		},
 		"chooseTutor": "튜터 선택",
 		"chooseTopic": "무엇에 대해 이야기하고 싶으신가요?",
 		"anyTopic": "아무거나",

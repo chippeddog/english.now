@@ -18,6 +18,7 @@
 		"db:seed": "tsx src/seeds/index.ts",
 		"seed:export": "tsx src/seeds/curriculum-snapshot.ts export",
 		"backfill:active-enrollment": "tsx src/seeds/backfill-active-enrollment.ts",
+		"loops:export-contacts": "tsx src/seeds/export-loops-contacts.ts",
 		"db:push": "drizzle-kit push",
 		"db:studio": "drizzle-kit studio",
 		"db:generate": "drizzle-kit generate",

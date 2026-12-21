@@ -5,7 +5,6 @@ import { buildFallbackConversationSystemPrompt } from "@english.now/api/services
 import {
 	buildSessionCapAccessSummary,
 	countExpectedAssistantReplies,
-	getVocabularyAccessSummary,
 } from "@english.now/api/services/feature-gating";
 import { withAdvisoryLock } from "@english.now/api/services/feature-usage";
 import { recordActivity } from "@english.now/api/services/record-activity";
@@ -647,18 +646,6 @@ conversation.post(
 			sessionData.userId !== session.user.id
 		) {
 			return c.json({ error: "Session not found" }, 404);
-		}
-
-		const access = await getVocabularyAccessSummary(session.user.id);
-		if (!access.isPro && !access.adds.hasAccess) {
-			return c.json(
-				{
-					error: "FREE_VOCAB_ADD_LIMIT_REACHED",
-					limit: access.adds.limit,
-					used: access.adds.used,
-				},
-				403,
-			);
 		}
 
 		const boss = getQueue();

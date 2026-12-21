@@ -14,14 +14,11 @@ import { LoaderIcon, PlusIcon } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import Explore from "./explore";
-import type { VocabItem } from "./types";
 
 export type AddVocabKind = "word" | "phrase";
 
 export default function AddVocabularyDialog({
 	open,
-	items,
 	onOpenChange,
 	kind,
 	onKindChange,
@@ -30,31 +27,22 @@ export default function AddVocabularyDialog({
 	invalid,
 	onSubmit,
 	isPending,
-	addsRemaining,
-	isPro,
 }: {
 	open: boolean;
-	items: VocabItem[];
 	onOpenChange: (open: boolean) => void;
 	kind: AddVocabKind;
 	onKindChange: (kind: AddVocabKind) => void;
 	value: string;
 	onValueChange: (value: string) => void;
 	invalid: boolean;
-	onSubmit: (source: "manual" | "explore") => void;
+	onSubmit: () => void;
 	isPending: boolean;
-	addsRemaining: number | null;
-	isPro: boolean;
 }) {
 	const { t } = useTranslation("app");
 	const inputRef = useRef<HTMLInputElement>(null);
-	const picked = useRef<string | null>(null);
 
 	useEffect(() => {
-		if (!open) {
-			picked.current = null;
-			return;
-		}
+		if (!open) return;
 		const id = window.requestAnimationFrame(() => {
 			inputRef.current?.focus();
 		});
@@ -66,13 +54,6 @@ export default function AddVocabularyDialog({
 	const showPhraseSuggestion = kind === "word" && hasMultipleWords;
 	const showWordSuggestion =
 		kind === "phrase" && trimmed.length > 0 && !hasMultipleWords;
-
-	const quotaText =
-		isPro || addsRemaining == null
-			? null
-			: addsRemaining === 0
-				? t("vocabulary.add.limitReached")
-				: t("vocabulary.add.addsLeft", { count: addsRemaining });
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
@@ -89,8 +70,7 @@ export default function AddVocabularyDialog({
 				<form
 					onSubmit={(e) => {
 						e.preventDefault();
-						if (trimmed && !isPending)
-							onSubmit(picked.current === trimmed ? "explore" : "manual");
+						if (trimmed && !isPending) onSubmit();
 					}}
 					className="space-y-4 pt-1"
 				>
@@ -187,21 +167,6 @@ export default function AddVocabularyDialog({
 									{t("vocabulary.add.switchAction")}
 								</button>
 							</div>
-						) : null}
-
-						{!trimmed ? (
-							<Explore
-								kind={kind}
-								items={items}
-								onPick={(text) => {
-									picked.current = text;
-									onValueChange(text);
-									inputRef.current?.focus();
-								}}
-							/>
-						) : null}
-						{quotaText ? (
-							<p className="text-[#5B6478] text-xs">{quotaText}</p>
 						) : null}
 					</div>
 

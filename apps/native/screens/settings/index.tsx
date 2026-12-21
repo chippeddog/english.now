@@ -32,6 +32,7 @@ import {
 	SettingsGroup,
 	SettingsRow,
 } from "@/screens/settings/components/settings-list";
+import { TutorPreference } from "@/screens/settings/components/tutor-preference";
 import { useAvatarUpload } from "@/screens/settings/use-avatar-upload";
 
 const SUPPORT_EMAIL = "support@english.now";
@@ -228,6 +229,8 @@ export function Settings() {
 						onPress={() => setOpenField("nativeLanguage")}
 					/>
 				</SettingsGroup>
+
+				<TutorPreference preferredTutorId={profile?.preferredTutorId} />
 
 				<SettingsGroup title="Learning">
 					<SettingsRow

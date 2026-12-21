@@ -187,7 +187,6 @@
 			"add": "Adicionar “{{text}}” ao meu vocabulário",
 			"addAll": "Adicionar tudo ({{count}})",
 			"practice": "Praticar ({{count}})",
-			"remaining": "Você pode adicionar mais {{count}} de graça hoje.",
 			"saveError": "Não foi possível salvar o cartão. Tente novamente.",
 			"topics": {
 				"travel": "Viagens",
@@ -202,7 +201,6 @@
 			}
 		},
 		"add": {
-			"limitReached": "Você atingiu o limite gratuito de hoje.",
 			"alreadySaved": "Já está no seu vocabulário"
 		},
 		"detail": {
@@ -552,6 +550,16 @@
 		"pickerTitle": "Ligar para um tutor",
 		"pickerSubtitle": "Fale em voz alta com um tutor em uma chamada de voz em tempo real. Quando você desligar, receberá uma revisão do seu inglês.",
 		"backToPractice": "Voltar à prática",
+		"myTutor": "Meu tutor",
+		"tutorSaveError": "Não foi possível salvar sua escolha. Selecione um tutor novamente.",
+		"tutorPreference": "Sua escolha vale para novas sessões. Você pode mudar quando quiser.",
+		"practiceWith": "Praticar com {{name}}",
+		"styles": {
+			"emma": "Acolhedora e motivadora",
+			"jack": "Bate-papo do dia a dia",
+			"priya": "Paciente e clara",
+			"leo": "Trabalho e entrevistas"
+		},
 		"chooseTutor": "Escolha seu tutor",
 		"chooseTopic": "Sobre o que você quer falar?",
 		"anyTopic": "Qualquer coisa",
