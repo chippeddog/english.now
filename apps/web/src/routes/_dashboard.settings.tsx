@@ -38,6 +38,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useCapabilities } from "@/hooks/use-capabilities";
 import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
+import { SUPPORT_EMAIL } from "@/utils/seo";
 import { useTRPC } from "@/utils/trpc";
 import { VOICE_OPTIONS } from "@/utils/voice";
 
@@ -439,7 +440,7 @@ function RouteComponent() {
 				/>
 				<SettingsRow
 					label={t("app:settings.rows.contactSupport")}
-					onClick={() => navigate({ to: "/contact" })}
+					href={`mailto:${SUPPORT_EMAIL}`}
 				/>
 			</PanelGroup>
 

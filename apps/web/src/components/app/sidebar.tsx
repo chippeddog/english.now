@@ -52,7 +52,6 @@ import {
 	MessagePlusIcon,
 	SettingsIcon,
 	UserIcon,
-	ZapIcon,
 } from "@/components/ui/icons";
 import {
 	Popover,
@@ -356,6 +355,44 @@ function DailyGoalStat({
 	);
 }
 
+function UpgradeMascotIcon() {
+	return (
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox="-1 0 24 24"
+			aria-hidden="true"
+			className="upgrade-mascot size-6 overflow-visible text-cobalt"
+		>
+			<g className="upgrade-mascot-body">
+				<path
+					fill="currentColor"
+					d="M11 2.025c.23 0 .46.083.65.233 1.22.969 2.078 2.14 2.475 3.508.4-.412.782-.774 1.154-1.04.428-.306.963-.222 1.307.15 1.872 2.026 3.244 5.772 3.244 8.72 0 4.904-3.683 8.354-8.83 8.354s-8.83-3.45-8.83-8.354c0-2.406.973-5.151 2.118-6.389.395-.427.944-.511 1.4-.205.251.169.481.375.707.571.906-1.898 2.485-3.65 3.866-5.215.188-.213.457-.333.739-.333Z"
+				/>
+				<g className="upgrade-mascot-gaze">
+					<rect
+						x="6.85"
+						y="10.82"
+						width="1.9"
+						height="3.46"
+						rx="0.95"
+						fill="#FFFFFF"
+						className="upgrade-mascot-eye"
+					/>
+					<rect
+						x="13.25"
+						y="10.82"
+						width="1.9"
+						height="3.46"
+						rx="0.95"
+						fill="#FFFFFF"
+						className="upgrade-mascot-eye upgrade-mascot-eye-lag"
+					/>
+				</g>
+			</g>
+		</svg>
+	);
+}
+
 function UpgradeCard({ onUpgrade }: { onUpgrade: () => void }) {
 	const { t } = useTranslation("app");
 
@@ -364,9 +401,9 @@ function UpgradeCard({ onUpgrade }: { onUpgrade: () => void }) {
 			variant="ghost"
 			aria-haspopup="dialog"
 			onClick={onUpgrade}
-			className="w-full touch-manipulation gap-2 rounded-xl border border-sky-top/20 bg-sky-top/8 px-2.5 py-2 text-start text-cobalt hover:border-sky-top/40 hover:bg-sky-top/12 lg:ps-3 lg:pe-2"
+			className="upgrade-card w-full touch-manipulation gap-2.5 rounded-xl border border-sky-top/20 bg-sky-top/8 px-2.5 py-2 text-start text-cobalt hover:border-sky-top/40 hover:bg-sky-top/12 lg:ps-3 lg:pe-2"
 		>
-			<ZapIcon variant="filled" className="size-5 text-cobalt" />
+			<UpgradeMascotIcon />
 			<span className="min-w-0 flex-1 text-balance">
 				<span className="mb-0.5 block font-semibold leading-snug">
 					{t("nav.upgrade")}
@@ -706,20 +743,11 @@ function AccountSheet({
 
 						<SheetGroup>
 							<SheetRow
-								icon={UserIcon}
-								label={t("nav.profile")}
-								onClick={() => closeThen(() => navigate({ to: "/profile" }))}
-							/>
-							<SheetRow
 								icon={SettingsIcon}
 								label={t("nav.settings")}
 								onClick={() => closeThen(() => navigate({ to: "/settings" }))}
 							/>
-							<SheetRow
-								icon={HeadphonesIcon}
-								label={t("nav.voices")}
-								onClick={() => closeThen(() => setVoicesOpen(true))}
-							/>
+
 							<label className={cn(SHEET_ROW_CLASS, "relative")}>
 								<LanguagesIcon className="size-[18px] shrink-0 text-[#5B6478]" />
 								<span className="flex-1">{t("nav.language")}</span>
@@ -742,6 +770,9 @@ function AccountSheet({
 									))}
 								</select>
 							</label>
+						</SheetGroup>
+
+						<SheetGroup>
 							<SheetRow
 								icon={MessagePlusIcon}
 								label={t("nav.feedback")}

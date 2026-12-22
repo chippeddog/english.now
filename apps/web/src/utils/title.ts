@@ -28,7 +28,6 @@ export const PAGE_TITLE = {
 	about: "About",
 	product: "Product",
 	pricing: "Pricing",
-	contact: "Contact",
 	blog: "Blog",
 	tools: "Free English Tools",
 	forBusiness: "For Business",

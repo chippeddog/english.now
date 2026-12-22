@@ -111,15 +111,6 @@ export const PUBLIC_PAGES = {
 		changefreq: "monthly",
 		priority: "0.6",
 	},
-	contact: {
-		path: "/contact",
-		name: PAGE_TITLE.contact,
-		title: createTitle(PAGE_TITLE.contact),
-		description:
-			"Get in touch with the English Now team for support, feedback, or partnership questions.",
-		changefreq: "yearly",
-		priority: "0.5",
-	},
 	privacy: {
 		path: "/privacy",
 		name: PAGE_TITLE.privacy,

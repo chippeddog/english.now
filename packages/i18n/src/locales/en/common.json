@@ -83,21 +83,6 @@
 			"sendResetLink": "Send reset link"
 		}
 	},
-	"contact": {
-		"title": "Get in touch",
-		"subtitle": "Reach out - we respond within hours, not days.",
-		"toastFillAll": "Please fill in all fields.",
-		"toastSuccess": "Message sent. We'll get back to you soon.",
-		"nameLabel": "Your name",
-		"namePlaceholder": "Your name",
-		"emailLabel": "Your email",
-		"emailPlaceholder": "your@email.com",
-		"messageLabel": "Message",
-		"messagePlaceholder": "What would you like to discuss? (e.g., feedback, questions, partnership ideas, anything.)",
-		"legal": "By sending the form, you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.",
-		"sending": "Sending...",
-		"sendMessage": "Send message"
-	},
 	"nav": {
 		"home": "Home",
 		"practice": "Practice",

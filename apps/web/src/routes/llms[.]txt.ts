@@ -66,7 +66,6 @@ ${[
 	PUBLIC_PAGES.forBusiness,
 	PUBLIC_PAGES.bookADemo,
 	PUBLIC_PAGES.about,
-	PUBLIC_PAGES.contact,
 ]
 	.map(link)
 	.join("\n")}

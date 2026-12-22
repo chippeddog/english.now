@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
-import { Start } from "@/components/home/start";
 import {
 	CallDemo,
 	ConversationDemo,
@@ -157,33 +156,22 @@ function ProductPage() {
 	const yearly = data?.find((plan) => plan.key === "yearly");
 
 	return (
-		<div className="text-[#172033]">
+		<div>
 			<section className="container mx-auto max-w-6xl px-4 pt-14 md:pt-20">
-				<div className="grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-12">
-					<h1 className="max-w-[14ch] text-balance font-geist-serif font-normal text-[clamp(2.5rem,5.6vw,4.5rem)] leading-[1.02] tracking-[-0.04em]">
+				<div className="grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-start md:gap-12">
+					<h2 className="text-balance font-geist-serif text-4xl leading-[1.02] tracking-tight md:text-6xl">
 						Learn English by speaking it, every day.
-					</h1>
+					</h2>
 					<div className="md:pb-2">
-						<p className="max-w-[46ch] text-[#5B6478] text-lg leading-[1.55]">
-							English Now brings lessons, AI conversations, voice calls,
-							pronunciation, grammar, and vocabulary into one place. What you
-							learn turns into something you say, and your mistakes come back as
-							practice.
+						<p className="max-w-[46ch] text-ink/50 text-lg leading-[1.55]">
+							What you learn turns into something you say, and your mistakes
+							come back as practice.
 						</p>
 						<div className="mt-7 flex flex-wrap gap-2.5">
-							<Button
-								asChild
-								size="lg"
-								className="rounded-[10px] px-5 focus-visible:ring-[#007AFF]/40"
-							>
+							<Button asChild variant="cobalt">
 								<Link to="/signup">Start for free</Link>
 							</Button>
-							<Button
-								asChild
-								size="lg"
-								variant="outline"
-								className="rounded-[10px] border-[rgba(23,32,51,0.14)] px-5 text-[#172033] shadow-none hover:bg-[#F5F7FA] focus-visible:ring-[#007AFF]/40"
-							>
+							<Button asChild variant="outline">
 								<Link to="/pricing">See pricing</Link>
 							</Button>
 						</div>
@@ -442,35 +430,6 @@ function ProductPage() {
 					</div>
 				</div>
 			</section>
-
-			<section className="container mx-auto max-w-6xl px-4 pt-20 md:pt-28">
-				<div
-					className={`flex flex-col gap-6 border-y py-10 md:flex-row md:items-center md:justify-between ${RULE}`}
-				>
-					<div>
-						<h2 className="font-semibold text-[1.5rem] leading-[1.25] tracking-[-0.015em]">
-							Training a team?
-						</h2>
-						<p className="mt-2 max-w-[56ch] text-[#5B6478] leading-[1.6]">
-							English Now for Business adds role-specific practice, team groups,
-							and progress reporting for managers.
-						</p>
-					</div>
-					<div className="flex shrink-0 flex-wrap gap-2.5">
-						<Button
-							asChild
-							variant="outline"
-							className="h-10 rounded-[10px] border-[rgba(23,32,51,0.14)] bg-white px-5 text-[#172033] shadow-none hover:bg-[#F5F7FA] focus-visible:ring-[#007AFF]/40"
-						>
-							<Link to="/for-business">See English Now for Business</Link>
-						</Button>
-					</div>
-				</div>
-			</section>
-
-			<div className="container mx-auto max-w-6xl px-4">
-				<Start />
-			</div>
 		</div>
 	);
 }

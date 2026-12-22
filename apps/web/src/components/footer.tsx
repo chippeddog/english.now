@@ -1,14 +1,19 @@
 import { useTranslation } from "@english.now/i18n";
 import { Link } from "@tanstack/react-router";
+import { SUPPORT_EMAIL } from "@/utils/seo";
 import { AskAiLinks } from "./ask-ai-links";
 import { LanguageSwitcher } from "./language-switcher";
 import { LogoMark } from "./logo";
+
+type FooterItem =
+	| { label: string; to: string; href?: never }
+	| { label: string; href: string; to?: never };
 
 export default function Footer() {
 	const { t } = useTranslation("common");
 	const { t: tHome } = useTranslation("home");
 
-	const navigation = [
+	const navigation: { label: string; items: FooterItem[] }[] = [
 		{
 			label: tHome("footer.product"),
 			items: [
@@ -30,7 +35,7 @@ export default function Footer() {
 			items: [
 				{ label: t("nav.about"), to: "/about" },
 				{ label: t("nav.blog"), to: "/blog" },
-				{ label: tHome("footer.contact"), to: "/contact" },
+				{ label: tHome("footer.contact"), href: `mailto:${SUPPORT_EMAIL}` },
 			],
 		},
 		{
@@ -84,14 +89,23 @@ export default function Footer() {
 										{label}
 									</h5>
 									<ul className="flex flex-col gap-3">
-										{items.map(({ label, to }) => (
-											<li key={to}>
-												<Link
-													className="text-muted-foreground text-sm transition-colors hover:text-foreground"
-													to={to}
-												>
-													{label}
-												</Link>
+										{items.map((item) => (
+											<li key={item.to ?? item.href}>
+												{item.href ? (
+													<a
+														className="text-muted-foreground text-sm transition-colors hover:text-foreground"
+														href={item.href}
+													>
+														{item.label}
+													</a>
+												) : (
+													<Link
+														className="text-muted-foreground text-sm transition-colors hover:text-foreground"
+														to={item.to}
+													>
+														{item.label}
+													</Link>
+												)}
 											</li>
 										))}
 									</ul>

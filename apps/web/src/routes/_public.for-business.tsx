@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
 	BarChart3,
 	BriefcaseBusiness,
@@ -17,8 +17,7 @@ import {
 	AccordionItem,
 	AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
-import { PUBLIC_PAGES, seo } from "@/utils/seo";
+import { PUBLIC_PAGES, SUPPORT_EMAIL, seo } from "@/utils/seo";
 
 export const Route = createFileRoute("/_public/for-business")({
 	component: ForBusinessPage,
@@ -300,12 +299,12 @@ function ForBusinessPage() {
 					</h2>
 					<p className="mt-4 text-[#5B6478] leading-[1.6]">
 						Something else on your mind?{" "}
-						<Link
-							to="/contact"
+						<a
+							href={`mailto:${SUPPORT_EMAIL}`}
 							className="font-medium text-[#172033] underline underline-offset-2 hover:text-[#172033]/80"
 						>
 							Contact us
-						</Link>
+						</a>
 						.
 					</p>
 				</div>
@@ -327,35 +326,6 @@ function ForBusinessPage() {
 						</AccordionItem>
 					))}
 				</Accordion>
-			</section>
-
-			<section className="container mx-auto max-w-5xl px-4 pb-20 md:pb-28">
-				<div
-					className={`flex flex-col items-center rounded-2xl border px-6 py-16 text-center md:py-20 ${RULE}`}
-				>
-					<h2 className="max-w-[18ch] font-geist-serif font-normal text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.05] tracking-[-0.03em]">
-						Start with one team.
-					</h2>
-					<p className="mt-4 max-w-[48ch] text-[#5B6478] text-lg leading-[1.55]">
-						Tell us about your team, and we'll plan a pilot that fits how they
-						work.
-					</p>
-					<div className="mt-8 flex flex-col gap-3 sm:flex-row">
-						<Button
-							asChild
-							className="h-10 rounded-[10px] bg-[#172033] px-5 text-white hover:bg-[#172033]/90 focus-visible:ring-[#007AFF]/40"
-						>
-							<Link to="/book-a-demo">Book a demo</Link>
-						</Button>
-						<Button
-							asChild
-							variant="outline"
-							className="h-10 rounded-[10px] border-[rgba(23,32,51,0.14)] bg-white px-5 text-[#172033] shadow-none hover:bg-[#F5F7FA] focus-visible:ring-[#007AFF]/40"
-						>
-							<Link to="/contact">Contact us</Link>
-						</Button>
-					</div>
-				</div>
 			</section>
 		</div>
 	);

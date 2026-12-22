@@ -113,7 +113,7 @@ function RouteComponent() {
 						{formatTodayDate(language, timezone)}
 					</p>
 					<h1
-						className="font-geist-serif text-4xl text-[#172033] leading-[1.1] tracking-[-0.03em]"
+						className="font-geist-serif text-4xl leading-[1.1] tracking-[-0.03em]"
 						suppressHydrationWarning
 					>
 						{t(getGreetingKey(timezone), { firstName })}
@@ -125,7 +125,7 @@ function RouteComponent() {
 
 					<DailyReviewCards />
 
-					{/* <PracticeHub /> */}
+					<PracticeHub />
 
 					<Link
 						to="/sessions"
@@ -139,17 +139,17 @@ function RouteComponent() {
 								<History className="size-4" />
 							</span>
 							<span className="min-w-0">
-								<span className="block truncate font-medium text-[#172033] text-sm">
+								<span className="block truncate font-medium text-sm">
 									{t("home.recent.title")}
 								</span>
-								<span className="block truncate text-[#5B6478] text-xs">
+								<span className="block truncate text-ink/50 text-xs">
 									{t("tutor.historyDetail")}
 								</span>
 							</span>
 						</span>
 						<ChevronRight
 							aria-hidden="true"
-							className="size-4 shrink-0 text-[#8892A4] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#172033] rtl:rotate-180"
+							className="size-4 shrink-0 text-[#8892A4] transition-transform duration-150 group-hover:translate-x-0.5 rtl:rotate-180"
 						/>
 					</Link>
 				</div>

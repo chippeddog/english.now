@@ -184,20 +184,10 @@ export function DemoRequestForm({ className }: { className?: string }) {
 				>
 					<h2
 						id={`${formId}-title`}
-						className="font-semibold text-[#172033] text-[1.3125rem] leading-[1.3] tracking-[-0.012em]"
+						className="font-semibold text-[1.3125rem] leading-[1.3] tracking-[-0.012em]"
 					>
 						Request a demo
 					</h2>
-					<p className="mt-1.5 text-[#5B6478] text-sm leading-[1.45]">
-						Tell us about your team and we'll set up an intro call. Or{" "}
-						<Link
-							to="/book-a-demo"
-							className="font-medium text-[#172033] underline underline-offset-2 hover:text-[#172033]/80"
-						>
-							pick a time
-						</Link>
-						.
-					</p>
 
 					<div className="mt-6 grid gap-4 sm:grid-cols-2">
 						<Field
@@ -312,9 +302,10 @@ export function DemoRequestForm({ className }: { className?: string }) {
 					</div>
 
 					<Button
+						variant="cobalt"
 						type="submit"
 						disabled={submitInquiry.isPending}
-						className="mt-6 h-10 w-full rounded-[10px] bg-[#172033] text-white hover:bg-[#172033]/90 focus-visible:ring-[#007AFF]/40"
+						className="mt-6 h-10 w-full"
 					>
 						{submitInquiry.isPending ? "Sending request…" : "Request a demo"}
 					</Button>

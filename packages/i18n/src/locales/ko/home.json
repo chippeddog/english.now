@@ -1,359 +1,310 @@
 {
-  "hero": {
-    "title": "마지막으로 필요한 영어 학습 앱.",
-    "subtitle": "개인 맞춤형 수업, 실제 대화, 즉각적인 피드백을 통해 더 빠르고 쉽게 배울 수 있도록 도와주는 AI 기반 영어 학습 앱.",
-    "getStarted": "시작하기",
-    "watchDemo": "데모 보기",
-    "learners": "10,000명 이상의 학습자",
-    "noCard": "카드 필요 없음"
-  },
-  "features": {
-    "title": "영어 학습이 잘못되었습니다.",
-    "titleLine2": "우리가 당신을 위해 그것을 고치러 왔습니다",
-    "learnMore": "우리의 기능에 대해 더 알고 싶으신가요?",
-    "learnMoreLink": "더 알아보기",
-    "items": {
-      "speaking": "말하기 연습 & 피드백 받기",
-      "mistakes": "실수 검토",
-      "vocabulary": "어휘",
-      "lessons": "개인 맞춤형 수업"
-    },
-    "subtitle": "하루 계획에 레슨, 대화, 피드백, 복습이 모두 포함됩니다. 배운 것이 말로 이어집니다.",
-    "cards": {
-      "freely": "자유롭게 연습하세요.\n절대 판단하지 않습니다.",
-      "pronunciation": {
-        "title": "차이를 듣고 발음을 교정하세요.",
-        "description": "문장을 소리 내어 읽고 각 단어에 대한 점수를 받으며 놓친 소리에 대한 팁을 제공합니다."
-      },
-      "skills": {
-        "title": "말하기, 듣기, 문법, 어휘. 제대로 가르칩니다.",
-        "description": "AI 튜터와의 역할극 및 음성 통화, 그리고 새로운 영어를 기억하게 하는 레슨과 연습문제.",
-        "chips": {
-          "roleplays": "역할극",
-          "calls": "음성 통화",
-          "pronunciation": "발음",
-          "grammar": "문법",
-          "vocabulary": "어휘",
-          "miniClasses": "미니 클래스"
-        }
-      },
-      "tutors": {
-        "title": "기분에 맞는 튜터를 선택하세요.",
-        "description": "네 가지 목소리와 성격. 언제든지 변경 가능합니다."
-      },
-      "mistakes": "실수에서 배우세요.",
-      "path": "목표와 수준에 맞는 체계적인 경로.",
-      "scenarios": {
-        "eyebrow": "역할극 및 주제",
-        "title": "어떤 상황에서도 연습하세요.\n당신의 직업, 당신의 삶."
-      }
-    }
-  },
-  "footer": {
-    "description": "English.now - 영어 학습 플랫폼.",
-    "descriptionNote": "아직 준비되지 않았지만, 더 나은 서비스를 위해 열심히 노력하고 있습니다. 여러분의 지원에 감사드립니다!",
-    "product": "제품",
-    "company": "회사",
-    "legal": "법적",
-    "social": "소셜",
-    "contact": "연락처",
-    "copyright": "모든 권리 보유.",
-    "privacy": "개인정보 보호정책",
-    "terms": "서비스 약관",
-    "cancellation": "취소 정책",
-    "askAbout": "English Now에 대해 문의하기",
-    "askProvider": "{{provider}}에게 문의하기",
-    "askProviderLabel": "{{provider}}에게 English Now에 대해 문의하기"
-  },
-  "start": {
-    "title": "주말에 끝날 일이 <br/> 인생을 걸게 될 줄이야.",
-    "subtitle": "7일 무료 체험, 신용카드 필요 없음"
-  },
-  "compare": {
-    "title": "실제 과외보다 50배 저렴한 주머니 속 개인 과외",
-    "subtitle": "고품질 학습은 비쌀 필요가 없습니다. 더 이상 수업을 기다릴 필요가 없습니다.",
-    "subtitleLine2": "더 이상 수업을 기다릴 필요가 없습니다.",
-    "realTutors": "실제 과외",
-    "comparisons": {
-      "costPerMonth": "월 비용 (USD)",
-      "availability": "24/7 이용 가능 — 언제 어디서나 학습",
-      "personalizedFeedback": "개인 맞춤 피드백, 즉시 제공",
-      "selfPaced": "자기 주도 학습 지원",
-      "tracksProgress": "진행 상황을 추적하고 매일 적응",
-      "noScheduling": "일정 조정 스트레스나 취소 없음",
-      "builtInAI": "내장된 고급 AI 언어 모델"
-    },
-    "usPrice": "~$12",
-    "themPrice": "~$400+"
-  },
-  "letter": {
-    "title": "English.now의 이야기",
-    "subtitle": "저도 매일 English Now에 의존하며, 최고의 영어 학습 앱을 만들기 위해 열정을 쏟고 있습니다.",
-    "readMore": "더 읽기",
-    "greeting": "안녕하세요, 저는 Dmytro입니다.",
-    "paragraph1": "저는 우크라이나에서 자랐고, 영어를 배우는 것이 불가능한 산처럼 느껴졌습니다. 전통적인 수업은 지루했고, 교과서는 구식이었으며, 앱은 실제 학습 도구라기보다는 게임처럼 느껴졌습니다.",
-    "highlight1": "언어를 배우는 가장 좋은 방법은 실제로 사용하는 것입니다.",
-    "paragraph2": "단어 목록을 외우거나 포인트를 주지만 실제 대화 준비에는 도움이 되지 않는 게임화된 수업을 완료하는 것이 아닙니다.",
-    "paragraph3": "English.now는 언어 학습에 대한 모든 불만에 대한 저의 답변입니다. 그것은 간단한 믿음에 기반을 두고 있습니다:",
-    "highlight2": "AI는 인내심 있는 친구가 될 수 있습니다.",
-    "paragraph4": "AI는 당신의 실수를 판단하지 않으며, 24/7 이용 가능하고, 학습 여정에서 정확히 당신이 있는 곳에 적응합니다.",
-    "freeToStart": "무료로 시작",
-    "freeNote": ", 그리고 저는 그것을 유지하기 위해 노력하고 있습니다.",
-    "signOff": "English Now를 사용해 주셔서 감사합니다.",
-    "founder": "Dmytro Tihunov",
-    "founderTitle": "창립자, English Now",
-    "thatsWhenItHitMe": "그때 깨달았습니다:",
-    "isItCompletely": "완전히"
-  },
-  "pricing": {
-    "title": "가격",
-    "subtitle": "당신에게 맞는 요금제를 선택하세요.",
-    "save20": "20% 절약",
-    "mostPopular": "가장 인기 있는",
-    "whatsIncluded": "포함된 내용",
-    "startTrial": "7일 체험 시작",
-    "getStarted": "시작하기",
-    "duration": {
-      "forever": "영원히",
-      "month": "월",
-      "year": "년"
-    },
-    "plans": {
-      "free": {
-        "name": "무료",
-        "description": "초보자에게 적합합니다.",
-        "features": [
-          "하루 1회 AI 대화",
-          "기본 문법 수업",
-          "제한된 어휘 연습",
-          "진행 상황 추적"
-        ]
-      },
-      "monthly": {
-        "name": "월간",
-        "description": "중급 학습자에게 적합합니다.",
-        "features": [
-          "무제한 AI 대화",
-          "고급 AI 피드백",
-          "전체 어휘 라이브러리",
-          "개인 맞춤 학습 경로",
-          "진행 상황 추적 및 분석"
-        ]
-      },
-      "yearly": {
-        "name": "연간",
-        "description": "고급 학습자에게 적합합니다.",
-        "features": [
-          "무제한 AI 대화",
-          "고급 AI 피드백",
-          "전체 어휘 라이브러리",
-          "개인 맞춤 학습 경로",
-          "진행 상황 추적 및 분석"
-        ]
-      },
-      "pro": {
-        "name": "프로",
-        "description": "빠르게 향상하고 싶은 학습자를 위한.",
-        "includedLabel": "무료에 포함된 모든 것, 추가로",
-        "features": [
-          "무제한 AI 연습",
-          "모든 레슨, A1부터 C2까지",
-          "전체 AI 피드백 및 수정",
-          "무제한 어휘 연습",
-          "개인화된 학습 경로",
-          "20분 AI 음성 통화"
-        ]
-      },
-      "business": {
-        "name": "비즈니스",
-        "description": "업무에서 영어가 필요한 팀을 위한.",
-        "includedLabel": "프로에 포함된 모든 것, 추가로",
-        "features": [
-          "관리자 대시보드 및 좌석 관리",
-          "팀 진행 보고서",
-          "역할별 학습 경로",
-          "중앙 집중식 청구 및 송장",
-          "전담 성공 관리자"
-        ]
-      }
-    },
-    "pageTitle": "어떤 요금제가 당신에게 적합한가요?",
-    "pageSubtitle": "모든 요금제에는 AI 기반 학습 도구에 대한 접근이 포함됩니다.",
-    "faqSection": {
-      "title": "자주 묻는 질문",
-      "subtitle": "우리의 가격 및 요금제에 대해 알아야 할 모든 것.",
-      "items": {
-        "switchPlans": {
-          "question": "요금제를 변경할 수 있나요?",
-          "answer": "네! 언제든지 요금제를 업그레이드하거나 다운그레이드할 수 있습니다. 업그레이드 시에는 차액이 비례하여 청구됩니다. 다운그레이드 시에는 다음 청구 주기부터 새로운 요금이 적용됩니다."
-        },
-        "freeTrial": {
-          "question": "Pro 요금제에 무료 체험이 있나요?",
-          "answer": "물론입니다! Pro 요금제에 대해 7일 무료 체험을 제공합니다. 시작할 때 신용카드는 필요하지 않습니다. 모든 Pro 기능을 탐색하고 자신에게 맞는지 결정할 수 있습니다."
-        },
-        "paymentMethods": {
-          "question": "어떤 결제 방법을 수락하나요?",
-          "answer": "모든 주요 신용카드(Visa, MasterCard, American Express), PayPal, Apple Pay를 수락합니다. 팀 요금제의 경우, 청구서 기반 결제도 제공합니다."
-        },
-        "studentDiscounts": {
-          "question": "학생 할인을 제공하나요?",
-          "answer": "현재는 학생 할인을 제공하지 않습니다. 하지만 이를 위해 노력하고 있습니다. 계속 지켜봐 주세요!"
-        },
-        "cancelAnytime": {
-          "question": "언제든지 구독을 취소할 수 있나요?",
-          "answer": "네, 언제든지 구독을 취소할 수 있습니다. 현재 청구 기간이 끝날 때까지 접근이 유지됩니다. 질문 없이, 숨겨진 요금 없이."
-        },
-        "progressSaved": {
-          "question": "취소하면 학습 진행 상황이 저장되나요?",
-          "answer": "취소하거나 무료 요금제로 전환해도 진행 상황은 항상 저장됩니다. 다시 돌아오기로 결정할 때 언제든지 이어서 시작할 수 있습니다."
-        }
-      }
-    },
-    "contactSales": "영업팀에 문의하기",
-    "learnMoreBusiness": "비즈니스에 대해 더 알아보기",
-    "billing": {
-      "label": "청구 기간",
-      "monthly": "월간",
-      "yearly": "연간",
-      "save": "{{percent}}% 절약"
-    },
-    "customPrice": "맞춤형",
-    "priceSuffix": {
-      "forever": "/영구",
-      "month": "/월"
-    },
-    "billedNote": {
-      "free": "신용카드 필요 없음",
-      "monthly": "월별 청구",
-      "yearly": "{{price}} 연간 청구",
-      "custom": "팀의 규모와 필요에 맞춤"
-    },
-    "compare": {
-      "title": "요금제 비교",
-      "subtitle": "각 요금제에 포함된 내용을 정확히 확인하세요.",
-      "featureColumn": "기능",
-      "included": "포함됨",
-      "notIncluded": "포함되지 않음",
-      "sections": {
-        "lessons": "레슨",
-        "practice": "AI 연습",
-        "vocabulary": "어휘",
-        "progress": "진행 상황",
-        "team": "팀 및 관리자",
-        "support": "지원"
-      },
-      "rows": {
-        "lessonAccess": "레슨 접근",
-        "cefrLevels": "모든 CEFR 레벨 (A1부터 C2까지)",
-        "learningPath": "개인화된 학습 경로",
-        "practiceSessions": "AI 연습 세션",
-        "conversationLength": "AI 대화 길이",
-        "voiceCalls": "AI 음성 통화 길이",
-        "pronunciationAttempts": "구문당 발음 시도 횟수",
-        "feedback": "AI 피드백 및 수정",
-        "vocabAdds": "일일 새로운 단어 수",
-        "vocabReviews": "일일 복습 카드 수",
-        "spacedRepetition": "간격 반복",
-        "progressTracking": "진행 상황 추적",
-        "analytics": "상세 분석",
-        "adminDashboard": "관리자 대시보드 및 좌석 관리",
-        "teamReports": "팀 진행 보고서",
-        "roleTracks": "역할별 학습 경로",
-        "invoiceBilling": "중앙 집중식 청구 및 송장",
-        "support": "지원"
-      },
-      "values": {
-        "unlimited": "무제한",
-        "allLessons": "모든 레슨",
-        "freeLessons": "1 유닛 + 하루 1 레슨",
-        "threePerWeek": "주 3회",
-        "eightReplies": "최대 8회 응답",
-        "threeMinutes": "3분",
-        "twentyMinutes": "20분",
-        "one": "1",
-        "three": "3",
-        "fifteen": "15",
-        "preview": "미리보기",
-        "full": "전체",
-        "email": "이메일",
-        "priorityEmail": "우선 이메일",
-        "dedicatedManager": "전담 관리자"
-      }
-    }
-  },
-  "faq": {
-    "title": "자주 묻는 질문",
-    "subtitle": "찾고 있는 답변이 없으신가요?",
-    "contact": "support@english.now",
-    "items": {
-      "0": {
-        "question": "English Now는 어떻게 영어 학습을 도와주나요?",
-        "answer": "English Now는 대화 연습, 어휘 구축, 문법 수업, 개인 맞춤 피드백을 결합한 올인원 영어 학습 앱입니다. AI 기반 시스템은 학습 스타일에 맞춰 적응하며, 실시간 교정과 제안을 제공하여 더 빠르게 개선할 수 있도록 도와줍니다."
-      },
-      "1": {
-        "question": "English Now를 사용하려면 비용을 지불해야 하나요?",
-        "answer": "무료 및 프리미엄 요금제를 모두 제공합니다. 무료 요금제는 제한된 대화 연습과 어휘 연습과 같은 기본 기능을 포함합니다. 프리미엄 요금제는 무제한 연습 세션, 고급 AI 피드백, 개인 맞춤 학습 경로, 우선 지원을 제공합니다."
-      },
-      "2": {
-        "question": "앱으로 영어 말하기 연습을 할 수 있나요?",
-        "answer": "네! English Now에는 AI 튜터와 실시간 대화를 할 수 있는 대화 연습 기능이 포함되어 있습니다. AI는 발음 연습을 도와주고, 실수를 교정하며, 다양한 주제에 대한 자연스러운 대화를 안내합니다."
-      },
-      "3": {
-        "question": "진행 상황이 기기 간에 저장되나요?",
-        "answer": "물론입니다! 계정에 로그인하면 진행 상황, 어휘, 학습 기록이 모든 기기에서 자동으로 동기화됩니다. 휴대폰, 태블릿 또는 컴퓨터에서 원활하게 학습을 계속할 수 있습니다."
-      },
-      "4": {
-        "question": "다른 영어 학습 앱과 어떻게 다른가요?",
-        "answer": "English Now는 대화 연습, 어휘, 문법, 개인 맞춤 피드백을 하나의 앱에 결합한 고급 AI로 구동됩니다. 여러 앱을 전환할 필요 없이, 필요에 맞춘 학습 경험을 한 곳에서 제공합니다."
-      },
-      "5": {
-        "question": "English Now를 오프라인으로 사용할 수 있나요?",
-        "answer": "저장된 어휘 및 완료된 수업을 검토하는 것과 같은 일부 기능은 오프라인에서 사용할 수 있습니다. 그러나 대화 연습과 AI 피드백은 인터넷 연결이 필요합니다. 향후 업데이트에서 오프라인 기능을 확장할 계획입니다."
-      },
-      "howDoesItHelp": {
-        "question": "English Now는 영어 학습에 어떻게 도움이 되나요?",
-        "answer": "English Now는 대화 연습, 어휘 확장, 문법 수업, 개인 맞춤형 피드백을 결합한 올인원 영어 학습 앱입니다. AI 기반 시스템이 학습 스타일에 맞춰 적응하며, 실시간 수정 및 제안을 제공하여 빠르게 실력을 향상시킬 수 있도록 도와줍니다."
-      },
-      "doINeedToPay": {
-        "question": "English Now를 사용하려면 비용을 지불해야 하나요?",
-        "answer": "무료 및 프리미엄 플랜을 모두 제공합니다. 무료 플랜에는 제한된 대화 연습 및 어휘 연습과 같은 기본 기능이 포함되어 있습니다. 프리미엄 플랜은 무제한 연습 세션, 고급 AI 피드백, 개인 맞춤형 학습 경로, 우선 지원을 제공합니다."
-      },
-      "canIPracticeSpeaking": {
-        "question": "앱으로 영어 말하기 연습을 할 수 있나요?",
-        "answer": "네! English Now에는 AI 튜터와 실시간 대화를 할 수 있는 대화 연습 기능이 포함되어 있습니다. AI는 발음 연습을 도와주고, 실수를 교정하며, 다양한 주제에 대해 자연스러운 대화를 이끌어 줍니다."
-      },
-      "isProgressSaved": {
-        "question": "기기 간에 진행 상황이 저장되나요?",
-        "answer": "물론입니다! 계정에 로그인하면 진행 상황, 어휘, 학습 기록이 모든 기기에 자동으로 동기화됩니다. 휴대폰, 태블릿, 컴퓨터에서 원활하게 학습을 이어갈 수 있습니다."
-      },
-      "howIsDifferent": {
-        "question": "이 앱은 다른 영어 학습 앱과 어떻게 다른가요?",
-        "answer": "English Now는 대화 연습, 어휘, 문법, 개인 맞춤형 피드백을 하나의 앱에 결합한 고급 AI 기반 학습 방법을 제공합니다. 여러 앱을 번갈아 사용할 필요 없이, 필요한 모든 것을 한 곳에서 제공하며, 학습 경험이 필요에 맞게 조정됩니다."
-      },
-      "canIUseOffline": {
-        "question": "English Now를 오프라인으로 사용할 수 있나요?",
-        "answer": "저장된 어휘 및 완료된 수업을 복습하는 등의 일부 기능은 오프라인에서 사용할 수 있습니다. 그러나 대화 연습 및 AI 피드백은 인터넷 연결이 필요합니다. 향후 업데이트에서 오프라인 기능을 확장할 계획입니다."
-      }
-    }
-  },
-  "howItWorks": {
-    "eyebrow": "작동 방식",
-    "title": "필요한 모든 것이 한 번의 터치로.",
-    "subtitle": "각 세션에서 사용할 도구를 스와이프하세요.",
-    "previous": "이전",
-    "next": "다음",
-    "steps": {
-      "mic": "마이크를 탭하고 말하세요",
-      "translate": "단어를 번역하고 저장하세요",
-      "check": "모든 답변을 확인 받으세요",
-      "hint": "막히셨나요? 힌트를 요청하세요",
-      "review": "각 세션 후 복습하세요",
-      "call": "언제든지 튜터에게 전화하세요",
-      "remember": "단어가 제때 돌아옵니다"
-    }
-  },
-  "socialProof": {
-    "title": "{{countries}}개국의 학습자들이 사랑합니다.",
-    "subtitle": "{{reviews}}명의 학습자로부터의 평균 평점"
-  }
+	"hero": {
+		"title": "마지막으로 필요한 영어 학습 앱.",
+		"subtitle": "개인 맞춤형 수업, 실제 대화, 즉각적인 피드백을 통해 더 빠르고 쉽게 배울 수 있도록 도와주는 AI 기반 영어 학습 앱.",
+		"getStarted": "시작하기",
+		"watchDemo": "데모 보기",
+		"learners": "10,000명 이상의 학습자",
+		"noCard": "카드 필요 없음"
+	},
+	"features": {
+		"title": "영어 학습이 잘못되었습니다.",
+		"titleLine2": "우리가 당신을 위해 그것을 고치러 왔습니다",
+		"learnMore": "우리의 기능에 대해 더 알고 싶으신가요?",
+		"learnMoreLink": "더 알아보기",
+		"items": {
+			"speaking": "말하기 연습 & 피드백 받기",
+			"mistakes": "실수 검토",
+			"vocabulary": "어휘",
+			"lessons": "개인 맞춤형 수업"
+		},
+		"subtitle": "하루 계획에 레슨, 대화, 피드백, 복습이 모두 포함됩니다. 배운 것이 말로 이어집니다.",
+		"cards": {
+			"freely": "자유롭게 연습하세요.\n절대 판단하지 않습니다.",
+			"pronunciation": {
+				"title": "차이를 듣고 발음을 교정하세요.",
+				"description": "문장을 소리 내어 읽고 각 단어에 대한 점수를 받으며 놓친 소리에 대한 팁을 제공합니다."
+			},
+			"skills": {
+				"title": "말하기, 듣기, 문법, 어휘. 제대로 가르칩니다.",
+				"description": "AI 튜터와의 역할극 및 음성 통화, 그리고 새로운 영어를 기억하게 하는 레슨과 연습문제.",
+				"chips": {
+					"roleplays": "역할극",
+					"calls": "음성 통화",
+					"pronunciation": "발음",
+					"grammar": "문법",
+					"vocabulary": "어휘",
+					"miniClasses": "미니 클래스"
+				}
+			},
+			"tutors": {
+				"title": "기분에 맞는 튜터를 선택하세요.",
+				"description": "네 가지 목소리와 성격. 언제든지 변경 가능합니다."
+			},
+			"mistakes": "실수에서 배우세요.",
+			"path": "목표와 수준에 맞는 체계적인 경로.",
+			"scenarios": {
+				"eyebrow": "역할극 및 주제",
+				"title": "어떤 상황에서도 연습하세요.\n당신의 직업, 당신의 삶."
+			}
+		}
+	},
+	"footer": {
+		"description": "English.now - 영어 학습 플랫폼.",
+		"descriptionNote": "아직 준비되지 않았지만, 더 나은 서비스를 위해 열심히 노력하고 있습니다. 여러분의 지원에 감사드립니다!",
+		"product": "제품",
+		"company": "회사",
+		"legal": "법적",
+		"social": "소셜",
+		"contact": "연락처",
+		"copyright": "모든 권리 보유.",
+		"privacy": "개인정보 보호정책",
+		"terms": "서비스 약관",
+		"cancellation": "취소 정책",
+		"askAbout": "English Now에 대해 문의하기",
+		"askProvider": "{{provider}}에게 문의하기",
+		"askProviderLabel": "{{provider}}에게 English Now에 대해 문의하기"
+	},
+	"start": {
+		"title": "주말에 끝날 일이 <br/> 인생을 걸게 될 줄이야.",
+		"subtitle": "7일 무료 체험, 신용카드 필요 없음"
+	},
+	"compare": {
+		"title": "실제 과외보다 50배 저렴한 주머니 속 개인 과외",
+		"subtitle": "고품질 학습은 비쌀 필요가 없습니다. 더 이상 수업을 기다릴 필요가 없습니다.",
+		"subtitleLine2": "더 이상 수업을 기다릴 필요가 없습니다.",
+		"realTutors": "실제 과외",
+		"comparisons": {
+			"costPerMonth": "월 비용 (USD)",
+			"availability": "24/7 이용 가능 — 언제 어디서나 학습",
+			"personalizedFeedback": "개인 맞춤 피드백, 즉시 제공",
+			"selfPaced": "자기 주도 학습 지원",
+			"tracksProgress": "진행 상황을 추적하고 매일 적응",
+			"noScheduling": "일정 조정 스트레스나 취소 없음",
+			"builtInAI": "내장된 고급 AI 언어 모델"
+		},
+		"usPrice": "~$12",
+		"themPrice": "~$400+",
+		"featureColumn": "기능",
+		"included": "포함됨",
+		"notIncluded": "포함되지 않음"
+	},
+	"letter": {
+		"title": "English.now의 이야기",
+		"subtitle": "저도 매일 English Now에 의존하며, 최고의 영어 학습 앱을 만들기 위해 열정을 쏟고 있습니다.",
+		"readMore": "더 읽기",
+		"greeting": "안녕하세요, 저는 Dmytro입니다.",
+		"paragraph1": "저는 우크라이나에서 자랐고, 영어를 배우는 것이 불가능한 산처럼 느껴졌습니다. 전통적인 수업은 지루했고, 교과서는 구식이었으며, 앱은 실제 학습 도구라기보다는 게임처럼 느껴졌습니다.",
+		"highlight1": "언어를 배우는 가장 좋은 방법은 실제로 사용하는 것입니다.",
+		"paragraph2": "단어 목록을 외우거나 포인트를 주지만 실제 대화 준비에는 도움이 되지 않는 게임화된 수업을 완료하는 것이 아닙니다.",
+		"paragraph3": "English.now는 언어 학습에 대한 모든 불만에 대한 저의 답변입니다. 그것은 간단한 믿음에 기반을 두고 있습니다:",
+		"highlight2": "AI는 인내심 있는 친구가 될 수 있습니다.",
+		"paragraph4": "AI는 당신의 실수를 판단하지 않으며, 24/7 이용 가능하고, 학습 여정에서 정확히 당신이 있는 곳에 적응합니다.",
+		"freeToStart": "무료로 시작",
+		"freeNote": ", 그리고 저는 그것을 유지하기 위해 노력하고 있습니다.",
+		"signOff": "English Now를 사용해 주셔서 감사합니다.",
+		"founder": "Dmytro Tihunov",
+		"founderTitle": "창립자, English Now",
+		"thatsWhenItHitMe": "그때 깨달았습니다:",
+		"isItCompletely": "완전히"
+	},
+	"pricing": {
+		"title": "가격",
+		"subtitle": "당신에게 맞는 요금제를 선택하세요.",
+		"save20": "20% 절약",
+		"mostPopular": "가장 인기 있는",
+		"whatsIncluded": "포함된 내용",
+		"startTrial": "7일 체험 시작",
+		"getStarted": "시작하기",
+		"duration": {
+			"forever": "영원히",
+			"month": "월",
+			"year": "년"
+		},
+		"plans": {
+			"free": {
+				"name": "무료",
+				"description": "초보자에게 적합합니다.",
+				"features": [
+					"하루 1회 AI 대화",
+					"기본 문법 수업",
+					"제한된 어휘 연습",
+					"진행 상황 추적"
+				]
+			},
+			"monthly": {
+				"name": "월간",
+				"description": "중급 학습자에게 적합합니다.",
+				"features": [
+					"무제한 AI 대화",
+					"고급 AI 피드백",
+					"전체 어휘 라이브러리",
+					"개인 맞춤 학습 경로",
+					"진행 상황 추적 및 분석"
+				]
+			},
+			"yearly": {
+				"name": "연간",
+				"description": "고급 학습자에게 적합합니다.",
+				"features": [
+					"무제한 AI 대화",
+					"고급 AI 피드백",
+					"전체 어휘 라이브러리",
+					"개인 맞춤 학습 경로",
+					"진행 상황 추적 및 분석"
+				]
+			},
+			"pro": {
+				"name": "프로",
+				"description": "빠르게 향상하고 싶은 학습자를 위한.",
+				"includedLabel": "무료에 포함된 모든 것, 추가로",
+				"features": [
+					"무제한 AI 연습",
+					"모든 레슨, A1부터 C2까지",
+					"전체 AI 피드백 및 수정",
+					"무제한 어휘 연습",
+					"개인화된 학습 경로",
+					"20분 AI 음성 통화"
+				]
+			},
+			"business": {
+				"name": "비즈니스",
+				"description": "업무에서 영어가 필요한 팀을 위한.",
+				"includedLabel": "프로에 포함된 모든 것, 추가로",
+				"features": [
+					"관리자 대시보드 및 좌석 관리",
+					"팀 진행 보고서",
+					"역할별 학습 경로",
+					"중앙 집중식 청구 및 송장",
+					"전담 성공 관리자"
+				]
+			}
+		},
+		"pageTitle": "어떤 요금제가 당신에게 적합한가요?",
+		"pageSubtitle": "모든 요금제에는 AI 기반 학습 도구에 대한 접근이 포함됩니다.",
+		"faqSection": {
+			"title": "자주 묻는 질문",
+			"subtitle": "우리의 가격 및 요금제에 대해 알아야 할 모든 것.",
+			"items": {
+				"switchPlans": {
+					"question": "요금제를 변경할 수 있나요?",
+					"answer": "네! 언제든지 요금제를 업그레이드하거나 다운그레이드할 수 있습니다. 업그레이드 시에는 차액이 비례하여 청구됩니다. 다운그레이드 시에는 다음 청구 주기부터 새로운 요금이 적용됩니다."
+				},
+				"freeTrial": {
+					"question": "Pro 요금제에 무료 체험이 있나요?",
+					"answer": "물론입니다! Pro 요금제에 대해 7일 무료 체험을 제공합니다. 시작할 때 신용카드는 필요하지 않습니다. 모든 Pro 기능을 탐색하고 자신에게 맞는지 결정할 수 있습니다."
+				},
+				"paymentMethods": {
+					"question": "어떤 결제 방법을 수락하나요?",
+					"answer": "모든 주요 신용카드(Visa, MasterCard, American Express), PayPal, Apple Pay를 수락합니다. 팀 요금제의 경우, 청구서 기반 결제도 제공합니다."
+				},
+				"studentDiscounts": {
+					"question": "학생 할인을 제공하나요?",
+					"answer": "현재는 학생 할인을 제공하지 않습니다. 하지만 이를 위해 노력하고 있습니다. 계속 지켜봐 주세요!"
+				},
+				"cancelAnytime": {
+					"question": "언제든지 구독을 취소할 수 있나요?",
+					"answer": "네, 언제든지 구독을 취소할 수 있습니다. 현재 청구 기간이 끝날 때까지 접근이 유지됩니다. 질문 없이, 숨겨진 요금 없이."
+				},
+				"progressSaved": {
+					"question": "취소하면 학습 진행 상황이 저장되나요?",
+					"answer": "취소하거나 무료 요금제로 전환해도 진행 상황은 항상 저장됩니다. 다시 돌아오기로 결정할 때 언제든지 이어서 시작할 수 있습니다."
+				}
+			}
+		},
+		"contactSales": "영업팀에 문의하기",
+		"learnMoreBusiness": "비즈니스에 대해 더 알아보기",
+		"billing": {
+			"label": "청구 기간",
+			"monthly": "월간",
+			"yearly": "연간",
+			"save": "{{percent}}% 절약"
+		},
+		"customPrice": "맞춤형",
+		"priceSuffix": {
+			"forever": "/영구",
+			"month": "/월"
+		},
+		"billedNote": {
+			"free": "신용카드 필요 없음",
+			"monthly": "월별 청구",
+			"yearly": "{{price}} 연간 청구",
+			"custom": "팀의 규모와 필요에 맞춤"
+		}
+	},
+	"faq": {
+		"title": "자주 묻는 질문",
+		"subtitle": "찾고 있는 답변이 없으신가요?",
+		"contact": "support@english.now",
+		"items": {
+			"0": {
+				"question": "English Now는 어떻게 영어 학습을 도와주나요?",
+				"answer": "English Now는 대화 연습, 어휘 구축, 문법 수업, 개인 맞춤 피드백을 결합한 올인원 영어 학습 앱입니다. AI 기반 시스템은 학습 스타일에 맞춰 적응하며, 실시간 교정과 제안을 제공하여 더 빠르게 개선할 수 있도록 도와줍니다."
+			},
+			"1": {
+				"question": "English Now를 사용하려면 비용을 지불해야 하나요?",
+				"answer": "무료 및 프리미엄 요금제를 모두 제공합니다. 무료 요금제는 제한된 대화 연습과 어휘 연습과 같은 기본 기능을 포함합니다. 프리미엄 요금제는 무제한 연습 세션, 고급 AI 피드백, 개인 맞춤 학습 경로, 우선 지원을 제공합니다."
+			},
+			"2": {
+				"question": "앱으로 영어 말하기 연습을 할 수 있나요?",
+				"answer": "네! English Now에는 AI 튜터와 실시간 대화를 할 수 있는 대화 연습 기능이 포함되어 있습니다. AI는 발음 연습을 도와주고, 실수를 교정하며, 다양한 주제에 대한 자연스러운 대화를 안내합니다."
+			},
+			"3": {
+				"question": "진행 상황이 기기 간에 저장되나요?",
+				"answer": "물론입니다! 계정에 로그인하면 진행 상황, 어휘, 학습 기록이 모든 기기에서 자동으로 동기화됩니다. 휴대폰, 태블릿 또는 컴퓨터에서 원활하게 학습을 계속할 수 있습니다."
+			},
+			"4": {
+				"question": "다른 영어 학습 앱과 어떻게 다른가요?",
+				"answer": "English Now는 대화 연습, 어휘, 문법, 개인 맞춤 피드백을 하나의 앱에 결합한 고급 AI로 구동됩니다. 여러 앱을 전환할 필요 없이, 필요에 맞춘 학습 경험을 한 곳에서 제공합니다."
+			},
+			"5": {
+				"question": "English Now를 오프라인으로 사용할 수 있나요?",
+				"answer": "저장된 어휘 및 완료된 수업을 검토하는 것과 같은 일부 기능은 오프라인에서 사용할 수 있습니다. 그러나 대화 연습과 AI 피드백은 인터넷 연결이 필요합니다. 향후 업데이트에서 오프라인 기능을 확장할 계획입니다."
+			},
+			"howDoesItHelp": {
+				"question": "English Now는 영어 학습에 어떻게 도움이 되나요?",
+				"answer": "English Now는 대화 연습, 어휘 확장, 문법 수업, 개인 맞춤형 피드백을 결합한 올인원 영어 학습 앱입니다. AI 기반 시스템이 학습 스타일에 맞춰 적응하며, 실시간 수정 및 제안을 제공하여 빠르게 실력을 향상시킬 수 있도록 도와줍니다."
+			},
+			"doINeedToPay": {
+				"question": "English Now를 사용하려면 비용을 지불해야 하나요?",
+				"answer": "무료 및 프리미엄 플랜을 모두 제공합니다. 무료 플랜에는 제한된 대화 연습 및 어휘 연습과 같은 기본 기능이 포함되어 있습니다. 프리미엄 플랜은 무제한 연습 세션, 고급 AI 피드백, 개인 맞춤형 학습 경로, 우선 지원을 제공합니다."
+			},
+			"canIPracticeSpeaking": {
+				"question": "앱으로 영어 말하기 연습을 할 수 있나요?",
+				"answer": "네! English Now에는 AI 튜터와 실시간 대화를 할 수 있는 대화 연습 기능이 포함되어 있습니다. AI는 발음 연습을 도와주고, 실수를 교정하며, 다양한 주제에 대해 자연스러운 대화를 이끌어 줍니다."
+			},
+			"isProgressSaved": {
+				"question": "기기 간에 진행 상황이 저장되나요?",
+				"answer": "물론입니다! 계정에 로그인하면 진행 상황, 어휘, 학습 기록이 모든 기기에 자동으로 동기화됩니다. 휴대폰, 태블릿, 컴퓨터에서 원활하게 학습을 이어갈 수 있습니다."
+			},
+			"howIsDifferent": {
+				"question": "이 앱은 다른 영어 학습 앱과 어떻게 다른가요?",
+				"answer": "English Now는 대화 연습, 어휘, 문법, 개인 맞춤형 피드백을 하나의 앱에 결합한 고급 AI 기반 학습 방법을 제공합니다. 여러 앱을 번갈아 사용할 필요 없이, 필요한 모든 것을 한 곳에서 제공하며, 학습 경험이 필요에 맞게 조정됩니다."
+			},
+			"canIUseOffline": {
+				"question": "English Now를 오프라인으로 사용할 수 있나요?",
+				"answer": "저장된 어휘 및 완료된 수업을 복습하는 등의 일부 기능은 오프라인에서 사용할 수 있습니다. 그러나 대화 연습 및 AI 피드백은 인터넷 연결이 필요합니다. 향후 업데이트에서 오프라인 기능을 확장할 계획입니다."
+			}
+		}
+	},
+	"howItWorks": {
+		"eyebrow": "작동 방식",
+		"title": "필요한 모든 것이 한 번의 터치로.",
+		"subtitle": "각 세션에서 사용할 도구를 스와이프하세요.",
+		"previous": "이전",
+		"next": "다음",
+		"steps": {
+			"mic": "마이크를 탭하고 말하세요",
+			"translate": "단어를 번역하고 저장하세요",
+			"check": "모든 답변을 확인 받으세요",
+			"hint": "막히셨나요? 힌트를 요청하세요",
+			"review": "각 세션 후 복습하세요",
+			"call": "언제든지 튜터에게 전화하세요",
+			"remember": "단어가 제때 돌아옵니다"
+		}
+	},
+	"socialProof": {
+		"title": "{{countries}}개국의 학습자들이 사랑합니다.",
+		"subtitle": "{{reviews}}명의 학습자로부터의 평균 평점"
+	}
 }

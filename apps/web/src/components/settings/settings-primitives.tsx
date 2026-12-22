@@ -46,17 +46,24 @@ export function SettingsRow({
 	label,
 	value,
 	onClick,
+	href,
 	disabled,
 }: {
 	label: string;
 	value?: React.ReactNode;
 	onClick?: () => void;
+	href?: string;
 	disabled?: boolean;
 }) {
+	const isInteractive = Boolean(onClick || href);
 	const layout = cn(
 		"flex min-h-[50px] w-full items-center gap-3 px-4 py-3 text-start text-[#172033] text-sm [overflow-wrap:anywhere] sm:px-5",
 		value != null &&
 			"grid grid-cols-[35%_minmax(0,1fr)_auto] sm:grid-cols-[9rem_minmax(0,1fr)_auto]",
+	);
+	const interactiveClassName = cn(
+		layout,
+		"group cursor-pointer touch-manipulation transition-colors hover:bg-[#F5F7FA] focus-visible:bg-[#F5F7FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-inset active:bg-[#EEF1F5] disabled:cursor-wait",
 	);
 	const content = (
 		<>
@@ -64,9 +71,11 @@ export function SettingsRow({
 				{label}
 			</span>
 			{value != null && (
-				<span className={cn("min-w-0", !onClick && "col-span-2")}>{value}</span>
+				<span className={cn("min-w-0", !isInteractive && "col-span-2")}>
+					{value}
+				</span>
 			)}
-			{onClick && (
+			{isInteractive && (
 				<ChevronRightIcon
 					aria-hidden="true"
 					className="size-4 shrink-0 text-[#8892A4] group-hover:text-[#172033] rtl:rotate-180"
@@ -75,6 +84,14 @@ export function SettingsRow({
 		</>
 	);
 
+	if (href) {
+		return (
+			<a href={href} className={interactiveClassName}>
+				{content}
+			</a>
+		);
+	}
+
 	if (!onClick) return <div className={layout}>{content}</div>;
 
 	return (
@@ -82,10 +99,7 @@ export function SettingsRow({
 			type="button"
 			onClick={onClick}
 			disabled={disabled}
-			className={cn(
-				layout,
-				"group cursor-pointer touch-manipulation transition-colors hover:bg-[#F5F7FA] focus-visible:bg-[#F5F7FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] focus-visible:ring-inset active:bg-[#EEF1F5] disabled:cursor-wait",
-			)}
+			className={interactiveClassName}
 		>
 			{content}
 		</button>

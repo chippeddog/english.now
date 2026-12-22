@@ -87,7 +87,7 @@ export function usePlanCheckout(pricing: PlanPricing) {
 
 	async function selectPlan(tier: PricingTier) {
 		if (tier.cta === "contact") {
-			navigate({ to: "/contact" });
+			navigate({ to: "/for-business" });
 			return;
 		}
 
@@ -160,16 +160,14 @@ export function BillingToggle({
 	);
 }
 
-export function PlanCtaButton({
+function PlanCtaButton({
 	pricing,
 	tier,
-	size,
 	checkoutTier,
 	onSelect,
 }: {
 	pricing: PlanPricing;
 	tier: PricingTier;
-	size: "sm" | "lg";
 	checkoutTier: PricingTierKey | null;
 	onSelect: (tier: PricingTier) => void;
 }) {
@@ -187,7 +185,7 @@ export function PlanCtaButton({
 
 	return (
 		<Button
-			size={size}
+			size="lg"
 			disabled={
 				checkoutTier !== null || (tier.cta === "checkout" && pricing.isPending)
 			}
@@ -268,7 +266,6 @@ export function PlanCards({
 						<PlanCtaButton
 							pricing={pricing}
 							tier={tier}
-							size="lg"
 							checkoutTier={checkoutTier}
 							onSelect={onSelect}
 						/>

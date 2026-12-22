@@ -283,6 +283,124 @@ a:focus-visible .logo-mark .logo-eye-lag {
 	}
 }
 
+/* Quiet idle blink + playful hover perk-up for the sidebar upgrade mascot. */
+.upgrade-card {
+	--mascot-dir: 1;
+}
+
+[dir="rtl"] .upgrade-card {
+	--mascot-dir: -1;
+}
+
+.upgrade-mascot {
+	transform-origin: 50% 88%;
+	transition: transform 150ms ease-out;
+}
+
+.upgrade-card:active .upgrade-mascot {
+	transform: scale(1.06, 0.93);
+}
+
+.upgrade-mascot-body {
+	transform-box: fill-box;
+	transform-origin: 50% 88%;
+}
+
+.upgrade-mascot-gaze {
+	transform: translate(0, 0);
+	transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.upgrade-mascot-eye {
+	transform-box: fill-box;
+	transform-origin: center;
+	transform: scaleY(1);
+	animation: upgrade-mascot-idle-blink 6s linear infinite;
+}
+
+.upgrade-mascot-eye-lag {
+	animation-delay: 0.035s;
+}
+
+.upgrade-card:hover .upgrade-mascot-body,
+.upgrade-card:focus-visible .upgrade-mascot-body {
+	animation: upgrade-mascot-hop 0.56s both;
+}
+
+.upgrade-card:hover .upgrade-mascot-gaze,
+.upgrade-card:focus-visible .upgrade-mascot-gaze {
+	transform: translate(calc(0.65px * var(--mascot-dir)), -0.35px);
+}
+
+.upgrade-card:hover .upgrade-mascot-eye,
+.upgrade-card:focus-visible .upgrade-mascot-eye {
+	animation: logo-eye-blink 0.64s linear both;
+}
+
+.upgrade-card:hover .upgrade-mascot-eye-lag,
+.upgrade-card:focus-visible .upgrade-mascot-eye-lag {
+	animation-delay: 0.04s;
+}
+
+@keyframes upgrade-mascot-idle-blink {
+	0%,
+	23.5%,
+	26.2%,
+	100% {
+		transform: scaleY(1);
+	}
+	24.6%,
+	25.1% {
+		transform: scaleY(0.08);
+	}
+}
+
+@keyframes upgrade-mascot-hop {
+	0% {
+		transform: translateY(0) rotate(0deg) scale(1, 1);
+		animation-timing-function: ease-out;
+	}
+	16% {
+		transform: translateY(0.4px) rotate(calc(-2deg * var(--mascot-dir)))
+			scale(1.06, 0.93);
+		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	44% {
+		transform: translateY(-2.4px) rotate(calc(5deg * var(--mascot-dir)))
+			scale(0.95, 1.07);
+		animation-timing-function: cubic-bezier(0.45, 0, 0.8, 0.65);
+	}
+	72% {
+		transform: translateY(0.3px) rotate(calc(-2.2deg * var(--mascot-dir)))
+			scale(1.03, 0.96);
+		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	100% {
+		transform: translateY(0) rotate(0deg) scale(1, 1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.upgrade-mascot,
+	.upgrade-mascot-gaze {
+		transition: none;
+	}
+
+	.upgrade-card:active .upgrade-mascot,
+	.upgrade-card:hover .upgrade-mascot-gaze,
+	.upgrade-card:focus-visible .upgrade-mascot-gaze {
+		transform: none;
+	}
+
+	.upgrade-mascot-eye,
+	.upgrade-card:hover .upgrade-mascot-body,
+	.upgrade-card:focus-visible .upgrade-mascot-body,
+	.upgrade-card:hover .upgrade-mascot-eye,
+	.upgrade-card:focus-visible .upgrade-mascot-eye {
+		animation: none;
+	}
+}
+
 .mascot-rim-shimmer {
 	animation: mascot-rim-pulse 4.4s ease-in-out infinite;
 }

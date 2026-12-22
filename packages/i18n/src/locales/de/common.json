@@ -95,21 +95,6 @@
 		"blog": "Blog",
 		"b2b": "Für Unternehmen"
 	},
-	"contact": {
-		"title": "Kontakt aufnehmen",
-		"subtitle": "Kontaktieren Sie uns - wir antworten innerhalb von Stunden, nicht Tagen.",
-		"toastFillAll": "Bitte füllen Sie alle Felder aus.",
-		"toastSuccess": "Nachricht gesendet. Wir melden uns bald bei Ihnen.",
-		"nameLabel": "Ihr Name",
-		"namePlaceholder": "Ihr Name",
-		"emailLabel": "Ihre E-Mail",
-		"emailPlaceholder": "ihre@email.com",
-		"messageLabel": "Nachricht",
-		"messagePlaceholder": "Worüber möchten Sie sprechen? (z.B. Feedback, Fragen, Partnerschaftsideen, alles.)",
-		"legal": "Durch das Absenden des Formulars stimmen Sie unseren <terms>Nutzungsbedingungen</terms> und der <privacy>Datenschutzrichtlinie</privacy> zu.",
-		"sending": "Senden...",
-		"sendMessage": "Nachricht senden"
-	},
 	"notFound": {
 		"title": "Seite nicht gefunden",
 		"description": "Die gesuchte Seite konnte nicht gefunden werden. Falls dies weiterhin passiert, <contact>kontaktiere uns</contact> bitte.",

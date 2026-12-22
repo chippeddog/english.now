@@ -172,7 +172,7 @@ export function Compare() {
 						)}
 						strokeWidth={2.25}
 					/>
-					<span className="sr-only">{t("pricing.compare.included")}</span>
+					<span className="sr-only">{t("compare.included")}</span>
 				</>
 			);
 		}
@@ -182,7 +182,7 @@ export function Compare() {
 					aria-hidden="true"
 					className="size-4 text-neutral-300 dark:text-neutral-600"
 				/>
-				<span className="sr-only">{t("pricing.compare.notIncluded")}</span>
+				<span className="sr-only">{t("compare.notIncluded")}</span>
 			</>
 		);
 	}
@@ -244,9 +244,7 @@ export function Compare() {
 						<thead>
 							<tr>
 								<th scope="col">
-									<span className="sr-only">
-										{t("pricing.compare.featureColumn")}
-									</span>
+									<span className="sr-only">{t("compare.featureColumn")}</span>
 								</th>
 								<th
 									scope="col"

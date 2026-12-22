@@ -42,7 +42,6 @@ import { Route as PublicIndexRouteImport } from './routes/_public.index'
 import { Route as PublicAboutRouteImport } from './routes/_public.about'
 import { Route as PublicBlogRouteImport } from './routes/_public.blog'
 import { Route as PublicBookADemoRouteImport } from './routes/_public.book-a-demo'
-import { Route as PublicContactRouteImport } from './routes/_public.contact'
 import { Route as PublicFeaturesRouteImport } from './routes/_public.features'
 import { Route as PublicForBusinessRouteImport } from './routes/_public.for-business'
 import { Route as PublicPricingRouteImport } from './routes/_public.pricing'
@@ -228,11 +227,6 @@ const PublicBookADemoRoute = PublicBookADemoRouteImport.update({
   path: '/book-a-demo',
   getParentRoute: () => PublicRoute,
 } as any)
-const PublicContactRoute = PublicContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => PublicRoute,
-} as any)
 const PublicFeaturesRoute = PublicFeaturesRouteImport.update({
   id: '/features',
   path: '/features',
@@ -407,7 +401,6 @@ export interface FileRoutesByFullPath {
   '/about': typeof PublicAboutRoute
   '/blog': typeof PublicBlogRouteWithChildren
   '/book-a-demo': typeof PublicBookADemoRoute
-  '/contact': typeof PublicContactRoute
   '/features': typeof PublicFeaturesRoute
   '/for-business': typeof PublicForBusinessRoute
   '/pricing': typeof PublicPricingRoute
@@ -459,7 +452,6 @@ export interface FileRoutesByTo {
   '/verify': typeof LoginVerifyRoute
   '/about': typeof PublicAboutRoute
   '/book-a-demo': typeof PublicBookADemoRoute
-  '/contact': typeof PublicContactRoute
   '/features': typeof PublicFeaturesRoute
   '/for-business': typeof PublicForBusinessRoute
   '/pricing': typeof PublicPricingRoute
@@ -523,7 +515,6 @@ export interface FileRoutesById {
   '/_public/about': typeof PublicAboutRoute
   '/_public/blog': typeof PublicBlogRouteWithChildren
   '/_public/book-a-demo': typeof PublicBookADemoRoute
-  '/_public/contact': typeof PublicContactRoute
   '/_public/features': typeof PublicFeaturesRoute
   '/_public/for-business': typeof PublicForBusinessRoute
   '/_public/pricing': typeof PublicPricingRoute
@@ -581,7 +572,6 @@ export interface FileRouteTypes {
     | '/about'
     | '/blog'
     | '/book-a-demo'
-    | '/contact'
     | '/features'
     | '/for-business'
     | '/pricing'
@@ -633,7 +623,6 @@ export interface FileRouteTypes {
     | '/verify'
     | '/about'
     | '/book-a-demo'
-    | '/contact'
     | '/features'
     | '/for-business'
     | '/pricing'
@@ -696,7 +685,6 @@ export interface FileRouteTypes {
     | '/_public/about'
     | '/_public/blog'
     | '/_public/book-a-demo'
-    | '/_public/contact'
     | '/_public/features'
     | '/_public/for-business'
     | '/_public/pricing'
@@ -977,13 +965,6 @@ declare module '@tanstack/react-router' {
       path: '/book-a-demo'
       fullPath: '/book-a-demo'
       preLoaderRoute: typeof PublicBookADemoRouteImport
-      parentRoute: typeof PublicRoute
-    }
-    '/_public/contact': {
-      id: '/_public/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof PublicContactRouteImport
       parentRoute: typeof PublicRoute
     }
     '/_public/features': {
@@ -1344,7 +1325,6 @@ interface PublicRouteChildren {
   PublicAboutRoute: typeof PublicAboutRoute
   PublicBlogRoute: typeof PublicBlogRouteWithChildren
   PublicBookADemoRoute: typeof PublicBookADemoRoute
-  PublicContactRoute: typeof PublicContactRoute
   PublicFeaturesRoute: typeof PublicFeaturesRoute
   PublicForBusinessRoute: typeof PublicForBusinessRoute
   PublicPricingRoute: typeof PublicPricingRoute
@@ -1360,7 +1340,6 @@ const PublicRouteChildren: PublicRouteChildren = {
   PublicAboutRoute: PublicAboutRoute,
   PublicBlogRoute: PublicBlogRouteWithChildren,
   PublicBookADemoRoute: PublicBookADemoRoute,
-  PublicContactRoute: PublicContactRoute,
   PublicFeaturesRoute: PublicFeaturesRoute,
   PublicForBusinessRoute: PublicForBusinessRoute,
   PublicPricingRoute: PublicPricingRoute,

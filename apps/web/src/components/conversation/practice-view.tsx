@@ -333,107 +333,89 @@ export default function PracticeView({
 				</nav>
 			</header>
 
-			<div className="mx-auto flex min-h-0 w-full max-w-[1480px] flex-1 flex-col gap-2 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] md:grid md:grid-cols-[34%_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)] md:gap-8 md:px-10 md:py-[clamp(1.5rem,5.4dvh,4rem)] xl:gap-12 xl:pb-[clamp(2rem,8dvh,5rem)]">
-				<aside className="hidden min-h-0 flex-col gap-6 md:flex">
-					<div className="relative max-h-[66dvh] min-h-0 flex-1 overflow-hidden rounded-3xl">
-						<img
-							className="size-full object-cover object-[50%_18%]"
-							src={portrait}
-							alt=""
-						/>
-						<div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#0B111D]/90 to-transparent px-7 pt-24 pb-6 text-white">
-							<p className="font-semibold text-3xl tracking-tight xl:text-[40px]">
-								{tutor.name}
-							</p>
-							<p className="mt-1 text-lg xl:text-xl">{t("tutor.ai")}</p>
-						</div>
-					</div>
-					<div className="max-h-[28%] overflow-auto px-1">{goal}</div>
-				</aside>
-				<div className="flex min-h-0 min-w-0 flex-1 flex-col">
-					<div className="mb-1 flex shrink-0 items-center justify-center gap-3 md:mb-3">
-						<Popover>
-							<PopoverTrigger asChild>
-								<button
-									type="button"
-									aria-label={t("tutor.viewGoal", { name: tutor.name })}
-									className="size-12 shrink-0 rounded-full md:hidden"
-								>
-									<img
-										src={portrait}
-										alt=""
-										className="size-full rounded-full object-cover object-top"
-									/>
-								</button>
-							</PopoverTrigger>
-							<PopoverContent align="start" className="w-[min(90vw,360px)]">
-								<p className="mb-3 font-semibold">{tutor.name}</p>
-								{goal}
-							</PopoverContent>
-						</Popover>
-						<ChannelSwitch
-							value={channel}
-							disabled={busy}
-							onChange={(next) => void switchChannel(next)}
-						/>
-					</div>
-					<Transcript
-						sessionId={sessionId}
-						messages={chat.messages}
-						voice={profile?.voiceModel ?? "aura-2-asteria-en"}
-						live={live || asking || recorder.recordingState !== "idle"}
-						hidden={live && !captions}
-						autoPlay={autoPlay}
-						autoTranslate={autoTranslate}
-						vocabMode={vocabMode}
-					/>
-					<div className="shrink-0 pt-2">
-						{call.saveFailed && (
-							<div
-								role="alert"
-								className="mb-2 flex items-center gap-2 rounded-xl bg-amber-50 p-3 text-amber-900 text-sm"
+			<div className="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] md:px-10 md:py-[clamp(1.5rem,5.4dvh,4rem)] xl:pb-[clamp(2rem,8dvh,5rem)]">
+				<div className="mb-1 flex shrink-0 items-center justify-center gap-3 md:mb-3">
+					<Popover>
+						<PopoverTrigger asChild>
+							<button
+								type="button"
+								aria-label={t("tutor.viewGoal", { name: tutor.name })}
+								className="size-12 shrink-0 rounded-full md:hidden"
 							>
-								<span className="flex-1">{t("tutor.saveError")}</span>
-								<Button
-									size="sm"
-									variant="outline"
-									onClick={() => void call.retrySaves()}
-								>
-									{t("tutor.retry")}
-								</Button>
-							</div>
-						)}
-						{live ? (
-							<VoiceControls
-								call={call}
-								name={tutor.name}
-								askTutor={askTutor}
-								noRush={noRush}
-								onNoRushChange={setNoRush}
-								prompt={
-									speakingPrompt?.turn === lastTutorId
-										? speakingPrompt?.text
-										: undefined
-								}
-								onDismissPrompt={() => setSpeakingPrompt(undefined)}
-								captions={captions}
-								onCaptions={() => setCaptions(!captions)}
-								onMessages={() => void switchChannel("messages")}
-								onFinish={() => setDialog("finish")}
-							/>
-						) : (
-							<ControlToolbar
-								sessionId={sessionId}
-								name={tutor.name}
-								chat={chat}
-								askTutor={askTutor}
-								composer={composer}
-								recorder={recorder}
-								vocabMode={vocabMode}
-								setVocabMode={setVocabMode}
-							/>
-						)}
-					</div>
+								<img
+									src={portrait}
+									alt=""
+									className="size-full rounded-full object-cover object-top"
+								/>
+							</button>
+						</PopoverTrigger>
+						<PopoverContent align="start" className="w-[min(90vw,360px)]">
+							<p className="mb-3 font-semibold">{tutor.name}</p>
+							{goal}
+						</PopoverContent>
+					</Popover>
+					<ChannelSwitch
+						value={channel}
+						disabled={busy}
+						onChange={(next) => void switchChannel(next)}
+					/>
+				</div>
+				<Transcript
+					sessionId={sessionId}
+					messages={chat.messages}
+					voice={profile?.voiceModel ?? "aura-2-asteria-en"}
+					live={live || asking || recorder.recordingState !== "idle"}
+					hidden={live && !captions}
+					autoPlay={autoPlay}
+					autoTranslate={autoTranslate}
+					vocabMode={vocabMode}
+				/>
+				<div className="shrink-0 pt-2">
+					{call.saveFailed && (
+						<div
+							role="alert"
+							className="mb-2 flex items-center gap-2 rounded-xl bg-amber-50 p-3 text-amber-900 text-sm"
+						>
+							<span className="flex-1">{t("tutor.saveError")}</span>
+							<Button
+								size="sm"
+								variant="outline"
+								onClick={() => void call.retrySaves()}
+							>
+								{t("tutor.retry")}
+							</Button>
+						</div>
+					)}
+					{live ? (
+						<VoiceControls
+							call={call}
+							name={tutor.name}
+							askTutor={askTutor}
+							noRush={noRush}
+							onNoRushChange={setNoRush}
+							prompt={
+								speakingPrompt?.turn === lastTutorId
+									? speakingPrompt?.text
+									: undefined
+							}
+							onDismissPrompt={() => setSpeakingPrompt(undefined)}
+							captions={captions}
+							onCaptions={() => setCaptions(!captions)}
+							onMessages={() => void switchChannel("messages")}
+							onFinish={() => setDialog("finish")}
+						/>
+					) : (
+						<ControlToolbar
+							sessionId={sessionId}
+							name={tutor.name}
+							chat={chat}
+							askTutor={askTutor}
+							composer={composer}
+							recorder={recorder}
+							vocabMode={vocabMode}
+							setVocabMode={setVocabMode}
+						/>
+					)}
 				</div>
 			</div>
 			<ConversationSettingsDrawer

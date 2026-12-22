@@ -17,47 +17,6 @@ function singleLine(value: string) {
 }
 
 export const contactRouter = router({
-	submit: publicRateLimitedProcedure(1, 60_000)
-		.input(
-			z.object({
-				name: z.string().min(1).max(200).trim(),
-				email: z.email(),
-				message: z.string().min(1).max(5000).trim(),
-			}),
-		)
-		.mutation(async ({ input }) => {
-			const senderName = singleLine(input.name);
-			const subject = `Contact form: ${senderName}`;
-			const message = [
-				`Name: ${input.name}`,
-				`Email: ${input.email}`,
-				"",
-				"Message:",
-				input.message,
-			].join("\n");
-
-			try {
-				await sendLoopsTransactionalEmail({
-					transactionalId: env.LOOPS_CONTACT_TRANSACTIONAL_ID,
-					email: env.CONTACT_INBOX_EMAIL,
-					dataVariables: {
-						subject,
-						message,
-						senderName,
-						replyTo: input.email,
-					},
-				});
-			} catch (error) {
-				throw new TRPCError({
-					code: "INTERNAL_SERVER_ERROR",
-					message: "Failed to send your message. Please try again later.",
-					cause: error,
-				});
-			}
-
-			return { success: true as const };
-		}),
-
 	submitBusinessInquiry: publicRateLimitedProcedure(3, 10 * 60_000)
 		.input(
 			z.object({
