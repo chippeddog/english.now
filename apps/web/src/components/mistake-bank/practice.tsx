@@ -217,6 +217,7 @@ function LessonSummary({
 					</Button>
 				)}
 				<Button
+					variant="cobalt"
 					size="lg"
 					className={cn(primary, "min-w-40 max-sm:w-full")}
 					onClick={close}

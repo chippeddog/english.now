@@ -10,19 +10,13 @@ import { SelectSheet } from "@/components/ui/select-sheet";
 import { panelShadow, useThemeColors } from "@/lib/theme";
 import { showMessage } from "@/lib/toast";
 import { queryClient, trpc } from "@/lib/trpc";
-
-const PORTRAITS = {
-	emma: require("../../../../web/public/images/home/tutor-emma.jpg"),
-	jack: require("../../../../web/public/images/home/tutor-jack.jpg"),
-	priya: require("../../../../web/public/images/home/tutor-priya.jpg"),
-	leo: require("../../../../web/public/images/home/tutor-leo.jpg"),
-};
+import { TUTOR_PORTRAITS } from "@/lib/tutors";
 
 const TUTOR_OPTIONS = CALL_TUTORS.map((tutor) => ({
 	id: tutor.id,
 	label: tutor.name,
 	description: tutor.description,
-	image: PORTRAITS[tutor.id],
+	image: TUTOR_PORTRAITS[tutor.id],
 }));
 
 export function TutorPreference({
@@ -78,7 +72,7 @@ export function TutorPreference({
 				</View>
 				<View className="my-2 mr-2 w-24">
 					<Image
-						source={PORTRAITS[tutor.id]}
+						source={TUTOR_PORTRAITS[tutor.id]}
 						className="absolute size-full rounded-2xl"
 					/>
 				</View>

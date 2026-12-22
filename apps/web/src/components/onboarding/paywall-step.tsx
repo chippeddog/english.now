@@ -1,5 +1,5 @@
+import type { PaddlePlan } from "@english.now/api/services/paddle-pricing";
 import { useTranslation } from "@english.now/i18n";
-import { useQuery } from "@tanstack/react-query";
 import {
 	ArrowRight,
 	Check,
@@ -7,34 +7,16 @@ import {
 	ShieldCheck,
 	Sparkles,
 } from "lucide-react";
-import { useMemo } from "react";
+import { DiscountBadge } from "@/components/pricing/discount-badge";
+import { usePlanPricing } from "@/components/pricing/plan-cards";
+import { RenewalNote } from "@/components/pricing/renewal-note";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getPricePreviews } from "@/lib/paddle";
-import _plans, {
-	type BillingPeriod,
-	getMonthlyEquivalent,
-	getYearlySavingsPercent,
-	pricingTiers,
-} from "@/lib/plans";
+import { type BillingPeriod, monthlyPrice } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 import { ELEVATED_CARD_SHADOW } from "./onboarding-data";
 
-export type SelectedPaywallPlan = "free" | "monthly" | "yearly";
-
-const freePlan = _plans.find((p) => p.key === "free");
-const monthlyPlan = _plans.find((p) => p.key === "monthly");
-const yearlyPlan = _plans.find((p) => p.key === "yearly");
-const proTier = pricingTiers.find((tier) => tier.key === "pro");
-
-const paidPriceIds = [
-	monthlyPlan?.paddlePriceId,
-	yearlyPlan?.paddlePriceId,
-].filter((id): id is string => Boolean(id));
-
-function formatCurrency(value: number) {
-	return value === 0 ? "$0" : `$${value.toFixed(2)}`;
-}
+export type SelectedPaywallPlan = "free" | PaddlePlan["key"];
 
 export default function PaywallStep({
 	billingPeriod,
@@ -46,60 +28,23 @@ export default function PaywallStep({
 }: {
 	billingPeriod: BillingPeriod;
 	onBillingPeriodChange: (period: BillingPeriod) => void;
-	onSelectPro: (period: BillingPeriod) => void;
+	onSelectPro: (plan: PaddlePlan) => void;
 	onSelectFree: () => void;
 	submittingPlan: SelectedPaywallPlan | null;
 	error: string | null;
 }) {
-	const { t } = useTranslation("onboarding");
+	const { t, i18n } = useTranslation("onboarding");
 	const { t: tHome } = useTranslation("home");
 
-	const { data: pricePreviews, isPending: isPricePreviewsPending } = useQuery({
-		queryKey: ["paddle-price-previews", paidPriceIds],
-		queryFn: () => getPricePreviews({ priceIds: paidPriceIds }),
-		enabled: typeof window !== "undefined" && paidPriceIds.length > 0,
-		staleTime: 1000 * 60 * 5,
-	});
+	const pricing = usePlanPricing(billingPeriod);
+	const { selected, savings, originalMonthly } = pricing;
 
-	const savingsPercent = useMemo(
-		() => (proTier ? getYearlySavingsPercent(proTier) : 25),
-		[],
-	);
-
-	const activePaidPlan = billingPeriod === "yearly" ? yearlyPlan : monthlyPlan;
-	const activePricePreview = activePaidPlan?.paddlePriceId
-		? pricePreviews?.[activePaidPlan.paddlePriceId]
-		: undefined;
-
-	const monthlyPriceDisplay = useMemo(() => {
-		if (!proTier) return "$9.99";
-		const equiv = getMonthlyEquivalent(proTier, billingPeriod);
-		return equiv !== null ? formatCurrency(equiv) : "$9.99";
-	}, [billingPeriod]);
-
-	const yearlyTotalDisplay =
-		yearlyPlan?.paddlePriceId && pricePreviews?.[yearlyPlan.paddlePriceId]
-			? pricePreviews[yearlyPlan.paddlePriceId].totalFormatted
-			: formatCurrency(yearlyPlan?.price ?? 89.99);
-
-	const proDisplayPrice =
-		billingPeriod === "monthly" && activePricePreview?.totalFormatted
-			? activePricePreview.totalFormatted
-			: monthlyPriceDisplay;
-
-	const freeFeatures =
-		(tHome("pricing.plans.free.features", {
-			returnObjects: true,
-		}) as string[]) ||
-		freePlan?.features ||
-		[];
-
-	const proFeatures =
-		(tHome("pricing.plans.pro.features", {
-			returnObjects: true,
-		}) as string[]) ||
-		yearlyPlan?.features ||
-		[];
+	const freeFeatures = tHome("pricing.plans.free.features", {
+		returnObjects: true,
+	}) as string[];
+	const proFeatures = tHome("pricing.plans.pro.features", {
+		returnObjects: true,
+	}) as string[];
 
 	const isBusy = submittingPlan !== null;
 
@@ -111,40 +56,42 @@ export default function PaywallStep({
 				</h1>
 
 				{/* Monthly / Yearly Segmented Control */}
-				<div className="mt-6 flex flex-col items-center gap-2.5">
-					<fieldset className="relative inline-grid grid-cols-2 rounded-full bg-[rgba(23,32,51,0.06)] p-1 ring-1 ring-[rgba(23,32,51,0.06)]">
-						<legend className="sr-only">Billing period</legend>
-						<span
-							aria-hidden="true"
-							className={cn(
-								"absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-white shadow-sm ring-1 ring-black/5 transition-transform duration-300 ease-out",
-								billingPeriod === "yearly" && "translate-x-full",
-							)}
-						/>
-						{(["monthly", "yearly"] as const).map((period) => (
-							<button
-								key={period}
-								type="button"
-								disabled={isBusy}
-								aria-pressed={billingPeriod === period}
-								onClick={() => onBillingPeriodChange(period)}
+				{pricing.canToggle && (
+					<div className="mt-6 flex flex-col items-center gap-2.5">
+						<fieldset className="relative inline-grid grid-cols-2 rounded-full bg-[rgba(23,32,51,0.06)] p-1 ring-1 ring-[rgba(23,32,51,0.06)]">
+							<legend className="sr-only">Billing period</legend>
+							<span
+								aria-hidden="true"
 								className={cn(
-									"relative z-10 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-5 py-2 font-medium text-sm transition-colors",
-									billingPeriod === period
-										? "text-[#172033]"
-										: "text-[#5B6478] hover:text-[#172033]",
+									"absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-white shadow-sm ring-1 ring-black/5 transition-transform duration-300 ease-out",
+									billingPeriod === "yearly" && "translate-x-full",
 								)}
-							>
-								<span>{t(`paywall.${period}`)}</span>
-								{period === "yearly" && savingsPercent > 0 ? (
-									<span className="rounded-full bg-[#EEF7FF] px-1.5 py-0.5 font-semibold text-[#0062CC] text-[10px]">
-										-{savingsPercent}%
-									</span>
-								) : null}
-							</button>
-						))}
-					</fieldset>
-				</div>
+							/>
+							{(["monthly", "yearly"] as const).map((period) => (
+								<button
+									key={period}
+									type="button"
+									disabled={isBusy}
+									aria-pressed={billingPeriod === period}
+									onClick={() => onBillingPeriodChange(period)}
+									className={cn(
+										"relative z-10 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-5 py-2 font-medium text-sm transition-colors",
+										billingPeriod === period
+											? "text-[#172033]"
+											: "text-[#5B6478] hover:text-[#172033]",
+									)}
+								>
+									<span>{t(`paywall.${period}`)}</span>
+									{period === "yearly" && savings > 0 ? (
+										<span className="rounded-full bg-[#EEF7FF] px-1.5 py-0.5 font-semibold text-[#0062CC] text-[10px]">
+											-{savings}%
+										</span>
+									) : null}
+								</button>
+							))}
+						</fieldset>
+					</div>
+				)}
 			</div>
 
 			{error ? (
@@ -223,39 +170,65 @@ export default function PaywallStep({
 					</p>
 
 					<div className="mt-5 flex min-h-9 items-baseline gap-2">
-						{isPricePreviewsPending && paidPriceIds.length > 0 ? (
+						{pricing.isPending ? (
 							<Skeleton className="h-9 w-36 rounded-lg" />
 						) : (
 							<>
-								{billingPeriod === "yearly" && monthlyPlan ? (
+								{originalMonthly ? (
 									<span className="text-[#8892A4] text-lg tabular-nums line-through">
-										{formatCurrency(monthlyPlan.price)}
+										{originalMonthly}
 									</span>
 								) : null}
 								<span className="font-semibold text-3xl text-[#172033] tabular-nums tracking-tight">
-									{proDisplayPrice}
+									{selected
+										? monthlyPrice(selected, i18n.resolvedLanguage ?? "en")
+										: "—"}
 								</span>
-								<span className="text-[#5B6478] text-sm">/month</span>
+								{selected && (
+									<span className="text-[#5B6478] text-sm">
+										{tHome("pricing.priceSuffix.month")}
+									</span>
+								)}
 							</>
 						)}
 					</div>
 					<p className="mt-1 text-[#5B6478] text-xs">
-						{billingPeriod === "yearly"
-							? t("paywall.billedYearly", { price: yearlyTotalDisplay })
-							: t("paywall.billedMonthly")}
+						{selected?.discount && (
+							<>
+								<DiscountBadge discount={selected.discount} />{" "}
+							</>
+						)}
+						{!selected
+							? pricing.isPending
+								? null
+								: t("app:upgrade.unavailable")
+							: selected.key === "three_months"
+								? t("app:upgrade.billedThreeMonths", {
+										price: selected.totalFormatted,
+									})
+								: selected.key === "yearly"
+									? t("paywall.billedYearly", {
+											price: selected.totalFormatted,
+										})
+									: t("paywall.billedMonthly")}
+						<RenewalNote plan={selected} />
 					</p>
 
 					<Button
 						size="lg"
 						variant="brand"
-						disabled={isBusy}
-						loading={
-							submittingPlan === "monthly" || submittingPlan === "yearly"
+						disabled={isBusy || pricing.isPending}
+						loading={isBusy && submittingPlan !== "free"}
+						onClick={() =>
+							selected ? onSelectPro(selected) : void pricing.refresh()
 						}
-						onClick={() => onSelectPro(billingPeriod)}
 						className="mt-6 min-h-11 w-full"
 					>
-						{t("paywall.startTrial")}
+						{!selected && !pricing.isPending
+							? t("app:upgrade.retry")
+							: selected?.trialDays === 7
+								? t("paywall.startTrial")
+								: t("app:upgrade.checkout")}
 						<ArrowRight className="rtl:rotate-180" />
 					</Button>
 

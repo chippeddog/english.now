@@ -122,7 +122,8 @@ export function VoiceControls({
 				<p id={descriptionId}>{t("tutorHelp.wait")}</p>
 				{live && noRush && (
 					<Button
-						className="h-11 rounded-xl bg-[#0062CC] hover:bg-[#0056B3]"
+						variant="cobalt"
+						className="h-11 rounded-xl"
 						onClick={call.finishTurn}
 						disabled={call.turn === "idle" || finishing}
 					>
@@ -170,10 +171,10 @@ function VoiceActions({
 				<div className="flex flex-wrap items-center justify-center gap-2">
 					{call.error !== "TIME_EXPIRED" && call.error !== "CALL_ENDED" && (
 						<Button
+							variant="cobalt"
 							disabled={pending}
 							size="lg"
 							onClick={() => void call.start()}
-							className="bg-[#0062CC] hover:bg-[#0056B3]"
 						>
 							{pending ? (
 								<LoaderIcon className="motion-safe:animate-spin" />

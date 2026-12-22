@@ -9,9 +9,7 @@
     "vars": {
         "VITE_SERVER_URL": "https://api.english.now",
         "VITE_PADDLE_CLIENT_TOKEN": "live_907997c6cb446428064482c8ca8",
-        "VITE_PADDLE_ENVIRONMENT": "production",
-        "VITE_PADDLE_PRICE_MONTHLY": "pri_01kkpcnsmrmwdg4vt1kymx106d",
-        "VITE_PADDLE_PRICE_YEARLY": "pri_01kmnaepmmwxkx2b3276k35601"
+        "VITE_PADDLE_ENVIRONMENT": "production"
     },
     "observability": {
         "enabled": true,

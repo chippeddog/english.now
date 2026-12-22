@@ -1,23 +1,28 @@
+import { getClientIp } from "@english.now/api/lib/client-ip";
 import { db, rateLimits, sql } from "@english.now/db";
 import type { MiddlewareHandler } from "hono";
 
 interface RateLimitOptions {
 	max: number;
 	windowMs: number;
+	byIp?: boolean;
 }
 
 export function rateLimit({
 	max,
 	windowMs,
+	byIp = false,
 }: RateLimitOptions): MiddlewareHandler {
 	return async (c, next) => {
 		const session = c.get("session");
-		const userId = session?.user?.id;
-		if (!userId) {
+		const identity = byIp
+			? `ip:${getClientIp((name) => c.req.header(name))}`
+			: session?.user?.id;
+		if (!identity) {
 			return c.json({ error: "Unauthorized" }, 401);
 		}
 
-		const key = `${userId}:${c.req.path}`;
+		const key = `${identity}:${c.req.path}`;
 		const now = Date.now();
 		const windowStart = new Date(now - (now % windowMs));
 

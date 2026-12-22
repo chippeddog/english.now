@@ -130,7 +130,7 @@ function Contact() {
 								/>
 							</p>
 							<Button
-								variant="gradientblack"
+								variant="default"
 								className="rounded-xl text-sm italic"
 								type="submit"
 								disabled={submitContact.isPending}

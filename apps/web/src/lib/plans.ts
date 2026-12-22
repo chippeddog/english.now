@@ -1,22 +1,9 @@
-const PADDLE_PRICE_IDS = {
-	monthly:
-		import.meta.env.VITE_PADDLE_PRICE_MONTHLY ||
-		(import.meta.env.VITE_PADDLE_ENVIRONMENT === "production"
-			? ""
-			: "pri_01kh1nvx0wzte3e2eh167dmpn1"),
-	three_months:
-		import.meta.env.VITE_PADDLE_PRICE_3M ||
-		(import.meta.env.VITE_PADDLE_ENVIRONMENT === "production"
-			? ""
-			: "pri_01kh1nxwx4xjmzas0fgwkvjb1k"),
-	yearly:
-		import.meta.env.VITE_PADDLE_PRICE_YEARLY ||
-		(import.meta.env.VITE_PADDLE_ENVIRONMENT === "production"
-			? ""
-			: "pri_01kh1nxwx4xjmzas0fgwkvjb1k"),
-} as const;
+import {
+	billingMonths,
+	type PaddlePlan,
+} from "@english.now/api/services/paddle-pricing";
 
-const PRO_FEATURES = [
+export const PRO_FEATURES = [
 	"Unlimited AI practice",
 	"Full lesson access",
 	"Full AI feedback and corrections",
@@ -25,61 +12,14 @@ const PRO_FEATURES = [
 	"Progress tracking and analytics",
 ];
 
-const _plans = [
-	{
-		key: "free" as const,
-		name: "Free",
-		description: "Great for beginners.",
-		price: 0,
-		months: 0,
-		isPopular: false,
-		duration: "forever" as const,
-		paddlePriceId: null as string | null,
-		features: [
-			"First unit free + 1 new lesson per day",
-			"3 AI practice sessions per week",
-			"Conversation, pronunciation, or grammar practice",
-			"Unlimited vocabulary saves and review cards",
-			"Basic feedback preview",
-			"Progress tracking",
-		],
-	},
-	{
-		key: "monthly" as const,
-		name: "Monthly",
-		description: "Great for intermediate learners.",
-		price: 9.99,
-		months: 1,
-		isPopular: true,
-		duration: "month" as const,
-		paddlePriceId: PADDLE_PRICE_IDS.monthly,
-		features: PRO_FEATURES,
-	},
-	{
-		key: "three_months" as const,
-		name: "3 Months",
-		description: "Great for steady momentum.",
-		price: 24.99,
-		months: 3,
-		isPopular: false,
-		duration: "month" as const,
-		paddlePriceId: PADDLE_PRICE_IDS.three_months,
-		features: PRO_FEATURES,
-	},
-	{
-		key: "yearly" as const,
-		name: "Yearly",
-		description: "Great for advanced learners.",
-		price: 89.99,
-		months: 12,
-		isPopular: false,
-		duration: "year" as const,
-		paddlePriceId: PADDLE_PRICE_IDS.yearly,
-		features: PRO_FEATURES,
-	},
+export const FREE_FEATURES = [
+	"First unit free + 1 new lesson per day",
+	"3 AI practice sessions per week",
+	"Conversation, pronunciation, or grammar practice",
+	"Unlimited vocabulary saves and review cards",
+	"Basic feedback preview",
+	"Progress tracking",
 ];
-
-export default _plans;
 
 export type BillingPeriod = "monthly" | "yearly";
 export type PricingTierKey = "free" | "pro" | "business";
@@ -87,44 +27,71 @@ export type PricingTierKey = "free" | "pro" | "business";
 export type PricingTier = {
 	key: PricingTierKey;
 	isPopular: boolean;
-	/** `null` means custom pricing, quoted by sales. */
-	prices: Record<BillingPeriod, number> | null;
-	paddlePriceIds: Record<BillingPeriod, string> | null;
 	cta: "signup" | "checkout" | "contact";
 };
 
 export const pricingTiers: PricingTier[] = [
-	{
-		key: "free",
-		isPopular: false,
-		prices: { monthly: 0, yearly: 0 },
-		paddlePriceIds: null,
-		cta: "signup",
-	},
-	{
-		key: "pro",
-		isPopular: true,
-		prices: { monthly: 9.99, yearly: 89.99 },
-		paddlePriceIds: PADDLE_PRICE_IDS,
-		cta: "checkout",
-	},
-	{
-		key: "business",
-		isPopular: false,
-		prices: null,
-		paddlePriceIds: null,
-		cta: "contact",
-	},
+	{ key: "free", isPopular: false, cta: "signup" },
+	{ key: "pro", isPopular: true, cta: "checkout" },
+	{ key: "business", isPopular: false, cta: "contact" },
 ];
 
-export function getMonthlyEquivalent(tier: PricingTier, period: BillingPeriod) {
-	if (!tier.prices) return null;
-	return period === "yearly" ? tier.prices.yearly / 12 : tier.prices.monthly;
+// Paddle formats the amount charged. Only the per-month comparison needs
+// local formatting, using the currency's minor unit (e.g. JPY has none).
+export function monthlyPrice(
+	plan: PaddlePlan,
+	locale: string,
+	regular = false,
+) {
+	const months = billingMonths[plan.key];
+	const original = regular && plan.discount ? plan.discount : null;
+	if (months === 1)
+		return original?.originalTotalFormatted ?? plan.totalFormatted;
+	const formatter = new Intl.NumberFormat(locale, {
+		style: "currency",
+		currency: plan.currencyCode,
+	});
+	const decimals = formatter.resolvedOptions().maximumFractionDigits ?? 2;
+	return formatter.format(
+		Number(original?.originalTotal ?? plan.total) / (10 ** decimals * months),
+	);
 }
 
-export function getYearlySavingsPercent(tier: PricingTier) {
-	if (!tier.prices) return 0;
-	const fullYear = tier.prices.monthly * 12;
-	if (fullYear === 0) return 0;
-	return Math.round((1 - tier.prices.yearly / fullYear) * 100);
+export function savingsPercent(plan?: PaddlePlan, monthly?: PaddlePlan) {
+	if (
+		!plan ||
+		!monthly ||
+		plan.key === "monthly" ||
+		plan.currencyCode !== monthly.currencyCode
+	)
+		return 0;
+	const baseline =
+		Number(monthly.discount?.originalTotal ?? monthly.total) *
+		billingMonths[plan.key];
+	const regular = Number(plan.discount?.originalTotal ?? plan.total);
+	return baseline > 0
+		? Math.max(0, Math.round((1 - regular / baseline) * 100))
+		: 0;
+}
+
+export function getBillingOptions(
+	plans: PaddlePlan[] | undefined,
+	period: BillingPeriod,
+) {
+	const monthly = plans?.find((item) => item.key === "monthly");
+	const yearly = plans?.find((item) => item.key === "yearly");
+	const selected =
+		(period === "yearly" ? (yearly ?? monthly) : (monthly ?? yearly)) ??
+		plans?.[0];
+	return {
+		selected,
+		monthly,
+		yearly,
+		// A promotion has its own badge. Comparing list prices would show
+		// a different saving from the offer on the selected plan.
+		savings:
+			yearly?.discount || monthly?.discount
+				? 0
+				: savingsPercent(yearly, monthly),
+	};
 }

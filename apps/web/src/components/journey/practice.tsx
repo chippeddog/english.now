@@ -34,8 +34,7 @@ import type { Lesson } from "./path";
 
 type Answer = inferRouterInputs<AppRouter>["journey"]["answer"]["answer"];
 type Task = NonNullable<Lesson["task"]>;
-const primary =
-	"min-h-12 w-full rounded-xl bg-[#0062CC] text-base text-white hover:bg-[#0056B3]";
+const primary = "min-h-12 w-full rounded-xl text-base";
 
 function Line({ line, tip }: { line: string; tip?: string }) {
 	const { t } = useTranslation("app");
@@ -111,6 +110,7 @@ function OrderWords({
 				))}
 			</div>
 			<Button
+				variant="cobalt"
 				className={primary}
 				disabled={pending || order.length !== options.length}
 				onClick={() => submit({ text: order.map((i) => options[i]).join(" ") })}
@@ -238,6 +238,7 @@ function Question({
 						</Button>
 					</div>
 					<Button
+						variant="cobalt"
 						className={primary}
 						type="submit"
 						disabled={pending || !text.trim()}
@@ -272,6 +273,7 @@ function Question({
 								{t("journey.again")}
 							</Button>
 							<Button
+								variant="cobalt"
 								className={primary}
 								disabled={pending || recording}
 								onClick={() => submit({ remembered: true })}
@@ -282,6 +284,7 @@ function Question({
 					</>
 				) : (
 					<Button
+						variant="cobalt"
 						className={primary}
 						disabled={recording}
 						onClick={() => setCompare(true)}
@@ -379,7 +382,11 @@ function Exercise({
 								{t("journey.banked")}
 							</p>
 						)}
-						<Button className={primary} onClick={() => next(result.lesson)}>
+						<Button
+							variant="cobalt"
+							className={primary}
+							onClick={() => next(result.lesson)}
+						>
 							{t(
 								!feedback.advances
 									? "journey.retry"
@@ -392,7 +399,7 @@ function Exercise({
 				) : conflict ? (
 					<>
 						<p role="alert">{t("journey.changed")}</p>
-						<Button className={primary} onClick={close}>
+						<Button variant="cobalt" className={primary} onClick={close}>
 							{t("journey.back")}
 						</Button>
 					</>
@@ -478,7 +485,11 @@ export function Practice({
 							{lesson.description}
 						</p>
 						<Line line={lesson.example} />
-						<Button className={primary} onClick={() => setIntro(false)}>
+						<Button
+							variant="cobalt"
+							className={primary}
+							onClick={() => setIntro(false)}
+						>
 							{t("journey.practice", { count: lesson.questions })}
 						</Button>
 					</ReportAudio>
@@ -548,7 +559,7 @@ export function Practice({
 								))}
 							</div>
 						</details>
-						<Button className={primary} onClick={close}>
+						<Button variant="cobalt" className={primary} onClick={close}>
 							{t("journey.back")}
 						</Button>
 					</ReportAudio>

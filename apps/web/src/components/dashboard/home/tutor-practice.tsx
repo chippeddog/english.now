@@ -24,7 +24,7 @@ export default function TutorPractice() {
 	);
 
 	return (
-		<section className="relative isolate flex min-h-52 overflow-hidden rounded-3xl bg-[#EEF7FF] text-[#172033] ring-1 ring-[#172033]/6">
+		<section className="relative isolate flex min-h-52 overflow-hidden rounded-3xl bg-[#EEF7FF] ring-1 ring-[#172033]/6">
 			<img
 				className="-z-10 absolute inset-y-0 end-0 h-full w-[38%] object-cover object-[50%_18%] sm:w-[36%]"
 				src={`/images/home/tutor-${tutor.id}.jpg`}
@@ -43,8 +43,9 @@ export default function TutorPractice() {
 				<div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-3">
 					<Button
 						asChild
+						variant="cobalt"
 						size="lg"
-						className="rounded-full bg-[#0062CC] shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)] hover:bg-[#0056B3]"
+						className="rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]"
 					>
 						{active ? (
 							<Link

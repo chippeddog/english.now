@@ -196,9 +196,10 @@ export default function ReviewDeckCard({
 					) : (
 						<Button
 							type="button"
+							variant="cobalt"
 							size="lg"
 							onClick={onQuickReview}
-							className="h-11 flex-1 cursor-pointer rounded-full bg-[#0062CC] text-white tabular-nums shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)] hover:bg-[#0056B3] focus-visible:ring-[#28A4FE]/40 active:scale-[0.98] sm:flex-none"
+							className="h-11 flex-1 rounded-full tabular-nums shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)] focus-visible:ring-[#28A4FE]/40 sm:flex-none"
 						>
 							{t("vocabulary.deck.reviewCta", { count: sessionCount })}
 						</Button>

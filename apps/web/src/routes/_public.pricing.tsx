@@ -32,7 +32,6 @@ import {
 
 const PRICING_FAQ_KEYS = [
 	"switchPlans",
-	"freeTrial",
 	"paymentMethods",
 	"studentDiscounts",
 	"cancelAnytime",
@@ -225,8 +224,9 @@ function PricingPage() {
 	const { t } = useTranslation("home");
 	const [billingPeriod, setBillingPeriod] = useState<BillingPeriod>("yearly");
 	const [compareTier, setCompareTier] = useState<PricingTierKey>("pro");
-	const { checkoutTier, selectPlan } = usePlanCheckout(billingPeriod);
-	const { getPriceLabel, getPriceSuffix } = usePlanPricing(billingPeriod);
+	const pricing = usePlanPricing(billingPeriod);
+	const { checkoutTier, selectPlan } = usePlanCheckout(pricing);
+	const { getPriceLabel, getPriceSuffix } = pricing;
 
 	function renderCompareValue(value: CompareValue) {
 		if (value === true) {
@@ -323,6 +323,7 @@ function PricingPage() {
 									</div>
 									<div className="mt-4">
 										<PlanCtaButton
+											pricing={pricing}
 											tier={tier}
 											size="sm"
 											checkoutTier={checkoutTier}
@@ -393,25 +394,22 @@ function PricingPage() {
 						{t("pricing.pageSubtitle")}
 					</p>
 					<div className="mt-8">
-						<BillingToggle value={billingPeriod} onChange={setBillingPeriod} />
+						<BillingToggle
+							pricing={pricing}
+							value={billingPeriod}
+							onChange={setBillingPeriod}
+						/>
 					</div>
 				</div>
 
 				<PlanCards
-					billingPeriod={billingPeriod}
+					pricing={pricing}
 					checkoutTier={checkoutTier}
 					onSelect={selectPlan}
 				/>
 
 				<p className="mt-6 flex flex-col items-center gap-1.5 text-foreground/40 text-sm sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-2.5">
 					<span>14-day money-back guarantee</span>
-					<span
-						aria-hidden="true"
-						className="hidden text-foreground/20 sm:inline"
-					>
-						·
-					</span>
-					<span>Prices in USD</span>
 					<span
 						aria-hidden="true"
 						className="hidden text-foreground/20 sm:inline"

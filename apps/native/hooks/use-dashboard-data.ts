@@ -13,7 +13,6 @@ export function useDashboardData() {
 	const practiceTimeQuery = useQuery(
 		trpc.profile.getDailyPracticeTime.queryOptions({ timezone }),
 	);
-	const courseQuery = useQuery(trpc.content.getCourse.queryOptions());
 
 	const [isRefreshing, setIsRefreshing] = useState(false);
 	const refresh = useCallback(async () => {
@@ -39,8 +38,6 @@ export function useDashboardData() {
 		isActivityLoading: activityQuery.isLoading,
 		practiceTime: practiceTimeQuery.data ?? [],
 		isPracticeTimeLoading: practiceTimeQuery.isLoading,
-		course: courseQuery.data ?? null,
-		isCourseLoading: courseQuery.isLoading,
 		isRefreshing,
 		refresh,
 	};

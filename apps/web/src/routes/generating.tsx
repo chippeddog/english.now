@@ -167,7 +167,7 @@ function GeneratingPage() {
 						</p>
 						<Button
 							onClick={retry}
-							variant="gradientBlue"
+							variant="brand"
 							size="lg"
 							className="h-11 w-full cursor-pointer rounded-xl"
 						>

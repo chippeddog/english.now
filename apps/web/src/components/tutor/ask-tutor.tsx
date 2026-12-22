@@ -167,7 +167,8 @@ function Question({
 								</span>
 								<Button
 									type="button"
-									className="h-10 rounded-xl bg-[#0062CC] hover:bg-[#0056B3]"
+									variant="cobalt"
+									className="h-10 rounded-xl"
 									onClick={recorder.stopRecording}
 								>
 									<StopIcon variant="filled" className="size-3.5" />
@@ -196,8 +197,9 @@ function Question({
 								{!answer && (
 									<Button
 										type="submit"
+										variant="cobalt"
 										disabled={!canAsk}
-										className="ms-auto h-11 rounded-xl bg-[#0062CC] hover:bg-[#0056B3]"
+										className="ms-auto h-11 rounded-xl"
 									>
 										{ask.isPending && (
 											<LoaderIcon className="motion-safe:animate-spin" />
@@ -272,8 +274,9 @@ function Question({
 								{t("tutorHelp.again")}
 							</Button>
 							<Button
+								variant="cobalt"
 								disabled={full}
-								className="h-11 rounded-xl bg-[#0062CC] hover:bg-[#0056B3]"
+								className="h-11 rounded-xl"
 								onClick={() => {
 									inserted.current = draft !== undefined;
 									onUse(reply);

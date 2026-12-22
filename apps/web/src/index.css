@@ -52,6 +52,7 @@
 	--color-sky-top: #28a4fe;
 	--color-sky-bottom: #1d92fb;
 	--color-cobalt: #0062cc;
+	--color-cobalt-hover: #0056b3;
 	--color-signal: #007aff;
 	--color-now: #d8ff76;
 	--color-now-deep: #3f6212;
@@ -221,6 +222,22 @@ body {
 	}
 	body {
 		@apply bg-background text-foreground font-sans antialiased;
+	}
+}
+
+/* Include phones rotated into landscape. The checkout footer handles the bottom inset. */
+@media (width < 40rem), (pointer: coarse) and (height < 32rem) {
+	.upgrade-dialog {
+		inset: 0;
+		translate: none;
+		transition-property: none;
+		height: 100dvh;
+		max-height: none;
+		max-width: none;
+		border: 0;
+		border-radius: 0;
+		padding: env(safe-area-inset-top) env(safe-area-inset-right) 0
+			env(safe-area-inset-left);
 	}
 }
 

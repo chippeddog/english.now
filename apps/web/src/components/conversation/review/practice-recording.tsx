@@ -80,8 +80,9 @@ export function PracticeRecording({
 		<>
 			<Button
 				type="button"
+				variant="cobalt"
 				size="sm"
-				className="h-10 cursor-pointer rounded-full bg-[#0062CC] px-4 text-white hover:bg-[#0056B3]"
+				className="h-10 rounded-full px-4"
 				disabled={busy || ((disabled || recording) && !isRecording)}
 				onClick={() => void record()}
 			>

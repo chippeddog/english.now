@@ -74,7 +74,7 @@ export function VocabularyOnboardingEmpty({
 				<div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
 					<Button
 						type="button"
-						variant="gradientBlue"
+						variant="brand"
 						onClick={onAddWord}
 						className="h-10 cursor-pointer rounded-xl px-4 font-semibold text-sm active:scale-[0.98]"
 					>

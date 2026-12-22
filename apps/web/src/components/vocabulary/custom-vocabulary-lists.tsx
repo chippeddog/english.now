@@ -72,7 +72,7 @@ export function CreateListDialog({ level, renderList }: ListProps) {
 			}}
 		>
 			<DialogTrigger asChild>
-				<Button className="min-h-10 rounded-[10px] bg-cobalt text-white hover:bg-[#0056B3]">
+				<Button variant="cobalt" className="min-h-10 rounded-[10px]">
 					<SparklesIcon aria-hidden />
 					{t("vocabulary.explore.create")}
 				</Button>
@@ -147,8 +147,8 @@ export function CreateListDialog({ level, renderList }: ListProps) {
 						)}
 						<Button
 							type="submit"
+							variant="cobalt"
 							size="lg"
-							className="bg-cobalt text-white hover:bg-[#0056B3]"
 							disabled={!topic.trim() || create.isPending}
 							aria-busy={create.isPending}
 						>

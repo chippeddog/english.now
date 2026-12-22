@@ -254,6 +254,7 @@ A whisper-faint monochrome SVG line backdrop (`5–7%` Ink opacity, radial edge 
 | --- | --- | --- |
 | `default` | Solid Ink (`bg-primary text-primary-foreground`) | Primary marketing actions (Navbar Sign up, Hero Get started) |
 | `brand` | Sky Blue gradient, Night label and subtle inner highlight | Start call, onboarding Continue, popular Pro CTA, closing CTA |
+| `cobalt` | Solid Cobalt (`bg-cobalt text-white`, `#0056B3` hover) | In-app primary actions (Start cards, Send, Check, Continue, Save) |
 | `outline` | White fill, `border-[rgba(23,32,51,0.14)]`, Ink text, Mist hover | Secondary actions ("Book a demo", non-popular pricing tiers) |
 | `ghost` | Transparent, subtle neutral hover | Navbar "Sign in", secondary toolbar actions |
 | `secondary` | Mist fill with Ink text | Supporting actions in a toolbar or panel |
@@ -285,8 +286,6 @@ Choose the variant for the action and the size for the surrounding layout. Use `
 ```
 
 Native buttons default to `type="button"`. Set `type="submit"` explicitly for form submission. Use `asChild` with one link or Radix control to keep its semantics. Leave the label in place while `loading` is true so the spinner preserves the button's width and accessible name. Use `disabled` for unavailable actions.
-
-Existing calls using `gradientBlue` or `progress` resolve to `brand`, `gradientblack` to `default`, and `gradientRed` to `destructive`.
 
 ### Navigation
 

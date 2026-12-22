@@ -1,5 +1,6 @@
 import type { CallTutor } from "@english.now/api/services/call-tutors";
 import { useTranslation } from "@english.now/i18n";
+import { Button } from "@/components/ui/button";
 import {
 	CheckCircleIcon,
 	ClockIcon,
@@ -113,16 +114,18 @@ export function ScoreSummary({
 			{progress.totalTasks > 0 && (
 				<div className="mt-4" aria-live="polite">
 					{onPractice && (
-						<button
+						<Button
 							type="button"
+							variant="cobalt"
+							size="xl"
 							onClick={onPractice}
-							className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0062CC] px-3 py-2 font-semibold text-[16px] text-white hover:bg-[#0056B3]"
+							className="w-full rounded-full text-base"
 						>
 							<MicIcon className="size-[18px]" />
 							{t("report.startPractice", {
 								count: progress.totalTasks - progress.completedTasks,
 							})}
-						</button>
+						</Button>
 					)}
 					{(preview || progress.completedTasks > 0) && (
 						<p className="mt-2 text-center font-medium text-[#5B6478] text-sm tabular-nums">

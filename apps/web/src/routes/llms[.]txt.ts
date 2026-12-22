@@ -1,10 +1,9 @@
 import { supportedLanguages } from "@english.now/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { allPosts } from "content-collections";
-import plans from "@/lib/plans";
+import { FREE_FEATURES } from "@/lib/plans";
 import {
 	absoluteUrl,
-	getProPrices,
 	PUBLIC_PAGES,
 	SITE_DESCRIPTION,
 	SITE_NAME,
@@ -28,8 +27,6 @@ export const Route = createFileRoute("/llms.txt")({
 					description: string;
 				}) => `- [${page.name}](${url(page.path)}): ${page.description}`;
 
-				const pro = getProPrices();
-				const freePlan = plans.find((plan) => plan.key === "free");
 				const posts = [...allPosts].sort(
 					(a, b) =>
 						new Date(b.published).getTime() - new Date(a.published).getTime(),
@@ -56,8 +53,8 @@ ${SITE_NAME} helps adult learners improve spoken and written English through sho
 
 ## Pricing
 
-- Free: $0, no credit card required. Includes: ${(freePlan?.features ?? []).join("; ")}.
-- Pro: $${pro.monthly.toFixed(2)}/month or $${pro.yearly.toFixed(2)}/year. Unlimited AI practice, full lesson access, full AI feedback and corrections, unlimited vocabulary, and a personalized learning path.
+- Free: $0, no credit card required. Includes: ${FREE_FEATURES.join("; ")}.
+- Pro: See [current plans and local prices](${url("/pricing")}). Unlimited AI practice, full lesson access, full AI feedback and corrections, unlimited vocabulary, and a personalized learning path.
 - Business: custom pricing for teams, with manager reporting and a pilot-first rollout.
 
 ## Pages

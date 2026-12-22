@@ -62,9 +62,6 @@ export default function AddVocabularyDialog({
 					<DialogTitle className="font-geist-serif font-normal text-2xl text-[#172033] leading-[1.15] tracking-[-0.025em] [overflow-wrap:anywhere]">
 						{t("vocabulary.add.title")}
 					</DialogTitle>
-					<DialogDescription className="text-[#5B6478] text-sm leading-relaxed">
-						{t("vocabulary.add.description")}
-					</DialogDescription>
 				</DialogHeader>
 
 				<form
@@ -182,8 +179,9 @@ export default function AddVocabularyDialog({
 						</DialogClose>
 						<Button
 							type="submit"
+							variant="cobalt"
 							disabled={!trimmed || isPending}
-							className="h-11 cursor-pointer rounded-xl bg-[#0062CC] font-semibold text-white hover:bg-[#0056B3]"
+							className="h-11 rounded-xl"
 						>
 							{isPending ? (
 								<LoaderIcon className="size-4 motion-safe:animate-spin" />

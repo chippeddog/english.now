@@ -280,9 +280,10 @@ export default function PracticeSetupDialog({
 					</DialogClose>
 					<Button
 						type="button"
+						variant="cobalt"
 						onClick={onStart}
 						disabled={!canStart}
-						className="h-11 flex-1 cursor-pointer rounded-xl bg-[#0062CC] font-semibold text-white tabular-nums hover:bg-[#0056B3] sm:flex-none"
+						className="h-11 flex-1 rounded-xl tabular-nums sm:flex-none"
 					>
 						{effectiveCount > 0
 							? t("vocabulary.setup.startCount", { count: effectiveCount })

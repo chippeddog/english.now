@@ -78,7 +78,7 @@ export default function Hero() {
 
 					<div className="flex w-full flex-wrap items-center justify-center gap-3 pt-2 md:justify-start">
 						<Button
-							variant="gradientblack"
+							variant="default"
 							size="xl"
 							asChild
 							className="relative cursor-pointer overflow-hidden"

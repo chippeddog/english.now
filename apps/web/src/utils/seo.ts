@@ -1,4 +1,3 @@
-import { pricingTiers } from "@/lib/plans";
 import { createTitle, DEFAULT_TITLE, PAGE_TITLE } from "@/utils/title";
 
 /**
@@ -249,14 +248,7 @@ export const websiteSchema = {
 	publisher: { "@id": ORGANIZATION_ID },
 };
 
-export function getProPrices() {
-	const prices = pricingTiers.find((tier) => tier.key === "pro")?.prices;
-	return prices ?? { monthly: 0, yearly: 0 };
-}
-
 export function softwareApplicationSchema() {
-	const pro = getProPrices();
-
 	return {
 		"@type": "WebApplication",
 		name: SITE_NAME,
@@ -270,18 +262,6 @@ export function softwareApplicationSchema() {
 				"@type": "Offer",
 				name: "Free",
 				price: "0",
-				priceCurrency: "USD",
-			},
-			{
-				"@type": "Offer",
-				name: "Pro (monthly)",
-				price: pro.monthly.toFixed(2),
-				priceCurrency: "USD",
-			},
-			{
-				"@type": "Offer",
-				name: "Pro (yearly)",
-				price: pro.yearly.toFixed(2),
 				priceCurrency: "USD",
 			},
 		],

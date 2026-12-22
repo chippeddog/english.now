@@ -717,7 +717,6 @@
 		},
 		"add": {
 			"title": "Add to vocabulary",
-			"description": "Definition, phonetic pronunciation, audio, and translation are filled in automatically.",
 			"typeWord": "Word",
 			"typePhrase": "Phrase",
 			"wordLabel": "English word",
@@ -1003,8 +1002,11 @@
 	"upgrade": {
 		"pro": "PRO",
 		"account": "Account",
-		"title": "PRO Account",
+		"title": "Unlimited English practice with Pro",
 		"trialCallout": "Start with a 7-day free trial — cancel anytime.",
+		"unavailable": "Prices are temporarily unavailable.",
+		"retry": "Try again",
+		"checkout": "Continue to checkout",
 		"description": "Join <highlight>{{count}}+</highlight> learners and start your journey to fluency today.",
 		"features": {
 			"conversations": "Unlimited AI voice calls & role-plays",
@@ -1020,12 +1022,31 @@
 		"bestValue": "Best value",
 		"save": "Save {{percent}}%",
 		"billedYearly": "Billed {{price}} yearly",
+		"billedYearlyDiscounted": "Billed <old>{{originalPrice}}</old> {{price}} yearly",
 		"billedThreeMonths": "Billed {{price}} every 3 months",
+		"billedThreeMonthsDiscounted": "Billed <old>{{originalPrice}}</old> {{price}} every 3 months",
 		"billedMonthly": "Billed monthly",
+		"billedMonthlyDiscounted": "Billed <old>{{originalPrice}}</old> {{price}} monthly",
 		"trialBilling": {
 			"yearly": "You'll pay <bold>{{todayPrice}}</bold> today for {{days}} days, then <bold>{{price}}</bold> on <bold>{{date}}</bold> and every year after.",
 			"three_months": "You'll pay <bold>{{todayPrice}}</bold> today for {{days}} days, then <bold>{{price}}</bold> on <bold>{{date}}</bold> and every 3 months after.",
 			"monthly": "You'll pay <bold>{{todayPrice}}</bold> today for {{days}} days, then <bold>{{price}}</bold> on <bold>{{date}}</bold> and every month after."
+		},
+		"trialBillingOnce": {
+			"yearly": "You'll pay <bold>{{todayPrice}}</bold> today for {{days}} days, then <bold>{{price}}</bold> on <bold>{{date}}</bold> (regularly {{regularPrice}}/year after).",
+			"three_months": "You'll pay <bold>{{todayPrice}}</bold> today for {{days}} days, then <bold>{{price}}</bold> on <bold>{{date}}</bold> (regularly {{regularPrice}} every 3 months after).",
+			"monthly": "You'll pay <bold>{{todayPrice}}</bold> today for {{days}} days, then <bold>{{price}}</bold> on <bold>{{date}}</bold> (regularly {{regularPrice}}/month after)."
+		},
+		"trialBillingLimited": {
+			"yearly": "You'll pay <bold>{{todayPrice}}</bold> today for {{days}} days, then <bold>{{price}}</bold> on <bold>{{date}}</bold> for {{cycles}} billing cycles (regularly {{regularPrice}}/year after).",
+			"three_months": "You'll pay <bold>{{todayPrice}}</bold> today for {{days}} days, then <bold>{{price}}</bold> on <bold>{{date}}</bold> for {{cycles}} billing cycles (regularly {{regularPrice}} every 3 months after).",
+			"monthly": "You'll pay <bold>{{todayPrice}}</bold> today for {{days}} days, then <bold>{{price}}</bold> on <bold>{{date}}</bold> for {{cycles}} billing cycles (regularly {{regularPrice}}/month after)."
+		},
+		"discount": {
+			"percentOff": "{{percent}}% off",
+			"amountOff": "{{amount}} off",
+			"renewal_one": "After the first billing period, renews at {{price}}.",
+			"renewal_other": "After {{count}} billing periods, renews at {{price}}."
 		},
 		"perYear": "/year",
 		"perMonth": "/month",

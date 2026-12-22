@@ -13,9 +13,7 @@
 		"VITE_APP_URL": "https://example.com",
 		// Optional: leave empty to run without billing.
 		"VITE_PADDLE_CLIENT_TOKEN": "",
-		"VITE_PADDLE_ENVIRONMENT": "sandbox",
-		"VITE_PADDLE_PRICE_MONTHLY": "",
-		"VITE_PADDLE_PRICE_YEARLY": ""
+		"VITE_PADDLE_ENVIRONMENT": "sandbox"
 	},
 	"observability": {
 		"enabled": true

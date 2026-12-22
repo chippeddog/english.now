@@ -407,14 +407,16 @@ export function ConversationReviewScreen({
 											</ReviewSection>
 										)}
 										{hidden && (
-											<button
+											<Button
 												type="button"
+												variant="cobalt"
+												size="xl"
 												onClick={() => openDialog()}
-												className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#0062CC] p-4 font-medium text-white hover:bg-[#0056B3]"
+												className="w-full rounded-2xl p-4"
 											>
 												<LockIcon className="size-4" />
 												{t("report.unlock")}
-											</button>
+											</Button>
 										)}
 									</>
 								)}

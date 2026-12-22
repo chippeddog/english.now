@@ -5,12 +5,6 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-const primary = "bg-primary text-primary-foreground hover:bg-primary/90";
-const brand =
-	"bg-linear-to-t from-sky-bottom to-sky-top font-semibold text-night shadow-[inset_0_1px_1px_rgb(255_255_255/0.35)] hover:brightness-105";
-const destructive =
-	"bg-destructive text-white hover:brightness-90 dark:text-night dark:hover:brightness-105";
-
 const buttonVariants = cva(
 	[
 		"wrap-anywhere inline-flex max-w-full shrink-0 cursor-pointer select-none items-center justify-center gap-2 rounded-lg text-center font-medium text-sm outline-hidden",
@@ -22,9 +16,12 @@ const buttonVariants = cva(
 	{
 		variants: {
 			variant: {
-				default: primary,
-				brand,
-				destructive,
+				default: "bg-primary text-primary-foreground hover:bg-primary/90",
+				brand:
+					"bg-linear-to-t from-sky-bottom to-sky-top font-semibold text-night shadow-[inset_0_1px_1px_rgb(255_255_255/0.35)] hover:brightness-105",
+				cobalt: "bg-cobalt font-semibold text-white hover:bg-cobalt-hover",
+				destructive:
+					"bg-destructive text-white hover:brightness-90 dark:text-night dark:hover:brightness-105",
 				outline:
 					"border border-rule-strong bg-background text-ink hover:bg-mist dark:border-input dark:text-foreground dark:hover:bg-accent",
 				secondary:
@@ -32,11 +29,6 @@ const buttonVariants = cva(
 				ghost: "hover:bg-mist dark:hover:bg-accent",
 				link: "text-cobalt underline-offset-4 hover:underline dark:text-sky-top",
 				logo: "bg-logo-gradient text-white hover:brightness-125",
-				// Compatibility with earlier button names.
-				gradientBlue: brand,
-				progress: brand,
-				gradientblack: primary,
-				gradientRed: destructive,
 			},
 			size: {
 				sm: "min-h-8 gap-1.5 px-3 py-1",

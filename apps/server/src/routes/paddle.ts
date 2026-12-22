@@ -1,4 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { isIP } from "node:net";
+import { getClientIp } from "@english.now/api/lib/client-ip";
+import { matchesQuote } from "@english.now/api/services/paddle-pricing";
 import {
 	getCurrentSubscription,
 	getSubscriptionSummaryForUser,
@@ -14,14 +17,20 @@ import {
 	type SubscriptionNotification,
 } from "@paddle/paddle-node-sdk";
 import * as Sentry from "@sentry/node";
-import { Hono } from "hono";
+import { type Context, Hono, type MiddlewareHandler } from "hono";
 import { z } from "zod";
 import { jsonBodyLimit } from "@/middleware/body-limit";
 import { rateLimit } from "@/middleware/rate-limit";
+import {
+	createPaddlePricing,
+	InvalidDiscount,
+} from "@/services/paddle-pricing";
 
-const paddleRoutes = new Hono<{
+type PaddleRouteEnv = {
 	Variables: { session: typeof auth.$Infer.Session };
-}>();
+};
+
+const paddleRoutes = new Hono<PaddleRouteEnv>();
 
 const paddle =
 	capabilities.paddle && env.PADDLE_API_KEY
@@ -40,14 +49,47 @@ paddleRoutes.use("*", async (c, next) => {
 	return next();
 });
 
-const allowedPrices =
-	env.PADDLE_ENVIRONMENT === "production"
-		? [env.PADDLE_PRICE_MONTHLY, env.PADDLE_PRICE_3M, env.PADDLE_PRICE_YEARLY]
-		: [
-				env.PADDLE_PRICE_MONTHLY ?? "pri_01kh1nvx0wzte3e2eh167dmpn1",
-				env.PADDLE_PRICE_3M ?? "pri_01kh1nxwx4xjmzas0fgwkvjb1k",
-				env.PADDLE_PRICE_YEARLY ?? "pri_01kh1nxwx4xjmzas0fgwkvjb1k",
-			];
+const requireAuth: MiddlewareHandler<PaddleRouteEnv> = async (c, next) => {
+	const session = await auth.api.getSession({ headers: c.req.raw.headers });
+	if (!session?.user?.id) {
+		return c.json({ error: "Unauthorized" }, 401);
+	}
+	c.set("session", session);
+	return next();
+};
+
+function isPrivateOrLocalIp(ip: string): boolean {
+	const lower = ip.toLowerCase();
+	if (lower === "::1" || lower === "localhost") return true;
+	const v4 = lower.startsWith("::ffff:") ? lower.slice(7) : lower;
+	if (isIP(v4) === 4) {
+		const parts = v4.split(".").map(Number);
+		const [a, b] = parts;
+		if (a === 10 || a === 127 || a === 0) return true;
+		if (a === 169 && b === 254) return true;
+		if (a === 192 && b === 168) return true;
+		if (a === 172 && b !== undefined && b >= 16 && b <= 31) return true;
+		if (a === 100 && b !== undefined && b >= 64 && b <= 127) return true;
+		return false;
+	}
+	if (isIP(lower) === 6) {
+		return (
+			lower.startsWith("fc") ||
+			lower.startsWith("fd") ||
+			lower.startsWith("fe80") ||
+			lower === "::"
+		);
+	}
+	return true;
+}
+
+function extractPublicClientIp(c: Context<PaddleRouteEnv>): string | undefined {
+	const ip = getClientIp((name) => c.req.header(name));
+	if (ip && isIP(ip) !== 0 && !isPrivateOrLocalIp(ip)) {
+		return ip;
+	}
+	return undefined;
+}
 
 function signCheckout(userId: string, priceId: string) {
 	return createHmac("sha256", env.BETTER_AUTH_SECRET)
@@ -62,64 +104,138 @@ function signCheckout(userId: string, priceId: string) {
 		.digest("hex");
 }
 
+const environment = z.enum(["sandbox", "production"]);
+const discountCode = z.string().trim().min(1).max(32);
+const validateDiscountCodeInput = z.object({ environment, code: discountCode });
+const amount = z.string().regex(/^\d+$/).max(20);
 const checkoutInput = z.object({
-	environment: z.enum(["sandbox", "production"]),
-	priceId: z
+	environment,
+	key: z.enum(["monthly", "three_months", "yearly"]),
+	discountCycles: z.number().int().positive().nullable(),
+	originalTotal: amount.nullable(),
+	priceId: z.string().regex(/^pri_[a-z0-9]{26}$/),
+	discountId: z
 		.string()
-		.regex(/^pri_[a-z0-9]+$/)
-		.max(64),
+		.regex(/^dsc_[a-z0-9]{26}$/)
+		.nullable(),
+	code: discountCode.optional(),
+	currencyCode: z.string().regex(/^[A-Z]{3}$/),
+	total: amount,
+	trialDays: z.number().int().positive().nullable(),
 });
+
+const getPrices = paddle
+	? createPaddlePricing(paddle, env.PADDLE_PRODUCT_ID)
+	: null;
+const environmentError = {
+	error: "Checkout environment does not match the billing server.",
+};
+
+function pricingError(c: Context<PaddleRouteEnv>, error: unknown) {
+	if (error instanceof InvalidDiscount) {
+		return c.json({ error: error.message, reason: error.reason }, 400);
+	}
+	console.error("[Paddle] Pricing request failed:", error);
+	return c.json(
+		{ error: "Paddle pricing is temporarily unavailable. Please try again." },
+		502,
+	);
+}
+
+async function sendPrices(c: Context<PaddleRouteEnv>, code?: string) {
+	if (!getPrices) return c.json({ error: "Billing is not configured" }, 404);
+	try {
+		const plans = await getPrices({
+			customerIpAddress: extractPublicClientIp(c),
+			code,
+		});
+		c.header("Cache-Control", "private, no-store");
+		return c.json({ plans });
+	} catch (error) {
+		return pricingError(c, error);
+	}
+}
+
+paddleRoutes.get(
+	"/prices",
+	rateLimit({ max: 60, windowMs: 60_000, byIp: true }),
+	(c) => {
+		if (c.req.query("environment") !== env.PADDLE_ENVIRONMENT)
+			return c.json(environmentError, 409);
+		return sendPrices(c);
+	},
+);
+
+paddleRoutes.post(
+	"/discounts/validate",
+	jsonBodyLimit,
+	requireAuth,
+	rateLimit({ max: 12, windowMs: 60_000 }),
+	async (c) => {
+		const parsed = validateDiscountCodeInput.safeParse(
+			await c.req.json().catch(() => null),
+		);
+		if (!parsed.success)
+			return c.json({ error: "Invalid discount code." }, 400);
+		if (parsed.data.environment !== env.PADDLE_ENVIRONMENT)
+			return c.json(environmentError, 409);
+		return sendPrices(c, parsed.data.code);
+	},
+);
 
 paddleRoutes.post(
 	"/checkout",
 	jsonBodyLimit,
-	async (c, next) => {
-		const session = await auth.api.getSession({ headers: c.req.raw.headers });
-		if (!session) return c.json({ error: "Unauthorized" }, 401);
-		c.set("session", session);
-		return next();
-	},
+	requireAuth,
 	rateLimit({ max: 8, windowMs: 60_000 }),
 	async (c) => {
-		if (!paddle) return c.json({ error: "Billing is not configured" }, 404);
+		if (!paddle || !getPrices)
+			return c.json({ error: "Billing is not configured" }, 404);
 		const parsed = checkoutInput.safeParse(
 			await c.req.json().catch(() => null),
 		);
 		if (!parsed.success)
 			return c.json({ error: "Invalid checkout request" }, 400);
-		if (parsed.data.environment !== env.PADDLE_ENVIRONMENT) {
-			return c.json(
-				{ error: "Checkout environment does not match the billing server" },
-				409,
-			);
-		}
-		if (!allowedPrices.includes(parsed.data.priceId)) {
-			return c.json({ error: "This plan is unavailable" }, 400);
-		}
-		const { priceId } = parsed.data;
+		if (parsed.data.environment !== env.PADDLE_ENVIRONMENT)
+			return c.json(environmentError, 409);
+
 		const { id: userId } = c.get("session").user;
 		const summary = await getSubscriptionSummaryForUser(userId);
 		if (summary.isPro)
 			return c.json({ error: "Your account already has Pro access" }, 409);
-		const transaction = await paddle.transactions.create({
-			items: [{ priceId, quantity: 1 }],
-			customData: { userId, checkoutSignature: signCheckout(userId, priceId) },
-		});
-		return c.json({ transactionId: transaction.id });
+
+		try {
+			const [plan] = await getPrices({
+				customerIpAddress: extractPublicClientIp(c),
+				checkoutPriceId: parsed.data.priceId,
+				code: parsed.data.code,
+			});
+			if (!plan || !matchesQuote(plan, parsed.data)) {
+				return c.json(
+					{ error: "This offer changed. Please review the latest prices." },
+					409,
+				);
+			}
+			const transaction = await paddle.transactions.create({
+				items: [{ priceId: plan.priceId, quantity: 1 }],
+				currencyCode: plan.currencyCode,
+				...(plan.discount ? { discountId: plan.discount.id } : {}),
+				customData: {
+					userId,
+					checkoutSignature: signCheckout(userId, plan.priceId),
+				},
+			});
+			return c.json({ transactionId: transaction.id });
+		} catch (error) {
+			return pricingError(c, error);
+		}
 	},
 );
 
-paddleRoutes.post("/customer-portal", async (c) => {
+paddleRoutes.post("/customer-portal", requireAuth, async (c) => {
 	if (!paddle) return c.json({ error: "Billing is not configured" }, 404);
 
-	const session = await auth.api.getSession({
-		headers: c.req.raw.headers,
-	});
-
-	if (!session?.user?.id) {
-		return c.json({ error: "Unauthorized" }, 401);
-	}
-
+	const session = c.get("session");
 	const currentSubscription = await getCurrentSubscription(session.user.id);
 	const customerId = currentSubscription?.paddleCustomerId;
 

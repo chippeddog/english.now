@@ -190,15 +190,17 @@ export function ControlToolbar({
 					<Button
 						type="submit"
 						aria-label={t("tutor.send")}
+						variant="cobalt"
 						size="icon"
 						disabled={busy}
-						className="size-11 rounded-full bg-[#0062CC] hover:bg-[#0056B3] xl:size-[60px]"
+						className="size-11 rounded-full xl:size-[60px]"
 					>
 						<ArrowUpIcon className="size-5 xl:size-6" />
 					</Button>
 				) : (
 					<Button
 						type="button"
+						variant="cobalt"
 						size="icon"
 						disabled={busy}
 						onClick={
@@ -207,7 +209,7 @@ export function ControlToolbar({
 								: () => void recorder.startRecording()
 						}
 						aria-label={t(recording ? "tutor.sendRecording" : "tutor.record")}
-						className="size-11 rounded-full bg-[#0062CC] hover:bg-[#0056B3] xl:size-[60px]"
+						className="size-11 rounded-full xl:size-[60px]"
 					>
 						{busy ? (
 							<LoaderIcon className="size-5 motion-safe:animate-spin" />

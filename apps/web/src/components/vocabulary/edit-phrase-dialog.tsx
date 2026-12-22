@@ -335,7 +335,7 @@ export default function EditPhraseDialog({
 						</DialogClose>
 						<Button
 							type="submit"
-							variant="gradientBlue"
+							variant="brand"
 							disabled={isPending}
 							className="cursor-pointer rounded-xl font-semibold"
 						>

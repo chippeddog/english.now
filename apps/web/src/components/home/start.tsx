@@ -44,7 +44,7 @@ export function Start() {
 					<div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
 						<Button
 							size="lg"
-							variant="gradientBlue"
+							variant="brand"
 							asChild
 							className="rounded-[10px] px-5 focus-visible:ring-[#28A4FE]/50"
 						>

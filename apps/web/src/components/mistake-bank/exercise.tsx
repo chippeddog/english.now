@@ -64,6 +64,7 @@ export function RetryExercise({
 					</p>
 					<div className="flex justify-end">
 						<Button
+							variant="cobalt"
 							size="lg"
 							ref={nextButton}
 							className={primary}
@@ -180,7 +181,7 @@ export function LessonExercise({
 				<h1 className="mb-5 font-geist-serif text-3xl tracking-tight">
 					{t("bank.changed")}
 				</h1>
-				<Button size="lg" className={primary} onClick={close}>
+				<Button variant="cobalt" size="lg" className={primary} onClick={close}>
 					{t("actions.close", { ns: "common" })}
 				</Button>
 			</div>
@@ -314,6 +315,7 @@ export function LessonExercise({
 			{result && !selfCheck ? (
 				<div className="mt-6 flex justify-end">
 					<Button
+						variant="cobalt"
 						size="lg"
 						ref={nextButton}
 						className={primary}
@@ -333,7 +335,7 @@ export function LessonExercise({
 							<Button
 								key={String(remembered)}
 								size="lg"
-								variant={remembered ? "default" : "outline"}
+								variant={remembered ? "cobalt" : "outline"}
 								className={
 									remembered
 										? primary

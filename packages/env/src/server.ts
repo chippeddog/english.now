@@ -65,9 +65,10 @@ export const env = createEnv({
 		PADDLE_API_KEY: z.string().optional(),
 		PADDLE_WEBHOOK_SECRET: z.string().optional(),
 		PADDLE_ENVIRONMENT: z.enum(["sandbox", "production"]).default("sandbox"),
-		PADDLE_PRICE_MONTHLY: z.string().optional(),
-		PADDLE_PRICE_3M: z.string().optional(),
-		PADDLE_PRICE_YEARLY: z.string().optional(),
+		PADDLE_PRODUCT_ID: z
+			.string()
+			.regex(/^pro_[a-z0-9]{26}$/)
+			.optional(),
 
 		// Native billing. Keep the API key and webhook secret server-side.
 		REVENUECAT_API_KEY: z.string().startsWith("sk_").optional(),

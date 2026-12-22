@@ -8,7 +8,7 @@ import { type Exercise, type Item, wordHint } from "./lesson";
 import { Slip } from "./slip";
 
 export const primary =
-	"h-auto min-h-12 max-w-full cursor-pointer whitespace-normal rounded-xl bg-[#0062CC] px-6 py-3 text-base text-white hover:bg-[#0056B3] has-[>svg]:px-5";
+	"h-auto min-h-12 max-w-full whitespace-normal rounded-xl px-6 py-3 text-base has-[>svg]:px-5";
 const sentence =
 	"font-medium text-[22px] leading-relaxed tracking-[-0.015em] sm:text-[26px]";
 export const exerciseTitle =
@@ -184,6 +184,7 @@ export function Writing({
 					{t(hint ? "vocabulary.session.hideHint" : "grammar.hint.show")}
 				</button>
 				<Button
+					variant="cobalt"
 					size="lg"
 					type="submit"
 					disabled={!canSubmit}

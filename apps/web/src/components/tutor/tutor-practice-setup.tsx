@@ -313,8 +313,9 @@ export function TutorPracticeSetup() {
 						)}
 						<Button
 							type="submit"
+							variant="cobalt"
 							size="xl"
-							className="w-full rounded-2xl bg-[#0062CC] font-semibold text-base hover:bg-[#0056B3]"
+							className="w-full rounded-2xl text-base"
 							disabled={!input.scenario || start.isPending || access.isPending}
 						>
 							{start.isPending ? (

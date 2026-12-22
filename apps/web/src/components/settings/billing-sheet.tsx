@@ -173,7 +173,7 @@ export function PlanSheet({
 					{!isPro && paddle ? (
 						<Button
 							type="button"
-							variant="gradientBlue"
+							variant="brand"
 							onClick={() => {
 								onOpenChange(false);
 								openDialog();
@@ -352,7 +352,7 @@ export function UsageSheet({
 					{!limits.isPro && paddle ? (
 						<Button
 							type="button"
-							variant="gradientBlue"
+							variant="brand"
 							onClick={() => {
 								onOpenChange(false);
 								openDialog();

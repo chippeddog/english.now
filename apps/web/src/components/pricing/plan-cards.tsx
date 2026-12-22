@@ -9,25 +9,78 @@ import {
 	CarouselItem,
 } from "@/components/ui/carousel";
 import { authClient } from "@/lib/auth-client";
-import { openCheckout } from "@/lib/paddle";
+import { openCheckout, usePaddlePlans } from "@/lib/paddle";
 import {
 	type BillingPeriod,
-	getMonthlyEquivalent,
-	getYearlySavingsPercent,
+	getBillingOptions,
+	monthlyPrice,
 	type PricingTier,
 	type PricingTierKey,
 	pricingTiers,
 } from "@/lib/plans";
 import { cn } from "@/lib/utils";
+import { DiscountBadge } from "./discount-badge";
+import { RenewalNote } from "./renewal-note";
 
 const CARD_SHADOW =
 	"0 0 0 1px rgba(0,0,0,.05),0 10px 10px -5px rgba(0,0,0,.04),0 20px 25px -5px rgba(0,0,0,.04),0 20px 32px -12px rgba(0,0,0,.04)";
 
-export function formatPrice(value: number) {
-	return value === 0 ? "$0" : `$${value.toFixed(2)}`;
+export function usePlanPricing(billingPeriod: BillingPeriod) {
+	const { t, i18n } = useTranslation("home");
+	const query = usePaddlePlans();
+	const { monthly, yearly, selected, savings } = getBillingOptions(
+		query.data,
+		billingPeriod,
+	);
+	const locale = i18n.resolvedLanguage ?? "en";
+	const originalMonthly = selected?.discount
+		? monthlyPrice(selected, locale, true)
+		: selected?.key === "yearly" && savings > 0 && monthly
+			? monthlyPrice(monthly, locale, true)
+			: null;
+
+	function getPriceLabel(tier: PricingTier) {
+		if (tier.key === "business") return t("pricing.customPrice");
+		if (tier.key === "free") return "$0";
+		if (!selected) return query.isPending ? "…" : "—";
+		return monthlyPrice(selected, locale);
+	}
+
+	function getPriceSuffix(tier: PricingTier) {
+		if (tier.key === "free") return t("pricing.priceSuffix.forever");
+		if (tier.key === "pro" && selected) return t("pricing.priceSuffix.month");
+		return null;
+	}
+
+	function getBilledNote(tier: PricingTier) {
+		if (tier.key === "business") return t("pricing.billedNote.custom");
+		if (tier.key === "free") return t("pricing.billedNote.free");
+		if (!selected) return query.isPending ? null : t("app:upgrade.unavailable");
+		if (selected.key === "three_months")
+			return t("app:upgrade.billedThreeMonths", {
+				price: selected.totalFormatted,
+			});
+		return selected.key === "yearly"
+			? t("pricing.billedNote.yearly", { price: selected.totalFormatted })
+			: t("pricing.billedNote.monthly");
+	}
+
+	return {
+		getPriceLabel,
+		getPriceSuffix,
+		getBilledNote,
+		originalMonthly,
+		selected,
+		savings,
+		canToggle: Boolean(monthly && yearly),
+		isPending: query.isPending,
+		refresh: query.refetch,
+	};
 }
 
-export function usePlanCheckout(billingPeriod: BillingPeriod) {
+type PlanPricing = ReturnType<typeof usePlanPricing>;
+
+export function usePlanCheckout(pricing: PlanPricing) {
 	const { data: session } = authClient.useSession();
 	const navigate = useNavigate();
 	const [checkoutTier, setCheckoutTier] = useState<PricingTierKey | null>(null);
@@ -38,19 +91,17 @@ export function usePlanCheckout(billingPeriod: BillingPeriod) {
 			return;
 		}
 
-		const priceId = tier.paddlePriceIds?.[billingPeriod];
-		if (!priceId || !session?.user) {
+		if (tier.cta === "signup" || !session?.user) {
 			navigate({ to: "/signup" });
 			return;
 		}
 
+		if (!pricing.selected) return;
 		setCheckoutTier(tier.key);
 		try {
-			await openCheckout({
-				priceId,
-
-				email: session.user.email,
-			});
+			if (!(await openCheckout(pricing.selected, session.user.email))) {
+				void pricing.refresh();
+			}
 		} finally {
 			setCheckoutTier(null);
 		}
@@ -59,41 +110,18 @@ export function usePlanCheckout(billingPeriod: BillingPeriod) {
 	return { checkoutTier, selectPlan };
 }
 
-export function usePlanPricing(billingPeriod: BillingPeriod) {
-	const { t } = useTranslation("home");
-
-	function getPriceLabel(tier: PricingTier) {
-		const price = getMonthlyEquivalent(tier, billingPeriod);
-		return price === null ? t("pricing.customPrice") : formatPrice(price);
-	}
-
-	function getPriceSuffix(tier: PricingTier) {
-		if (!tier.prices) return null;
-		if (tier.prices.monthly === 0) return t("pricing.priceSuffix.forever");
-		return t("pricing.priceSuffix.month");
-	}
-
-	function getBilledNote(tier: PricingTier) {
-		if (!tier.prices) return t("pricing.billedNote.custom");
-		if (tier.prices.monthly === 0) return t("pricing.billedNote.free");
-		const yearlyPrice = formatPrice(tier.prices.yearly);
-		return billingPeriod === "yearly"
-			? t("pricing.billedNote.yearly", { price: yearlyPrice })
-			: t("pricing.billedNote.monthly");
-	}
-
-	return { getPriceLabel, getPriceSuffix, getBilledNote };
-}
-
 export function BillingToggle({
+	pricing,
 	value,
 	onChange,
 }: {
+	pricing: PlanPricing;
 	value: BillingPeriod;
 	onChange: (period: BillingPeriod) => void;
 }) {
 	const { t } = useTranslation("home");
 
+	if (!pricing.canToggle) return null;
 	return (
 		<div className="flex flex-col items-center justify-center gap-3">
 			<fieldset className="relative inline-grid grid-cols-2 rounded-full bg-neutral-100 p-1 ring-1 ring-black/5 dark:bg-neutral-800 dark:ring-white/10">
@@ -122,22 +150,24 @@ export function BillingToggle({
 					</button>
 				))}
 			</fieldset>
-			<div className="mt-2 text-muted-foreground text-sm">
-				<span className="font-medium text-[#172033] dark:text-white">
-					Save about 20%
-				</span>{" "}
-				on annual billing
-			</div>
+			{pricing.savings > 0 && (
+				<div className="mt-2 text-muted-foreground text-sm">
+					{t("pricing.billing.yearly")} ·{" "}
+					{t("pricing.billing.save", { percent: pricing.savings })}
+				</div>
+			)}
 		</div>
 	);
 }
 
 export function PlanCtaButton({
+	pricing,
 	tier,
 	size,
 	checkoutTier,
 	onSelect,
 }: {
+	pricing: PlanPricing;
 	tier: PricingTier;
 	size: "sm" | "lg";
 	checkoutTier: PricingTierKey | null;
@@ -147,17 +177,27 @@ export function PlanCtaButton({
 
 	function getCtaLabel() {
 		if (tier.cta === "contact") return t("pricing.contactSales");
-		if (tier.cta === "checkout") return t("pricing.startTrial");
+		if (tier.cta === "checkout") {
+			if (!pricing.selected && !pricing.isPending)
+				return t("app:upgrade.retry");
+			if (pricing.selected?.trialDays === 7) return t("pricing.startTrial");
+		}
 		return t("pricing.getStarted");
 	}
 
 	return (
 		<Button
 			size={size}
-			disabled={checkoutTier !== null}
+			disabled={
+				checkoutTier !== null || (tier.cta === "checkout" && pricing.isPending)
+			}
 			loading={checkoutTier === tier.key}
 			variant={tier.isPopular ? "brand" : "outline"}
-			onClick={() => onSelect(tier)}
+			onClick={() =>
+				tier.cta === "checkout" && !pricing.selected
+					? void pricing.refresh()
+					: onSelect(tier)
+			}
 			className="w-full"
 		>
 			{getCtaLabel()}
@@ -166,24 +206,21 @@ export function PlanCtaButton({
 }
 
 export function PlanCards({
-	billingPeriod,
+	pricing,
 	checkoutTier,
 	onSelect,
 }: {
-	billingPeriod: BillingPeriod;
+	pricing: PlanPricing;
 	checkoutTier: PricingTierKey | null;
 	onSelect: (tier: PricingTier) => void;
 }) {
 	const { t } = useTranslation("home");
-	const { getPriceLabel, getPriceSuffix, getBilledNote } =
-		usePlanPricing(billingPeriod);
+	const { getPriceLabel, getPriceSuffix, getBilledNote } = pricing;
 
 	function renderPlanCard(tier: PricingTier) {
 		const features = t(`pricing.plans.${tier.key}.features`, {
 			returnObjects: true,
 		}) as string[];
-		const showsDiscount =
-			billingPeriod === "yearly" && getYearlySavingsPercent(tier) > 0;
 		const priceSuffix = getPriceSuffix(tier);
 
 		return (
@@ -203,9 +240,9 @@ export function PlanCards({
 					</p>
 
 					<div className="mt-6 flex items-baseline gap-1.5">
-						{showsDiscount && tier.prices && (
+						{tier.key === "pro" && pricing.originalMonthly && (
 							<span className="text-lg text-muted-foreground tabular-nums line-through decoration-1">
-								{formatPrice(tier.prices.monthly)}
+								{pricing.originalMonthly}
 							</span>
 						)}
 						<span className="font-medium text-3xl tabular-nums tracking-tight">
@@ -218,11 +255,18 @@ export function PlanCards({
 						)}
 					</div>
 					<p className="mt-1.5 text-muted-foreground text-xs">
+						{tier.key === "pro" && pricing.selected?.discount && (
+							<>
+								<DiscountBadge discount={pricing.selected.discount} />{" "}
+							</>
+						)}
 						{getBilledNote(tier)}
+						{tier.key === "pro" && <RenewalNote plan={pricing.selected} />}
 					</p>
 
 					<div className="mt-6">
 						<PlanCtaButton
+							pricing={pricing}
 							tier={tier}
 							size="lg"
 							checkoutTier={checkoutTier}

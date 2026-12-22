@@ -235,6 +235,104 @@
       "source": "better-auth/skills",
       "sourceType": "github"
     },
+    "paddle-billing-history": {
+      "computedHash": "a43bf2a3e7de2eab6e1899be9cfe5fe857b6cc2dc97030f8092c0aeff140962b",
+      "source": "developer.paddle.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://developer.paddle.com/",
+      "wellKnownDigest": "sha256:c871c229980ab29625d153a6062f6402a9910da56ad64573f480d4d42e45d658"
+    },
+    "paddle-catalog-setup": {
+      "computedHash": "70ea1e8979949c4f1903d464d39288a8ec763cc15a10fdc61775366fa6c4a2e4",
+      "source": "developer.paddle.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://developer.paddle.com/",
+      "wellKnownDigest": "sha256:213be2cd7d41754ead39212a5a9ad072e736374a09090623d3c5ff8d838df734"
+    },
+    "paddle-checkout-web": {
+      "computedHash": "3a6845617776cc6cd8138355a8c531a6928da12c5ca5c0862dfc5deded9316df",
+      "source": "developer.paddle.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://developer.paddle.com/",
+      "wellKnownDigest": "sha256:e77d1f9c662dd01766f0d4f3a4e2631f7a1fb257bcc2cd856e42eba1f68374f5"
+    },
+    "paddle-customer-portal": {
+      "computedHash": "f3651deaa362800949e091183c9678224b2c59af9e008c9fd7e2e1fc2e4907c7",
+      "source": "developer.paddle.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://developer.paddle.com/",
+      "wellKnownDigest": "sha256:eb817ddadc2bc1a359f04742f675e7b3a8012bf50669a04dc394162f953100aa"
+    },
+    "paddle-migrate-lemon-squeezy": {
+      "computedHash": "0af588fed0d9ac36f1eca0915cddc9840698104ed72e29f861f97b1a2abbbc8c",
+      "source": "developer.paddle.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://developer.paddle.com/",
+      "wellKnownDigest": "sha256:4fc48a0ec7f09e7deae998688b9a029b6396c6b74495bdf576a7f3ccb820ae2c"
+    },
+    "paddle-onboarding": {
+      "computedHash": "a5a7a940f5ea11151141d0cc2733d114b596e6d4f090b54600729db2ff1a076e",
+      "source": "developer.paddle.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://developer.paddle.com/",
+      "wellKnownDigest": "sha256:fa50872b6c2726195e1ae84f62d00d38fb582978aa74e80cc7aa02cbb7641b90"
+    },
+    "paddle-pricing-pages": {
+      "computedHash": "bd5359ee66e830137fc0346964bcdc7a1d353bc0a4c5b7a9db8b2d83ef2c3a40",
+      "source": "developer.paddle.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://developer.paddle.com/",
+      "wellKnownDigest": "sha256:00123ba88f8ef4ea9c395c34ae41666c7d816163d4cf181b862b521d641f1152"
+    },
+    "paddle-sandbox-testing": {
+      "computedHash": "dc6947580ad983dc935484dbab5f3787e454b4ac68678d16fe3f074848ca838b",
+      "source": "developer.paddle.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://developer.paddle.com/",
+      "wellKnownDigest": "sha256:b1d9687e83c8e87e3fd8ccb7c47f7a0864e4017b7aa291e402f957e11d534f3f"
+    },
+    "paddle-subscription-cancel": {
+      "computedHash": "25cc08fa75f74f1801c1be003d5a81740e7d6e178baf44dd7c85d7b5337797b1",
+      "source": "developer.paddle.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://developer.paddle.com/",
+      "wellKnownDigest": "sha256:764d8f111459a64838e4fa62d909d4365649940a6d4d0cce73527e3d8642f670"
+    },
+    "paddle-subscription-sync": {
+      "computedHash": "1ad357f1b299a482aecd29472b0a8220d749e2b121940275386b1751f870a356",
+      "source": "developer.paddle.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://developer.paddle.com/",
+      "wellKnownDigest": "sha256:8b54a76d86d7966a90b81e767cdcb0c932044e61bf2e1048ca5711fa2910827f"
+    },
+    "paddle-subscription-update": {
+      "computedHash": "d0e3fbeb80c33cfa1b7c7f81ae5cc96c40a81df3a79c918c8ce268d305f0a2a5",
+      "source": "developer.paddle.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://developer.paddle.com/",
+      "wellKnownDigest": "sha256:d7b105bb7bd8c6d76a06a5a03fc1a8a2976277f48fa16c34af71261f604ec6a5"
+    },
+    "paddle-usage-based-billing": {
+      "computedHash": "dda38fbb01f781590495f143d55e5f526089b48d811dd64c9414d8a9cf04528d",
+      "source": "developer.paddle.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://developer.paddle.com/",
+      "wellKnownDigest": "sha256:7d4c20bb319133fff08ab434de05f042d1e70ad046830efad28fbe635a794411"
+    },
+    "paddle-usage-based-billing-ui": {
+      "computedHash": "e9af5cae0e46559b462ad1b49cf66ad283741d5fe86158e988db93cd6faf6163",
+      "source": "developer.paddle.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://developer.paddle.com/",
+      "wellKnownDigest": "sha256:219345ae9d8c5971b339c269931fa23732302e387f2bd11a0c3a01dc05c10677"
+    },
+    "paddle-webhooks": {
+      "computedHash": "a5c9296defc3e7ce4767b8429ff6fc929802a4f4c96c6b9424aae117194cadd0",
+      "source": "developer.paddle.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://developer.paddle.com/",
+      "wellKnownDigest": "sha256:30def58fd9dd9798d3491b6b627455c40b8f0fe833d5b98d7511bb53b5600b94"
+    },
     "stageshow": {
       "commit": "299140fafd08df55a9c234e610c3f64af3f45531",
       "computedHash": "faaf72b41c206b98da5788093eb07fcdceb80dee90b5dc6dd921048196279474",

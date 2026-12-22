@@ -61,12 +61,9 @@ import {
 } from "@/components/ui/popover";
 import { Skeleton } from "@/components/ui/skeleton";
 import { authClient } from "@/lib/auth-client";
-import _plans from "@/lib/plans";
 import { cn } from "@/lib/utils";
 import { getTodayIndex, getWeekDates } from "@/utils/date";
 import { useTRPC } from "@/utils/trpc";
-
-const MONTHLY_PLAN_PRICE = `$${(_plans.find((plan) => plan.key === "monthly")?.price ?? 9.99).toFixed(2)}`;
 
 const NAV_LINK_CLASS =
 	"group relative flex h-10 items-center gap-3 rounded-xl px-3 font-medium text-[#525D73] text-sm outline-none transition-[color,background-color,transform] duration-150 focus-visible:ring-[#28A4FE]/35 focus-visible:ring-[2px] active:scale-[0.985]";

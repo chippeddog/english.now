@@ -5,6 +5,8 @@
 	"scripts": {
 		"build": "tsdown",
 		"check-types": "tsc -b",
+		"paddle:check": "tsx scripts/check-paddle.ts",
+		"test": "tsx --test src/services/*.test.ts",
 		"compile": "bun build --compile --minify --sourcemap --bytecode ./src/index.ts --outfile server",
 		"dev": "tsx watch src/index.ts",
 		"start": "node dist/index.js"
@@ -21,7 +23,7 @@
 		"@english.now/shared": "workspace:*",
 		"@hono/node-server": "^2.1.11",
 		"@hono/trpc-server": "^0.4.2",
-		"@paddle/paddle-node-sdk": "^3.6.0",
+		"@paddle/paddle-node-sdk": "^3.13.0",
 		"@sentry/node": "^10.43.0",
 		"@trpc/server": "catalog:",
 		"ai": "^6.0.85",

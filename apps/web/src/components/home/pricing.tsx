@@ -4,13 +4,15 @@ import {
 	BillingToggle,
 	PlanCards,
 	usePlanCheckout,
+	usePlanPricing,
 } from "@/components/pricing/plan-cards";
 import type { BillingPeriod } from "@/lib/plans";
 
 export function Pricing() {
 	const { t } = useTranslation("home");
 	const [billingPeriod, setBillingPeriod] = useState<BillingPeriod>("yearly");
-	const { checkoutTier, selectPlan } = usePlanCheckout(billingPeriod);
+	const pricing = usePlanPricing(billingPeriod);
+	const { checkoutTier, selectPlan } = usePlanCheckout(pricing);
 
 	return (
 		<div className="mx-auto mt-16 md:mt-24">
@@ -22,11 +24,15 @@ export function Pricing() {
 					{t("pricing.subtitle")}
 				</p>
 				<div className="mt-8">
-					<BillingToggle value={billingPeriod} onChange={setBillingPeriod} />
+					<BillingToggle
+						pricing={pricing}
+						value={billingPeriod}
+						onChange={setBillingPeriod}
+					/>
 				</div>
 			</div>
 			<PlanCards
-				billingPeriod={billingPeriod}
+				pricing={pricing}
 				checkoutTier={checkoutTier}
 				onSelect={selectPlan}
 			/>

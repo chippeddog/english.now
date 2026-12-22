@@ -1,7 +1,8 @@
 import { useTranslation } from "@english.now/i18n";
 import { Link } from "@tanstack/react-router";
-import { Eye, EyeOff, Loader2 } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import { type ComponentProps, type ReactNode, useState } from "react";
+import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 
 export const authLink =
@@ -48,16 +49,17 @@ export function AuthAction({
 	...props
 }: ComponentProps<"button"> & { busy: boolean }) {
 	return (
-		<button
+		<Button
 			type="submit"
+			variant="cobalt"
+			size="xl"
+			loading={busy}
+			disabled={disabled}
+			className="w-full"
 			{...props}
-			disabled={busy || disabled}
-			aria-busy={busy}
-			className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0062CC] px-4 py-2 font-semibold text-[15px] text-white transition-colors hover:bg-[#0054B0] disabled:cursor-wait disabled:opacity-65"
 		>
-			{busy && <Loader2 aria-hidden className="size-4 animate-spin" />}
 			{children}
-		</button>
+		</Button>
 	);
 }
 

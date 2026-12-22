@@ -1,3 +1,7 @@
+import type {
+	PaddlePlan,
+	PaidPlanKey,
+} from "@english.now/api/services/paddle-pricing";
 import { Trans, useTranslation } from "@english.now/i18n";
 import { usePostHog } from "@posthog/react";
 import { useQuery } from "@tanstack/react-query";
@@ -6,8 +10,9 @@ import {
 	AudioWaveform,
 	BookmarkCheck,
 	BookOpen,
+	Check,
 	Compass,
-	Loader2,
+	LockKeyhole,
 	PhoneCall,
 	TrendingUp,
 	Zap,
@@ -20,15 +25,12 @@ import {
 	useState,
 } from "react";
 import { toast } from "sonner";
+import { DiscountBadge } from "@/components/pricing/discount-badge";
+import { RenewalNote } from "@/components/pricing/renewal-note";
 import { useCapabilities } from "@/hooks/use-capabilities";
 import { authClient } from "@/lib/auth-client";
-import {
-	getPricePreviews,
-	openCheckout,
-	type PaddlePricePreview,
-} from "@/lib/paddle";
-import _plans from "@/lib/plans";
-import { cn } from "@/lib/utils";
+import { openCheckout, usePaddlePlans } from "@/lib/paddle";
+import { savingsPercent as getSavingsPercent, monthlyPrice } from "@/lib/plans";
 import { useTRPC } from "@/utils/trpc";
 import { Button } from "../ui/button";
 import {
@@ -37,29 +39,8 @@ import {
 	DialogDescription,
 	DialogTitle,
 } from "../ui/dialog";
-import { Label } from "../ui/label";
-import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
 import { Skeleton } from "../ui/skeleton";
-
-type PaidPlanKey = "yearly" | "three_months" | "monthly";
-
-const TRIAL_DAYS = 7;
-
-const yearlyPlan = _plans.find((p) => p.key === "yearly");
-const threeMonthsPlan = _plans.find((p) => p.key === "three_months");
-const monthlyPlan = _plans.find((p) => p.key === "monthly");
-
-const paidPlanOrder = [yearlyPlan, threeMonthsPlan, monthlyPlan].filter(
-	(plan): plan is NonNullable<typeof plan> => Boolean(plan),
-);
-
-const paidPlanPriceIds = Array.from(
-	new Set(
-		paidPlanOrder.flatMap((plan) =>
-			plan.paddlePriceId ? [plan.paddlePriceId] : [],
-		),
-	),
-);
+import { UpgradeMarquee } from "./upgrade-marquee";
 
 type ProFeature = {
 	key:
@@ -81,38 +62,6 @@ const PRO_FEATURES: readonly ProFeature[] = [
 	{ key: "analytics", icon: TrendingUp },
 ];
 
-function getCurrencyDecimals(currencyCode: string): number {
-	try {
-		return (
-			new Intl.NumberFormat("en-US", {
-				style: "currency",
-				currency: currencyCode,
-			}).resolvedOptions().maximumFractionDigits ?? 2
-		);
-	} catch {
-		return 2;
-	}
-}
-
-function formatCurrency(
-	amount: number,
-	currencyCode = "USD",
-	locale = "en-US",
-): string {
-	const decimals = getCurrencyDecimals(currencyCode);
-	try {
-		return new Intl.NumberFormat(locale, {
-			style: "currency",
-			currency: currencyCode,
-			minimumFractionDigits:
-				decimals === 0 || Number.isInteger(amount) ? 0 : decimals,
-			maximumFractionDigits: decimals,
-		}).format(amount);
-	} catch {
-		return `$${amount.toFixed(2)}`;
-	}
-}
-
 function formatTrialEndDate(
 	days: number,
 	locale: string,
@@ -133,72 +82,6 @@ function formatTrialEndDate(
 			year: "numeric",
 		}).format(endDate);
 	}
-}
-
-function getPreviewMonths(preview: PaddlePricePreview): number | null {
-	if (!preview.billingInterval) return null;
-	const frequency = preview.billingFrequency ?? 1;
-	if (preview.billingInterval === "year") return frequency * 12;
-	if (preview.billingInterval === "month") return frequency;
-	return null;
-}
-
-function parseMinorAmount(total: string, currencyCode: string): number | null {
-	const raw = Number(total);
-	if (!Number.isFinite(raw)) return null;
-	const decimals = getCurrencyDecimals(currencyCode);
-	return raw / 10 ** decimals;
-}
-
-type ResolvedPlanPricing = {
-	currencyCode: string;
-	totalAmount: number;
-	totalFormatted: string;
-	monthlyAmount: number;
-	monthlyFormatted: string;
-};
-
-function resolvePlanPricing(
-	plan: (typeof paidPlanOrder)[number],
-	pricePreviews: Record<string, PaddlePricePreview> | undefined,
-	locale: string,
-): ResolvedPlanPricing {
-	const rawPreview = plan.paddlePriceId
-		? pricePreviews?.[plan.paddlePriceId]
-		: undefined;
-	const previewMonths = rawPreview ? getPreviewMonths(rawPreview) : null;
-	const previewMatchesPlan =
-		Boolean(rawPreview) &&
-		(previewMonths === null || previewMonths === plan.months);
-
-	if (rawPreview && previewMatchesPlan) {
-		const currencyCode = rawPreview.currencyCode;
-		const totalAmount =
-			parseMinorAmount(rawPreview.total, currencyCode) ?? plan.price;
-		const monthlyAmount =
-			plan.months > 0 ? totalAmount / plan.months : totalAmount;
-
-		return {
-			currencyCode,
-			totalAmount,
-			totalFormatted: rawPreview.totalFormatted,
-			monthlyAmount,
-			monthlyFormatted:
-				plan.months === 1
-					? rawPreview.totalFormatted
-					: formatCurrency(monthlyAmount, currencyCode, locale),
-		};
-	}
-
-	const monthlyAmount = plan.months > 0 ? plan.price / plan.months : plan.price;
-
-	return {
-		currencyCode: "USD",
-		totalAmount: plan.price,
-		totalFormatted: formatCurrency(plan.price, "USD", locale),
-		monthlyAmount,
-		monthlyFormatted: formatCurrency(monthlyAmount, "USD", locale),
-	};
 }
 
 type UpgradeDialogContextValue = {
@@ -248,7 +131,7 @@ export function UpgradeDialogProvider({ children }: { children: ReactNode }) {
 	return (
 		<UpgradeDialogContext.Provider value={value}>
 			{children}
-			<UpgradeDialog open={open} onOpenChange={setOpen} />
+			{open && <UpgradeDialog open={open} onOpenChange={setOpen} />}
 		</UpgradeDialogContext.Provider>
 	);
 }
@@ -296,335 +179,297 @@ export default function UpgradeDialog({
 	const { t, i18n } = useTranslation("app");
 	const locale = i18n.resolvedLanguage || i18n.language || "en-US";
 	const [isLoading, setIsLoading] = useState(false);
-	const [plan, setPlan] = useState<PaidPlanKey>("yearly");
-
+	const [selectedKey, setSelectedKey] = useState<PaidPlanKey>("yearly");
 	const { data: session, isPending: isSessionPending } =
 		authClient.useSession();
-	const canLoadProfile = !isSessionPending && Boolean(session?.user);
 	const { data: profile, isPending: isProfilePending } = useQuery({
 		...trpc.profile.get.queryOptions(),
-		enabled: canLoadProfile,
+		enabled: open && Boolean(session?.user),
 	});
-
-	const { data: pricePreviews, isPending: isPricePreviewsPending } = useQuery({
-		queryKey: ["paddle-price-previews", paidPlanPriceIds],
-		queryFn: () => getPricePreviews({ priceIds: paidPlanPriceIds }),
-		enabled:
-			open && typeof window !== "undefined" && paidPlanPriceIds.length > 0,
-		staleTime: 1000 * 60 * 5,
-	});
-
-	const resolvedPricingByKey = useMemo(() => {
-		const entries = paidPlanOrder.map((p) => [
-			p.key,
-			resolvePlanPricing(p, pricePreviews, locale),
-		]);
-		return Object.fromEntries(entries) as Record<
-			PaidPlanKey,
-			ResolvedPlanPricing
-		>;
-	}, [pricePreviews, locale]);
-
-	const trialEndDate = useMemo(
-		() =>
-			open ? formatTrialEndDate(TRIAL_DAYS, locale, profile?.timezone) : "",
-		[open, locale, profile?.timezone],
+	const pricingQuery = usePaddlePlans(
+		open && Boolean(session?.user) && !profile?.subscription?.isPro,
 	);
+	if (
+		isSessionPending ||
+		!session?.user ||
+		isProfilePending ||
+		profile?.subscription?.isPro
+	)
+		return null;
 
-	if (isSessionPending || !session?.user) return null;
-	if (isProfilePending) return null;
-	if (profile?.subscription?.isPro) return null;
-	if (!monthlyPlan || !threeMonthsPlan || !yearlyPlan) return null;
-
-	const monthlyPricing = resolvedPricingByKey.monthly;
-	const selectedPricing = resolvedPricingByKey[plan];
-	const trialTodayPrice = formatCurrency(
-		0,
-		selectedPricing.currencyCode,
-		locale,
-	);
+	const plans = pricingQuery.data ?? [];
+	const selected = plans.find((item) => item.key === selectedKey) ?? plans[0];
+	const monthly = plans.find((item) => item.key === "monthly");
+	const plan = selected?.key;
+	const isInitialPricingLoading = pricingQuery.isPending && !selected;
 
 	const getPlanName = (key: PaidPlanKey) => {
 		if (key === "yearly") return t("upgrade.yearly");
 		if (key === "three_months") return t("upgrade.threeMonths");
 		return t("upgrade.monthly");
 	};
-
-	const getPlanBillingSubtitle = (key: PaidPlanKey, totalFormatted: string) => {
-		if (key === "yearly") {
-			return t("upgrade.billedYearly", { price: totalFormatted });
+	const getPlanBillingSubtitle = (pricing: PaddlePlan) => {
+		const { key, totalFormatted: price, discount } = pricing;
+		if (discount) {
+			const i18nKey =
+				key === "yearly"
+					? "upgrade.billedYearlyDiscounted"
+					: key === "three_months"
+						? "upgrade.billedThreeMonthsDiscounted"
+						: "upgrade.billedMonthlyDiscounted";
+			return (
+				<Trans
+					t={t}
+					i18nKey={i18nKey}
+					values={{ originalPrice: discount.originalTotalFormatted, price }}
+					components={{ old: <del aria-hidden="true" /> }}
+				/>
+			);
 		}
-		if (key === "three_months") {
-			return t("upgrade.billedThreeMonths", { price: totalFormatted });
-		}
+		if (key === "yearly") return t("upgrade.billedYearly", { price });
+		if (key === "three_months")
+			return t("upgrade.billedThreeMonths", { price });
 		return t("upgrade.billedMonthly");
 	};
 
 	const handleCheckout = async () => {
-		if (!session?.user) return;
-		const selected = paidPlanOrder.find((item) => item.key === plan);
-		if (!selected?.paddlePriceId) {
-			toast.error("Checkout is not configured.");
-			return;
-		}
+		if (!session?.user || !selected) return;
 		posthog.capture("checkout_started", {
 			plan,
-			price_id: selected.paddlePriceId,
+			price_id: selected.priceId,
+			discount_id: selected.discount?.id ?? null,
 		});
 		setIsLoading(true);
 		try {
-			const opened = await openCheckout({
-				priceId: selected.paddlePriceId,
-				email: session.user.email,
-			});
-			if (opened) {
+			if (await openCheckout(selected, session.user.email)) {
 				onOpenChange(false);
+			} else {
+				void pricingQuery.refetch();
 			}
 		} finally {
 			setIsLoading(false);
 		}
 	};
 
+	const trialBillingConfig = (() => {
+		if (!selected?.trialDays) return null;
+		const { trialDays: days, key, discount } = selected;
+		const i18nKey =
+			discount?.cycles === 1
+				? (`upgrade.trialBillingOnce.${key}` as const)
+				: discount?.cycles
+					? (`upgrade.trialBillingLimited.${key}` as const)
+					: (`upgrade.trialBilling.${key}` as const);
+		return {
+			i18nKey,
+			values: {
+				todayPrice: new Intl.NumberFormat(locale, {
+					style: "currency",
+					currency: selected.currencyCode,
+				}).format(0),
+				days,
+				date: formatTrialEndDate(days, locale, profile?.timezone),
+				price: selected.totalFormatted,
+				regularPrice: discount?.originalTotalFormatted,
+				cycles: discount?.cycles,
+			},
+		};
+	})();
+
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="max-h-[90dvh] w-full max-w-[calc(100%-2rem)] gap-0 overflow-y-auto overscroll-contain rounded-[28px] bg-white px-5 pt-7 pb-6 text-[#172033] sm:max-w-[960px] sm:px-10 sm:pt-10 sm:pb-8 lg:px-12 lg:pt-14 lg:pb-8 dark:bg-white dark:text-[#172033]">
-				<div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-12">
-					{/* Left column: Value proposition & Pro features */}
-					<div className="flex flex-col">
-						<div>
-							<span className="-skew-x-12 inline-block rounded-md border border-[#7ACFFF]/70 bg-linear-to-br from-[#9CD8FF] via-[#DCF3FF] to-[#D8FF76] px-1.5 py-0.5 font-bold font-sans text-[#172033] text-xs shadow-[#1D92FB]/15 shadow-lg dark:border-[#7ACFFF]/50 dark:from-[#28A4FE] dark:via-[#60C8FF] dark:to-[#C6F64D] dark:text-[#172033] dark:shadow-[#28A4FE]/25">
-								{t("upgrade.pro")}
-							</span>
+			<DialogContent
+				showCloseButton={false}
+				onOpenAutoFocus={(event) => {
+					if (event.target instanceof HTMLElement) {
+						event.preventDefault();
+						event.target.focus({ preventScroll: true });
+					}
+				}}
+				className="upgrade-dialog flex max-h-[min(94dvh,850px)] flex-col gap-0 overflow-hidden rounded-[28px] bg-white p-0 text-ink sm:max-w-[480px]"
+			>
+				<div className="min-h-0 grow scroll-pb-6 overflow-y-auto overscroll-contain [scrollbar-width:thin]">
+					<UpgradeMarquee />
+					<div className="px-4 pb-6 sm:px-6">
+						<div className="mx-auto max-w-88 pt-5 pb-5 text-center">
+							<DialogTitle className="font-geist-serif font-semibold text-[1.75rem] leading-[1.1] tracking-[-0.03em] sm:text-[2.25rem] dark:text-ink">
+								{t("upgrade.title")}
+							</DialogTitle>
+							<DialogDescription
+								dir="auto"
+								className="mt-2 text-balance leading-snug dark:text-[#5B6478]"
+							>
+								{selected?.trialDays === 7
+									? t("upgrade.trialCallout")
+									: t("upgrade.cancelAnytime")}
+							</DialogDescription>
 						</div>
 
-						<DialogTitle className="mt-3 font-geist-serif font-normal text-4xl text-[#172033] leading-[1.08] tracking-[-0.03em] lg:pe-0">
-							{t("upgrade.title")}
-						</DialogTitle>
-
-						<DialogDescription className="mt-3 flex items-center gap-2 font-medium text-[#0062CC] text-[15px] leading-snug">
-							<span>{t("upgrade.trialCallout")}</span>
-						</DialogDescription>
-
-						<ul className="mt-10 space-y-4">
-							{PRO_FEATURES.map(({ key, icon: Icon }) => (
-								<li
-									key={key}
-									className="flex items-center gap-3.5 text-[#3A4356] text-[15px] leading-snug"
+						{isInitialPricingLoading ? (
+							<div className="grid gap-2" aria-busy="true">
+								{[0, 1, 2].map((index) => (
+									<Skeleton
+										key={index}
+										className="h-[72px] rounded-2xl bg-mist"
+									/>
+								))}
+							</div>
+						) : !selected ? (
+							<div
+								role="alert"
+								className="rounded-2xl bg-mist p-5 text-center text-sm"
+							>
+								<p>{t("upgrade.unavailable")}</p>
+								<Button
+									variant="outline"
+									className="mt-3"
+									disabled={pricingQuery.isFetching}
+									onClick={() => void pricingQuery.refetch()}
 								>
+									{t("upgrade.retry")}
+								</Button>
+							</div>
+						) : (
+							<fieldset disabled={isLoading} className="grid min-w-0 gap-2">
+								<legend className="sr-only">
+									{t("home:pricing.billing.label")}
+								</legend>
+								{plans.map((pricing) => {
+									const { key, discount } = pricing;
+									const savings =
+										!discount && !monthly?.discount
+											? getSavingsPercent(pricing, monthly)
+											: 0;
+									return (
+										<label
+											key={key}
+											className="flex min-h-[72px] w-full cursor-pointer items-center gap-3 rounded-2xl border-2 border-transparent bg-mist px-3.5 py-3 text-start hover:bg-track has-disabled:cursor-wait has-checked:border-sky-bottom has-checked:bg-[#EEF7FF] has-focus-visible:ring-2 has-focus-visible:ring-cobalt has-focus-visible:ring-offset-2 sm:gap-4 sm:px-4"
+										>
+											<span className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-0.5 sm:gap-y-1">
+												<span className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 font-semibold text-base leading-tight [overflow-wrap:anywhere] sm:gap-x-2">
+													<bdi>{getPlanName(key)}</bdi>
+													{discount ? (
+														<DiscountBadge discount={discount} />
+													) : savings > 0 ? (
+														<span className="text-cobalt text-xs">
+															{t("upgrade.save", { percent: savings })}
+														</span>
+													) : null}
+												</span>
+												<span className="col-span-2 row-start-2 text-[#5B6478] text-xs tabular-nums leading-snug sm:col-span-1 sm:text-[13px]">
+													<bdi>{getPlanBillingSubtitle(pricing)}</bdi>
+												</span>
+												<span
+													dir="ltr"
+													className="col-start-2 row-start-1 whitespace-nowrap text-[#5B6478] text-[13px] tabular-nums leading-tight sm:row-span-2 sm:row-start-1"
+												>
+													<bdi className="font-semibold text-ink text-lg leading-tight tracking-tight sm:text-xl">
+														{monthlyPrice(pricing, locale)}
+													</bdi>
+													{t("upgrade.perMonthShort")}
+												</span>
+											</span>
+											<span className="relative flex size-[22px] shrink-0 items-center justify-center">
+												<input
+													type="radio"
+													name="upgrade-plan"
+													value={key}
+													checked={plan === key}
+													onChange={() => setSelectedKey(key)}
+													className="peer size-full cursor-pointer appearance-none rounded-full border-2 border-rule-strong bg-white outline-none checked:border-cobalt checked:bg-cobalt disabled:cursor-wait forced-colors:appearance-auto"
+												/>
+												<Check
+													aria-hidden="true"
+													className="pointer-events-none absolute hidden size-3.5 text-white peer-checked:block forced-colors:invisible"
+													strokeWidth={3.5}
+												/>
+											</span>
+										</label>
+									);
+								})}
+							</fieldset>
+						)}
+
+						{(selected || isInitialPricingLoading) && (
+							<div
+								aria-live="polite"
+								dir="auto"
+								className="mt-4 text-pretty text-center text-[#5B6478] text-[13px] tabular-nums leading-snug"
+							>
+								{isInitialPricingLoading ? (
+									<Skeleton className="mx-auto h-9 w-4/5 rounded-xl bg-mist" />
+								) : trialBillingConfig ? (
+									<Trans
+										t={t}
+										i18nKey={trialBillingConfig.i18nKey}
+										values={trialBillingConfig.values}
+										components={{
+											bold: <strong className="font-semibold text-ink" />,
+										}}
+									/>
+								) : selected ? (
+									<>
+										{selected.key === "monthly"
+											? `${selected.totalFormatted}${t("upgrade.perMonth")}`
+											: getPlanBillingSubtitle(selected)}
+										{selected.discount?.cycles && (
+											<span className="block">
+												<RenewalNote plan={selected} />
+											</span>
+										)}
+									</>
+								) : null}
+							</div>
+						)}
+
+						<ul className="mx-auto mt-5 grid w-fit gap-3 text-sm sm:text-[15px]">
+							{PRO_FEATURES.map(({ key, icon: Icon }) => (
+								<li key={key} className="flex items-center gap-3">
 									<Icon
 										aria-hidden="true"
-										className="size-[19px] shrink-0 text-[#687387]"
-										strokeWidth={1.8}
+										className="size-[18px] shrink-0 text-cobalt"
 									/>
 									<span>{t(`upgrade.features.${key}`)}</span>
 								</li>
 							))}
 						</ul>
+						<p className="mt-5 flex items-center justify-center gap-1.5 text-[#5B6478] text-xs">
+							<LockKeyhole aria-hidden="true" className="size-3.5" />
+							{t("upgrade.secureCheckout")}
+						</p>
 					</div>
-
-					{/* Right column: Recessed plan selector tray */}
-					<div className="rounded-[24px] bg-[#F3F6FA] p-4 ring-1 ring-[rgba(23,32,51,0.05)] sm:p-5">
-						{isPricePreviewsPending ? (
-							<div className="flex flex-col gap-3">
-								{[0, 1, 2].map((index) => (
-									<div
-										key={index}
-										className="flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-4 ring-1 ring-[rgba(23,32,51,0.07)]"
-									>
-										<div className="flex min-w-0 flex-1 items-center gap-3.5">
-											<Skeleton className="size-5 shrink-0 rounded-full" />
-											<div className="space-y-2">
-												<Skeleton className="h-4 w-24" />
-												<Skeleton className="h-3.5 w-36" />
-											</div>
-										</div>
-										<div className="flex flex-col items-end gap-1.5">
-											<Skeleton className="h-6 w-20" />
-											{index < 2 ? <Skeleton className="h-3 w-12" /> : null}
-										</div>
-									</div>
-								))}
-							</div>
-						) : (
-							<RadioGroup
-								value={plan}
-								onValueChange={(value) => setPlan(value as PaidPlanKey)}
-								className="flex flex-col gap-3"
-							>
-								{paidPlanOrder.map((p) => {
-									const key = p.key as PaidPlanKey;
-									const isSelected = plan === key;
-									const isBestValue = key === "yearly";
-									const pricing = resolvedPricingByKey[key];
-									const sameCurrencyAsMonthly =
-										pricing.currencyCode === monthlyPricing.currencyCode;
-									const baselineMonthly = sameCurrencyAsMonthly
-										? monthlyPricing.monthlyAmount
-										: monthlyPlan.price;
-									const baselineMonthlyFormatted = sameCurrencyAsMonthly
-										? monthlyPricing.monthlyFormatted
-										: formatCurrency(
-												monthlyPlan.price,
-												pricing.currencyCode,
-												locale,
-											);
-									const savingsPercent =
-										p.months > 1 && baselineMonthly > 0
-											? Math.max(
-													0,
-													Math.round(
-														(1 - pricing.monthlyAmount / baselineMonthly) * 100,
-													),
-												)
-											: 0;
-
-									return (
-										<Label
-											key={key}
-											htmlFor={`upgrade-plan-${key}`}
-											className={cn(
-												"relative flex cursor-pointer items-center justify-between gap-3 rounded-2xl border-2 bg-white px-4 py-4 transition-all duration-150 focus-within:ring-2 focus-within:ring-[#28A4FE]/35",
-												isBestValue && "mt-1",
-												isSelected
-													? "border-[#1D92FB] shadow-[0_8px_24px_-10px_rgba(29,146,251,0.34)]"
-													: "border-transparent ring-1 ring-[rgba(23,32,51,0.08)] hover:ring-[rgba(23,32,51,0.2)]",
-											)}
-										>
-											{isBestValue ? (
-												<span className="-top-2.5 absolute right-4 inline-flex items-center rounded-full bg-[#0F6FD6] px-2.5 py-0.5 font-semibold text-[11px] text-white leading-tight shadow-[0_2px_8px_rgba(15,111,214,0.32)]">
-													{t("upgrade.bestValue")}
-												</span>
-											) : null}
-
-											<div className="flex min-w-0 items-center gap-3.5">
-												<RadioGroupItem
-													value={key}
-													id={`upgrade-plan-${key}`}
-													className="h-5 w-5 shrink-0 border-2 border-[#C5CEDB] text-[#1D92FB] data-[state=checked]:border-[#1D92FB] dark:border-[#C5CEDB] dark:data-[state=checked]:border-[#1D92FB]"
-												/>
-												<div className="min-w-0">
-													<div className="flex flex-wrap items-center gap-2">
-														<span className="font-semibold text-[#172033] text-[15px] leading-tight">
-															{getPlanName(key)}
-														</span>
-														{savingsPercent > 0 ? (
-															<span className="rounded-full bg-[#EEF7FF] px-2 py-0.5 font-semibold text-[#0062CC] text-[11px] tabular-nums leading-tight">
-																{t("upgrade.save", {
-																	percent: savingsPercent,
-																})}
-															</span>
-														) : null}
-													</div>
-													<p className="mt-1 font-normal text-[#5B6478] text-[13px] tabular-nums leading-snug">
-														{getPlanBillingSubtitle(
-															key,
-															pricing.totalFormatted,
-														)}
-													</p>
-												</div>
-											</div>
-
-											<div className="shrink-0 text-right">
-												<div className="flex items-baseline justify-end gap-0.5">
-													<span className="font-bold text-[#172033] text-[21px] tabular-nums leading-none tracking-[-0.03em] sm:text-[23px]">
-														{pricing.monthlyFormatted}
-													</span>
-													<span className="font-medium text-[#5B6478] text-[13px]">
-														{t("upgrade.perMonthShort")}
-													</span>
-												</div>
-												{savingsPercent > 0 ? (
-													<div className="mt-1 font-normal text-[#8892A4] text-xs tabular-nums line-through">
-														{baselineMonthlyFormatted}
-														{t("upgrade.perMonthShort")}
-													</div>
-												) : null}
-											</div>
-										</Label>
-									);
-								})}
-							</RadioGroup>
-						)}
-
-						<div className="mt-4 px-1 text-center text-[#4A5568] text-[13px] tabular-nums leading-[1.5]">
-							{isPricePreviewsPending ? (
-								<div className="flex flex-col items-center gap-1.5 py-0.5">
-									<Skeleton className="h-3.5 w-4/5" />
-									<Skeleton className="h-3.5 w-3/5" />
-								</div>
-							) : (
-								<p>
-									<Trans
-										t={t}
-										i18nKey={`upgrade.trialBilling.${plan}`}
-										values={{
-											todayPrice: trialTodayPrice,
-											days: TRIAL_DAYS,
-											price: selectedPricing.totalFormatted,
-											date: trialEndDate,
-										}}
-										components={{
-											bold: <strong className="font-semibold text-[#172033]" />,
-										}}
-									/>
-								</p>
-							)}
-						</div>
-
-						<div className="mt-3.5">
-							<Button
-								type="button"
-								variant="gradientBlue"
-								size="xl"
-								disabled={isLoading || isPricePreviewsPending}
-								onClick={() => void handleCheckout()}
-								className="h-12 w-full cursor-pointer rounded-xl font-semibold text-[15px] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-8px_rgba(29,146,251,0.5)] hover:brightness-[1.03]"
-							>
-								{isLoading ? (
-									<Loader2 className="size-4 animate-spin" />
-								) : (
-									t("upgrade.startTrial")
-								)}
-							</Button>
-						</div>
-
-						<p className="mt-3 px-1 text-center text-[#5B6478] text-[11.5px] leading-relaxed">
+				</div>
+				{(selected || isInitialPricingLoading) && (
+					<footer className="relative shrink-0 border-ink/8 border-t bg-white px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] text-center sm:px-6">
+						<div
+							aria-hidden="true"
+							className="pointer-events-none absolute inset-x-0 bottom-full h-5 bg-linear-to-t from-white to-transparent"
+						/>
+						<Button
+							variant="cobalt"
+							size="xl"
+							loading={isLoading}
+							disabled={!selected || pricingQuery.isFetching}
+							onClick={() => void handleCheckout()}
+							className="min-h-[52px] w-full rounded-full text-base"
+						>
+							{selected?.trialDays === 7
+								? t("upgrade.startTrial")
+								: t("upgrade.checkout")}
+						</Button>
+						<p className="mt-2.5 text-balance text-ink text-xs leading-snug [&_a]:underline [&_a]:decoration-ink/25 [&_a]:underline-offset-2 [&_a]:hover:text-cobalt">
 							<Trans
 								t={t}
 								i18nKey="upgrade.legal"
 								components={{
-									terms: (
-										<Link
-											target="_blank"
-											className="text-[#172033] underline decoration-[#172033]/25 underline-offset-2 transition-colors hover:text-[#1D92FB]"
-											to="/terms"
-										/>
-									),
-									privacy: (
-										<Link
-											target="_blank"
-											className="text-[#172033] underline decoration-[#172033]/25 underline-offset-2 transition-colors hover:text-[#1D92FB]"
-											to="/privacy"
-										/>
-									),
-									refund: (
-										<Link
-											target="_blank"
-											className="text-[#172033] underline decoration-[#172033]/25 underline-offset-2 transition-colors hover:text-[#1D92FB]"
-											to="/refund"
-										/>
-									),
+									terms: <Link target="_blank" to="/terms" />,
+									privacy: <Link target="_blank" to="/privacy" />,
+									refund: <Link target="_blank" to="/refund" />,
 								}}
 							/>
 						</p>
-					</div>
-				</div>
-
-				{/* Footer trust note */}
-				<div className="mt-5 flex items-center justify-center gap-1.5 text-muted-foreground text-xs">
-					<span>Payments by</span>
-					<img src="/paddle-logo.svg" alt="Paddle" className="size-10" />
-				</div>
+					</footer>
+				)}
 			</DialogContent>
 		</Dialog>
 	);

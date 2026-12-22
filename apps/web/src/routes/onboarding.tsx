@@ -1,7 +1,8 @@
+import type { PaddlePlan } from "@english.now/api/services/paddle-pricing";
 import { env } from "@english.now/env/client";
 import { useTranslation } from "@english.now/i18n";
 import { usePostHog } from "@posthog/react";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -33,7 +34,7 @@ import { getProfile } from "@/functions/get-profile";
 import { useCapabilities } from "@/hooks/use-capabilities";
 import { authClient } from "@/lib/auth-client";
 import { openCheckout } from "@/lib/paddle";
-import _plans, { type BillingPeriod } from "@/lib/plans";
+import type { BillingPeriod } from "@/lib/plans";
 import { dashboardHead } from "@/utils/title";
 
 export const Route = createFileRoute("/onboarding")({
@@ -51,6 +52,7 @@ export const Route = createFileRoute("/onboarding")({
 function OnboardingPage() {
 	const { t } = useTranslation("onboarding");
 	const posthog = usePostHog();
+	const queryClient = useQueryClient();
 	const navigate = useNavigate();
 	const reduceMotion = useReducedMotion();
 	const { data: session } = authClient.useSession();
@@ -247,14 +249,14 @@ function OnboardingPage() {
 	}, [data, stepId]);
 
 	const completeOnboarding = useCallback(
-		async (planKey: SelectedPaywallPlan) => {
+		async (plan: PaddlePlan | "free") => {
+			const planKey = plan === "free" ? "free" : plan.key;
 			if (submittingPlan !== null) return;
 			setSubmitError(null);
 			setSubmittingPlan(planKey);
 
 			try {
 				const dailyGoalMinutes = Number.parseInt(data.time, 10) || 10;
-				const selectedPlanObj = _plans.find((p) => p.key === planKey);
 
 				await saveOnboardingMutation.mutateAsync({
 					nativeLanguage: data.nativeLanguage || "en",
@@ -274,7 +276,7 @@ function OnboardingPage() {
 					focus_areas: data.focus,
 					interests: data.interests,
 					native_language: data.nativeLanguage || "en",
-					has_paid_plan: Boolean(selectedPlanObj?.paddlePriceId),
+					has_paid_plan: plan !== "free",
 				});
 
 				clearSavedProgress();
@@ -284,15 +286,12 @@ function OnboardingPage() {
 					// Ignore storage errors
 				}
 
-				if (selectedPlanObj?.paddlePriceId && session?.user) {
-					const opened = await openCheckout({
-						priceId: selectedPlanObj.paddlePriceId,
-						email: session.user.email,
-					});
-					if (opened) {
-						setSubmittingPlan(null);
-						return;
+				if (plan !== "free" && session?.user) {
+					if (!(await openCheckout(plan, session.user.email))) {
+						void queryClient.invalidateQueries({ queryKey: ["paddle-prices"] });
 					}
+					setSubmittingPlan(null);
+					return;
 				}
 
 				navigate({ to: "/journey" });
@@ -306,7 +305,15 @@ function OnboardingPage() {
 				setSubmittingPlan(null);
 			}
 		},
-		[data, navigate, posthog, saveOnboardingMutation, session, submittingPlan],
+		[
+			data,
+			navigate,
+			posthog,
+			queryClient,
+			saveOnboardingMutation,
+			session,
+			submittingPlan,
+		],
 	);
 
 	// Subtle keyboard navigation: Escape goes back when not typing
@@ -492,7 +499,7 @@ function OnboardingPage() {
 								<PaywallStep
 									billingPeriod={billingPeriod}
 									onBillingPeriodChange={setBillingPeriod}
-									onSelectPro={(period) => void completeOnboarding(period)}
+									onSelectPro={(plan) => void completeOnboarding(plan)}
 									onSelectFree={() => void completeOnboarding("free")}
 									submittingPlan={submittingPlan}
 									error={submitError}

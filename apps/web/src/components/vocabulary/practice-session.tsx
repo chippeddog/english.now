@@ -247,8 +247,9 @@ function Results({
 				{replay.length > 0 ? (
 					<Button
 						type="button"
+						variant="cobalt"
 						onClick={() => onRestart(replay.map(({ card }) => card))}
-						className="h-12 cursor-pointer rounded-xl bg-[#0062CC] text-white hover:bg-[#0056B3] sm:flex-1"
+						className="h-12 rounded-xl sm:flex-1"
 					>
 						<RotateCcwIcon className="size-4" />
 						{missed.length
@@ -556,13 +557,14 @@ export default function PracticeSession({
 									{!revealed ? (
 										<Button
 											type="button"
+											variant="cobalt"
 											aria-label={
 												answer.trim()
 													? t("vocabulary.session.check")
 													: t("vocabulary.session.reveal")
 											}
 											onClick={reveal}
-											className="h-13 w-full cursor-pointer rounded-2xl bg-[#0062CC] font-semibold text-base text-white hover:bg-[#0056B3] focus-visible:ring-[#0062CC] sm:max-w-sm"
+											className="h-13 w-full rounded-2xl text-base focus-visible:ring-[#0062CC] sm:max-w-sm"
 										>
 											{answer.trim() ? <CheckIcon /> : <EyeIcon />}
 											{answer.trim()

@@ -81,8 +81,9 @@ export default function CardPreview({
 				<DialogClose asChild>
 					<Button
 						type="button"
+						variant="cobalt"
 						onClick={onPractice}
-						className="h-auto min-h-11 max-w-full cursor-pointer whitespace-normal rounded-xl bg-[#0062CC] font-semibold text-white hover:bg-[#0056B3] min-[360px]:has-[>svg]:px-4"
+						className="h-auto min-h-11 whitespace-normal rounded-xl min-[360px]:has-[>svg]:px-4"
 					>
 						<LayersIcon className="size-[18px]" />
 						{t("vocabulary.detail.practiceCard")}

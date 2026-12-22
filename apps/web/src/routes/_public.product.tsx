@@ -13,8 +13,9 @@ import {
 	VocabularyDemo,
 } from "@/components/product/demos";
 import { Button } from "@/components/ui/button";
-import plans from "@/lib/plans";
-import { getProPrices, PUBLIC_PAGES, seo } from "@/utils/seo";
+import { usePaddlePlans } from "@/lib/paddle";
+import { FREE_FEATURES, PRO_FEATURES } from "@/lib/plans";
+import { PUBLIC_PAGES, seo } from "@/utils/seo";
 
 export const Route = createFileRoute("/_public/product")({
 	component: ProductPage,
@@ -86,9 +87,6 @@ const DETAILS = [
 	},
 ] as const;
 
-const freePlan = plans.find((plan) => plan.key === "free");
-const proPlan = plans.find((plan) => plan.key === "monthly");
-
 function SectionHeading({
 	step,
 	label,
@@ -154,7 +152,9 @@ function CheckList({ items }: { items: readonly string[] }) {
 }
 
 function ProductPage() {
-	const pro = getProPrices();
+	const { data } = usePaddlePlans();
+	const monthly = data?.find((plan) => plan.key === "monthly");
+	const yearly = data?.find((plan) => plan.key === "yearly");
 
 	return (
 		<div className="text-[#172033]">
@@ -407,8 +407,9 @@ function ProductPage() {
 							Start free. Upgrade for unlimited practice.
 						</h2>
 						<p className="mt-4 text-[#5B6478] leading-[1.6]">
-							Pro is ${pro.monthly.toFixed(2)} a month, or $
-							{pro.yearly.toFixed(2)} a year.{" "}
+							{monthly && yearly && !monthly.discount && !yearly.discount
+								? `Pro is ${monthly.totalFormatted} a month, or ${yearly.totalFormatted} a year. `
+								: null}
 							<Link
 								to="/pricing"
 								className="font-medium text-[#172033] underline underline-offset-2 hover:text-[#172033]/80"
@@ -421,8 +422,8 @@ function ProductPage() {
 						className={`grid rounded-2xl border sm:grid-cols-2 ${RULE} divide-y divide-[rgba(23,32,51,0.08)] sm:divide-x sm:divide-y-0`}
 					>
 						{[
-							{ name: "Free", features: freePlan?.features ?? [] },
-							{ name: "Pro", features: proPlan?.features ?? [] },
+							{ name: "Free", features: FREE_FEATURES },
+							{ name: "Pro", features: PRO_FEATURES },
 						].map((plan) => (
 							<div key={plan.name} className="p-6 md:p-8">
 								<h3 className="font-semibold text-[1.3125rem] leading-[1.3] tracking-[-0.012em]">
