@@ -27,10 +27,10 @@
 			},
 			"skills": {
 				"title": "Konuşma, dinleme, dil bilgisi, kelime bilgisi. Doğru şekilde öğretilir.",
-				"description": "AI eğitmeni ile rol yapma ve sesli aramalar, ayrıca yeni İngilizce'yi kalıcı hale getiren dersler ve alıştırmalar.",
+				"description": "Yapay zekâ eğitmeniyle rol yaparak, derslerle ve günlük sohbetlerle pratik yap.",
 				"chips": {
 					"roleplays": "Rol yapma",
-					"calls": "Sesli aramalar",
+					"calls": "Yapay zekâyla konuşma pratiği",
 					"pronunciation": "Telaffuz",
 					"grammar": "Dil bilgisi",
 					"vocabulary": "Kelime bilgisi",
@@ -164,7 +164,7 @@
 					"Tam AI geri bildirim ve düzeltmeler",
 					"Sınırsız kelime bilgisi pratiği",
 					"Kişiselleştirilmiş öğrenme yolu",
-					"20 dakikalık AI sesli aramalar"
+					"Yapay zekâyla sınırsız sohbet ve rol yapma"
 				]
 			},
 			"business": {

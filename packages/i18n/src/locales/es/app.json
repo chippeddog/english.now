@@ -7,7 +7,6 @@
 		"vocabulary": "Vocabulario",
 		"settings": "Configuración",
 		"preferences": "Preferencias",
-		"voices": "Voces",
 		"signOut": "Cerrar sesión",
 		"more": "Más",
 		"language": "Idioma",
@@ -53,7 +52,7 @@
 		},
 		"tutor": {
 			"title": "Practica con un tutor",
-			"subtitle": "Habla en voz alta en una llamada de voz en vivo y recibe retroalimentación instantánea sobre tu inglés."
+			"subtitle": "Practica con un tutor de IA a través de juegos de rol, lecciones y conversaciones cotidianas."
 		},
 		"today": {
 			"title": "Hoy",
@@ -341,7 +340,7 @@
 		"title": "Actualizar a Pro",
 		"description": "Únete a <highlight>{{count}}+</highlight> estudiantes y comienza tu camino hacia la fluidez hoy.",
 		"features": {
-			"conversations": "Conversaciones ilimitadas con IA",
+			"conversations": "Conversaciones y juegos de rol ilimitados con IA",
 			"feedback": "Retroalimentación avanzada de IA",
 			"vocabulary": "Biblioteca completa de vocabulario",
 			"learningPath": "Ruta de aprendizaje personalizada",
@@ -356,13 +355,6 @@
 		"startTrial": "Comienza la Prueba Gratuita de 7 Días",
 		"legal": "Al continuar, aceptas nuestros <terms>Términos de Servicio</terms>, <privacy>Privacidad</privacy> y <refund>Política de Reembolso y Cancelación</refund>.",
 		"subscriptionSuccess": "Suscripción exitosa"
-	},
-	"voicesDialog": {
-		"title": "Elegir Voz de IA",
-		"description": "Selecciona la voz para las conversaciones con IA y la práctica de pronunciación",
-		"loading": "Cargando…",
-		"updated": "Voz actualizada",
-		"updateError": "No se pudo actualizar la voz"
 	},
 	"pronunciation": {
 		"title": "Práctica de Pronunciación",
@@ -515,6 +507,14 @@
 		"moduleProgress": "Hablaste {{talked}} minutos. Habla {{remaining}} minutos más para completar el módulo."
 	},
 	"tutor": {
+		"settings": "Ajustes de práctica",
+		"finish": "Finalizar",
+		"finishTitle": "¿Terminar la práctica?",
+		"finishBody": "Tu tutor revisará tu gramática y vocabulario, y también la pronunciación cuando haya audio.",
+		"review": "Recibir comentarios",
+		"shortTitle": "¿Seguimos un poco más?",
+		"short": "Recibirás comentarios a partir de {{needed}} respuestas. Hasta ahora: {{sent}}. También puedes salir y continuar más tarde.",
+		"leave": "Salir",
 		"try": "Podrías decir",
 		"listen": "Escuchar",
 		"stop": "Detener reproducción",
@@ -524,11 +524,11 @@
 		"discard": "Descartar grabación",
 		"recordError": "No se pudo grabar. Comprueba el acceso al micrófono.",
 		"transcribeError": "No se entendió la grabación. Inténtalo otra vez o escribe el texto.",
-		"hint": "Pista"
+		"hint": "Pista",
+		"message": "Mensaje a {{name}}…",
+		"goal": "Tu objetivo"
 	},
 	"tutorHelp": {
-		"noRush": "Sin prisa",
-		"wait": "Tu tutor esperará hasta que pulses «Listo».",
 		"done": "Listo",
 		"ask": "Pregunta en tu idioma",
 		"title": "Pregunta en tu propio idioma",
@@ -542,13 +542,32 @@
 		"again": "Otra pregunta",
 		"practice": "Probar en voz alta",
 		"insert": "Añadir a la respuesta",
-		"paused": "Micrófono de llamada en pausa"
+		"paused": "Micrófono en pausa"
+	},
+	"tutorSettings": {
+		"handsFreeHelp": "Habla sin mantener pulsado el botón. El micrófono se activa al volver a practicar.",
+		"autoPlay": "Leer respuestas en voz alta",
+		"autoTranslate": "Traducir automáticamente",
+		"microphone": "Micrófono",
+		"speed": "Velocidad de la voz"
+	},
+	"tutorMic": {
+		"type": "Escribe…",
+		"typeButton": "Escribir",
+		"voiceButton": "Hablar",
+		"recording": "Grabando",
+		"handsFree": "Manos libres",
+		"hold": "Mantén pulsado para hablar",
+		"release": "Suelta para enviar",
+		"cancel": "Suelta para eliminar",
+		"delete": "Eliminar",
+		"send": "Enviar",
+		"connecting": "Conectando…",
+		"starting": "Activando el micro…",
+		"processing": "Procesando…",
+		"full": "Grabación completa"
 	},
 	"call": {
-		"entryTitle": "Llamar a un tutor",
-		"entryDescription": "Practica hablar en una llamada de voz en vivo",
-		"pickerTitle": "Llamar a un tutor",
-		"pickerSubtitle": "Habla en voz alta con un tutor en una llamada de voz en tiempo real. Cuando cuelgues, recibirás una revisión de tu inglés.",
 		"backToPractice": "Volver a practicar",
 		"myTutor": "Mi tutor",
 		"tutorSaveError": "No se pudo guardar tu elección. Vuelve a elegir un tutor.",
@@ -561,42 +580,16 @@
 			"leo": "Trabajo y entrevistas"
 		},
 		"chooseTutor": "Elige tu tutor",
+		"hearVoice": "Escuchar la voz de {{name}}",
+		"voiceError": "No se pudo reproducir la voz. Inténtalo de nuevo.",
 		"chooseTopic": "¿De qué quieres hablar?",
-		"anyTopic": "Cualquier cosa",
-		"callTutor": "Llamar a {{name}}",
-		"starting": "Iniciando llamada...",
-		"startError": "La llamada no se inició. Intenta de nuevo en un momento.",
-		"freeLimitCaption": "Las llamadas del plan gratuito duran hasta {{minutes}} minutos.",
-		"proLimitCaption": "Las llamadas duran hasta {{minutes}} minutos.",
-		"headphonesTip": "Los auriculares proporcionan el sonido más claro.",
-		"phoneCall": "Llamada telefónica",
-		"calling": "Llamando...",
-		"tapToCall": "Iniciar llamada",
-		"startCall": "Iniciar llamada",
 		"youAreSpeaking": "Estás hablando",
 		"listening": "Escuchando",
 		"speaking": "{{name}} está hablando",
 		"muted": "Estás en silencio",
-		"timeLeft": "{{time}} restante",
-		"endingSoon": "30 segundos restantes. {{name}} concluirá la llamada.",
 		"mute": "Silenciar",
 		"unmute": "Activar sonido",
-		"captions": "Subtítulos",
-		"captionsEmpty": "Los subtítulos aparecerán aquí mientras hablas.",
-		"help": "Ayúdame",
-		"end": "Finalizar",
-		"callEnded": "Llamada finalizada",
-		"preparingReview": "Preparando tu revisión...",
-		"callAgain": "Llamar de nuevo",
-		"endCall": "Finalizar llamada",
-		"seeReview": "Ver tu revisión",
-		"errors": {
-			"MIC_DENIED": "El micrófono está bloqueado. Permite el acceso al micrófono en la configuración de tu navegador, luego llama de nuevo.",
-			"CALL_ENDED": "Esta llamada ya ha terminado.",
-			"TIME_EXPIRED": "Esta llamada se quedó sin tiempo.",
-			"UNAVAILABLE": "No se pudo conectar la llamada. Verifica tu conexión a internet e intenta de nuevo.",
-			"CONNECTION_LOST": "La llamada se cortó. Vuelve a llamar para continuar donde lo dejaste."
-		}
+		"preparingReview": "Preparando tu revisión..."
 	},
 	"grammar": {
 		"title": "Gramática",

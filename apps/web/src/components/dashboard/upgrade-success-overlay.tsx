@@ -80,7 +80,7 @@ export default function UpgradeSuccessOverlay({
 								<Sparkles className="size-3.5" />
 								Upgrade Complete
 							</div>
-							<h2 className="font-bold font-lyon text-3xl text-slate-900">
+							<h2 className="font-geist-serif font-normal text-3xl text-slate-900">
 								Welcome to Pro
 							</h2>
 							<p className="mt-3 text-balance text-slate-600">

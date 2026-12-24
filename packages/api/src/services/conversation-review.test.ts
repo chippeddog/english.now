@@ -1,45 +1,108 @@
-import type { ConversationReview } from "@english.now/db";
+import type {
+	ConversationReview,
+	ConversationReviewProblem,
+	ConversationReviewSound,
+} from "@english.now/db";
 import { describe, expect, it } from "vitest";
 import { limitReviewForPreview } from "./conversation-review";
+import { criterionOf } from "./report-criteria";
 
-function makeReview(problemCount: number): ConversationReview {
-	const problems = Array.from({ length: problemCount }, (_, index) => ({
-		id: `p${index + 1}`,
-		type: "grammar",
-	}));
-	const tasks = problems.map((problem) => ({
-		id: `t-${problem.id}`,
-		problemId: problem.id,
-		type: "grammar",
-	}));
+const problem = (
+	id: string,
+	details: Partial<ConversationReviewProblem> = {},
+): ConversationReviewProblem => ({
+	id,
+	type: "grammar",
+	feedbackKind: "mistake",
+	title: "Past tense",
+	sourceText: "I go there yesterday.",
+	suggestedText: "I went there yesterday.",
+	explanation: "Yesterday is in the past.",
+	severity: "medium",
+	...details,
+});
+const sound = (
+	phoneme: string,
+	status: ConversationReviewSound["status"],
+): ConversationReviewSound => ({
+	phoneme,
+	status,
+	score: 50,
+	count: 4,
+	words: ["think"],
+});
 
+function review(problems: ConversationReviewProblem[]): ConversationReview {
 	return {
+		version: 2,
 		availability: "ready",
 		overallScore: 70,
 		scores: { grammar: 70, vocabulary: 70, pronunciation: null },
 		problems,
-		tasks,
-		stats: { totalProblems: problemCount, totalTasks: problemCount },
-	} as unknown as ConversationReview;
+		sayMore: [{ messageId: "m", quote: "It was good.", question: "Why?" }],
+		speech: {
+			assessedReplies: 3,
+			fluency: 80,
+			completeness: 90,
+			prosody: 70,
+			clearWords: [],
+			sounds: [sound("th", "weak"), sound("s", "solid")],
+		},
+		stats: { totalProblems: problems.length },
+	};
 }
 
 describe("limitReviewForPreview", () => {
-	it("keeps only the first corrections and their tasks", () => {
-		const preview = limitReviewForPreview(makeReview(5), 2);
+	const full = review([
+		problem("one"),
+		problem("two"),
+		problem("three", { type: "vocabulary" }),
+		problem("four", { type: "vocabulary", feedbackKind: "rephrase" }),
+		problem("five", { type: "pronunciation", phoneme: "th" }),
+	]);
 
-		expect(preview.problems.map((problem) => problem.id)).toEqual(["p1", "p2"]);
-		expect(preview.tasks.map((task) => task.problemId)).toEqual(["p1", "p2"]);
+	it("shows one mistake and one upgrade, and counts the rest by part", () => {
+		const preview = limitReviewForPreview(full, 2);
+		expect(preview.problems.map(({ id }) => id)).toEqual(["one", "four"]);
+		expect(preview.stats).toEqual({
+			totalProblems: 5,
+			hidden: {
+				grammarAccuracy: 1,
+				vocabularyControl: 1,
+				sounds: 1,
+				development: 1,
+			},
+		});
+		expect(preview.scores).toEqual(full.scores);
 	});
 
-	it("still reports full totals and scores", () => {
-		const preview = limitReviewForPreview(makeReview(5), 2);
-
-		expect(preview.stats).toEqual({ totalProblems: 5, totalTasks: 5 });
-		expect(preview.overallScore).toBe(70);
+	it("doesn't leak hidden corrections through the rest of the report", () => {
+		const preview = limitReviewForPreview(full, 2);
+		expect(preview.sayMore).toBeUndefined();
+		expect(preview.speech?.sounds?.map(({ words }) => words)).toEqual([
+			[],
+			["think"],
+		]);
+		const open = limitReviewForPreview(full, 5);
+		expect(open.speech?.sounds?.[0]?.words).toEqual(["think"]);
 	});
+});
 
-	it("leaves short reviews untouched", () => {
-		const review = makeReview(1);
-		expect(limitReviewForPreview(review, 2).problems).toHaveLength(1);
+describe("criterionOf", () => {
+	it("places corrections from every report version", () => {
+		expect(criterionOf(problem("a", { criterion: "cohesion" }))).toBe(
+			"cohesion",
+		);
+		expect(criterionOf(problem("b"))).toBe("grammarAccuracy");
+		expect(criterionOf(problem("c", { type: "pronunciation" }))).toBe("sounds");
+		// Vocabulary advice was an optional upgrade before feedbackKind existed.
+		expect(
+			criterionOf(
+				problem("d", { type: "vocabulary", feedbackKind: undefined }),
+			),
+		).toBe("vocabularyRange");
+		expect(criterionOf(problem("e", { feedbackKind: undefined }))).toBe(
+			"grammarAccuracy",
+		);
 	});
 });

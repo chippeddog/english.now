@@ -2,8 +2,8 @@ import { bankProgress, db, eq } from "@english.now/db";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { protectedProcedure, router } from "../index";
-import { loadBank } from "../services/load-mistake-bank";
-import { answerBankItem } from "../services/mistake-bank";
+import { loadBank, withRecordings } from "../services/load-mistake-bank";
+import { answerBankItem, bankItemsInReport } from "../services/mistake-bank";
 
 function changed() {
 	return new TRPCError({
@@ -21,19 +21,45 @@ export const mistakeBankRouter = router({
 			example: bank.patterns[0] ?? null,
 			patternsDue: bank.patterns.filter((p) => p.due).length,
 			phrasesDue: bank.phrases.filter((p) => p.due).length,
+			soundsDue: bank.sounds.filter((p) => p.due).length,
 		};
 	}),
 	get: protectedProcedure.query(async ({ ctx }) => {
 		const { bank, processing } = await loadBank(ctx.session.user.id);
-		return { ...bank, processing };
+		return { ...bank, sounds: await withRecordings(bank.sounds), processing };
 	}),
+	/** What one conversation added to the bank, with its history elsewhere. */
+	session: protectedProcedure
+		.input(z.object({ sessionId: z.string().min(1).max(256) }))
+		.query(async ({ ctx, input }) => {
+			const { bank, reports, processing } = await loadBank(ctx.session.user.id);
+			const items = bankItemsInReport(
+				reports.find(
+					(report) =>
+						report.sourceType === "conversation" &&
+						report.sessionId === input.sessionId,
+				) ?? { ...input, date: new Date(), problems: [] },
+				bank,
+			);
+			return {
+				...items,
+				sounds: await withRecordings(items.sounds),
+				processing,
+			};
+		}),
 	answer: protectedProcedure
 		.input(
 			z.object({
 				key: z.string().length(64),
 				sourceId: z.string().length(64),
 				sourceType: z
-					.enum(["conversation", "grammar", "journey", "lesson"])
+					.enum([
+						"conversation",
+						"grammar",
+						"journey",
+						"lesson",
+						"pronunciation",
+					])
 					.optional(),
 				sessionId: z.string().min(1).max(256),
 				revision: z.number().int().nonnegative(),
@@ -43,7 +69,7 @@ export const mistakeBankRouter = router({
 						text: z.string().trim().min(1).max(5000),
 					}),
 					z.object({
-						task: z.enum(["speak", "recall"]),
+						task: z.enum(["speak", "recall", "say"]),
 						remembered: z.boolean(),
 					}),
 				]),
@@ -53,13 +79,13 @@ export const mistakeBankRouter = router({
 			const userId = ctx.session.user.id;
 			// Only starting a pattern needs the whole history to rank the weekly
 			// focus and verify recurrence. Subsequent steps are bound to the
-			// source saved by the first answer. Phrases have independent keys.
+			// source saved by the first answer. Phrases and sounds have independent keys.
 			const starting = input.answer.task === "choose";
 			const { bank, progress, week } = await loadBank(
 				userId,
 				starting ? undefined : input,
 			);
-			const item = [...bank.patterns, ...bank.phrases].find(
+			const item = [...bank.patterns, ...bank.phrases, ...bank.sounds].find(
 				(entry) => entry.key === input.key,
 			);
 			if (
@@ -76,7 +102,7 @@ export const mistakeBankRouter = router({
 			const state = {
 				...result.state,
 				focusWeek: starting
-					? bank.focus.includes(item)
+					? bank.focus.some(({ key }) => key === item.key)
 						? week
 						: null
 					: (previous?.focusWeek ?? null),

@@ -13,7 +13,13 @@ import { toast } from "sonner";
 import { LoaderIcon, StopIcon, VolumeIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
-type Clip = { id: string; text: string; url?: string | null };
+type Clip = {
+	id: string;
+	text: string;
+	url?: string | null;
+	/** Play only this part of the recording, in seconds. */
+	part?: { start: number; end: number };
+};
 const AudioContext = createContext<{
 	active?: string;
 	loading: boolean;
@@ -27,6 +33,7 @@ export function ReportAudio({ children }: { children: ReactNode }) {
 	const { t } = useTranslation("app");
 	const request = useRef<AbortController | null>(null);
 	const audio = useRef<HTMLAudioElement | null>(null);
+	const timer = useRef<number | undefined>(undefined);
 	const cache = useRef(new Map<string, string>());
 	const [active, setActive] = useState<string>();
 	const [loading, setLoading] = useState(false);
@@ -34,6 +41,7 @@ export function ReportAudio({ children }: { children: ReactNode }) {
 
 	const stop = useCallback(() => {
 		request.current?.abort();
+		window.clearTimeout(timer.current);
 		audio.current?.pause();
 		audio.current = null;
 		setActive(undefined);
@@ -48,7 +56,7 @@ export function ReportAudio({ children }: { children: ReactNode }) {
 		};
 	}, [stop]);
 
-	async function play({ id, text, url }: Clip) {
+	async function play({ id, text, url, part }: Clip) {
 		stop();
 		if (id === active) return;
 		const controller = new AbortController();
@@ -59,6 +67,9 @@ export function ReportAudio({ children }: { children: ReactNode }) {
 			if (controller.signal.aborted) return;
 			stop();
 			toast.error(t("tutor.audioError"));
+		}
+		function finish() {
+			if (!controller.signal.aborted) stop();
 		}
 		try {
 			let src = url || cache.current.get(text);
@@ -82,10 +93,19 @@ export function ReportAudio({ children }: { children: ReactNode }) {
 			}
 			const player = new Audio(src);
 			audio.current = player;
-			player.onended = () => {
-				if (!controller.signal.aborted) stop();
-			};
+			player.onended = finish;
 			player.onerror = fail;
+			if (part) {
+				player.currentTime = part.start;
+				// Time events are too far apart to stop on a single word.
+				player.onplaying = () => {
+					window.clearTimeout(timer.current);
+					timer.current = window.setTimeout(
+						finish,
+						Math.max(0, part.end - player.currentTime) * 1000,
+					);
+				};
+			}
 			await player.play();
 			if (!controller.signal.aborted) setLoading(false);
 		} catch {
@@ -111,6 +131,7 @@ export function Listen({
 	id,
 	text,
 	url,
+	part,
 	label,
 	children,
 	className,
@@ -125,9 +146,9 @@ export function Listen({
 			title={playing ? t("tutor.stop") : label}
 			aria-pressed={playing}
 			disabled={recording}
-			onClick={() => play({ id, text, url })}
+			onClick={() => play({ id, text, url, part })}
 			className={cn(
-				"inline-flex min-h-10 min-w-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#EEF7FF] font-medium text-[#0062CC] text-sm hover:bg-[#DEEEFF] disabled:cursor-default disabled:opacity-50",
+				"inline-flex min-h-10 min-w-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#EEF7FF] font-medium text-[#0062CC] text-sm outline-none hover:bg-[#DEEEFF] focus-visible:ring-[3px] focus-visible:ring-signal/40 disabled:cursor-default disabled:opacity-50",
 				className,
 			)}
 		>

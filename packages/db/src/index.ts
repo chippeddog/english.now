@@ -8,10 +8,8 @@ export { and, asc, desc, eq, inArray, isNull, lt, or, sql } from "drizzle-orm";
 
 // Export schemas
 export * from "./schema/auth";
-export * from "./schema/content";
 export * from "./schema/conversation";
 export * from "./schema/curriculum";
-export * from "./schema/daily-suggestion";
 export * from "./schema/feature-usage";
 export * from "./schema/grammar";
 export * from "./schema/issue-report";

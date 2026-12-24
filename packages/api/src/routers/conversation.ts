@@ -1,38 +1,34 @@
 import {
 	conversationMessage,
-	conversationReviewAttempt,
 	conversationSession,
 	conversationSuggestion,
 	db,
 	userProfile,
 } from "@english.now/db";
+import { capabilities } from "@english.now/env/server";
 import { TRPCError } from "@trpc/server";
 import { generateText, Output } from "ai";
 import { and, desc, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
-import { openai } from "../ai/providers";
+import { languageHelp } from "../ai/providers";
 import { buildAiTelemetry } from "../ai/telemetry";
 import { protectedProcedure, rateLimitedProcedure, router } from "../index";
 import { getDayKey } from "../lib/timezone";
 import {
 	buildConversationHintSystemPrompt,
 	buildConversationTranslationSystemPrompt,
-	conversationHintModel,
 	conversationHintPromptKey,
 	conversationHintPromptVersion,
 	conversationHintSchema,
-	conversationHintTemperature,
-	conversationTranslationModel,
 	conversationTranslationPromptKey,
 	conversationTranslationPromptVersion,
-	conversationTranslationTemperature,
 } from "../prompts/conversation";
 import {
 	buildTutorQuestionPrompt,
 	tutorAnswerSchema,
 	tutorQuestionSchema,
 } from "../prompts/conversation/ask";
-import { getTutorSessionSettings } from "../services/call-tutors";
+import { getSessionTutor } from "../services/call-tutors";
 import { getConversationSessionMeta } from "../services/conversation-mode";
 import { getConversationReviewData } from "../services/conversation-review";
 import {
@@ -166,9 +162,14 @@ export const conversationRouter = router({
 
 	start: protectedProcedure
 		.input(startTutorSchema)
-		.mutation(({ ctx, input }) =>
-			startTutorSession(ctx.session.user.id, input),
-		),
+		.mutation(({ ctx, input }) => {
+			if (!capabilities.geminiLive)
+				throw new TRPCError({
+					code: "SERVICE_UNAVAILABLE",
+					message: "TUTOR_UNAVAILABLE",
+				});
+			return startTutorSession(ctx.session.user.id, input);
+		}),
 
 	// Get session details with messages
 	getSession: protectedProcedure
@@ -209,10 +210,11 @@ export const conversationRouter = router({
 			return {
 				session: {
 					...session[0],
-					tutorId: getTutorSessionSettings(session[0]).tutor.id,
+					tutorId: getSessionTutor(session[0]).id,
 					review: null, // Review access and previews are handled by getReview.
 				},
 				messages,
+				liveAvailable: capabilities.geminiLive,
 				replyAccess,
 			};
 		}),
@@ -220,73 +222,6 @@ export const conversationRouter = router({
 	getReview: protectedProcedure
 		.input(z.object({ sessionId: z.string() }))
 		.query(async ({ ctx, input }) => {
-			return getConversationReviewData({
-				sessionId: input.sessionId,
-				userId: ctx.session.user.id,
-			});
-		}),
-
-	saveReviewTaskResult: protectedProcedure
-		.input(
-			z.object({
-				sessionId: z.string(),
-				taskId: z.string(),
-				problemId: z.string(),
-				type: z.enum(["grammar", "vocabulary", "pronunciation"]),
-				status: z.enum(["practiced", "completed", "skipped"]),
-				result: z.record(z.string(), z.unknown()).optional(),
-			}),
-		)
-		.mutation(async ({ ctx, input }) => {
-			const reviewData = await getConversationReviewData({
-				sessionId: input.sessionId,
-				userId: ctx.session.user.id,
-			});
-
-			const task = reviewData.review?.tasks.find(
-				(item) =>
-					item.id === input.taskId &&
-					item.problemId === input.problemId &&
-					item.type === input.type,
-			);
-
-			if (!task) {
-				throw new TRPCError({
-					code: "NOT_FOUND",
-					message: "Review task not found",
-				});
-			}
-
-			const now = new Date();
-			await db
-				.insert(conversationReviewAttempt)
-				.values({
-					id: crypto.randomUUID(),
-					sessionId: input.sessionId,
-					userId: ctx.session.user.id,
-					taskId: input.taskId,
-					problemId: input.problemId,
-					type: input.type,
-					status: input.status,
-					result: input.result ?? null,
-					createdAt: now,
-					updatedAt: now,
-				})
-				.onConflictDoUpdate({
-					target: [
-						conversationReviewAttempt.sessionId,
-						conversationReviewAttempt.userId,
-						conversationReviewAttempt.taskId,
-					],
-					set: {
-						problemId: input.problemId,
-						type: input.type,
-						status: input.status,
-						result: input.result ?? null,
-						updatedAt: now,
-					},
-				});
-
 			return getConversationReviewData({
 				sessionId: input.sessionId,
 				userId: ctx.session.user.id,
@@ -305,11 +240,10 @@ export const conversationRouter = router({
 			const nativeLanguage = getLanguageName(profile[0]?.nativeLanguage);
 
 			const { output } = await generateText({
-				model: openai(conversationTranslationModel),
+				...languageHelp,
 				output: Output.text(),
 				system: buildConversationTranslationSystemPrompt(nativeLanguage),
 				prompt: input.text,
-				temperature: conversationTranslationTemperature,
 				experimental_telemetry: buildAiTelemetry({
 					functionId: conversationTranslationPromptKey,
 					metadata: {
@@ -317,7 +251,7 @@ export const conversationRouter = router({
 						userAction: "translate_message",
 						promptKey: conversationTranslationPromptKey,
 						promptVersion: conversationTranslationPromptVersion,
-						model: conversationTranslationModel,
+						model: languageHelp.model.modelId,
 						userId: ctx.session.user.id,
 						targetLanguage: nativeLanguage,
 						textLength: input.text.length,
@@ -368,7 +302,7 @@ export const conversationRouter = router({
 				.orderBy(desc(conversationMessage.createdAt))
 				.limit(8);
 			const { output } = await generateText({
-				model: openai(conversationHintModel),
+				...languageHelp,
 				output: Output.object({ schema: tutorAnswerSchema }),
 				...buildTutorQuestionPrompt({
 					question: input.question,
@@ -378,7 +312,6 @@ export const conversationRouter = router({
 					history: recent.reverse(),
 				}),
 				maxOutputTokens: 420,
-				temperature: 0.3,
 				abortSignal: AbortSignal.timeout(20_000),
 				experimental_telemetry: {
 					...buildAiTelemetry({ functionId: "conversation-ask" }),
@@ -439,11 +372,12 @@ export const conversationRouter = router({
 			});
 
 			const { output } = await generateText({
-				model: openai(conversationHintModel),
+				...languageHelp,
 				output: Output.object({ schema: conversationHintSchema }),
 				system: systemPrompt,
-				prompt: conversationHistory,
-				temperature: conversationHintTemperature,
+				prompt:
+					conversationHistory ||
+					"The conversation has not started yet. Suggest a first line for the learner.",
 				experimental_telemetry: buildAiTelemetry({
 					functionId: conversationHintPromptKey,
 					metadata: {
@@ -451,7 +385,7 @@ export const conversationRouter = router({
 						userAction: "generate_hint",
 						promptKey: conversationHintPromptKey,
 						promptVersion: conversationHintPromptVersion,
-						model: conversationHintModel,
+						model: languageHelp.model.modelId,
 						userId: ctx.session.user.id,
 						sessionId: input.sessionId,
 						level,

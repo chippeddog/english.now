@@ -140,6 +140,30 @@ export const MapIcon = createIcon(
 	),
 );
 
+export const FlashcardsIcon = createIcon(
+	"FlashcardsIcon",
+	() => (
+		<>
+			<path d="M10.625 7.17798L10.855 4.98935C10.9705 3.89083 11.9546 3.0939 13.0531 3.20936L19.0203 3.83653C20.1188 3.95199 20.9157 4.93611 20.8003 6.03463L19.8595 14.9853C19.744 16.0838 18.7599 16.8808 17.6614 16.7653L14.0011 16.3806" />
+			<path d="M6.29841 20.7643L12.2655 20.1372C13.3641 20.0217 14.161 19.0376 14.0455 17.9391L13.1048 8.98837C12.9893 7.88985 12.0052 7.09292 10.9067 7.20838L4.93954 7.83555C3.84102 7.95101 3.0441 8.93514 3.15956 10.0337L4.10031 18.9844C4.21577 20.0829 5.19989 20.8798 6.29841 20.7643Z" />
+		</>
+	),
+	() => (
+		<>
+			<path
+				fill="currentColor"
+				stroke="none"
+				d="M10.09 5.13L10.14 4.66A2.5 2.5 0 0 1 12.88 2.44L19.35 3.12A2.5 2.5 0 0 1 21.57 5.86L20.58 15.31A2.5 2.5 0 0 1 17.83 17.54L16.15 17.36L15.22 8.52A3.9 3.9 0 0 0 10.93 5.04Z"
+			/>
+			<path
+				fill="currentColor"
+				stroke="none"
+				d="M4.61 7.12L11.08 6.44A2.5 2.5 0 0 1 13.82 8.66L14.82 18.11A2.5 2.5 0 0 1 12.59 20.86L6.13 21.54A2.5 2.5 0 0 1 3.38 19.31L2.39 9.86A2.5 2.5 0 0 1 4.61 7.12Z"
+			/>
+		</>
+	),
+);
+
 export const BookAIcon = createIcon(
 	"BookAIcon",
 	() => (
@@ -474,6 +498,12 @@ export const CheckIcon = createIcon("CheckIcon", () => (
 	<path d="M5 12.5L9.5 17L19 7.5" />
 ));
 
+export const CircleIcon = createIcon(
+	"CircleIcon",
+	() => <circle cx="12" cy="12" r="9" />,
+	() => <circle cx="12" cy="12" r="9.5" fill="currentColor" stroke="none" />,
+);
+
 export const CheckCircleIcon = createIcon(
 	"CheckCircleIcon",
 	() => (
@@ -587,6 +617,30 @@ export const LockIcon = createIcon(
 	() => (
 		<>
 			<path d="M8 10.5V7.5A4 4 0 0 1 16 7.5V10.5" />
+			<rect
+				x="4"
+				y="10"
+				width="16"
+				height="11"
+				rx="2.5"
+				fill="currentColor"
+				stroke="none"
+			/>
+		</>
+	),
+);
+
+export const LockOpenIcon = createIcon(
+	"LockOpenIcon",
+	() => (
+		<>
+			<rect x="4.5" y="10.5" width="15" height="10" rx="2" />
+			<path d="M8 10.5V6.5A4 4 0 0 1 15.8 5.25" />
+		</>
+	),
+	() => (
+		<>
+			<path d="M8 10.5V6.5A4 4 0 0 1 15.8 5.25" />
 			<rect
 				x="4"
 				y="10"
@@ -1282,9 +1336,17 @@ export const LightbulbIcon = createIcon(
 			<path
 				fill="currentColor"
 				stroke="none"
-				d="M12 2.5A6.75 6.75 0 0 0 8.5 15.05V16.5A1.5 1.5 0 0 0 10 18H14A1.5 1.5 0 0 0 15.5 16.5V15.05A6.75 6.75 0 0 0 12 2.5Z"
+				d="M12 2.5A6.5 6.5 0 0 0 8.5 14.55V16.25A1.5 1.5 0 0 0 10 17.75H14A1.5 1.5 0 0 0 15.5 16.25V14.55A6.5 6.5 0 0 0 12 2.5Z"
 			/>
-			<path d="M10 21H14" />
+			<rect
+				x="9.5"
+				y="19.25"
+				width="5"
+				height="2"
+				rx="1"
+				fill="currentColor"
+				stroke="none"
+			/>
 		</>
 	),
 );

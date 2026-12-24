@@ -33,7 +33,7 @@ export default function Demo2() {
 					</a>
 
 					{/* Headline */}
-					<h1 className="font-bold font-lyon text-5xl text-neutral-900 leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+					<h1 className="font-geist-serif font-normal text-5xl text-neutral-900 leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
 						Master English
 						<br />
 						<span className="text-neutral-900">with confidence</span>
@@ -274,21 +274,21 @@ export default function Demo2() {
 						</div>
 						<div className="flex gap-4 px-4 py-3">
 							<div className="text-center">
-								<p className="font-bold font-lyon text-neutral-900 text-xl">
+								<p className="font-bold text-neutral-900 text-xl tabular-nums">
 									12
 								</p>
 								<p className="text-[10px] text-neutral-500">Day streak</p>
 							</div>
 							<div className="h-auto w-px bg-neutral-200" />
 							<div className="text-center">
-								<p className="font-bold font-lyon text-neutral-900 text-xl">
+								<p className="font-bold text-neutral-900 text-xl tabular-nums">
 									B2
 								</p>
 								<p className="text-[10px] text-neutral-500">Level</p>
 							</div>
 							<div className="h-auto w-px bg-neutral-200" />
 							<div className="text-center">
-								<p className="font-bold font-lyon text-neutral-900 text-xl">
+								<p className="font-bold text-neutral-900 text-xl tabular-nums">
 									847
 								</p>
 								<p className="text-[10px] text-neutral-500">Words</p>

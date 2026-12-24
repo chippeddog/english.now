@@ -529,7 +529,7 @@ export function Features() {
 						"rgba(162, 166, 171, 0.2) 0px 0px 0px 0px inset, rgba(162, 166, 171, 0.2) 0px 0px 8px 2px inset",
 				}}
 			>
-				<h1 className="mb-10 text-left font-bold font-lyon text-4xl tracking-tight md:text-5xl">
+				<h1 className="mb-10 text-left font-geist-serif font-normal text-4xl tracking-tight md:text-5xl">
 					English learning is broken.
 					<br />
 					We are here to fix it for you

@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 
-export default function useAudioDevices(enabled: boolean) {
+export default function useAudioDevices(
+	enabled: boolean,
+	{ requestAccess = true } = {},
+) {
 	const [audioDevices, setAudioDevices] = useState<MediaDeviceInfo[]>([]);
 	const [selectedDevice, setSelectedDevice] = useState<string>("");
 	const [microphoneAccess, setMicrophoneAccess] = useState<
@@ -10,26 +13,33 @@ export default function useAudioDevices(enabled: boolean) {
 	useEffect(() => {
 		const getDevices = async () => {
 			try {
-				const stream = await navigator.mediaDevices.getUserMedia({
-					audio: true,
-				});
-				const devices = await navigator.mediaDevices.enumerateDevices();
+				// The tutor opens its microphone only after a speaking gesture.
+				const stream = requestAccess
+					? await navigator.mediaDevices.getUserMedia({ audio: true })
+					: null;
+				let devices: MediaDeviceInfo[];
+				try {
+					devices = await navigator.mediaDevices.enumerateDevices();
+				} finally {
+					for (const track of stream?.getTracks() ?? []) track.stop();
+				}
+
 				const audioInputs = devices.filter(
 					(device) => device.kind === "audioinput",
 				);
 
-				setMicrophoneAccess("granted");
+				if (requestAccess) setMicrophoneAccess("granted");
 				setAudioDevices(audioInputs);
 
 				const hasSelectedDevice = audioInputs.some(
 					(device) => device.deviceId === selectedDevice,
 				);
-				if (audioInputs.length > 0 && !hasSelectedDevice) {
+				if (
+					audioInputs.length > 0 &&
+					!hasSelectedDevice &&
+					(requestAccess || selectedDevice)
+				) {
 					setSelectedDevice(audioInputs[0]?.deviceId ?? "");
-				}
-
-				for (const track of stream.getTracks()) {
-					track.stop();
 				}
 			} catch (err) {
 				setMicrophoneAccess("denied");
@@ -41,7 +51,7 @@ export default function useAudioDevices(enabled: boolean) {
 		if (enabled) {
 			getDevices();
 		}
-	}, [enabled, selectedDevice]);
+	}, [enabled, selectedDevice, requestAccess]);
 
 	return {
 		audioDevices,

@@ -1,27 +1,21 @@
 import { capabilities, env } from "@english.now/env/server";
+import type { TutorVoice } from "../services/tutor-live";
 
-export const DEFAULT_DEEPGRAM_VOICE = "aura-asteria-en";
+const DEEPGRAM_VOICE = "aura-asteria-en";
+const GEMINI_TTS_MODEL = "gemini-3.8-flash-lite-tts";
 const OPENAI_TTS_MODEL = "tts-1";
 const OPENAI_TTS_VOICE = "alloy";
-const OPENAI_TRANSCRIBE_MODEL = "gpt-4o-mini-transcribe";
-
-export type TranscriptionResult = {
-	transcript: string;
-	confidence: number;
-};
+const OPENAI_TRANSCRIBE_MODEL = "gpt-transcribe";
 
 /**
  * Text-to-speech. Uses Deepgram Aura when configured, otherwise OpenAI.
  * Returns MP3 audio, or null on failure.
  */
-export async function synthesizeSpeech(
-	text: string,
-	voice: string = DEFAULT_DEEPGRAM_VOICE,
-): Promise<Buffer | null> {
+export async function synthesizeSpeech(text: string): Promise<Buffer | null> {
 	try {
 		const response = capabilities.deepgram
 			? await fetch(
-					`https://api.deepgram.com/v1/speak?model=${encodeURIComponent(voice)}`,
+					`https://api.deepgram.com/v1/speak?model=${DEEPGRAM_VOICE}`,
 					{
 						method: "POST",
 						headers: {
@@ -57,48 +51,63 @@ export async function synthesizeSpeech(
 	}
 }
 
+type GeminiSpeech = {
+	steps?: { content?: { type: string; data?: string }[] }[];
+};
+
 /**
- * Speech-to-text for a complete recording. Uses Deepgram when configured,
- * otherwise OpenAI transcription.
+ * A tutor's line in that tutor's own Gemini voice, matching live conversations.
+ * Without a Gemini key, older sessions replay in the standard voice.
+ * Returns MP3 audio, or null on failure.
  */
-export async function transcribeAudio(
-	audio: Buffer,
-	mimeType: string,
-	language: "en" | "auto" = "en",
-): Promise<TranscriptionResult> {
-	// The English-only Deepgram pipeline would translate or lose a learner's question.
-	if (language === "en" && capabilities.deepgram) {
+export async function synthesizeTutorSpeech(
+	text: string,
+	voice: TutorVoice,
+): Promise<Buffer | null> {
+	if (!env.GEMINI_API_KEY) return synthesizeSpeech(text);
+	try {
 		const response = await fetch(
-			"https://api.deepgram.com/v1/listen?model=nova-2&smart_format=true&language=en",
+			"https://generativelanguage.googleapis.com/v1beta/interactions",
 			{
 				method: "POST",
 				headers: {
-					Authorization: `Token ${env.DEEPGRAM_API_KEY}`,
-					"Content-Type": mimeType,
+					"x-goog-api-key": env.GEMINI_API_KEY,
+					"Content-Type": "application/json",
 				},
-				body: new Uint8Array(audio),
+				body: JSON.stringify({
+					model: GEMINI_TTS_MODEL,
+					input: text,
+					store: false,
+					response_format: { type: "audio", mime_type: "audio/mp3" },
+					generation_config: { speech_config: [{ voice }] },
+				}),
 			},
 		);
 
 		if (!response.ok) {
-			console.error("[speech] Deepgram error:", await response.text());
-			throw new Error(`Deepgram API error: ${response.status}`);
+			console.error("[speech] Gemini TTS error:", await response.text());
+			return null;
 		}
 
-		const result = (await response.json()) as {
-			results?: {
-				channels?: Array<{
-					alternatives?: Array<{ transcript?: string; confidence?: number }>;
-				}>;
-			};
-		};
-		const alternative = result.results?.channels?.[0]?.alternatives?.[0];
-		return {
-			transcript: alternative?.transcript ?? "",
-			confidence: alternative?.confidence ?? 0,
-		};
+		const { steps = [] } = (await response.json()) as GeminiSpeech;
+		const audio = steps
+			.flatMap(({ content = [] }) => content)
+			.find(({ type }) => type === "audio");
+		return audio?.data ? Buffer.from(audio.data, "base64") : null;
+	} catch (error) {
+		console.error("[speech] Gemini TTS generation error:", error);
+		return null;
 	}
+}
 
+/**
+ * Speech-to-text for a complete recording. The spoken language is detected, so
+ * learners can ask in English or in their own language.
+ */
+export async function transcribeAudio(
+	audio: Buffer,
+	mimeType: string,
+): Promise<string> {
 	const extension = mimeType.split("/")[1]?.split(";")[0] ?? "webm";
 	const form = new FormData();
 	form.append(
@@ -107,7 +116,6 @@ export async function transcribeAudio(
 		`audio.${extension === "mpeg" ? "mp3" : extension}`,
 	);
 	form.append("model", OPENAI_TRANSCRIBE_MODEL);
-	if (language !== "auto") form.append("language", language);
 
 	const response = await fetch(
 		"https://api.openai.com/v1/audio/transcriptions",
@@ -127,5 +135,5 @@ export async function transcribeAudio(
 	}
 
 	const result = (await response.json()) as { text?: string };
-	return { transcript: result.text ?? "", confidence: 1 };
+	return result.text ?? "";
 }

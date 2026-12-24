@@ -33,7 +33,10 @@ export const env = createEnv({
 		APPLE_CLIENT_SECRET: z.string().optional(),
 		APPLE_APP_BUNDLE_IDENTIFIER: z.string().optional(),
 
-		// Deepgram (live speech-to-text, text-to-speech). Falls back to OpenAI.
+		// Gemini 4 Live (AI tutor)
+		GEMINI_API_KEY: z.string().trim().min(1).optional(),
+
+		// Deepgram (live read-aloud transcription, text-to-speech). Text-to-speech falls back to OpenAI.
 		DEEPGRAM_API_KEY: z.string().optional(),
 
 		// Azure Speech (pronunciation assessment)
@@ -109,6 +112,7 @@ export const capabilities = {
 	paddle,
 	revenueCat,
 	pronunciationAssessment: !!(env.AZURE_SPEECH_KEY && env.AZURE_SPEECH_REGION),
+	geminiLive: !!env.GEMINI_API_KEY,
 	deepgram: !!env.DEEPGRAM_API_KEY,
 	objectStorage: !!(
 		env.R2_ENDPOINT &&

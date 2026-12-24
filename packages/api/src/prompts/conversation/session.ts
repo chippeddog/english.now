@@ -4,10 +4,7 @@ import {
 	getConversationSessionMeta,
 	normalizeConversationActivityPayload,
 } from "../../services/conversation-mode";
-import {
-	buildConversationGreeting,
-	buildConversationSystemPrompt,
-} from "./system";
+import { buildConversationSystemPrompt } from "./system";
 
 export function buildConversationSessionFromPayload(
 	payload: ConversationActivityPayload,
@@ -49,6 +46,5 @@ export function buildConversationSessionFromPayload(
 		},
 		sessionLabel: normalized.title,
 		context,
-		greeting: buildConversationGreeting(meta, level),
 	};
 }

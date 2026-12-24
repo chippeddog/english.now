@@ -8,7 +8,6 @@ Disallow: /vocabulary
 Disallow: /grammar
 Disallow: /fluency
 Disallow: /settings
-Disallow: /courses
 Disallow: /conversation
 Disallow: /pronunciation
 Disallow: /session

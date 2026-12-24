@@ -133,7 +133,7 @@ function SpeakingDemo() {
 	return (
 		<div className="relative z-10 flex h-full flex-col items-center justify-center rounded-xl border bg-white shadow-xl">
 			<div className="mb-4 text-center">
-				<div className="font-bold font-lyon text-lg">"Entrepreneur"</div>
+				<div className="font-bold text-lg">"Entrepreneur"</div>
 				<div className="text-muted-foreground text-xs">/ˌɒntrəprəˈnɜːr/</div>
 			</div>
 
@@ -396,7 +396,7 @@ export function Features() {
           className="opacity-10"
         />
       </svg> */}
-			<h1 className="mb-10 text-center font-bold font-lyon text-3xl tracking-tight md:text-5xl">
+			<h1 className="mb-10 text-center font-geist-serif font-normal text-3xl tracking-tight md:text-5xl">
 				English learning is broken.
 				<br />
 				<span className="">Speaking </span> stress 😫 Grammar overload 🤷‍♀️{" "}
@@ -430,7 +430,7 @@ export function Features() {
 						/>
 						<div className="mb-4">
 							<feature.icon />
-							<h2 className="mt-2 font-bold font-lyon text-2xl">
+							<h2 className="mt-2 font-geist-serif font-normal text-2xl">
 								{feature.title}
 							</h2>
 						</div>
@@ -470,7 +470,7 @@ export function Features() {
               </clipPath>
             </defs>
           </svg>
-          <h2 className="mt-2 mb-2 flex items-center gap-2 font-bold font-lyon text-2xl">
+          <h2 className="mt-2 mb-2 flex items-center gap-2 font-geist-serif font-normal text-2xl">
             AI Chat<Badge>beta</Badge>
           </h2>
           <p className="text-muted-foreground">

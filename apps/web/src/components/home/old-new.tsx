@@ -181,7 +181,7 @@ export function OldNew() {
 	return (
 		<section className="mx-auto mt-16 max-w-5xl md:mt-24">
 			<div className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
-				<h2 className="mb-4 font-bold font-lyon text-4xl tracking-tight md:text-5xl">
+				<h2 className="mb-4 font-geist-serif font-normal text-4xl tracking-tight md:text-5xl">
 					From old-school English study to real fluency
 				</h2>
 				<p className="text-balance text-muted-foreground text-sm md:text-lg">

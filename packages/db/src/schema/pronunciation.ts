@@ -1,5 +1,6 @@
 import { integer, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { user } from "./auth";
+import type { ConversationReviewProblem } from "./conversation";
 
 export type CefrLevel = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
 
@@ -57,6 +58,8 @@ export type PronunciationSessionSummary = {
 	worstScore: number;
 	weakWords: string[];
 	weakPhonemes: WeakPhoneme[];
+	/** Sounds to practice in the mistake bank. Older sessions have none. */
+	soundProblems?: ConversationReviewProblem[];
 };
 
 export type MistakePattern = {

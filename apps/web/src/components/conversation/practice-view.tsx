@@ -6,19 +6,15 @@ import {
 import { getConversationSessionMeta } from "@english.now/api/services/conversation-mode";
 import { env } from "@english.now/env/client";
 import { useTranslation } from "@english.now/i18n";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import type { inferRouterOutputs } from "@trpc/server";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import ReportIssueDialog from "@/components/session/report-issue-dialog";
+
 import { AskTutor } from "@/components/tutor/ask-tutor";
-import {
-	ChannelSwitch,
-	type TutorChannel,
-} from "@/components/tutor/channel-switch";
 import { Transcript, type VocabularyMode } from "@/components/tutor/transcript";
-import { VoiceControls } from "@/components/tutor/voice-controls";
+import { duration } from "@/components/tutor/voice-controls";
 import {
 	AlertDialog,
 	AlertDialogCancel,
@@ -30,33 +26,40 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import {
-	ChevronLeftIcon,
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuRadioGroup,
+	DropdownMenuRadioItem,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+	BookmarkIcon,
+	ClockIcon,
 	LoaderIcon,
-	SettingsIcon,
-	TargetIcon,
+	PhoneIcon,
 } from "@/components/ui/icons";
 import {
-	Popover,
-	PopoverContent,
-	PopoverTrigger,
-} from "@/components/ui/popover";
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
 import useAudioDevices from "@/hooks/use-audio-devices";
-import useAudioRecorder from "@/hooks/use-audio-recoder";
 import { usePracticeTimer } from "@/hooks/use-practice-timer";
-import { useRealtimeCall } from "@/hooks/use-realtime-call";
 import { useTutorMessages } from "@/hooks/use-tutor-messages";
-import { consumeVoiceStart } from "@/lib/tutor-voice-start";
+import { useTutorVoice } from "@/hooks/use-tutor-voice";
+import { cn } from "@/lib/utils";
 import { useTRPC } from "@/utils/trpc";
 import { ControlToolbar } from "./control-toolbar";
 import ConversationSettingsDrawer from "./settings-drawer";
 
 type SessionData = inferRouterOutputs<AppRouter>["conversation"]["getSession"];
 
-function usePreference(key: string) {
+function usePreference(key: string, fallback = false) {
 	const [value, setValue] = useState(false);
 	useEffect(() => {
-		setValue(localStorage.getItem(key) === "true");
-	}, [key]);
+		const value = localStorage.getItem(key);
+		setValue(value === null ? fallback : value === "true");
+	}, [key, fallback]);
 	return [
 		value,
 		(next: boolean) => {
@@ -66,13 +69,25 @@ function usePreference(key: string) {
 	] as const;
 }
 
-export default function PracticeView({
-	data,
-	initialVoice,
-}: {
-	data: SessionData;
-	initialVoice: boolean;
-}) {
+/** The server prepares feedback from this many replies. */
+const FEEDBACK_REPLIES = 3;
+
+/** Ticks on its own so the transcript does not re-render every second. */
+function PracticeClock({ getSeconds }: { getSeconds: () => number }) {
+	const [seconds, setSeconds] = useState(getSeconds);
+	useEffect(() => {
+		const timer = setInterval(() => setSeconds(getSeconds()), 1000);
+		return () => clearInterval(timer);
+	}, [getSeconds]);
+	return (
+		<span className="flex items-center gap-1 tabular-nums" dir="ltr">
+			<ClockIcon className="size-3.5" />
+			{duration(seconds)}
+		</span>
+	);
+}
+
+export default function PracticeView({ data }: { data: SessionData }) {
 	const { t } = useTranslation("app");
 	const trpc = useTRPC();
 	const navigate = useNavigate();
@@ -84,37 +99,43 @@ export default function PracticeView({
 	const portrait = `/images/home/tutor-${tutor.id}.jpg`;
 	const [settingsOpen, setSettingsOpen] = useState(false);
 	const [asking, setAsking] = useState(false);
-	const [noRush, setNoRush] = usePreference("conversation:noRush");
+	const [typing, setTyping] = useState(false);
 	const [speakingPrompt, setSpeakingPrompt] = useState<{
 		text: string;
 		turn?: string;
 	}>();
 	const composer = useRef<HTMLInputElement>(null);
-	const [dialog, setDialog] = useState<"leave" | "finish" | null>(null);
+	const [finishing, setFinishing] = useState(false);
 	const [saving, setSaving] = useState(false);
-	const [channel, setChannel] = useState<TutorChannel>(
-		initialVoice ? "live" : "messages",
-	);
-	const [captions, setCaptions] = useState(true);
 	const [vocabMode, setVocabMode] = useState<VocabularyMode>("off");
-	const [autoPlay, setAutoPlay] = usePreference("conversation:autoPlay");
+	const [autoPlay, setAutoPlay] = usePreference("conversation:autoPlay", true);
 	const [autoTranslate, setAutoTranslate] = usePreference(
 		"conversation:autoTranslate",
 	);
-	const { data: profile } = useQuery(trpc.profile.get.queryOptions());
-	const { audioDevices, selectedDevice, setSelectedDevice } =
-		useAudioDevices(settingsOpen);
-	const { getElapsedSeconds } = usePracticeTimer();
+	const { audioDevices, selectedDevice, setSelectedDevice } = useAudioDevices(
+		settingsOpen,
+		{ requestAccess: false },
+	);
+	const paused = finishing || settingsOpen || asking || saving;
+	const chat = useTutorMessages({
+		sessionId,
+		history: data.messages,
+		remaining: data.replyAccess.remaining,
+		tutorId: tutor.id,
+		autoPlay,
+		paused,
+		available: data.liveAvailable,
+	});
+	// Practice time starts once the tutor is connected.
+	const { getElapsedSeconds } = usePracticeTimer(chat.connected);
+	const connecting = data.liveAvailable && !chat.connected && chat.canSpeak;
+	const getTalkSeconds = useCallback(
+		() => Math.min(14400, (session.durationSeconds ?? 0) + getElapsedSeconds()),
+		[getElapsedSeconds, session.durationSeconds],
+	);
 	const progress = useCallback(
-		() =>
-			JSON.stringify({
-				sessionId,
-				durationSeconds: Math.min(
-					14400,
-					(session.durationSeconds ?? 0) + getElapsedSeconds(),
-				),
-			}),
-		[getElapsedSeconds, session.durationSeconds, sessionId],
+		() => JSON.stringify({ sessionId, durationSeconds: getTalkSeconds() }),
+		[getTalkSeconds, sessionId],
 	);
 	const saveProgress = useCallback(
 		() =>
@@ -134,80 +155,38 @@ export default function PracticeView({
 		window.addEventListener("pagehide", onPageHide);
 		return () => window.removeEventListener("pagehide", onPageHide);
 	}, [saveProgress]);
-	const call = useRealtimeCall(
-		sessionId,
-		selectedDevice,
-		Boolean(dialog) || settingsOpen || asking,
-		noRush,
-	);
-	const chat = useTutorMessages(sessionId, data.messages, call.captions);
-	const recorder = useAudioRecorder(
-		sessionId,
-		chat.sendMessage,
-		selectedDevice,
-	);
-	const live = channel === "live";
+	const mic = useTutorVoice({
+		available: data.liveAvailable,
+		deviceId: selectedDevice,
+		chat,
+		paused,
+		typing,
+	});
 	// Keep the suggested line in sight while the learner reads it aloud.
 	const lastTutorId = chat.messages
 		.filter((message) => message.role === "assistant")
 		.at(-1)?.id;
-	const busy =
-		saving ||
-		call.status === "ending" ||
-		chat.sending ||
-		recorder.recordingState !== "idle";
+	const busy = saving || mic.busy || mic.holding;
+	// Includes a reply still on its way. Finishing waits until it is saved.
 	const replies = countLearnerReplies(
-		chat.messages.filter(
-			(message) => message.role === "user" && !message.pending,
-		),
+		chat.messages.filter((message) => message.role === "user"),
 	);
-	const { start } = call;
-	const joined = useRef(false);
-
-	useEffect(() => {
-		if (!initialVoice || joined.current) return;
-		joined.current = true;
-		if (consumeVoiceStart(sessionId)) void start();
-		void navigate({
-			to: "/conversation/$sessionId",
-			params: { sessionId },
-			search: {},
-			replace: true,
-		});
-	}, [initialVoice, start, navigate, sessionId]);
-
-	useEffect(() => {
-		if (call.error === "CALL_ENDED") {
-			void queryClient.invalidateQueries({
-				queryKey: trpc.conversation.getSession.queryKey({ sessionId }),
-			});
-		}
-	}, [call.error, queryClient, sessionId, trpc]);
-
-	async function switchChannel(next: TutorChannel) {
-		if (busy || next === channel) return;
-		setSpeakingPrompt(undefined);
-		if (next === "messages") await call.disconnect();
-		setChannel(next);
-		if (next === "live") void call.start();
-	}
-
-	const canSpeak = live && call.status === "live";
+	const canFinish = replies >= FEEDBACK_REPLIES;
+	const canSpeak = mic.handsFree && !chat.draft.trim();
 	const askTutor = (
 		<AskTutor
 			sessionId={sessionId}
 			deviceId={selectedDevice}
 			open={asking}
 			onOpenChange={setAsking}
-			disabled={busy || call.status === "ringing"}
+			disabled={busy}
 			draft={canSpeak ? undefined : chat.draft}
 			composer={composer}
 			onUse={(text) => {
 				if (canSpeak) {
-					call.continueTurn();
 					setSpeakingPrompt({ text, turn: lastTutorId });
 				} else {
-					setChannel("messages");
+					setTyping(true);
 					chat.setDraft(text);
 				}
 				setAsking(false);
@@ -215,21 +194,24 @@ export default function PracticeView({
 		/>
 	);
 
-	async function exit() {
-		if (saving || !dialog) return;
+	// Messages are already saved and the conversation can be resumed, so leaving
+	// needs no confirmation and does not wait for the practice time.
+	function leave() {
+		saveProgress()
+			.then(({ ok }) => {
+				if (!ok) throw new Error();
+				return queryClient.invalidateQueries({
+					queryKey: trpc.practice.getRecentSessions.pathKey(),
+				});
+			})
+			.catch(() => toast.error(t("tutor.leaveError")));
+		void navigate({ to: "/practice/tutor", replace: true });
+	}
+
+	async function finish() {
+		if (saving || chat.sending) return;
 		setSaving(true);
 		try {
-			await call.disconnect();
-			if (!call.saveFailed && !(await call.retrySaves())) {
-				setDialog(null);
-				return;
-			}
-			if (dialog === "leave") {
-				const saved = await saveProgress().catch(() => null);
-				if (!saved?.ok) toast.error(t("tutor.leaveError"));
-				await navigate({ to: "/practice/tutor", replace: true });
-				return;
-			}
 			const response = await fetch(
 				`${env.VITE_SERVER_URL}/api/conversation/finish`,
 				{
@@ -255,220 +237,186 @@ export default function PracticeView({
 				}),
 			]);
 		} catch {
-			toast.error(
-				t(dialog === "leave" ? "tutor.leaveError" : "tutor.finishError"),
-			);
+			toast.error(t("tutor.finishError"));
 		} finally {
 			setSaving(false);
 		}
 	}
 
-	const goal = (
-		<div className="flex items-start gap-3 text-start">
-			<TargetIcon className="mt-0.5 size-6 shrink-0 text-[#0062CC] xl:size-8" />
-			<div className="min-w-0">
-				<h2 className="font-semibold text-[17px] xl:text-2xl">
-					{t("tutor.goal")}
-				</h2>
-				<p className="mt-1 text-[#5B6478] text-[15px] leading-relaxed [overflow-wrap:anywhere] xl:max-w-[34ch] xl:text-xl">
-					{meta.mode === "phone-call"
-						? meta.goals[0]
-						: meta.subtitle || meta.goals[0]}
-				</p>
-				{meta.mode === "roleplay" && (
-					<p className="mt-1 text-sm">
-						{t("tutor.role", {
-							name: tutor.name,
-							role: meta.participants.aiRole,
-						})}
-					</p>
-				)}
-			</div>
-		</div>
-	);
-
 	return (
-		<div className="flex h-dvh min-h-0 flex-col bg-white text-[#172033]">
-			<header className="shrink-0 border-[#172033]/10 border-b">
-				<nav className="mx-auto flex h-16 w-full items-center justify-between gap-2 px-3 sm:grid sm:h-[72px] sm:grid-cols-[minmax(max-content,1fr)_minmax(0,2fr)_minmax(max-content,1fr)] sm:px-8">
-					<button
-						type="button"
-						aria-label={t("practice.title")}
-						onClick={() => setDialog("leave")}
-						disabled={busy}
-						className="flex min-h-10 min-w-9 cursor-pointer items-center gap-1 rounded-lg font-medium text-[17px] hover:text-[#0062CC] disabled:opacity-60 sm:justify-self-start xl:text-xl"
-					>
-						<ChevronLeftIcon className="size-6 rtl:rotate-180" />
-						<span className="hidden sm:inline">{t("practice.title")}</span>
-					</button>
-					<h1
-						className="min-w-0 flex-1 truncate font-semibold text-base tracking-tight sm:text-center sm:text-xl xl:text-2xl"
-						title={meta.title}
-					>
-						{meta.title}
-					</h1>
-					<div className="flex items-center gap-1 sm:gap-2 sm:justify-self-end">
-						<ReportIssueDialog
-							sessionType="conversation"
-							sessionId={sessionId}
+		<div className="isolate flex h-dvh min-h-0 flex-col bg-white">
+			<div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col px-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6">
+				{/* Messages fade out as they scroll under the header. */}
+				<header className="sticky top-0 z-10 flex shrink-0 items-center justify-between gap-3 bg-white px-1 pt-[max(0.75rem,env(safe-area-inset-top))] pb-1 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-6 after:bg-linear-to-b after:from-white after:to-transparent sm:pt-4">
+					<h1 className="sr-only">{meta.title}</h1>
+					<div className="flex min-w-0 items-center gap-2.5">
+						<img
+							src={portrait}
+							alt=""
+							className="size-10 shrink-0 rounded-full object-cover object-top sm:size-11"
+						/>
+						<div className="min-w-0">
+							<p className="font-semibold text-[15px] leading-tight sm:text-base">
+								{tutor.name}
+							</p>
+							<div className="mt-0.5 text-[#5B6478] text-xs">
+								{connecting ? (
+									<output className="flex items-center gap-1">
+										<LoaderIcon className="size-3.5 motion-safe:animate-spin" />
+										{t("tutorMic.connecting")}
+									</output>
+								) : (
+									<PracticeClock getSeconds={getTalkSeconds} />
+								)}
+							</div>
+						</div>
+					</div>
+					<div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+						{askTutor}
+						<DropdownMenu>
+							<Tooltip>
+								<TooltipTrigger asChild>
+									<DropdownMenuTrigger asChild>
+										<button
+											type="button"
+											aria-label={
+												vocabMode === "off"
+													? t("nav.vocabulary")
+													: t(`tutor.${vocabMode}`)
+											}
+											className={cn(
+												"grid size-9 shrink-0 cursor-pointer place-items-center rounded-full outline-none transition-[background-color,color,transform] duration-150 focus-visible:ring-[3px] focus-visible:ring-signal/40 focus-visible:ring-offset-2 motion-safe:active:scale-[0.97] sm:size-10",
+												vocabMode !== "off"
+													? "bg-cobalt text-white hover:bg-cobalt-hover"
+													: "bg-[#EEF1F5] text-[#172033] hover:bg-[#E5EAF2]",
+											)}
+										>
+											<BookmarkIcon className="size-[18px]" />
+										</button>
+									</DropdownMenuTrigger>
+								</TooltipTrigger>
+								<TooltipContent side="bottom">
+									{vocabMode === "off"
+										? t("nav.vocabulary")
+										: t(`tutor.${vocabMode}`)}
+								</TooltipContent>
+							</Tooltip>
+							<DropdownMenuContent side="bottom" align="end">
+								<DropdownMenuRadioGroup
+									value={vocabMode}
+									onValueChange={(value) =>
+										setVocabMode(value as VocabularyMode)
+									}
+								>
+									{(["off", "word", "phrase"] as const).map((mode) => (
+										<DropdownMenuRadioItem key={mode} value={mode}>
+											{t(`tutor.${mode}`)}
+										</DropdownMenuRadioItem>
+									))}
+								</DropdownMenuRadioGroup>
+							</DropdownMenuContent>
+						</DropdownMenu>
+						<ConversationSettingsDrawer
+							open={settingsOpen}
+							mic={mic}
+							onOpenChange={setSettingsOpen}
+							audioDevices={audioDevices}
+							selectedDevice={selectedDevice}
+							setSelectedDevice={setSelectedDevice}
+							autoTranslate={autoTranslate}
+							onAutoTranslateChange={setAutoTranslate}
+							autoPlay={autoPlay}
+							onAutoPlayChange={setAutoPlay}
 						/>
 						<Button
-							aria-label={t("tutor.settings")}
-							variant="ghost"
-							size="icon"
-							className="rounded-xl xl:size-11"
-							onClick={() => setSettingsOpen(true)}
+							disabled={saving || mic.holding}
+							size="default"
+							variant="destructive"
+							className="min-h-9 rounded-full px-3.5 text-sm max-[430px]:size-10 max-[430px]:p-0 sm:min-h-10 sm:px-4"
+							onClick={() => setFinishing(true)}
 						>
-							<SettingsIcon className="size-4 xl:size-5" />
-						</Button>
-						<Button
-							disabled={busy}
-							size="lg"
-							variant="default"
-							onClick={() => setDialog("finish")}
-						>
-							{t("tutor.finish")}
+							<PhoneIcon
+								variant="filled"
+								className="size-4 rotate-135 max-[430px]:size-5"
+							/>
+							<span className="max-[430px]:sr-only">{t("tutor.finish")}</span>
 						</Button>
 					</div>
-				</nav>
-			</header>
-
-			<div className="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] md:px-10 md:py-[clamp(1.5rem,5.4dvh,4rem)] xl:pb-[clamp(2rem,8dvh,5rem)]">
-				<div className="mb-1 flex shrink-0 items-center justify-center gap-3 md:mb-3">
-					<Popover>
-						<PopoverTrigger asChild>
-							<button
-								type="button"
-								aria-label={t("tutor.viewGoal", { name: tutor.name })}
-								className="size-12 shrink-0 rounded-full md:hidden"
-							>
-								<img
-									src={portrait}
-									alt=""
-									className="size-full rounded-full object-cover object-top"
-								/>
-							</button>
-						</PopoverTrigger>
-						<PopoverContent align="start" className="w-[min(90vw,360px)]">
-							<p className="mb-3 font-semibold">{tutor.name}</p>
-							{goal}
-						</PopoverContent>
-					</Popover>
-					<ChannelSwitch
-						value={channel}
-						disabled={busy}
-						onChange={(next) => void switchChannel(next)}
-					/>
-				</div>
+				</header>
 				<Transcript
 					sessionId={sessionId}
 					messages={chat.messages}
-					voice={profile?.voiceModel ?? "aura-2-asteria-en"}
-					live={live || asking || recorder.recordingState !== "idle"}
-					hidden={live && !captions}
-					autoPlay={autoPlay}
+					audio={mic.audio}
+					disabled={busy || mic.recording}
 					autoTranslate={autoTranslate}
 					vocabMode={vocabMode}
+					connecting={connecting}
 				/>
 				<div className="shrink-0 pt-2">
-					{call.saveFailed && (
-						<div
-							role="alert"
-							className="mb-2 flex items-center gap-2 rounded-xl bg-amber-50 p-3 text-amber-900 text-sm"
-						>
-							<span className="flex-1">{t("tutor.saveError")}</span>
-							<Button
-								size="sm"
-								variant="outline"
-								onClick={() => void call.retrySaves()}
-							>
-								{t("tutor.retry")}
-							</Button>
-						</div>
-					)}
-					{live ? (
-						<VoiceControls
-							call={call}
+					{!data.liveAvailable ? (
+						<p role="alert" className="py-5 text-center text-sm">
+							{t("tutor.startError")}
+						</p>
+					) : (
+						<ControlToolbar
+							sessionId={sessionId}
 							name={tutor.name}
-							askTutor={askTutor}
-							noRush={noRush}
-							onNoRushChange={setNoRush}
+							chat={chat}
+							composer={composer}
+							typing={typing}
+							onTypingChange={setTyping}
+							mic={mic}
 							prompt={
 								speakingPrompt?.turn === lastTutorId
 									? speakingPrompt?.text
 									: undefined
 							}
 							onDismissPrompt={() => setSpeakingPrompt(undefined)}
-							captions={captions}
-							onCaptions={() => setCaptions(!captions)}
-							onMessages={() => void switchChannel("messages")}
-							onFinish={() => setDialog("finish")}
-						/>
-					) : (
-						<ControlToolbar
-							sessionId={sessionId}
-							name={tutor.name}
-							chat={chat}
-							askTutor={askTutor}
-							composer={composer}
-							recorder={recorder}
-							vocabMode={vocabMode}
-							setVocabMode={setVocabMode}
 						/>
 					)}
 				</div>
 			</div>
-			<ConversationSettingsDrawer
-				open={settingsOpen}
-				onOpenChange={setSettingsOpen}
-				audioDevices={audioDevices}
-				selectedDevice={selectedDevice}
-				setSelectedDevice={setSelectedDevice}
-				autoTranslate={autoTranslate}
-				onAutoTranslateChange={setAutoTranslate}
-				autoPlay={autoPlay}
-				onAutoPlayChange={setAutoPlay}
-			/>
 			<AlertDialog
-				open={dialog !== null}
+				open={finishing}
 				onOpenChange={(open) => {
-					if (!open && !saving) setDialog(null);
+					if (!open && !saving) setFinishing(false);
 				}}
 			>
 				<AlertDialogContent>
 					<AlertDialogHeader>
 						<AlertDialogTitle>
-							{t(dialog === "leave" ? "tutor.leaveTitle" : "tutor.finishTitle")}
+							{t(canFinish ? "tutor.finishTitle" : "tutor.shortTitle")}
 						</AlertDialogTitle>
 						<AlertDialogDescription>
-							{dialog === "leave"
-								? t("tutor.leaveBody")
-								: replies >= 3
-									? t("tutor.finishBody")
-									: t("tutor.short", { count: 3 - replies })}
+							{canFinish
+								? t("tutor.finishBody")
+								: t("tutor.short", { sent: replies, needed: FEEDBACK_REPLIES })}
 						</AlertDialogDescription>
-						{call.saveFailed && (
-							<p role="alert" className="text-amber-800 text-sm">
-								{t("tutor.unsaved")}
-							</p>
-						)}
 					</AlertDialogHeader>
 					<AlertDialogFooter>
-						<AlertDialogCancel disabled={saving}>
-							{t("practice.cancel")}
+						{!canFinish && (
+							<Button size="lg" variant="outline" onClick={leave}>
+								{t("tutor.leave")}
+							</Button>
+						)}
+						<AlertDialogCancel
+							variant={canFinish ? "outline" : "cobalt"}
+							disabled={saving}
+						>
+							{t("practice.continue")}
 						</AlertDialogCancel>
-						<Button size="lg" disabled={saving} onClick={() => void exit()}>
-							{saving && <LoaderIcon className="motion-safe:animate-spin" />}
-							{t(
-								call.saveFailed
-									? "tutor.discardTurns"
-									: dialog === "leave"
-										? "tutor.leave"
-										: replies >= 3
-											? "tutor.review"
-											: "tutor.finish",
-							)}
-						</Button>
+						{canFinish && (
+							<Button
+								size="lg"
+								disabled={saving || chat.sending}
+								onClick={() => void finish()}
+							>
+								{(saving || chat.sending) && (
+									<LoaderIcon className="motion-safe:animate-spin" />
+								)}
+								{t("tutor.review")}
+							</Button>
+						)}
 					</AlertDialogFooter>
 				</AlertDialogContent>
 			</AlertDialog>

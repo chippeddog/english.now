@@ -13,7 +13,6 @@ import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { FeedbackDialog } from "@/components/app/feedback-dialog";
 import { PanelGroup } from "@/components/dashboard/home/shared";
-import VoicesDialog from "@/components/dashboard/voices-dialog";
 import {
 	FOCUS_AREAS,
 	INTERESTS,
@@ -40,7 +39,6 @@ import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import { SUPPORT_EMAIL } from "@/utils/seo";
 import { useTRPC } from "@/utils/trpc";
-import { VOICE_OPTIONS } from "@/utils/voice";
 
 const VALID_TABS = ["profile", "learning", "billing"] as const;
 type SettingsTab = (typeof VALID_TABS)[number];
@@ -100,7 +98,6 @@ function RouteComponent() {
 	});
 
 	const [activeSheet, setActiveSheet] = useState<ActiveSheet>(null);
-	const [voicesOpen, setVoicesOpen] = useState(false);
 	const [feedbackOpen, setFeedbackOpen] = useState(false);
 	const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 	const [isSigningOut, setIsSigningOut] = useState(false);
@@ -177,9 +174,6 @@ function RouteComponent() {
 	const focusAreas = profile?.focusAreas ?? [];
 	const interests = profile?.interests ?? [];
 	const currentTimezone = profile?.timezone || detectedTimezone;
-	const currentVoice = VOICE_OPTIONS.find(
-		(voice) => voice.id === profile?.voiceModel,
-	);
 
 	const nativeLanguageName = profile?.nativeLanguage
 		? (languageFormatter?.of(profile.nativeLanguage) ??
@@ -414,15 +408,6 @@ function RouteComponent() {
 					onClick={() => setActiveSheet("uiLanguage")}
 				/>
 				<SettingsRow
-					label={t("app:settings.rows.aiVoice")}
-					value={
-						isProfileLoading
-							? loadingValue
-							: (currentVoice?.name ?? t("app:settings.common.notSet"))
-					}
-					onClick={() => setVoicesOpen(true)}
-				/>
-				<SettingsRow
 					label={t("app:settings.rows.timezone")}
 					value={
 						isProfileLoading
@@ -610,7 +595,6 @@ function RouteComponent() {
 			/>
 
 			{/* Shared App Dialogs */}
-			<VoicesDialog open={voicesOpen} onOpenChange={setVoicesOpen} />
 			<FeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} />
 		</div>
 	);

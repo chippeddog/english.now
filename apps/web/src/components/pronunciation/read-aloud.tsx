@@ -561,7 +561,7 @@ export default function ReadAloudMode({
 	return (
 		<div className="space-y-6 pb-[calc(6rem+env(safe-area-inset-bottom))]">
 			<div className="flex items-center justify-between">
-				<h1 className="font-bold font-lyon text-2xl tracking-tight md:text-3xl">
+				<h1 className="font-geist-serif font-normal text-2xl tracking-tight md:text-3xl">
 					{paragraph.topic}
 				</h1>
 			</div>
@@ -575,7 +575,7 @@ export default function ReadAloudMode({
 				{countdownValue != null && (
 					<div className="absolute inset-0 z-20 flex items-center justify-center bg-black/25">
 						<div className="flex size-44 items-center justify-center rounded-full bg-black/45 text-white shadow-2xl">
-							<span className="select-none font-bold font-lyon text-[7rem] leading-none">
+							<span className="select-none font-bold text-[7rem] tabular-nums leading-none">
 								{countdownValue}
 							</span>
 						</div>

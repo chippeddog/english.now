@@ -1,10 +1,10 @@
 "use client";
 
-import { LoaderCircle, XIcon } from "lucide-react";
 import type * as React from "react";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
 import { useTheme } from "@/components/theme-provider";
 import { buttonVariants } from "@/components/ui/button";
+import { LoaderIcon, XIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 /*
@@ -39,7 +39,11 @@ function ToastGlyph({ children }: { children: React.ReactNode }) {
 const toastIcons: ToasterProps["icons"] = {
 	success: (
 		<ToastGlyph>
-			<path className="toast-glyph-stroke" pathLength={1} d="M5 10.5 8.4 14 15 6.75" />
+			<path
+				className="toast-glyph-stroke"
+				pathLength={1}
+				d="M5 10.5 8.4 14 15 6.75"
+			/>
 		</ToastGlyph>
 	),
 	error: (
@@ -61,7 +65,7 @@ const toastIcons: ToasterProps["icons"] = {
 		</ToastGlyph>
 	),
 	loading: (
-		<LoaderCircle
+		<LoaderIcon
 			aria-hidden="true"
 			strokeWidth={2.5}
 			className="size-4 motion-safe:animate-spin"
@@ -118,7 +122,7 @@ const Toaster = ({
 					...classNames,
 					toast: cn(
 						"group/toast flex w-full items-start gap-3 rounded-2xl bg-white p-3 ps-4 font-sans text-ink has-[>[data-icon]]:ps-3",
-						"[box-shadow:var(--toast-shadow)] focus-visible:![box-shadow:var(--toast-shadow)] dark:bg-[#121A2B] dark:text-[#F1F5F9] dark:[--toast-shadow:var(--toast-shadow-dark)]",
+						"focus-visible:![box-shadow:var(--toast-shadow)] [box-shadow:var(--toast-shadow)] dark:bg-[#121A2B] dark:text-[#F1F5F9] dark:[--toast-shadow:var(--toast-shadow-dark)]",
 						"focus-visible:!outline-2 focus-visible:!outline-signal focus-visible:!outline-offset-2",
 						// Only the front toast shows its content while the stack is collapsed.
 						"[&[data-expanded=false][data-front=false]>*]:opacity-0",
@@ -142,7 +146,7 @@ const Toaster = ({
 						classNames?.title,
 					),
 					description: cn(
-						"text-[0.8125rem] text-[#5B6478] leading-[1.125rem] dark:!text-[#94A3B8]",
+						"dark:!text-[#94A3B8] text-[#5B6478] text-[0.8125rem] leading-[1.125rem]",
 						classNames?.description,
 					),
 					actionButton: cn(
@@ -156,7 +160,7 @@ const Toaster = ({
 						classNames?.cancelButton,
 					),
 					closeButton: cn(
-						"absolute -top-2 -start-2 z-10 flex size-5 cursor-pointer items-center justify-center rounded-full bg-white text-[#5B6478] opacity-0 shadow-[0_0_0_1px_rgb(23_32_51/0.1),0_2px_4px_rgb(23_32_51/0.08)] outline-none transition-opacity duration-150",
+						"-top-2 -start-2 absolute z-10 flex size-5 cursor-pointer items-center justify-center rounded-full bg-white text-[#5B6478] opacity-0 shadow-[0_0_0_1px_rgb(23_32_51/0.1),0_2px_4px_rgb(23_32_51/0.08)] outline-none transition-opacity duration-150",
 						"hover:text-ink focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-signal/40 group-hover/toast:opacity-100 [@media(hover:none)]:hidden",
 						"dark:!bg-[#1B2438] dark:!text-[#94A3B8] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.12)]",
 						classNames?.closeButton,

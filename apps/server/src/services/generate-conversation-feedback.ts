@@ -1,13 +1,20 @@
+import { sessionReview } from "@english.now/api/ai/providers";
+import { profileLevelToCefr } from "@english.now/api/lib/cefr";
 import { getOwnedStorageKey, storage } from "@english.now/api/lib/storage";
 import { buildSessionReportPrompt } from "@english.now/api/prompts/conversation/review";
 import { countLearnerReplies } from "@english.now/api/services/call-tutors";
 import { getConversationSessionMeta } from "@english.now/api/services/conversation-mode";
 import {
 	assembleSessionReport,
-	buildSpeechReport,
 	reportTranscript,
 	sessionReportSchema,
+	tooShortReport,
 } from "@english.now/api/services/conversation-report";
+import { loadBank } from "@english.now/api/services/load-mistake-bank";
+import {
+	buildSpeechReport,
+	type SpeechSample,
+} from "@english.now/api/services/speech-report";
 import {
 	and,
 	type ConversationMessage,
@@ -20,18 +27,28 @@ import {
 } from "@english.now/db";
 import { capabilities } from "@english.now/env/server";
 import { generateText, Output } from "ai";
-import { openai } from "../utils/ai";
 import { assessPronunciation } from "./pronunciation-assessment";
+
+/** The report still works without the bank. It only helps to name repeats. */
+async function getKnownPatterns(userId: string) {
+	try {
+		const { bank } = await loadBank(userId);
+		return bank.patterns.slice(0, 20).map(({ name }) => name);
+	} catch (error) {
+		console.error("[feedback] Could not load the mistake bank", error);
+		return [];
+	}
+}
 
 async function assessVoiceMessages(
 	userId: string,
 	messages: ConversationMessage[],
 ) {
-	if (!capabilities.pronunciationAssessment) return buildSpeechReport([]);
+	const samples: SpeechSample[] = [];
+	if (!capabilities.pronunciationAssessment) return samples;
 	// Bound concurrent ffmpeg processes and leave time for the last clips to
 	// finish inside the five-minute worker lease.
 	const deadline = Date.now() + 150_000;
-	const samples = [];
 	for (
 		let index = 0;
 		index < messages.length && Date.now() < deadline;
@@ -45,11 +62,16 @@ async function assessVoiceMessages(
 				try {
 					const audio = await storage.get("audio", key);
 					if (!audio?.length) return;
-					const result = await assessPronunciation(audio, message.content);
+					const result = await assessPronunciation(audio, message.content, {
+						detailed: true,
+					});
 					return {
-						...result,
 						messageId: message.id,
 						referenceText: message.content,
+						fluencyScore: result.spokenFluencyScore,
+						completenessScore: result.completenessScore,
+						prosodyScore: result.prosodyScore,
+						words: result.words,
 					};
 				} catch (error) {
 					// A missing clip must not prevent the learner from getting text feedback.
@@ -63,7 +85,7 @@ async function assessVoiceMessages(
 		);
 		for (const sample of batch) if (sample) samples.push(sample);
 	}
-	return buildSpeechReport(samples);
+	return samples;
 }
 
 export async function generateConversationFeedback(
@@ -101,24 +123,18 @@ export async function generateConversationFeedback(
 		);
 		let review: ConversationReview;
 		if (countLearnerReplies(replies) < 3) {
-			review = {
-				availability: "not_enough_messages",
-				overallScore: null,
-				scores: { grammar: null, vocabulary: null, pronunciation: null },
-				problems: [],
-				tasks: [],
-				stats: { totalProblems: 0, totalTasks: 0 },
-			};
+			review = tooShortReport();
 		} else {
 			const transcript = reportTranscript(messages);
-			const [analysis, speech] = await Promise.all([
+			const knownPatterns = await getKnownPatterns(userId);
+			const [analysis, samples] = await Promise.all([
 				generateText({
-					model: openai("gpt-4o"),
+					...sessionReview,
 					output: Output.object({ schema: sessionReportSchema }),
-					temperature: 0.2,
 					system: buildSessionReportPrompt(
 						session.level,
 						getConversationSessionMeta(session),
+						knownPatterns,
 					),
 					prompt: JSON.stringify(
 						transcript.map(({ turn, role, content, voice }) => ({
@@ -131,7 +147,11 @@ export async function generateConversationFeedback(
 				}),
 				assessVoiceMessages(userId, replies),
 			]);
-			review = assembleSessionReport(transcript, analysis.output, speech);
+			review = assembleSessionReport(
+				transcript,
+				analysis.output,
+				buildSpeechReport(samples, profileLevelToCefr(session.level)),
+			);
 		}
 
 		const now = new Date();

@@ -1,6 +1,6 @@
+import { openai } from "@english.now/api/ai/providers";
 import { generateText, Output } from "ai";
 import { z } from "zod";
-import { openai } from "../utils/ai";
 
 // ─── Schemas ──────────────────────────────────────────────────────────────────
 

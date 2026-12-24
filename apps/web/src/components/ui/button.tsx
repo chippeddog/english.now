@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import { LoaderCircle } from "lucide-react";
 import { Slot as SlotPrimitive } from "radix-ui";
 import * as React from "react";
+import { LoaderIcon } from "@/components/ui/icons";
 
 import { cn } from "@/lib/utils";
 
@@ -62,7 +62,7 @@ function loadingContent(children: React.ReactNode) {
 			<span className="inline-flex min-w-0 items-center gap-[inherit] opacity-0">
 				{children}
 			</span>
-			<LoaderCircle
+			<LoaderIcon
 				aria-hidden="true"
 				strokeWidth={2.5}
 				className="absolute inset-0 m-auto motion-safe:animate-spin"

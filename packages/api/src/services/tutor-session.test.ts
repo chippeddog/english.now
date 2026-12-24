@@ -2,10 +2,9 @@ import type { ConversationSessionContext } from "@english.now/db";
 import { describe, expect, it } from "vitest";
 import { buildConversationSessionFromPayload } from "../prompts/conversation/session";
 import {
-	buildVoiceInstructions,
+	CALL_TUTORS,
 	getCallTutor,
-	getTutorSessionSettings,
-	remainingVoiceSeconds,
+	getSessionTutor,
 	tutorInstructions,
 } from "./call-tutors";
 import { startTutorSchema } from "./start-tutor-session";
@@ -18,7 +17,6 @@ describe("tutor activities", () => {
 		).toEqual({
 			scenario: "books",
 			scenarioType: "topic",
-			channel: "messages",
 		});
 		expect(
 			startTutorSchema.safeParse({ scenario: "  ", scenarioType: "custom" })
@@ -30,6 +28,12 @@ describe("tutor activities", () => {
 				scenarioType: "custom",
 			}).success,
 		).toBe(false);
+	});
+	it("ignores obsolete channel options on older clients", () => {
+		const input = { scenario: "free", scenarioType: "preset" };
+		for (const channel of ["messages", "live"]) {
+			expect(startTutorSchema.parse({ ...input, channel })).toEqual(input);
+		}
 	});
 	it("builds distinct conversations and roleplays from the catalog", () => {
 		for (const item of TUTOR_ACTIVITIES) {
@@ -49,7 +53,6 @@ describe("tutor activities", () => {
 			expect(session.context.systemPrompt).toContain(item.description);
 			if (item.aiRole) {
 				expect(session.context.participants.aiRole).toBe(item.aiRole);
-				expect(activity.opening).toBeTruthy();
 			}
 		}
 	});
@@ -128,53 +131,21 @@ describe("tutor continuity", () => {
 			maxSeconds: 180,
 		},
 	};
-	it("reads the original voice deadline and tutor on legacy calls", () => {
-		const settings = getTutorSessionSettings({
-			context: legacy,
-			tutorId: null,
-			voiceLimitSeconds: null,
-			voiceStartedAt: null,
-		});
-		expect(settings).toMatchObject({
-			tutor: { id: "jack" },
-			startedAt,
-			maxSeconds: 180,
-		});
+	it("resolves legacy tutors but prefers the session selection", () => {
+		expect(getSessionTutor({ context: legacy, tutorId: null }).id).toBe("jack");
+		expect(getSessionTutor({ context: legacy, tutorId: "priya" }).id).toBe(
+			"priya",
+		);
+		expect(getSessionTutor({ context: null, tutorId: null }).id).toBe("emma");
 	});
-	it("prefers the persisted session fields and leaves old text chats untimed", () => {
-		expect(
-			getTutorSessionSettings({
-				context: legacy,
-				tutorId: "priya",
-				voiceLimitSeconds: 600,
-				voiceStartedAt: startedAt,
-			}),
-		).toMatchObject({ tutor: { id: "priya" }, maxSeconds: 600 });
-		expect(
-			getTutorSessionSettings({
-				context: null,
-				tutorId: null,
-				voiceLimitSeconds: null,
-				voiceStartedAt: null,
-			}),
-		).toMatchObject({ tutor: { id: "emma" }, startedAt: null });
+	it("gives every tutor a voice of their own", () => {
+		const voices = CALL_TUTORS.map(({ voice }) => voice);
+		expect(new Set(voices).size).toBe(CALL_TUTORS.length);
 	});
-	it("does not grant additional time on a reconnect or a clock change", () => {
-		const now = (seconds: number) =>
-			new Date(startedAt.getTime() + seconds * 1000);
-		expect(remainingVoiceSeconds(180, null, now(200))).toBe(180);
-		expect(remainingVoiceSeconds(180, startedAt, now(-2))).toBe(180);
-		expect(remainingVoiceSeconds(180, startedAt, now(17.6))).toBe(163);
-		expect(remainingVoiceSeconds(180, startedAt, now(181))).toBe(0);
-	});
-	it("carries tutor, proficiency and prior dialogue into live voice", () => {
-		const base = tutorInstructions(getCallTutor("leo"), "intermediate");
-		const history = [{ role: "user", content: "I like hiking." }];
-		const instructions = buildVoiceInstructions(base, history);
-		expect(instructions).toContain("Leo");
-		expect(instructions).toContain("B1");
-		expect(instructions).toContain(JSON.stringify(history));
-		expect(instructions).toContain("without another greeting");
-		expect(buildVoiceInstructions(base, [])).toContain("Open with");
+	it("keeps the selected personality and level in a speech-friendly prompt", () => {
+		const prompt = tutorInstructions(getCallTutor("leo"), "intermediate");
+		expect(prompt).toContain("Leo");
+		expect(prompt).toContain("B1");
+		expect(prompt).toContain("plain spoken English");
 	});
 });

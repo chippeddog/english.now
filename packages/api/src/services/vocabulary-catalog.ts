@@ -1,4 +1,3 @@
-import { createOpenAI } from "@ai-sdk/openai";
 import {
 	and,
 	db,
@@ -8,13 +7,11 @@ import {
 	word,
 	wordTranslation,
 } from "@english.now/db";
-import { env } from "@english.now/env/server";
 import { generateText, Output } from "ai";
 import { z } from "zod";
+import { languageHelp } from "../ai/providers";
 import { synthesizeSpeech } from "../lib/speech";
 import { storage } from "../lib/storage";
-
-const openai = createOpenAI({ apiKey: env.OPENAI_API_KEY });
 
 // ─── Schemas ─────────────────────────────────────────────────────────────────
 
@@ -57,12 +54,11 @@ export async function validateEnglishWord(raw: string): Promise<boolean> {
 	if (!text || text.length > 100) return false;
 
 	const { output } = await generateText({
-		model: openai("gpt-4o-mini"),
+		...languageHelp,
 		output: Output.object({ schema: englishCheckSchema }),
 		system:
 			"You are a language detector. Determine whether the given text is a valid English word. Respond with isEnglish: true only if it is a real English word. Return false for non-English words, gibberish, numbers-only strings, or random characters.",
 		prompt: `Is this an English word? "${text}"`,
-		temperature: 0,
 	});
 
 	return output?.isEnglish ?? false;
@@ -77,12 +73,11 @@ export async function validateEnglishPhrase(raw: string): Promise<boolean> {
 	if (!text || text.length > 300) return false;
 
 	const { output } = await generateText({
-		model: openai("gpt-4o-mini"),
+		...languageHelp,
 		output: Output.object({ schema: englishCheckSchema }),
 		system:
 			"You are a language detector. Determine whether the given text is a valid English phrase, expression, or idiom. Respond with isEnglish: true only if it is written in English. Return false for non-English text, gibberish, numbers-only strings, or random characters.",
 		prompt: `Is this an English phrase? "${text}"`,
-		temperature: 0,
 	});
 
 	return output?.isEnglish ?? false;
@@ -139,12 +134,11 @@ export async function getOrCreateWord(
 	if (existing) return existing.id;
 
 	const { output: meta } = await generateText({
-		model: openai("gpt-4o-mini"),
+		...languageHelp,
 		output: Output.object({ schema: wordMetadataSchema }),
 		system:
 			"You are an English dictionary. Given a word, provide its definition, an example sentence, part of speech, IPA pronunciation, and CEFR level (A1/A2/B1/B2/C1/C2). Be concise.",
 		prompt: `Word: "${lemma}"`,
-		temperature: 0.3,
 	});
 
 	if (!meta) throw new Error(`Failed to generate metadata for word "${lemma}"`);
@@ -187,12 +181,11 @@ export async function getOrCreatePhrase(
 	if (existing) return existing.id;
 
 	const { output: meta } = await generateText({
-		model: openai("gpt-4o-mini"),
+		...languageHelp,
 		output: Output.object({ schema: phraseMetadataSchema }),
 		system:
 			"You are an English dictionary. Given a phrase or expression, provide its meaning, an example usage in a sentence, IPA pronunciation, and CEFR level (A1/A2/B1/B2/C1/C2). Be concise.",
 		prompt: `Phrase: "${normalized}"`,
-		temperature: 0.3,
 	});
 
 	if (!meta)
@@ -270,11 +263,10 @@ export async function ensureWordTranslation(
 	const langName = getLanguageName(language);
 
 	const { output } = await generateText({
-		model: openai("gpt-4o-mini"),
+		...languageHelp,
 		output: Output.object({ schema: translationSchema }),
 		system: `Translate the English word to ${langName}. Provide the most natural, commonly-used translation.`,
 		prompt: `Translate: "${w.lemma}"`,
-		temperature: 0.3,
 	});
 
 	if (!output) return;
@@ -322,11 +314,10 @@ export async function ensurePhraseTranslation(
 	const langName = getLanguageName(language);
 
 	const { output } = await generateText({
-		model: openai("gpt-4o-mini"),
+		...languageHelp,
 		output: Output.object({ schema: phraseTranslationSchema }),
 		system: `Translate the English phrase/expression to ${langName}. Provide both a natural translation and a literal (word-by-word) translation.`,
 		prompt: `Translate: "${p.text}"`,
-		temperature: 0.3,
 	});
 
 	if (!output) return;

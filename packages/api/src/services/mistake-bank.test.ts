@@ -1,6 +1,7 @@
 import type {
 	BankProgress,
 	ConversationReviewProblem,
+	ConversationReviewSound,
 	ExerciseItem,
 	GrammarSessionItem,
 } from "@english.now/db";
@@ -10,6 +11,7 @@ import {
 	answerBankItem,
 	type BankAnswer,
 	type BankReport,
+	bankItemsInReport,
 	buildMistakeBank,
 } from "./mistake-bank";
 import {
@@ -129,6 +131,7 @@ describe("conversation mistake bank", () => {
 		expect(buildMistakeBank([{ ...report, problems }], [], week, now)).toEqual({
 			patterns: [],
 			phrases: [],
+			sounds: [],
 			focus: [],
 		});
 	});
@@ -231,6 +234,19 @@ describe("conversation mistake bank", () => {
 			bank([...clean, { ...later, date: reviewDate }]).focus[0],
 		).toMatchObject({ mastered: false, due: true, step: 0 });
 	});
+	it("points a phrase card at the phrase, not at everything that changed", () => {
+		const [card] = buildMistakeBank(
+			[{ ...report, problems: [phrase] }],
+			[],
+			week,
+			now,
+		).phrases;
+		expect(card?.gap).toEqual({
+			before: "I need to ",
+			answer: "think it over",
+			after: ".",
+		});
+	});
 	it("schedules a phrase independently and preserves progress when suggested again", () => {
 		const first = { ...report, problems: [phrase] };
 		const [card] = buildMistakeBank([first], [], week, now).phrases;
@@ -251,6 +267,130 @@ describe("conversation mistake bank", () => {
 		);
 		expect(bank.phrases[0]).toMatchObject({ due: false, count: 2 });
 		expect(bank.focus).toHaveLength(0);
+	});
+	const sound = (
+		id: string,
+		...words: string[]
+	): ConversationReviewProblem => ({
+		id,
+		type: "pronunciation",
+		title: "/θ/",
+		phoneme: "th",
+		heardAs: "t",
+		sourceText: words.join(", "),
+		suggestedText: words.join(", "),
+		explanation: "Put your tongue between your teeth.",
+		severity: "medium",
+		pronunciationTargets: words.map((text) => ({
+			text,
+			score: 30,
+			messageId: `${id}-${text}`,
+		})),
+	});
+	const talk = (
+		hours: number,
+		status?: ConversationReviewSound["status"],
+		problems: ConversationReviewProblem[] = [],
+	): BankReport => ({
+		sessionId: `talk-${hours}`,
+		date: new Date(now.getTime() + hours * hour),
+		problems,
+		sounds: status && [
+			{ phoneme: "th", status, score: 50, count: 4, words: [] },
+		],
+	});
+	it("gathers one sound across talks, newest words first, apart from language patterns", () => {
+		const bank = buildMistakeBank(
+			[
+				talk(2, "weak", [sound("b", "three", "Think")]),
+				talk(1, "weak", [
+					sound("a", "think", "health", "both", "thin", "path"),
+				]),
+				talk(0, "weak", [{ ...sound("old", "thick"), phoneme: undefined }]),
+			],
+			[],
+			week,
+			now,
+		);
+		expect(bank.patterns).toEqual([]);
+		expect(bank.focus).toEqual([]);
+		expect(bank.sounds).toHaveLength(1);
+		expect(bank.sounds[0]).toMatchObject({
+			kind: "sound",
+			phoneme: "th",
+			count: 2,
+			due: true,
+			sessionId: "talk-2",
+		});
+		expect(bank.sounds[0]?.words.map(({ text }) => text)).toEqual([
+			"three",
+			"Think",
+			"health",
+			"both",
+			"thin",
+		]);
+	});
+	it("reviews a sound in one spoken task and spaces it like the rest", () => {
+		const first = talk(0, "weak", [sound("a", "think", "three")]);
+		const [item] = buildMistakeBank([first], [], week, now).sounds;
+		if (!item) throw new Error("Missing sound");
+		expect(
+			answerBankItem(item, undefined, { task: "choose", text: "think" }, now),
+		).toBeUndefined();
+		const result = answerBankItem(
+			item,
+			undefined,
+			{ task: "say", remembered: true },
+			now,
+		);
+		if (!result) throw new Error("Answer rejected");
+		expect(result).toMatchObject({ correct: true, finished: true });
+		const saved = { ...result.state, userId: "user", focusWeek: null };
+		expect(buildMistakeBank([first], [saved], week, now).sounds[0]?.due).toBe(
+			false,
+		);
+		// The sound slipped again in a later talk, so the review starts over.
+		const again = talk(1, "weak", [sound("b", "health")]);
+		expect(
+			buildMistakeBank([first, again], [saved], week, now).sounds[0],
+		).toMatchObject({ due: true, count: 2 });
+	});
+	it("retires a sound only when later talks measure it as clear", () => {
+		const first = talk(0, "weak", [sound("a", "think", "three")]);
+		const mastered = (...later: BankReport[]) =>
+			buildMistakeBank([first, ...later], [], week, now).sounds[0]?.mastered;
+		expect(mastered(talk(1, "solid"), talk(2, "solid"))).toBe(true);
+		expect(mastered(talk(1, "solid"))).toBe(false);
+		// Too little speech to judge says nothing either way.
+		expect(mastered(talk(1, "solid"), talk(2, "unclear"), talk(3))).toBe(false);
+		expect(
+			mastered(talk(1, "solid"), talk(2, "inconsistent"), talk(3, "solid")),
+		).toBe(false);
+	});
+	it("ties each correction in a report to its place in the bank", () => {
+		const mine: BankReport = {
+			...later,
+			problems: [
+				past,
+				{ ...past, id: "past-2", sourceText: "I eat it yesterday." },
+				phrase,
+				sound("th", "think", "three"),
+				{ ...past, id: "cosmetic", suggestedText: past.sourceText },
+			],
+		};
+		const bank = buildMistakeBank(
+			[report, mine, talk(5, "weak", [{ ...word, id: "elsewhere" }])],
+			[],
+			week,
+			now,
+		);
+		expect(bank.patterns).toHaveLength(2);
+		const items = bankItemsInReport(mine, bank);
+		expect(items.patterns).toMatchObject([
+			{ name: "Past tense", count: 2, problemIds: ["past", "past-2"] },
+		]);
+		expect(items.phrases).toMatchObject([{ problemIds: ["expression"] }]);
+		expect(items.sounds).toMatchObject([{ problemIds: ["th"] }]);
 	});
 	it("connects grammar drill mistakes into the unified bank and merges shared patterns with conversations", () => {
 		const grammarItem: GrammarSessionItem = {

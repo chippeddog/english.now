@@ -47,8 +47,12 @@ function DrawerOverlay({
 function DrawerContent({
 	className,
 	children,
+	floating,
 	...props
-}: React.ComponentProps<typeof DrawerPrimitive.Content>) {
+}: React.ComponentProps<typeof DrawerPrimitive.Content> & {
+	/** Leaves a gap around a right-hand drawer instead of filling the edge. */
+	floating?: boolean;
+}) {
 	return (
 		<DrawerPortal data-slot="drawer-portal">
 			<DrawerOverlay />
@@ -60,6 +64,9 @@ function DrawerContent({
 					"data-[vaul-drawer-direction=bottom]:inset-x-0 data-[vaul-drawer-direction=bottom]:bottom-0 data-[vaul-drawer-direction=bottom]:mt-24 data-[vaul-drawer-direction=bottom]:max-h-[80vh] data-[vaul-drawer-direction=bottom]:rounded-t-[28px] data-[vaul-drawer-direction=bottom]:shadow-[0_-12px_40px_-12px_rgb(23_32_51/0.22)]",
 					"data-[vaul-drawer-direction=right]:inset-y-0 data-[vaul-drawer-direction=right]:right-0 data-[vaul-drawer-direction=right]:w-3/4 data-[vaul-drawer-direction=right]:border-[rgb(23_32_51/0.08)] data-[vaul-drawer-direction=right]:border-l data-[vaul-drawer-direction=right]:sm:max-w-sm",
 					"data-[vaul-drawer-direction=left]:inset-y-0 data-[vaul-drawer-direction=left]:left-0 data-[vaul-drawer-direction=left]:w-3/4 data-[vaul-drawer-direction=left]:border-[rgb(23_32_51/0.08)] data-[vaul-drawer-direction=left]:border-r data-[vaul-drawer-direction=left]:sm:max-w-sm",
+					// The panel starts and ends its slide past the gap, fully off screen.
+					floating &&
+						"overflow-hidden [--initial-transform:calc(100%+0.75rem)] data-[vaul-drawer-direction=right]:inset-y-2.5 data-[vaul-drawer-direction=right]:right-2.5 data-[vaul-drawer-direction=right]:w-[calc(100%-1.25rem)] data-[vaul-drawer-direction=right]:rounded-[28px] data-[vaul-drawer-direction=right]:sm:inset-y-3 data-[vaul-drawer-direction=right]:sm:right-3 data-[vaul-drawer-direction=right]:sm:max-w-[392px]",
 					className,
 				)}
 				{...props}

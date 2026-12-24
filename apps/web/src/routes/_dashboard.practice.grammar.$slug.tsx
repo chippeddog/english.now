@@ -118,7 +118,7 @@ function GrammarTopicPage() {
 						Back to practice
 					</Button>
 					<div className="rounded-3xl border border-border/50 bg-white p-8 text-center shadow-sm">
-						<h1 className="font-bold font-lyon text-3xl tracking-tight">
+						<h1 className="font-geist-serif font-normal text-3xl tracking-tight">
 							Topic not found
 						</h1>
 						<p className="mx-auto mt-3 max-w-md text-muted-foreground">
@@ -155,7 +155,7 @@ function GrammarTopicPage() {
 										</Badge>
 										<StatusBadge status={selectedTopicStatus} />
 									</div>
-									<h1 className="font-bold font-lyon text-2xl">
+									<h1 className="font-geist-serif font-normal text-2xl">
 										{selectedTopicSummary.title}
 									</h1>
 									<p className="mt-2 max-w-2xl text-muted-foreground">

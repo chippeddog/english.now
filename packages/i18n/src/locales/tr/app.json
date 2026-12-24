@@ -7,7 +7,6 @@
 		"vocabulary": "Kelime Bilgisi",
 		"settings": "Ayarlar",
 		"preferences": "Tercihler",
-		"voices": "Sesler",
 		"signOut": "Çıkış Yap",
 		"more": "Daha fazla",
 		"language": "Dil",
@@ -53,7 +52,7 @@
 		},
 		"tutor": {
 			"title": "Bir eğitmenle pratik yapın",
-			"subtitle": "Canlı sesli aramada yüksek sesle konuşun ve İngilizceniz hakkında anında geri bildirim alın."
+			"subtitle": "Yapay zekâ eğitmeniyle rol yaparak, derslerle ve günlük sohbetlerle pratik yap."
 		},
 		"today": {
 			"title": "Bugün",
@@ -341,7 +340,7 @@
 		"title": "Pro'ya Yükselt",
 		"description": "<highlight>{{count}}+</highlight> öğrenciye katılın ve akıcılık yolculuğunuza bugün başlayın.",
 		"features": {
-			"conversations": "Sınırsız AI konuşmaları",
+			"conversations": "Yapay zekâyla sınırsız sohbet ve rol yapma",
 			"feedback": "Gelişmiş AI geri bildirimi",
 			"vocabulary": "Tam kelime kütüphanesi",
 			"learningPath": "Kişiselleştirilmiş öğrenme yolu",
@@ -356,13 +355,6 @@
 		"startTrial": "7 Günlük Ücretsiz Deneme Başlat",
 		"legal": "Devam ederek, <terms>Hizmet Şartlarımızı</terms>, <privacy>Gizlilik</privacy> ve <refund>İade ve İptal Politikamızı</refund> kabul etmiş olursunuz.",
 		"subscriptionSuccess": "Abonelik başarılı"
-	},
-	"voicesDialog": {
-		"title": "AI Sesini Seç",
-		"description": "AI konuşmaları ve telaffuz pratiği için sesi seçin",
-		"loading": "Yükleniyor…",
-		"updated": "Ses güncellendi",
-		"updateError": "Ses güncellenemedi"
 	},
 	"pronunciation": {
 		"title": "Telaffuz Pratiği",
@@ -515,6 +507,14 @@
 		"moduleProgress": "{{talked}} dakika konuştunuz. Modülü tamamlamak için {{remaining}} dakika daha konuşun."
 	},
 	"tutor": {
+		"settings": "Pratik ayarları",
+		"finish": "Bitir",
+		"finishTitle": "Pratik bitsin mi?",
+		"finishBody": "Eğitmenin dil bilgini ve kelime bilgini, ses kaydı varsa telaffuzunu da değerlendirecek.",
+		"review": "Geri bildirim al",
+		"shortTitle": "Biraz daha devam edelim mi?",
+		"short": "Geri bildirim {{needed}} yanıttan sonra hazırlanır. Şu ana kadar: {{sent}}. İstersen şimdi çıkıp daha sonra devam edebilirsin.",
+		"leave": "Çık",
 		"try": "Şöyle diyebilirsin",
 		"listen": "Dinle",
 		"stop": "Oynatmayı durdur",
@@ -524,11 +524,11 @@
 		"discard": "Kaydı sil",
 		"recordError": "Ses kaydedilemedi. Mikrofon erişimini kontrol et.",
 		"transcribeError": "Kayıt anlaşılamadı. Tekrar dene veya yazarak gir.",
-		"hint": "İpucu"
+		"hint": "İpucu",
+		"message": "{{name}} için mesaj…",
+		"goal": "Hedefin"
 	},
 	"tutorHelp": {
-		"noRush": "Acele yok",
-		"wait": "“Bitirdim”e dokunana kadar öğretmenin bekler.",
 		"done": "Bitirdim",
 		"ask": "Kendi dilinde sor",
 		"title": "Kendi dilinde soru sor",
@@ -542,13 +542,32 @@
 		"again": "Başka soru",
 		"practice": "Sesli dene",
 		"insert": "Yanıta ekle",
-		"paused": "Arama mikrofonu duraklatıldı"
+		"paused": "Mikrofon duraklatıldı"
+	},
+	"tutorSettings": {
+		"handsFreeHelp": "Düğmeyi basılı tutmadan konuş. Pratiğe döndüğünde mikrofon açılır.",
+		"autoPlay": "Yanıtları sesli oku",
+		"autoTranslate": "Yanıtları otomatik çevir",
+		"microphone": "Mikrofon",
+		"speed": "Konuşma hızı"
+	},
+	"tutorMic": {
+		"type": "Yanıt yaz…",
+		"typeButton": "Yaz",
+		"voiceButton": "Konuş",
+		"recording": "Kaydediliyor",
+		"handsFree": "Eller serbest",
+		"hold": "Konuşmak için basılı tut",
+		"release": "Göndermek için bırak",
+		"cancel": "Silmek için bırak",
+		"delete": "Sil",
+		"send": "Gönder",
+		"connecting": "Bağlanıyor…",
+		"starting": "Mikrofon açılıyor…",
+		"processing": "İşleniyor…",
+		"full": "Kayıt sınırına ulaşıldı"
 	},
 	"call": {
-		"entryTitle": "Bir eğitmeni ara",
-		"entryDescription": "Canlı sesli aramada konuşma pratiği yapın",
-		"pickerTitle": "Bir eğitmeni ara",
-		"pickerSubtitle": "Gerçek zamanlı sesli aramada bir eğitmenle yüksek sesle konuşun. Telefonu kapattığınızda, İngilizceniz hakkında bir inceleme alırsınız.",
 		"backToPractice": "Pratiğe geri dön",
 		"myTutor": "Eğitmenim",
 		"tutorSaveError": "Seçimin kaydedilemedi. Tekrar bir eğitmen seç.",
@@ -561,42 +580,16 @@
 			"leo": "İş ve mülakat koçu"
 		},
 		"chooseTutor": "Eğitmenini seç",
+		"hearVoice": "Sesi dinle: {{name}}",
+		"voiceError": "Ses oynatılamadı. Tekrar dene.",
 		"chooseTopic": "Ne hakkında konuşmak istersiniz?",
-		"anyTopic": "Herhangi bir şey",
-		"callTutor": "{{name}}'i ara",
-		"starting": "Arama başlatılıyor...",
-		"startError": "Arama başlamadı. Birazdan tekrar deneyin.",
-		"freeLimitCaption": "Ücretsiz plan aramaları en fazla {{minutes}} dakika sürer.",
-		"proLimitCaption": "Aramalar en fazla {{minutes}} dakika sürer.",
-		"headphonesTip": "Kulaklıklar en net sesi verir.",
-		"phoneCall": "Telefon görüşmesi",
-		"calling": "Aranıyor...",
-		"tapToCall": "Aramayı başlat",
-		"startCall": "Aramayı başlat",
 		"youAreSpeaking": "Konuşuyorsunuz",
 		"listening": "Dinleniyor",
 		"speaking": "{{name}} konuşuyor",
 		"muted": "Sessizsiniz",
-		"timeLeft": "{{time}} kaldı",
-		"endingSoon": "30 saniye kaldı. {{name}} aramayı sonlandıracak.",
 		"mute": "Sessize al",
 		"unmute": "Sesi aç",
-		"captions": "Altyazılar",
-		"captionsEmpty": "Konuşurken altyazılar burada görünür.",
-		"help": "Yardım et",
-		"end": "Bitir",
-		"callEnded": "Arama sona erdi",
-		"preparingReview": "İncelemeniz hazırlanıyor...",
-		"callAgain": "Tekrar ara",
-		"endCall": "Aramayı bitir",
-		"seeReview": "İncelemenizi görün",
-		"errors": {
-			"MIC_DENIED": "Mikrofon engellendi. Tarayıcı ayarlarında mikrofon erişimine izin verin, ardından tekrar arayın.",
-			"CALL_ENDED": "Bu arama zaten sona erdi.",
-			"TIME_EXPIRED": "Bu aramanın süresi doldu.",
-			"UNAVAILABLE": "Arama bağlanamadı. İnternet bağlantınızı kontrol edin ve tekrar deneyin.",
-			"CONNECTION_LOST": "Arama kesildi. Kaldığınız yerden devam etmek için tekrar arayın."
-		}
+		"preparingReview": "İncelemeniz hazırlanıyor..."
 	},
 	"grammar": {
 		"title": "Dilbilgisi",

@@ -1,5 +1,4 @@
 import {
-	conversationMessage,
 	conversationSession,
 	conversationSuggestion,
 	db,
@@ -9,12 +8,7 @@ import {
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { buildConversationSessionFromPayload } from "../prompts/conversation";
-import {
-	CALL_TUTORS,
-	getCallMaxSeconds,
-	getCallTutor,
-	tutorInstructions,
-} from "./call-tutors";
+import { CALL_TUTORS, getCallTutor, tutorInstructions } from "./call-tutors";
 import { consumePracticeSession } from "./feature-gating";
 import { releaseFeatureUsage } from "./feature-usage";
 import { resolveTutorActivity } from "./tutor-activities";
@@ -22,7 +16,6 @@ import { resolveTutorActivity } from "./tutor-activities";
 export const startTutorSchema = z.object({
 	// Older clients send an explicit tutor for this session only.
 	tutorId: z.enum(CALL_TUTORS.map(({ id }) => id)).optional(),
-	channel: z.enum(["messages", "live"]).default("messages"),
 	scenario: z.string().trim().min(1).max(200),
 	scenarioType: z.enum(["topic", "roleplay", "preset", "custom"]),
 });
@@ -59,17 +52,6 @@ export async function startTutorSession(
 	const level = profile?.level ?? "beginner";
 	const config = buildConversationSessionFromPayload(activity, level);
 	const sessionId = crypto.randomUUID();
-	const initialMessage =
-		input.channel === "live"
-			? null
-			: {
-					id: crypto.randomUUID(),
-					role: "assistant" as const,
-					content:
-						input.scenarioType === "preset" && input.scenario === "free"
-							? tutor.greetingExample
-							: (activity.opening ?? config.greeting),
-				};
 	const { consumed, access } = await consumePracticeSession(
 		userId,
 		"conversation_session",
@@ -79,7 +61,6 @@ export async function startTutorSession(
 				scenario: activity.scenario,
 				mode: config.mode,
 				tutorId: tutor.id,
-				channel: input.channel,
 			},
 		},
 	);
@@ -90,29 +71,22 @@ export async function startTutorSession(
 			cause: access,
 		});
 	}
-	const maxSeconds = getCallMaxSeconds(access.isPro);
+
 	try {
-		await db.transaction(async (tx) => {
-			const now = new Date();
-			await tx.insert(conversationSession).values({
-				id: sessionId,
-				userId,
-				level,
-				tutorId: tutor.id,
-				voiceLimitSeconds: maxSeconds,
-				createdAt: now,
-				updatedAt: now,
-				scenario: config.sessionLabel,
-				mode: config.mode,
-				context: {
-					...config.context,
-					systemPrompt: `${tutorInstructions(tutor, level)}\n\n${config.context.systemPrompt}`,
-				},
-			});
-			if (initialMessage)
-				await tx
-					.insert(conversationMessage)
-					.values({ sessionId, ...initialMessage, createdAt: now });
+		const now = new Date();
+		await db.insert(conversationSession).values({
+			id: sessionId,
+			userId,
+			level,
+			tutorId: tutor.id,
+			createdAt: now,
+			updatedAt: now,
+			scenario: config.sessionLabel,
+			mode: config.mode,
+			context: {
+				...config.context,
+				systemPrompt: `${tutorInstructions(tutor, level)}\n\n${config.context.systemPrompt}`,
+			},
 		});
 	} catch (error) {
 		await releaseFeatureUsage({
@@ -127,7 +101,5 @@ export async function startTutorSession(
 		tutorId: tutor.id,
 		scenario: config.scenario,
 		level,
-		initialMessage,
-		maxSeconds,
 	};
 }

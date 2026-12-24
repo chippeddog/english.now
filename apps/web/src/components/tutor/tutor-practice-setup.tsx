@@ -1,7 +1,4 @@
-import {
-	getCallMaxSeconds,
-	getCallTutor,
-} from "@english.now/api/services/call-tutors";
+import { getCallTutor } from "@english.now/api/services/call-tutors";
 import {
 	TUTOR_ACTIVITIES,
 	type TutorActivityInput,
@@ -20,11 +17,10 @@ import {
 	RefreshIcon,
 	TargetIcon,
 } from "@/components/ui/icons";
+import { unlockTutorAudio } from "@/hooks/use-tutor-audio";
 import { isFreePracticeLimitError } from "@/lib/feature-gating";
-import { requestVoiceStart } from "@/lib/tutor-voice-start";
 import { cn } from "@/lib/utils";
 import { useTRPC } from "@/utils/trpc";
-import { ChannelSwitch, type TutorChannel } from "./channel-switch";
 
 type TopicTab = "topics" | "roleplays" | "custom";
 type Activity = {
@@ -43,7 +39,6 @@ export function TutorPracticeSetup() {
 	const posthog = usePostHog();
 	const { openDialog } = useUpgradeDialog();
 	const { data: profile } = useQuery(trpc.profile.get.queryOptions());
-	const [channel, setChannel] = useState<TutorChannel>("live");
 	const [tab, setTab] = useState<TopicTab>("topics");
 	const [selection, setSelection] = useState<Activity>();
 	const [custom, setCustom] = useState("");
@@ -109,7 +104,6 @@ export function TutorPracticeSetup() {
 				posthog.capture("conversation_started", {
 					session_id: sessionId,
 					tutor_id: tutorId,
-					channel: variables.channel,
 					scenario_type: variables.scenarioType,
 				});
 				void queryClient.invalidateQueries({
@@ -121,11 +115,9 @@ export function TutorPracticeSetup() {
 				void queryClient.invalidateQueries({
 					queryKey: trpc.practice.getRecentSessions.pathKey(),
 				});
-				if (variables.channel === "live") requestVoiceStart(sessionId);
 				await navigate({
 					to: "/conversation/$sessionId",
 					params: { sessionId },
-					search: variables.channel === "live" ? { voice: true } : {},
 				});
 			},
 			onError: (error) => {
@@ -177,8 +169,9 @@ export function TutorPracticeSetup() {
 					onSubmit={(event) => {
 						event.preventDefault();
 						if (locked) return openDialog();
-						if (!start.isPending && input.scenario)
-							start.mutate({ ...input, channel });
+						if (start.isPending || !input.scenario) return;
+						unlockTutorAudio();
+						start.mutate(input);
 					}}
 				>
 					<fieldset disabled={start.isPending} className="min-w-0">
@@ -288,20 +281,7 @@ export function TutorPracticeSetup() {
 							</>
 						)}
 					</fieldset>
-					<div className="mt-auto flex flex-col items-center gap-2 md:gap-3 md:pt-2">
-						<ChannelSwitch
-							value={channel}
-							disabled={start.isPending}
-							onChange={setChannel}
-						/>
-						<p className="text-center text-[#5B6478] text-sm">
-							{channel === "live"
-								? t("tutor.liveLimit", {
-										minutes:
-											getCallMaxSeconds(access.data?.isPro ?? false) / 60,
-									})
-								: t("tutor.messagesTip")}
-						</p>
+					<div className="mt-4 flex flex-col items-center gap-2 md:gap-3 md:pt-2">
 						{start.isError && !isFreePracticeLimitError(start.error) && (
 							<p role="alert" className="text-center text-red-700 text-sm">
 								{t(

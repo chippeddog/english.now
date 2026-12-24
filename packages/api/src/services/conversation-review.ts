@@ -1,23 +1,26 @@
 import {
+	and,
 	type ConversationFeedback,
 	type ConversationReview,
-	type ConversationReviewAttempt,
 	type ConversationReviewProblem,
 	type ConversationReviewProblemType,
 	type ConversationReviewStatus,
-	type ConversationReviewTask,
 	type ConversationSession,
 	conversationFeedback,
 	conversationMessage,
-	conversationReviewAttempt,
 	conversationSession,
 	db,
+	desc,
 	eq,
+	isNull,
+	lt,
+	sql,
 } from "@english.now/db";
 import { FREE_CONVERSATION_PREVIEW_CORRECTIONS } from "@english.now/shared/feature-limit-config";
 import { TRPCError } from "@trpc/server";
-import { getTutorSessionSettings } from "./call-tutors";
+import { getSessionTutor } from "./call-tutors";
 import { getReportAccessSummary } from "./feature-gating";
+import { criterionOf } from "./report-criteria";
 
 function toReviewStatus(
 	status: string | null | undefined,
@@ -26,52 +29,6 @@ function toReviewStatus(
 	if (status === "failed") return "failed";
 	if (status === "generating") return "processing";
 	return "pending";
-}
-
-function createLegacyTask(
-	problem: ConversationReviewProblem,
-): ConversationReviewTask {
-	if (problem.type === "pronunciation") {
-		const target =
-			problem.pronunciationTargets?.[0]?.text ?? problem.suggestedText;
-		return {
-			id: `legacy-task-${problem.id}`,
-			problemId: problem.id,
-			type: "pronunciation",
-			taskType: "pronunciation-drill",
-			prompt: `Repeat "${target}" and try to score 75 or higher.`,
-			payload: {
-				practiceText: target,
-				pronunciationTarget: target,
-				targetScore: 75,
-				hint: problem.explanation,
-			},
-		};
-	}
-
-	return {
-		id: `legacy-task-${problem.id}`,
-		problemId: problem.id,
-		type: problem.type,
-		taskType:
-			problem.type === "grammar"
-				? "repeat-correction"
-				: problem.sourceText === problem.suggestedText
-					? "swap-word"
-					: "rephrase",
-		prompt:
-			problem.type === "grammar"
-				? "Say the improved sentence once."
-				: "Use the stronger wording once in your own voice.",
-		payload: {
-			sourceText: problem.sourceText,
-			suggestedText: problem.suggestedText,
-			practiceText: problem.suggestedText,
-			vocabularyItems: problem.vocabularyItems,
-			phraseToSave:
-				problem.type === "vocabulary" ? problem.suggestedText : undefined,
-		},
-	};
 }
 
 export function buildLegacyConversationReview(
@@ -148,7 +105,6 @@ export function buildLegacyConversationReview(
 		});
 
 	const problems = [...correctionProblems, ...suggestionProblems];
-	const tasks = problems.map(createLegacyTask);
 
 	return {
 		availability: "ready",
@@ -159,11 +115,7 @@ export function buildLegacyConversationReview(
 			pronunciation: feedback.pronunciationScore ?? null,
 		},
 		problems,
-		tasks,
-		stats: {
-			totalProblems: problems.length,
-			totalTasks: tasks.length,
-		},
+		stats: { totalProblems: problems.length },
 	};
 }
 
@@ -204,55 +156,7 @@ function getResolvedReview(input: {
 	};
 }
 
-export function calculateConversationPracticeProgress(
-	review: ConversationReview | null,
-	attempts: ConversationReviewAttempt[],
-) {
-	const tasks = review?.tasks ?? [];
-	const totals = {
-		totalTasks: tasks.length,
-		practicedTasks: 0,
-		completedTasks: 0,
-		skippedTasks: 0,
-		byType: {
-			grammar: { total: 0, practiced: 0, completed: 0, skipped: 0 },
-			vocabulary: { total: 0, practiced: 0, completed: 0, skipped: 0 },
-			pronunciation: { total: 0, practiced: 0, completed: 0, skipped: 0 },
-		},
-	};
-
-	const attemptMap = new Map(
-		attempts.map((attempt) => [attempt.taskId, attempt]),
-	);
-
-	for (const task of tasks) {
-		const bucket = totals.byType[task.type];
-		bucket.total += 1;
-		const attempt = attemptMap.get(task.id);
-		if (!attempt) continue;
-
-		if (attempt.status === "skipped") {
-			totals.skippedTasks += 1;
-			bucket.skipped += 1;
-			continue;
-		}
-
-		totals.practicedTasks += 1;
-		bucket.practiced += 1;
-
-		if (attempt.status === "completed") {
-			totals.completedTasks += 1;
-			bucket.completed += 1;
-		}
-	}
-
-	return totals;
-}
-
-/**
- * Include a native rephrase alongside the highest priority mistake when possible.
- * Only the corresponding tasks are available, with full totals for the preview.
- */
+/** Include an upgrade alongside the highest priority mistake when possible. */
 export function previewProblems(
 	all: ConversationReviewProblem[],
 	maxProblems = FREE_CONVERSATION_PREVIEW_CORRECTIONS,
@@ -268,19 +172,63 @@ export function previewProblems(
 	return problems;
 }
 
+/** Scores and measurements stay open. The preview limits the corrections. */
 export function limitReviewForPreview(
 	review: ConversationReview,
 	maxProblems: number,
 ): ConversationReview {
 	const problems = previewProblems(review.problems, maxProblems);
-	const keptProblemIds = new Set(problems.map((problem) => problem.id));
+	const shown = new Set(problems.map((problem) => problem.id));
+	const sounds = new Set(problems.map((problem) => problem.phoneme));
+	const hidden: ConversationReview["stats"]["hidden"] = {};
+	for (const problem of review.problems) {
+		if (shown.has(problem.id)) continue;
+		const criterion = criterionOf(problem);
+		hidden[criterion] = (hidden[criterion] ?? 0) + 1;
+	}
+	if (review.sayMore?.length) hidden.development = review.sayMore.length;
 
 	return {
 		...review,
 		problems,
-		tasks: review.tasks.filter((task) => keptProblemIds.has(task.problemId)),
-		stats: review.stats,
+		sayMore: undefined,
+		speech: review.speech && {
+			...review.speech,
+			// The example words would give away the sounds in hidden corrections.
+			sounds: review.speech.sounds?.map((sound) =>
+				sound.status === "solid" || sounds.has(sound.phoneme)
+					? sound
+					: { ...sound, words: [] },
+			),
+		},
+		stats: { ...review.stats, hidden },
 	};
+}
+
+/** The report before this one, so the learner can see what moved. */
+async function getPreviousScores(session: ConversationSession) {
+	// Older reports scored other things, so their numbers don't compare.
+	if (session.review?.version !== 2) return null;
+	const [previous] = await db
+		.select({
+			date: conversationSession.createdAt,
+			scores: sql<
+				ConversationReview["scores"]
+			>`${conversationSession.review}->'scores'`,
+		})
+		.from(conversationSession)
+		.where(
+			and(
+				eq(conversationSession.userId, session.userId),
+				eq(conversationSession.reviewStatus, "completed"),
+				isNull(conversationSession.deletedAt),
+				lt(conversationSession.createdAt, session.createdAt),
+				sql`${conversationSession.review}->>'version' = '2'`,
+			),
+		)
+		.orderBy(desc(conversationSession.createdAt))
+		.limit(1);
+	return previous ?? null;
 }
 
 export async function getConversationReviewData(input: {
@@ -307,51 +255,41 @@ export async function getConversationReviewData(input: {
 		});
 	}
 
-	const [messages, attempts, reportAccess, legacyFeedbackRows] =
+	const [messages, reportAccess, legacyFeedbackRows, previous] =
 		await Promise.all([
 			db
 				.select()
 				.from(conversationMessage)
 				.where(eq(conversationMessage.sessionId, input.sessionId))
 				.orderBy(conversationMessage.createdAt),
-			db
-				.select()
-				.from(conversationReviewAttempt)
-				.where(eq(conversationReviewAttempt.sessionId, input.sessionId)),
 			getReportAccessSummary(input.userId),
 			db
 				.select()
 				.from(conversationFeedback)
 				.where(eq(conversationFeedback.sessionId, input.sessionId))
 				.limit(1),
+			getPreviousScores(session),
 		]);
 
-	const legacyFeedback = legacyFeedbackRows[0] ?? null;
 	const { review: fullReview, reviewStatus } = getResolvedReview({
 		session,
-		legacyFeedback,
+		legacyFeedback: legacyFeedbackRows[0] ?? null,
 	});
 	const review =
 		fullReview && reportAccess.locked
 			? limitReviewForPreview(fullReview, FREE_CONVERSATION_PREVIEW_CORRECTIONS)
 			: fullReview;
-	const visibleTasks = new Set(review?.tasks.map((t) => t.id));
-	const visibleAttempts = attempts.filter((a) => visibleTasks.has(a.taskId));
 
 	return {
 		session: {
 			...session,
-			tutorId: getTutorSessionSettings(session).tutor.id,
-			review,
+			tutorId: getSessionTutor(session).id,
+			review: null, // The stored report can hold more than a preview allows.
 		},
 		messages,
 		review,
 		reviewStatus,
-		attempts: visibleAttempts,
-		practiceProgress: calculateConversationPracticeProgress(
-			review,
-			visibleAttempts,
-		),
+		previous,
 		reportAccess,
 	};
 }

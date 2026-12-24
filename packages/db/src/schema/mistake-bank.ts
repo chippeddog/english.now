@@ -9,7 +9,12 @@ import {
 } from "drizzle-orm/pg-core";
 import { user } from "./auth";
 
-export type BankSourceType = "conversation" | "grammar" | "journey" | "lesson";
+export type BankSourceType =
+	| "conversation"
+	| "grammar"
+	| "journey"
+	| "lesson"
+	| "pronunciation";
 
 // Activities own the examples. Keep only the schedule and unfinished round here.
 export const bankProgress = pgTable(

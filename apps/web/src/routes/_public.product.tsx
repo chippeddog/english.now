@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import {
-	CallDemo,
 	ConversationDemo,
 	FeedbackDemo,
+	HandsFreeDemo,
 	HeroProductShot,
 	LessonPathDemo,
 	ProgressDemo,
@@ -32,7 +32,7 @@ const DAY_STEPS = [
 	{
 		id: "speak",
 		title: "Speak",
-		description: "Use it in a conversation, a call, or out loud.",
+		description: "Practice in conversation or read aloud.",
 	},
 	{
 		id: "fix",
@@ -259,9 +259,9 @@ function ProductPage() {
 					</FeatureRow>
 
 					<FeatureRow
-						title="Voice calls with a tutor"
-						description="Call an AI tutor and talk in real time, like a phone call. Live captions help you follow along, and the tutor speaks at your level."
-						demo={<CallDemo />}
+						title="Speak at your own pace"
+						description="Hold to talk or turn on hands-free practice. Your tutor reads each reply aloud."
+						demo={<HandsFreeDemo />}
 					>
 						<ul
 							className={`divide-y border-y ${RULE} divide-[rgba(23,32,51,0.08)]`}
@@ -280,7 +280,7 @@ function ProductPage() {
 							))}
 						</ul>
 						<p className="mt-4 text-[#5B6478] text-sm leading-[1.55]">
-							Calls last up to 3 minutes on Free and up to 20 minutes on Pro.
+							Your spoken and typed replies appear together in one transcript.
 						</p>
 					</FeatureRow>
 

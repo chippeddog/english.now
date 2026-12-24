@@ -475,22 +475,6 @@ export function StreakDrawer({
 		return map;
 	}, [monthActivity]);
 
-	const activeDaysCount = useMemo(() => {
-		let count = 0;
-		for (const seconds of secondsByDate.values()) {
-			if (seconds > 0) count += 1;
-		}
-		return count;
-	}, [secondsByDate]);
-
-	const totalMonthSeconds = useMemo(() => {
-		let total = 0;
-		for (const seconds of secondsByDate.values()) {
-			total += seconds;
-		}
-		return total;
-	}, [secondsByDate]);
-
 	const weekdayLabels = useMemo(() => {
 		const formatter = new Intl.DateTimeFormat(language, { weekday: "short" });
 		return WEEKDAY_REFERENCE_DATES.map((date) => formatter.format(date));
@@ -537,7 +521,7 @@ export function StreakDrawer({
 
 	return (
 		<Drawer direction="right" open={open} onOpenChange={onOpenChange}>
-			<DrawerContent className="overflow-hidden data-[vaul-drawer-direction=right]:inset-y-2.5 data-[vaul-drawer-direction=right]:right-2.5 data-[vaul-drawer-direction=right]:w-[calc(100%-1.25rem)] data-[vaul-drawer-direction=right]:rounded-[28px] data-[vaul-drawer-direction=right]:border-l data-[vaul-drawer-direction=right]:sm:inset-y-3 data-[vaul-drawer-direction=right]:sm:right-3 data-[vaul-drawer-direction=right]:sm:max-w-[392px]">
+			<DrawerContent floating>
 				{streak > 0 ? (
 					<div
 						aria-hidden="true"
@@ -702,17 +686,6 @@ export function StreakDrawer({
 								})}
 							</div>
 						)}
-
-						<div className="mt-4 flex items-center justify-between border-[rgba(23,32,51,0.07)] border-t pt-3 text-xs">
-							<span className="font-medium text-[#5B6478] tabular-nums">
-								{t("profile.streak.activeDays", { count: activeDaysCount })}
-							</span>
-							<span className="font-medium text-[#172033] tabular-nums">
-								{t("profile.streak.totalThisMonth", {
-									time: formatDuration(totalMonthSeconds, t),
-								})}
-							</span>
-						</div>
 					</div>
 				</div>
 			</DrawerContent>

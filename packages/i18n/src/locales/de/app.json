@@ -7,7 +7,6 @@
 		"vocabulary": "Wortschatz",
 		"settings": "Einstellungen",
 		"preferences": "Präferenzen",
-		"voices": "Stimmen",
 		"signOut": "Abmelden",
 		"more": "Mehr",
 		"language": "Sprache",
@@ -53,7 +52,7 @@
 		},
 		"tutor": {
 			"title": "Mit einem Tutor üben",
-			"subtitle": "Sprechen Sie laut in einem Live-Sprachanruf und erhalten Sie sofortiges Feedback zu Ihrem Englisch."
+			"subtitle": "Übe mit einem KI-Tutor in Rollenspielen, Lektionen und Alltagsgesprächen."
 		},
 		"today": {
 			"title": "Heute",
@@ -341,7 +340,7 @@
 		"title": "Upgrade auf Pro",
 		"description": "Schließe dich <highlight>{{count}}+</highlight> Lernenden an und beginne noch heute deine Reise zur Sprachbeherrschung.",
 		"features": {
-			"conversations": "Unbegrenzte KI-Unterhaltungen",
+			"conversations": "Unbegrenzte Gespräche und Rollenspiele mit KI",
 			"feedback": "Erweitertes KI-Feedback",
 			"vocabulary": "Vollständige Wortschatzbibliothek",
 			"learningPath": "Personalisierter Lernpfad",
@@ -356,13 +355,6 @@
 		"startTrial": "7-tägige kostenlose Testversion starten",
 		"legal": "Indem du fortfährst, stimmst du unseren <terms>Nutzungsbedingungen</terms>, <privacy>Datenschutz</privacy> und <refund>Rückerstattungs- & Stornierungsrichtlinien</refund> zu.",
 		"subscriptionSuccess": "Abonnement erfolgreich"
-	},
-	"voicesDialog": {
-		"title": "KI-Stimme wählen",
-		"description": "Wähle die Stimme für KI-Unterhaltungen und Ausspracheübungen",
-		"loading": "Laden…",
-		"updated": "Stimme aktualisiert",
-		"updateError": "Fehler beim Aktualisieren der Stimme"
 	},
 	"pronunciation": {
 		"title": "Ausspracheübung",
@@ -515,6 +507,14 @@
 		"moduleProgress": "Du hast {{talked}} Minuten gesprochen. Sprich noch {{remaining}} Minuten, um das Modul abzuschließen."
 	},
 	"tutor": {
+		"settings": "Übungseinstellungen",
+		"finish": "Beenden",
+		"finishTitle": "Übung beenden?",
+		"finishBody": "Dein Tutor bewertet Grammatik und Wortschatz sowie die Aussprache, sofern Audio vorhanden ist.",
+		"review": "Feedback erhalten",
+		"shortTitle": "Noch ein bisschen weitersprechen?",
+		"short": "Feedback gibt es ab {{needed}} Antworten. Bisher: {{sent}}. Du kannst auch jetzt gehen und später weitermachen.",
+		"leave": "Verlassen",
 		"try": "Du könntest sagen",
 		"listen": "Anhören",
 		"stop": "Wiedergabe stoppen",
@@ -524,11 +524,11 @@
 		"discard": "Aufnahme löschen",
 		"recordError": "Aufnahme fehlgeschlagen. Prüfe den Mikrofonzugriff.",
 		"transcribeError": "Aufnahme nicht verstanden. Versuch es erneut oder tippe den Text ein.",
-		"hint": "Tipp"
+		"hint": "Tipp",
+		"message": "Nachricht an {{name}}…",
+		"goal": "Dein Ziel"
 	},
 	"tutorHelp": {
-		"noRush": "Ohne Eile",
-		"wait": "Dein Tutor wartet, bis du auf „Fertig“ tippst.",
 		"done": "Fertig",
 		"ask": "In deiner Sprache fragen",
 		"title": "Frag in deiner eigenen Sprache",
@@ -542,13 +542,32 @@
 		"again": "Weitere Frage",
 		"practice": "Laut üben",
 		"insert": "Antwort ergänzen",
-		"paused": "Anrufmikrofon pausiert"
+		"paused": "Mikro pausiert"
+	},
+	"tutorSettings": {
+		"handsFreeHelp": "Sprich, ohne die Taste gedrückt zu halten. Das Mikrofon wird aktiv, wenn du zur Übung zurückkehrst.",
+		"autoPlay": "Antworten vorlesen",
+		"autoTranslate": "Automatisch übersetzen",
+		"microphone": "Mikrofon",
+		"speed": "Sprechgeschwindigkeit"
+	},
+	"tutorMic": {
+		"type": "Schreiben…",
+		"typeButton": "Tippen",
+		"voiceButton": "Sprechen",
+		"recording": "Aufnahme läuft",
+		"handsFree": "Freisprechen",
+		"hold": "Zum Sprechen halten",
+		"release": "Zum Senden loslassen",
+		"cancel": "Zum Löschen loslassen",
+		"delete": "Löschen",
+		"send": "Senden",
+		"connecting": "Verbindung wird hergestellt…",
+		"starting": "Mikro startet…",
+		"processing": "Verarbeitung…",
+		"full": "Aufnahmelimit erreicht"
 	},
 	"call": {
-		"entryTitle": "Einen Tutor anrufen",
-		"entryDescription": "Sprechen Sie in einem Live-Sprachanruf",
-		"pickerTitle": "Einen Tutor anrufen",
-		"pickerSubtitle": "Sprechen Sie laut mit einem Tutor in einem Echtzeit-Sprachanruf. Wenn Sie auflegen, erhalten Sie eine Überprüfung Ihres Englisch.",
 		"backToPractice": "Zurück zum Üben",
 		"myTutor": "Mein Tutor",
 		"tutorSaveError": "Die Auswahl konnte nicht gespeichert werden. Wählen Sie Ihren Tutor erneut aus.",
@@ -561,42 +580,16 @@
 			"leo": "Beruf und Bewerbung"
 		},
 		"chooseTutor": "Wählen Sie Ihren Tutor",
+		"hearVoice": "Stimme von {{name}} anhören",
+		"voiceError": "Die Stimme konnte nicht abgespielt werden. Versuchen Sie es noch einmal.",
 		"chooseTopic": "Worüber möchten Sie sprechen?",
-		"anyTopic": "Alles",
-		"callTutor": "{{name}} anrufen",
-		"starting": "Anruf wird gestartet...",
-		"startError": "Der Anruf konnte nicht gestartet werden. Versuchen Sie es in einem Moment erneut.",
-		"freeLimitCaption": "Anrufe im kostenlosen Plan dauern bis zu {{minutes}} Minuten.",
-		"proLimitCaption": "Anrufe dauern bis zu {{minutes}} Minuten.",
-		"headphonesTip": "Kopfhörer bieten den klarsten Klang.",
-		"phoneCall": "Telefonanruf",
-		"calling": "Anrufen...",
-		"tapToCall": "Anruf starten",
-		"startCall": "Anruf starten",
 		"youAreSpeaking": "Sie sprechen",
 		"listening": "Zuhören",
 		"speaking": "{{name}} spricht",
 		"muted": "Sie sind stummgeschaltet",
-		"timeLeft": "{{time}} übrig",
-		"endingSoon": "Noch 30 Sekunden. {{name}} wird den Anruf beenden.",
 		"mute": "Stummschalten",
 		"unmute": "Stummschaltung aufheben",
-		"captions": "Untertitel",
-		"captionsEmpty": "Untertitel erscheinen hier, während Sie sprechen.",
-		"help": "Hilf mir",
-		"end": "Beenden",
-		"callEnded": "Anruf beendet",
-		"preparingReview": "Ihre Überprüfung wird vorbereitet...",
-		"callAgain": "Erneut anrufen",
-		"endCall": "Anruf beenden",
-		"seeReview": "Ihre Überprüfung ansehen",
-		"errors": {
-			"MIC_DENIED": "Das Mikrofon ist blockiert. Erlauben Sie den Mikrofonzugriff in Ihren Browsereinstellungen und rufen Sie erneut an.",
-			"CALL_ENDED": "Dieser Anruf wurde bereits beendet.",
-			"TIME_EXPIRED": "Dieser Anruf hat die Zeit überschritten.",
-			"UNAVAILABLE": "Der Anruf konnte nicht verbunden werden. Überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
-			"CONNECTION_LOST": "Der Anruf wurde unterbrochen. Rufen Sie zurück, um dort fortzufahren, wo Sie aufgehört haben."
-		}
+		"preparingReview": "Ihre Überprüfung wird vorbereitet..."
 	},
 	"grammar": {
 		"title": "Grammatik",

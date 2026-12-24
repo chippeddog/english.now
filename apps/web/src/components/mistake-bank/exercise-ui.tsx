@@ -51,7 +51,13 @@ export function Original({ item }: { item: Item }) {
 				)}
 			</p>
 			<p id="exercise-quote" lang="en" dir="ltr" className={sentence}>
-				“{item.kind === "phrase" ? item.source : <Slip item={item} />}”
+				“
+				{item.kind === "phrase" ? (
+					item.source
+				) : (
+					<Slip source={item.source} correction={item.correction} />
+				)}
+				”
 			</p>
 		</div>
 	);
@@ -65,7 +71,7 @@ export function Writing({
 	clearError,
 }: {
 	item: Item;
-	task: Exclude<Exercise["task"], "speak"> | "retry";
+	task: Exclude<Exercise["task"], "speak" | "say"> | "retry";
 	pending?: boolean;
 	submit: (text: string) => void;
 	clearError?: () => void;
@@ -210,5 +216,53 @@ export function Attempt({ text }: { text: string }) {
 				{text}
 			</p>
 		</div>
+	);
+}
+
+/** How well the learner did, when only they can tell. */
+export function Rating({
+	question,
+	disabled,
+	pending,
+	rate,
+}: {
+	question: string;
+	disabled?: boolean;
+	pending?: boolean;
+	rate: (remembered: boolean) => void;
+}) {
+	const { t } = useTranslation("app");
+	const [rated, setRated] = useState<boolean>();
+	const group = useRef<HTMLFieldSetElement>(null);
+	useEffect(() => {
+		group.current?.scrollIntoView({ block: "nearest" });
+	}, []);
+	return (
+		<fieldset ref={group} className="scroll-mb-6" disabled={disabled}>
+			<legend className="mb-3 font-medium">{question}</legend>
+			<div className="grid grid-cols-2 gap-3">
+				{[false, true].map((remembered) => (
+					<Button
+						key={String(remembered)}
+						size="lg"
+						variant={remembered ? "cobalt" : "outline"}
+						className={
+							remembered
+								? primary
+								: "h-auto min-h-12 cursor-pointer whitespace-normal px-3 text-base"
+						}
+						onClick={() => {
+							setRated(remembered);
+							rate(remembered);
+						}}
+					>
+						{pending && rated === remembered && (
+							<Loader2 className="motion-safe:animate-spin" />
+						)}
+						{t(remembered ? "bank.remembered" : "bank.again")}
+					</Button>
+				))}
+			</div>
+		</fieldset>
 	);
 }

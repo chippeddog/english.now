@@ -8,6 +8,24 @@ interface RateLimitOptions {
 	byIp?: boolean;
 }
 
+export async function countRequest(key: string, windowMs: number) {
+	const now = Date.now();
+	const windowStart = new Date(now - (now % windowMs));
+
+	const result = await db
+		.insert(rateLimits)
+		.values({ key, windowStart, count: 1 })
+		.onConflictDoUpdate({
+			target: [rateLimits.key, rateLimits.windowStart],
+			set: { count: sql`${rateLimits.count} + 1` },
+		})
+		.returning({ count: rateLimits.count });
+
+	const count = result[0]?.count ?? 1;
+
+	return { count, retryAfterMs: windowMs - (now % windowMs) };
+}
+
 export function rateLimit({
 	max,
 	windowMs,
@@ -23,25 +41,12 @@ export function rateLimit({
 		}
 
 		const key = `${identity}:${c.req.path}`;
-		const now = Date.now();
-		const windowStart = new Date(now - (now % windowMs));
-
-		const result = await db
-			.insert(rateLimits)
-			.values({ key, windowStart, count: 1 })
-			.onConflictDoUpdate({
-				target: [rateLimits.key, rateLimits.windowStart],
-				set: { count: sql`${rateLimits.count} + 1` },
-			})
-			.returning({ count: rateLimits.count });
-
-		const count = result[0]?.count ?? 1;
+		const { count, retryAfterMs } = await countRequest(key, windowMs);
 
 		c.header("X-RateLimit-Limit", String(max));
 		c.header("X-RateLimit-Remaining", String(Math.max(0, max - count)));
 
 		if (count > max) {
-			const retryAfterMs = windowMs - (now % windowMs);
 			c.header("Retry-After", String(Math.ceil(retryAfterMs / 1000)));
 			return c.json({ error: "Rate limit exceeded" }, 429);
 		}

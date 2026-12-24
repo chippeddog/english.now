@@ -27,10 +27,10 @@
 			},
 			"skills": {
 				"title": "Parler, écouter, grammaire, vocabulaire. Enseigné correctement.",
-				"description": "Jeux de rôle et appels vocaux avec un tuteur IA, plus les leçons et exercices qui font que l'anglais reste.",
+				"description": "Pratiquez avec un tuteur IA grâce à des jeux de rôle, des leçons et des conversations du quotidien.",
 				"chips": {
 					"roleplays": "Jeux de rôle",
-					"calls": "Appels vocaux",
+					"calls": "Pratique orale avec l’IA",
 					"pronunciation": "Prononciation",
 					"grammar": "Grammaire",
 					"vocabulary": "Vocabulaire",
@@ -164,7 +164,7 @@
 					"Retours et corrections IA complets",
 					"Pratique du vocabulaire illimitée",
 					"Parcours d'apprentissage personnalisé",
-					"Appels vocaux IA de 20 minutes"
+					"Conversations et jeux de rôle illimités avec l’IA"
 				]
 			},
 			"business": {

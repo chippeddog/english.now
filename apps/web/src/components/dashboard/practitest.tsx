@@ -53,7 +53,7 @@ export default function DailyPracticeTime() {
 			}}
 		>
 			<div className="mt-1 mb-2 flex flex-col gap-0.5 pl-1.5">
-				<div className="font-bold font-lyon text-xl">Daily Speaking Time</div>
+				<div className="font-bold text-xl">Daily Speaking Time</div>
 				{/* <p className="text-muted-foreground text-sm">
 					Try to speak for at least {committedMinutes} minutes each day.
 				</p> */}

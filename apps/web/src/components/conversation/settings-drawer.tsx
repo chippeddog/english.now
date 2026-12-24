@@ -1,22 +1,22 @@
-import {
-	changeLanguage,
-	fallbackLng,
-	languageNames,
-	type SupportedLanguage,
-	supportedLanguages,
-	useTranslation,
-} from "@english.now/i18n";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { TUTOR_SPEEDS } from "@english.now/api/services/speech-speed";
+import { useTranslation } from "@english.now/i18n";
+import { type ReactNode, useId } from "react";
+import { VoiceSwitch } from "@/components/tutor/voice-controls";
 import {
 	Drawer,
 	DrawerClose,
 	DrawerContent,
 	DrawerHeader,
 	DrawerTitle,
+	DrawerTrigger,
 } from "@/components/ui/drawer";
-import { LoaderIcon, VolumeIcon, XIcon } from "@/components/ui/icons";
+import {
+	LanguagesIcon,
+	SettingsIcon,
+	VolumeIcon,
+	WaveformIcon,
+	XIcon,
+} from "@/components/ui/icons";
 import { Label } from "@/components/ui/label";
 import {
 	Select,
@@ -25,30 +25,18 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
-import { useTRPC } from "@/utils/trpc";
-import { VOICE_OPTIONS } from "@/utils/voice";
-
-const NATIVE_LANGUAGES = [
-	{ id: "uk", name: "Ukrainian", flag: "🇺🇦" },
-	{ id: "en", name: "English", flag: "🇬🇧" },
-	{ id: "fr", name: "French", flag: "🇫🇷" },
-	{ id: "es", name: "Spanish", flag: "🇪🇸" },
-	{ id: "de", name: "German", flag: "🇩🇪" },
-	{ id: "pt", name: "Portuguese", flag: "🇵🇹" },
-	{ id: "it", name: "Italian", flag: "🇮🇹" },
-	{ id: "pl", name: "Polish", flag: "🇵🇱" },
-	{ id: "ja", name: "Japanese", flag: "🇯🇵" },
-	{ id: "ko", name: "Korean", flag: "🇰🇷" },
-	{ id: "zh", name: "Chinese", flag: "🇨🇳" },
-	{ id: "ar", name: "Arabic", flag: "🇸🇦" },
-	{ id: "hi", name: "Hindi", flag: "🇮🇳" },
-	{ id: "tr", name: "Turkish", flag: "🇹🇷" },
-] as const;
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
+import type { useTutorVoice } from "@/hooks/use-tutor-voice";
+import { cn } from "@/lib/utils";
 
 type ConversationSettingsDrawerProps = {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
+	mic: ReturnType<typeof useTutorVoice>;
 	audioDevices: MediaDeviceInfo[];
 	selectedDevice: string;
 	setSelectedDevice: (deviceId: string) => void;
@@ -58,9 +46,58 @@ type ConversationSettingsDrawerProps = {
 	onAutoPlayChange: (enabled: boolean) => void;
 };
 
+function SettingSelect({
+	label,
+	value,
+	onChange,
+	disabled,
+	placeholder,
+	children,
+}: {
+	label: string;
+	value: string;
+	onChange: (value: string) => void;
+	disabled?: boolean;
+	placeholder?: string;
+	children: ReactNode;
+}) {
+	const id = useId();
+	const { i18n } = useTranslation("app");
+	return (
+		<div className="space-y-2">
+			<Label className="leading-5" htmlFor={id}>
+				{label}
+			</Label>
+			<div className="flex items-center gap-2">
+				<Select
+					dir={i18n.dir()}
+					value={value}
+					onValueChange={onChange}
+					disabled={disabled}
+				>
+					<SelectTrigger
+						id={id}
+						className="min-h-12 min-w-0 flex-1 rounded-xl border-rule-strong px-3.5 text-start text-[15px] shadow-none hover:bg-mist focus-visible:border-cobalt focus-visible:ring-cobalt/20 [&>[data-slot=select-value]]:min-w-0"
+					>
+						<SelectValue placeholder={placeholder} />
+					</SelectTrigger>
+					<SelectContent
+						position="popper"
+						align="start"
+						className="[&_[role=option]]:wrap-anywhere w-(--radix-select-trigger-width) [&_[role=option]]:min-h-11"
+					>
+						{children}
+					</SelectContent>
+				</Select>
+			</div>
+		</div>
+	);
+}
+
 export default function ConversationSettingsDrawer({
 	open,
 	onOpenChange,
+	mic,
 	audioDevices,
 	selectedDevice,
 	setSelectedDevice,
@@ -69,259 +106,146 @@ export default function ConversationSettingsDrawer({
 	autoPlay,
 	onAutoPlayChange,
 }: ConversationSettingsDrawerProps) {
-	const trpc = useTRPC();
-	const queryClient = useQueryClient();
-	const { i18n } = useTranslation();
-	const { data: profile } = useQuery(trpc.profile.get.queryOptions());
-	const updateProfile = useMutation(
-		trpc.profile.updateProfile.mutationOptions({
-			onSuccess: () => {
-				queryClient.invalidateQueries({
-					queryKey: trpc.profile.get.queryKey(),
-				});
-			},
-		}),
-	);
-
-	const rawInterfaceLang = i18n.resolvedLanguage || i18n.language;
-	const interfaceLang = (
-		supportedLanguages.includes(rawInterfaceLang as SupportedLanguage)
-			? rawInterfaceLang
-			: fallbackLng
-	) as SupportedLanguage;
-	const currentVoice = profile?.voiceModel ?? "aura-2-asteria-en";
-	const voiceSelectValue = useMemo(() => {
-		const match = VOICE_OPTIONS.find((v) => v.id === currentVoice);
-		return match?.id ?? VOICE_OPTIONS[0]?.id ?? currentVoice;
-	}, [currentVoice]);
-	const inputDeviceValue = useMemo(() => {
-		if (!audioDevices.length) return "";
-		const valid = audioDevices.some((d) => d.deviceId === selectedDevice);
-		return valid ? selectedDevice : audioDevices[0].deviceId;
-	}, [audioDevices, selectedDevice]);
-	const [playingVoiceId, setPlayingVoiceId] = useState<string | null>(null);
-	const previewAudioRef = useRef<HTMLAudioElement | null>(null);
-
-	useEffect(() => {
-		return () => {
-			if (previewAudioRef.current) {
-				previewAudioRef.current.pause();
-				previewAudioRef.current = null;
-			}
-		};
-	}, []);
-
-	useEffect(() => {
-		if (!open && previewAudioRef.current) {
-			previewAudioRef.current.pause();
-			previewAudioRef.current.currentTime = 0;
-			previewAudioRef.current = null;
-			setPlayingVoiceId(null);
-		}
-	}, [open]);
-
-	const previewVoice = (voiceId: string) => {
-		if (playingVoiceId === voiceId) return;
-		const voice = VOICE_OPTIONS.find((option) => option.id === voiceId);
-		if (!voice) return;
-
-		if (previewAudioRef.current) {
-			previewAudioRef.current.pause();
-			previewAudioRef.current.currentTime = 0;
-		}
-
-		const audio = new Audio(voice.voiceUrl);
-		previewAudioRef.current = audio;
-		setPlayingVoiceId(voiceId);
-
-		audio.onended = () => {
-			setPlayingVoiceId(null);
-			previewAudioRef.current = null;
-		};
-		audio.onerror = () => {
-			setPlayingVoiceId(null);
-			previewAudioRef.current = null;
-		};
-		audio.play();
-	};
+	const { i18n, t } = useTranslation("app");
+	const helpId = useId();
+	const language = i18n.resolvedLanguage ?? i18n.language;
+	const device =
+		audioDevices.find(({ deviceId }) => deviceId === selectedDevice) ??
+		audioDevices[0];
 
 	return (
-		<Drawer open={open} onOpenChange={onOpenChange} direction="right">
+		<Drawer open={open} onOpenChange={onOpenChange} direction="right" autoFocus>
+			<Tooltip>
+				<TooltipTrigger asChild>
+					<DrawerTrigger asChild>
+						<button
+							type="button"
+							aria-label={t("tutor.settings")}
+							disabled={mic.holding}
+							className={cn(
+								"grid size-9 shrink-0 cursor-pointer place-items-center rounded-full outline-none transition-[background-color,color,transform] duration-150 focus-visible:ring-[3px] focus-visible:ring-signal/40 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 motion-safe:active:scale-[0.97] sm:size-10",
+								open
+									? "bg-cobalt text-white hover:bg-cobalt-hover"
+									: "bg-[#EEF1F5] text-[#172033] hover:bg-[#E5EAF2]",
+							)}
+						>
+							<SettingsIcon className="size-[18px]" />
+						</button>
+					</DrawerTrigger>
+				</TooltipTrigger>
+				<TooltipContent side="bottom">{t("tutor.settings")}</TooltipContent>
+			</Tooltip>
 			<DrawerContent
-				className="flex h-dvh w-full max-w-sm flex-col gap-0 overflow-hidden rounded-none rounded-l-3xl border-black/5 p-0 shadow-2xl sm:max-w-md"
+				floating
+				className="motion-reduce:animate-none"
 				aria-describedby={undefined}
 			>
-				<DrawerHeader className="gap-1.5 border-black/5 border-b px-6 py-5 text-left">
-					<DrawerTitle className="font-semibold text-xl">Settings</DrawerTitle>
+				<DrawerHeader className="shrink-0 flex-row items-center justify-between gap-3 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-4 sm:px-5 sm:pt-5">
+					<DrawerTitle className="text-[22px] tracking-tight">
+						{t("tutor.settings")}
+					</DrawerTitle>
 					<DrawerClose asChild>
 						<button
 							type="button"
-							className="absolute top-4 right-4 flex size-8 items-center justify-center rounded-full bg-neutral-100 text-neutral-500 transition-colors hover:bg-neutral-200 hover:text-neutral-700"
-							aria-label="Close settings"
+							className="-me-1 grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-[#5B6478] outline-none transition-colors hover:bg-black/5 hover:text-ink focus-visible:ring-2 focus-visible:ring-signal/40"
+							aria-label={t("pronunciation.session.settings.close")}
 						>
 							<XIcon className="size-4" />
 						</button>
 					</DrawerClose>
 				</DrawerHeader>
 
-				<div className="flex-1 space-y-6 overflow-y-auto px-6 py-5">
-					<section className="space-y-3">
-						<div>
-							<Label className="font-medium text-sm">Interface language</Label>
-						</div>
-						<Select
-							value={interfaceLang}
-							onValueChange={(value) => {
-								void changeLanguage(value as SupportedLanguage);
-							}}
-						>
-							<SelectTrigger className="w-full rounded-xl border-black/5">
-								<SelectValue />
-							</SelectTrigger>
-							<SelectContent side="bottom" position="popper">
-								{supportedLanguages.map((code) => (
-									<SelectItem key={code} value={code}>
-										{languageNames[code]}
-									</SelectItem>
-								))}
-							</SelectContent>
-						</Select>
-					</section>
-
-					<section className="space-y-3">
-						<div>
-							<Label className="font-medium text-sm">Native language</Label>
-						</div>
-						<Select
-							value={profile?.nativeLanguage ?? ""}
-							disabled={updateProfile.isPending}
-							onValueChange={(value) =>
-								updateProfile.mutate({ nativeLanguage: value })
-							}
-						>
-							<SelectTrigger className="w-full rounded-xl border-black/5">
-								<SelectValue placeholder="Select language" />
-							</SelectTrigger>
-							<SelectContent side="bottom" position="popper">
-								{NATIVE_LANGUAGES.map((lang) => (
-									<SelectItem key={lang.id} value={lang.id}>
-										<span className="flex items-center gap-2">
-											<span>{lang.flag}</span>
-											<span>{lang.name}</span>
-										</span>
-									</SelectItem>
-								))}
-							</SelectContent>
-						</Select>
-					</section>
-
-					<section className="space-y-3">
-						<div>
-							<Label className="font-medium text-sm" htmlFor="input-device">
-								Input device
-							</Label>
-						</div>
-						{audioDevices.length > 0 ? (
-							<Select
-								value={inputDeviceValue}
-								onValueChange={(deviceId) => setSelectedDevice(deviceId)}
+				<div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-5">
+					<section className="overflow-hidden rounded-2xl bg-mist px-4 dark:bg-white/5">
+						<div className="border-ink/10 border-b pt-1.5 pb-3.5 dark:border-white/10">
+							<VoiceSwitch
+								label={
+									<span className="flex items-center gap-3 font-semibold">
+										<WaveformIcon className="size-5 text-cobalt" />
+										{t("tutorMic.handsFree")}
+									</span>
+								}
+								checked={mic.handsFree}
+								onChange={mic.setHandsFree}
+								disabled={!mic.available || mic.busy}
+								className="justify-between text-base dark:text-inherit"
+								description={helpId}
+							/>
+							<p
+								id={helpId}
+								className="-mt-1 ps-8 text-[#5B6478] text-sm leading-5 dark:text-slate-300"
 							>
-								<SelectTrigger
-									id="input-device"
-									className="h-auto w-full rounded-xl border-black/5 py-2.5 text-left [&>span]:line-clamp-2"
+								{t("tutorSettings.handsFreeHelp")}
+							</p>
+						</div>
+						<VoiceSwitch
+							label={
+								<span className="flex items-center gap-3">
+									<VolumeIcon className="size-5 text-[#5B6478]" />
+									{t("tutorSettings.autoPlay")}
+								</span>
+							}
+							checked={autoPlay}
+							onChange={onAutoPlayChange}
+							className="min-h-14 justify-between border-ink/10 border-b py-3 text-[15px] dark:border-white/10 dark:text-inherit"
+						/>
+						<VoiceSwitch
+							label={
+								<span className="flex items-center gap-3">
+									<LanguagesIcon className="size-5 text-[#5B6478]" />
+									{t("tutorSettings.autoTranslate")}
+								</span>
+							}
+							checked={autoTranslate}
+							onChange={onAutoTranslateChange}
+							className="min-h-14 justify-between py-3 text-[15px] dark:text-inherit"
+						/>
+					</section>
+
+					<div className="space-y-4 pt-5 sm:space-y-5 sm:pt-6">
+						<SettingSelect
+							label={t("tutorSettings.microphone")}
+							value={device ? device.deviceId || "system" : ""}
+							disabled={!device || mic.recording}
+							placeholder={t("pronunciation.session.settings.selectMicrophone")}
+							onChange={(id) => setSelectedDevice(id === "system" ? "" : id)}
+						>
+							{audioDevices.map((input, index) => (
+								<SelectItem
+									key={input.deviceId}
+									value={input.deviceId || "system"}
 								>
-									<SelectValue placeholder="Select microphone" />
-								</SelectTrigger>
-								<SelectContent side="bottom" position="popper">
-									{audioDevices.map((device, index) => (
-										<SelectItem key={device.deviceId} value={device.deviceId}>
-											{device.label || `Microphone ${index + 1}`}
-										</SelectItem>
-									))}
-								</SelectContent>
-							</Select>
-						) : (
-							<p className="rounded-2xl border border-black/10 border-dashed px-4 py-3 text-muted-foreground text-sm">
-								No audio devices found. Open settings again after allowing
-								microphone access.
+									<span className="truncate">
+										{input.label ||
+											t("pronunciation.session.settings.microphoneLabel", {
+												count: index + 1,
+											})}
+									</span>
+								</SelectItem>
+							))}
+						</SettingSelect>
+						{!device && (
+							<p className="text-[#5B6478] text-sm">
+								{t("pronunciation.session.settings.noAudioDevices")}
 							</p>
 						)}
-					</section>
-
-					<section className="space-y-3">
-						<div>
-							<Label className="font-medium text-sm" htmlFor="assistant-voice">
-								Message playback voice
-							</Label>
-						</div>
-						<div className="flex items-stretch gap-2">
-							<Select
-								value={voiceSelectValue}
-								disabled={updateProfile.isPending}
-								onValueChange={(voiceId) =>
-									updateProfile.mutate({ voiceModel: voiceId })
-								}
-							>
-								<SelectTrigger
-									id="assistant-voice"
-									className="h-auto min-w-0 flex-1 rounded-xl border-black/5 py-2.5 text-left"
-								>
-									<SelectValue placeholder="Select a voice" />
-								</SelectTrigger>
-								<SelectContent side="bottom" position="popper">
-									{VOICE_OPTIONS.map((voice) => (
-										<SelectItem key={voice.id} value={voice.id}>
-											<span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-												<span aria-hidden>{voice.flag}</span>
-												<span className="font-medium">{voice.name}</span>
-												<span className="text-muted-foreground text-xs">
-													{voice.accent}
-												</span>
-											</span>
-										</SelectItem>
-									))}
-								</SelectContent>
-							</Select>
-							<Button
-								type="button"
-								variant="outline"
-								size="icon"
-								disabled={
-									updateProfile.isPending || playingVoiceId === voiceSelectValue
-								}
-								onClick={() => previewVoice(voiceSelectValue)}
-								className="shrink-0 rounded-xl border-black/5"
-								aria-label={`Preview ${VOICE_OPTIONS.find((v) => v.id === voiceSelectValue)?.name ?? "voice"}`}
-							>
-								{playingVoiceId === voiceSelectValue ? (
-									<LoaderIcon className="size-4 animate-spin" />
-								) : (
-									<VolumeIcon className="size-4" />
-								)}
-							</Button>
-						</div>
-					</section>
-					<hr className="my-5 border-neutral-200 border-dashed" />
-					<section className="flex items-center justify-between">
-						<div>
-							<p className="font-medium text-sm">Auto-translate</p>
-						</div>
-						<Switch
-							aria-label="Auto-translate"
-							checked={autoTranslate}
-							onCheckedChange={onAutoTranslateChange}
-						/>
-					</section>
-					<section className="flex items-center justify-between">
-						<div>
-							<p className="font-medium text-sm">Auto-play audio</p>
-						</div>
-						<Switch
-							aria-label="Auto-play audio"
-							checked={autoPlay}
-							onCheckedChange={onAutoPlayChange}
-						/>
-					</section>
+						<SettingSelect
+							label={t("tutorSettings.speed")}
+							value={String(mic.audio.speed)}
+							onChange={(value) => {
+								const speed = TUTOR_SPEEDS.find(
+									(option) => String(option) === value,
+								);
+								if (speed) mic.audio.changeSpeed(speed);
+							}}
+						>
+							{TUTOR_SPEEDS.map((speed) => (
+								<SelectItem key={speed} value={String(speed)}>
+									{speed.toLocaleString(language)}×
+								</SelectItem>
+							))}
+						</SettingSelect>
+					</div>
 				</div>
 			</DrawerContent>
 		</Drawer>

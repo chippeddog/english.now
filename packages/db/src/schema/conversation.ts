@@ -116,20 +116,32 @@ export type ConversationReviewStatus =
 
 export type ConversationReviewSeverity = "low" | "medium" | "high";
 
+export type ConversationReviewSkill =
+	| "pronunciation"
+	| "vocabulary"
+	| "grammar"
+	| "fluency"
+	| "coherence";
+
+/** The part of a skill that a correction belongs to. */
+export type ConversationReviewCriterion =
+	| "sounds"
+	| "vocabularyRange"
+	| "vocabularyControl"
+	| "grammarAccuracy"
+	| "grammarRange"
+	| "cohesion"
+	| "development";
+
+/** Seconds into a message's own recording. */
+export type ConversationReviewAudioSpan = { start: number; end: number };
+
 /** UTF-16 code unit offsets into `conversation_message.content` for transcript highlighting. */
 export type ConversationReviewTranscriptSpan = {
 	messageId: string;
 	start: number;
 	end: number;
 };
-
-/** Optional practice UX variant for grammar/vocabulary cards. */
-export type ConversationReviewPracticeVariant =
-	| "repeat"
-	| "question-transform"
-	| "fill-blank"
-	| "choose-option"
-	| "personalize";
 
 /** Extended pronunciation target (one weak word / sound). */
 export type ConversationReviewPronunciationTarget = {
@@ -147,24 +159,9 @@ export type ConversationReviewPronunciationTarget = {
 	highlightEndIndex?: number;
 	/** When bundled with other targets, anchor this word in the transcript. */
 	transcriptSpan?: ConversationReviewTranscriptSpan;
+	/** Where the word is spoken, so the learner can replay just that moment. */
+	audio?: ConversationReviewAudioSpan;
 };
-
-/** Inline sentence fragments: plain text or wrong→right pair for review UI. */
-export type ConversationReviewInlineSegment =
-	| { type: "text"; text: string }
-	| {
-			type: "pair";
-			wrong: string;
-			right: string;
-			/** Default: show correction then error. Use `wrong-first` when strike should lead (e.g. ~~our~~ your). */
-			order?: "right-first" | "wrong-first";
-	  };
-
-export type ConversationReviewTaskType =
-	| "repeat-correction"
-	| "swap-word"
-	| "rephrase"
-	| "pronunciation-drill";
 
 export type ConversationReviewTaskStatus =
 	| "practiced"
@@ -184,71 +181,83 @@ export type ConversationReviewProblem = {
 	messageId?: string;
 	vocabularyItems?: string[];
 	pronunciationTargets?: ConversationReviewPronunciationTarget[];
-	/** e.g. Grammar → "Articles"; Vocabulary → "Word choice"; Pronunciation → "Weak sounds". */
+	/** e.g. Grammar → "Articles"; Vocabulary → "Word choice". */
 	skillSubtype?: string;
-	/** Ordered fragments for inline strike + correction UI (grammar & vocabulary). */
-	inlineSegments?: ConversationReviewInlineSegment[];
+	/** Older reports have no criterion. Their type and feedback kind imply it. */
+	criterion?: ConversationReviewCriterion;
+	/** CEFR level of a suggested upgrade. */
+	level?: string;
 	/** Precise highlight range in the transcript when available. */
 	transcriptSpan?: ConversationReviewTranscriptSpan;
-	/** Short line shown on cards (truncated utterance). */
-	contextSnippet?: string;
-	practiceVariant?: ConversationReviewPracticeVariant;
-	/** Vocabulary: extra rephrases (1–2). */
-	alternatives?: string[];
-	/** Pronunciation: short articulation hint. */
-	articulationTip?: string;
+	/** The sound to practice, by its Azure (SAPI) name such as "th". */
+	phoneme?: string;
+	/** The sound Azure heard instead, when one stood out. */
+	heardAs?: string;
 };
 
-export type ConversationReviewTask = {
-	id: string;
-	problemId: string;
-	type: ConversationReviewProblemType;
-	taskType: ConversationReviewTaskType;
-	prompt: string;
-	payload: {
-		sourceText?: string;
-		suggestedText?: string;
-		practiceText?: string;
-		vocabularyItems?: string[];
-		phraseToSave?: string;
-		pronunciationTarget?: string;
-		targetScore?: number;
-		hint?: string;
-		/** Azure-style weak phoneme groups with words to drill (pronunciation review). */
-		phonemeGroups?: Array<{
-			phoneme: string;
-			displayLabel?: string;
-			words: Array<{
-				word: string;
-				score: number;
-				highlightIndex: number;
-				highlightEndIndex?: number;
-			}>;
-		}>;
+/** How reliably the learner produced one sound across the session. */
+export type ConversationReviewSound = {
+	phoneme: string;
+	/** Average accuracy, 0–100. */
+	score: number;
+	/** Times the sound was heard in words that carry it clearly. */
+	count: number;
+	status: "solid" | "inconsistent" | "weak" | "unclear";
+	words: string[];
+};
+
+/** A moment where the learner's flow broke. Offsets point into the message. */
+export type ConversationReviewHesitation = {
+	kind: "pause" | "filler" | "repeat";
+	messageId: string;
+	start: number;
+	end: number;
+	/** Length of a pause. */
+	seconds?: number;
+};
+
+export type ConversationReviewSpeech = {
+	assessedReplies: number;
+	fluency: number;
+	completeness: number;
+	prosody: number;
+	clearWords: Array<{ text: string; score: number }>;
+	/** Everything below was added with the five-skill report. */
+	accuracy?: number;
+	pace?: {
+		wordsPerMinute: number;
+		words: number;
+		/** A comfortable range at the learner's level when they spoke. */
+		low: number;
+		high: number;
 	};
+	sounds?: ConversationReviewSound[];
+	hesitations?: ConversationReviewHesitation[];
 };
 
 export type ConversationReview = {
+	/** 2 = five skills with criteria. Earlier reports leave this out. */
+	version?: 2;
 	availability?: "ready" | "not_enough_messages";
 	strength?: { messageId: string; quote: string; explanation: string };
-	speech?: {
-		assessedReplies: number;
-		fluency: number;
-		completeness: number;
-		prosody: number;
-		clearWords: Array<{ text: string; score: number }>;
-	};
+	speech?: ConversationReviewSpeech;
 	overallScore: number | null;
 	scores: {
 		grammar: number | null;
 		vocabulary: number | null;
 		pronunciation: number | null;
+		fluency?: number | null;
+		coherence?: number | null;
 	};
+	/** A short comment on each criterion the language model assessed. */
+	notes?: Partial<Record<ConversationReviewCriterion, string>>;
+	/** Learner lines that stopped short, with a question that would extend them. */
+	sayMore?: Array<{ messageId: string; quote: string; question: string }>;
 	problems: ConversationReviewProblem[];
-	tasks: ConversationReviewTask[];
 	stats: {
 		totalProblems: number;
-		totalTasks: number;
+		/** Corrections left out of a free preview. Never stored. */
+		hidden?: Partial<Record<ConversationReviewCriterion, number>>;
 	};
 };
 
@@ -309,6 +318,8 @@ export const conversationMessage = pgTable(
 			transcribedFrom?: "voice" | "text";
 			/** Several recorded segments can belong to one learner reply. */
 			voiceReplyId?: string;
+			/** ISO time the turn began. createdAt is when it was saved. */
+			startedAt?: string;
 			processingTime?: number;
 		}>(),
 		createdAt: timestamp("created_at").notNull().defaultNow(),

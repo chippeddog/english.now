@@ -27,10 +27,10 @@
 			},
 			"skills": {
 				"title": "Falar, ouvir, gramática, vocabulário. Ensinados corretamente.",
-				"description": "Role-plays e chamadas de voz com um tutor de IA, além das aulas e exercícios que fazem o novo inglês fixar.",
+				"description": "Pratique com um tutor de IA em simulações, aulas e conversas do dia a dia.",
 				"chips": {
 					"roleplays": "Role-plays",
-					"calls": "Chamadas de voz",
+					"calls": "Prática oral com IA",
 					"pronunciation": "Pronúncia",
 					"grammar": "Gramática",
 					"vocabulary": "Vocabulário",
@@ -164,7 +164,7 @@
 					"Feedback e correções completas da IA",
 					"Prática de vocabulário ilimitada",
 					"Caminho de aprendizado personalizado",
-					"Chamadas de voz com IA de 20 minutos"
+					"Conversas e simulações ilimitadas com IA"
 				]
 			},
 			"business": {

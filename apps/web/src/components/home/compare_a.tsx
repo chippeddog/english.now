@@ -18,7 +18,7 @@ export function Compare() {
 	return (
 		<div className="group mx-auto sm:mt-24">
 			<div className="mb-10 text-center">
-				<h2 className="mb-4 font-bold font-lyon text-4xl tracking-tight md:text-5xl">
+				<h2 className="mb-4 font-geist-serif font-normal text-4xl tracking-tight md:text-5xl">
 					Why does this beat Duolingo
 					<br className="hidden md:block" />
 					and other language apps?

@@ -4,6 +4,8 @@ import {
 	type BankSourceType,
 	bankProgress,
 	type ConversationReviewProblem,
+	type ConversationReviewSound,
+	conversationMessage,
 	conversationSession,
 	curriculumLesson,
 	db,
@@ -19,12 +21,18 @@ import {
 	journeyProgress,
 	lessonAttempt,
 	or,
+	pronunciationAttempt,
+	pronunciationSession,
 	sql,
 } from "@english.now/db";
 import { previewProblems } from "./conversation-review";
 import { getReportAccessSummary } from "./feature-gating";
 import { getUserDayContext, getWeekDayKeys } from "./feature-usage";
-import { type BankReport, buildMistakeBank } from "./mistake-bank";
+import {
+	type BankReport,
+	type BankSound,
+	buildMistakeBank,
+} from "./mistake-bank";
 import {
 	grammarSessionToBankReport,
 	journeyProgressToBankReports,
@@ -47,6 +55,7 @@ export async function loadBank(
 	const includeGrammar = !targetType || targetType === "grammar";
 	const includeJourney = !targetType || targetType === "journey";
 	const includeLesson = !targetType || targetType === "lesson";
+	const includePronunciation = !targetType || targetType === "pronunciation";
 
 	const conversationQuery = db
 		.select({
@@ -59,6 +68,9 @@ export async function loadBank(
 			problems: sql<
 				ConversationReviewProblem[] | null
 			>`${conversationSession.review}->'problems'`,
+			sounds: sql<
+				ConversationReviewSound[] | null
+			>`${conversationSession.review}->'speech'->'sounds'`,
 		})
 		.from(conversationSession)
 		.where(
@@ -134,11 +146,38 @@ export async function loadBank(
 			desc(lessonAttempt.id),
 		);
 
+	const pronunciationQuery = db
+		.select({
+			sessionId: pronunciationSession.id,
+			date: pronunciationSession.completedAt,
+			createdAt: pronunciationSession.createdAt,
+			problems: sql<
+				ConversationReviewProblem[]
+			>`${pronunciationSession.summary}->'soundProblems'`,
+		})
+		.from(pronunciationSession)
+		.where(
+			and(
+				eq(pronunciationSession.userId, userId),
+				eq(pronunciationSession.status, "completed"),
+				source && targetType === "pronunciation"
+					? eq(pronunciationSession.id, source.sessionId)
+					: undefined,
+				isNull(pronunciationSession.deletedAt),
+				sql`${pronunciationSession.summary}->'soundProblems' is not null`,
+			),
+		)
+		.orderBy(
+			desc(pronunciationSession.completedAt),
+			desc(pronunciationSession.id),
+		);
+
 	const [
 		conversationRows,
 		grammarRows,
 		journeyRows,
 		lessonRows,
+		pronunciationRows,
 		progress,
 		access,
 		day,
@@ -164,6 +203,11 @@ export async function loadBank(
 				? lessonQuery.limit(limit)
 				: lessonQuery
 			: Promise.resolve([]),
+		includePronunciation
+			? limit
+				? pronunciationQuery.limit(limit)
+				: pronunciationQuery
+			: Promise.resolve([]),
 		db
 			.select()
 			.from(bankProgress)
@@ -173,7 +217,7 @@ export async function loadBank(
 					source?.key ? eq(bankProgress.itemKey, source.key) : undefined,
 				),
 			),
-		includeConversation
+		includeConversation || includePronunciation
 			? getReportAccessSummary(userId)
 			: Promise.resolve({ locked: false }),
 		getUserDayContext(userId),
@@ -219,7 +263,7 @@ export async function loadBank(
 	const week = getWeekDayKeys(day.dayKey)[0] ?? day.dayKey;
 
 	const conversationReports: BankReport[] = conversationRows.flatMap(
-		({ problems, status, availability, ...report }) => {
+		({ problems, sounds, status, availability, ...report }) => {
 			if (
 				status !== "completed" ||
 				availability === "not_enough_messages" ||
@@ -233,6 +277,7 @@ export async function loadBank(
 					...report,
 					sourceType: "conversation" as const,
 					problems: shown,
+					sounds: sounds ?? undefined,
 					partial: shown.length < problems.length,
 				},
 			];
@@ -268,19 +313,61 @@ export async function loadBank(
 		return report ? [report] : [];
 	});
 
+	// A free reading report shows its score only, so the bank stays quiet too.
+	const pronunciationReports: BankReport[] = access.locked
+		? []
+		: pronunciationRows.map(({ sessionId, date, createdAt, problems }) => ({
+				sourceType: "pronunciation" as const,
+				sessionId,
+				date: date ?? createdAt,
+				problems,
+			}));
+
 	const allReports = [
 		...conversationReports,
 		...grammarReports,
 		...journeyReports,
 		...lessonReports,
+		...pronunciationReports,
 	].sort((a, b) => b.date.getTime() - a.date.getTime());
 
 	return {
 		bank: buildMistakeBank(allReports, progress, week, new Date()),
+		reports: allReports,
 		processing: conversationRows.some(
 			(report) => report.status === "processing",
 		),
 		progress,
 		week,
 	};
+}
+
+/** Add the learner's own recording of each word, so they can hear the slip. */
+export async function withRecordings<T extends BankSound>(sounds: T[]) {
+	const ids = Array.from(
+		new Set(
+			sounds.flatMap(({ words }) => words.flatMap((w) => w.messageId ?? [])),
+		),
+	);
+	// A word was said either in a talk or in a reading.
+	const recordings = ids.length
+		? await Promise.all(
+				[conversationMessage, pronunciationAttempt].map((table) =>
+					db
+						.select({ id: table.id, audioUrl: table.audioUrl })
+						.from(table)
+						.where(inArray(table.id, ids)),
+				),
+			)
+		: [];
+	const urls = new Map(
+		recordings.flat().map(({ id, audioUrl }) => [id, audioUrl]),
+	);
+	return sounds.map(({ words, ...sound }) => ({
+		...sound,
+		words: words.map((word) => ({
+			...word,
+			audioUrl: urls.get(word.messageId ?? "") ?? null,
+		})),
+	}));
 }

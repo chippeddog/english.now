@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LessonExercise, RetryExercise } from "./exercise";
 import { Correction, primary } from "./exercise-ui";
-import { buildLesson, type Item, type Result } from "./lesson";
+import { buildLesson, type Entry, type Result } from "./lesson";
+import { SoundName } from "./say";
 
 type Progress = { current: number; total: number };
 
@@ -79,7 +80,7 @@ export function Practice({
 	items,
 	close,
 }: {
-	items: Item[];
+	items: Entry[];
 	close: () => void;
 }) {
 	// Keep the starting order and revisions stable while individual answers save.
@@ -135,7 +136,7 @@ export function Practice({
 	);
 }
 
-type AnswerRecord = { item: Item; result: Result };
+type AnswerRecord = { item: Entry; result: Result };
 
 function LessonSummary({
 	reviews,
@@ -144,7 +145,7 @@ function LessonSummary({
 	close,
 }: {
 	reviews: AnswerRecord[];
-	missed: Set<Item>;
+	missed: Set<Entry>;
 	review: () => void;
 	close: () => void;
 }) {
@@ -171,7 +172,7 @@ function LessonSummary({
 					<li key={item.key} className="space-y-3 py-6">
 						<div className="flex flex-wrap items-center justify-between gap-2">
 							<h2 dir="auto" className="font-semibold text-lg">
-								{item.name}
+								{item.kind === "sound" ? <SoundName item={item} /> : item.name}
 							</h2>
 							{missed.has(item) ? (
 								<span className="flex items-center gap-1.5 text-[#5B6478] text-sm">
@@ -185,7 +186,7 @@ function LessonSummary({
 								</span>
 							)}
 						</div>
-						<Correction item={item} />
+						{item.kind !== "sound" && <Correction item={item} />}
 						<p className="text-[#5B6478] text-sm">
 							{result.nextReviewAt
 								? t("bank.next", {

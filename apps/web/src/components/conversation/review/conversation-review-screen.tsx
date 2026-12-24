@@ -1,37 +1,166 @@
 import { getCallTutor } from "@english.now/api/services/call-tutors";
 import { getConversationSessionMeta } from "@english.now/api/services/conversation-mode";
+import {
+	inReadingOrder,
+	inTalkOrder,
+} from "@english.now/api/services/report-view";
 import { useTranslation } from "@english.now/i18n";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
-import { useMemo, useRef, useState } from "react";
-import { toast } from "sonner";
-import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
+import { useQuery } from "@tanstack/react-query";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+import { useMemo } from "react";
+import { lessonItems } from "@/components/mistake-bank/lesson";
 import { Button } from "@/components/ui/button";
-import {
-	ChevronLeftIcon,
-	ChevronRightIcon,
-	LoaderIcon,
-	LockIcon,
-	PlusIcon,
-} from "@/components/ui/icons";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-	anchorFeedback,
-	groupFeedback,
-	messageIdForProblemFocus,
-} from "@/lib/conversation-review-ui";
+import { ChevronLeftIcon, ClockIcon, PlusIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import type {
-	ReviewProblem,
+	ReviewMessage,
 	ReviewResponse,
+	ReviewSkill,
 } from "@/types/conversation-review";
 import { useTRPC } from "@/utils/trpc";
-import { ReviewSection } from "./primitives/issue-card-shell";
-import { SpeechSummary } from "./pronunciation-phoneme-drill";
+import { CorrectionDialog } from "./corrections";
+import { Feedback, shownSkills } from "./feedback";
+import { clock, shortDate } from "./format";
 import { ReportAudio } from "./report-audio";
-import { ReviewTaskCard } from "./review-task-card";
-import { ScoreSummary, SessionHeading } from "./session-summary";
-import { TranscriptReviewRail } from "./transcript-review-rail";
+import {
+	type BankEntry,
+	type Place,
+	ReportContext,
+	ReportLink,
+	useReport,
+} from "./report-context";
+import {
+	NoticeCard,
+	PracticeSession,
+	PreparingCard,
+	ScoreCard,
+} from "./score-card";
+import { SkillChip } from "./skills";
+import { ReportTranscript } from "./transcript";
+import { useReportScroll, useSkillInView } from "./use-report-scroll";
+
+const navLink =
+	"flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full text-sm outline-none hover:text-cobalt focus-visible:ring-[3px] focus-visible:ring-signal/40";
+
+function ViewTabs() {
+	const { t } = useTranslation("app");
+	const { view } = useReport();
+	return (
+		<div className="grid grid-cols-2 rounded-full bg-track p-1">
+			{([undefined, "feedback"] as const).map((target) => (
+				<ReportLink
+					key={target ?? "overview"}
+					view={target}
+					aria-current={view === target ? "page" : undefined}
+					className={cn(
+						"flex min-h-9 items-center justify-center rounded-full px-3.5 font-semibold text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-signal/40 sm:px-6",
+						view === target
+							? "bg-white text-ink shadow-[0_1px_2px_rgb(23_32_51/0.12)]"
+							: "text-slate-ink hover:text-ink",
+					)}
+				>
+					{t(`report.${target ?? "overview"}`)}
+				</ReportLink>
+			))}
+		</div>
+	);
+}
+
+/** On small screens, the score card's list of skills shrinks to this bar. */
+function SkillBar({
+	skills,
+	active,
+}: {
+	skills: Array<{ skill: ReviewSkill; score?: number }>;
+	active?: ReviewSkill;
+}) {
+	const { t } = useTranslation("app");
+	return (
+		<nav
+			aria-label={t("report.skillsNav")}
+			className="-mx-4 sm:-mx-6 sticky top-[61px] z-10 mb-6 border-rule border-b bg-white px-4 py-2 sm:px-6 lg:hidden"
+		>
+			<ul className="grid auto-cols-fr grid-flow-col gap-1">
+				{skills.map(({ skill, score }) => (
+					<li key={skill}>
+						<ReportLink
+							view="feedback"
+							id={skill}
+							aria-label={t(`report.skills.${skill}`)}
+							title={t(`report.skills.${skill}`)}
+							aria-current={active === skill ? "location" : undefined}
+							className={cn(
+								"flex min-h-11 items-center justify-center gap-1.5 rounded-xl font-semibold text-sm tabular-nums outline-none focus-visible:ring-[3px] focus-visible:ring-signal/40",
+								active === skill ? "bg-track" : "text-slate-ink",
+							)}
+						>
+							<SkillChip
+								skill={skill}
+								className="size-7 rounded-lg [&_svg]:size-4"
+							/>
+							{score}
+						</ReportLink>
+					</li>
+				))}
+			</ul>
+		</nav>
+	);
+}
+
+function SessionHeading({
+	session,
+	replies,
+	className,
+}: {
+	session: ReviewResponse["session"];
+	replies: ReviewMessage[];
+	className?: string;
+}) {
+	const { t, i18n } = useTranslation("app");
+	const tutor = getCallTutor(session.tutorId);
+	const words = replies.reduce(
+		(sum, { content }) =>
+			sum +
+			(content.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? []).length,
+		0,
+	);
+	return (
+		<header className={className}>
+			<h1 className="max-w-[28ch] text-balance font-geist-serif text-[32px] leading-[1.1] tracking-[-0.03em] [overflow-wrap:anywhere] sm:text-4xl">
+				{getConversationSessionMeta(session).title}
+			</h1>
+			<div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-slate-ink text-sm tabular-nums">
+				<span className="flex items-center gap-2 font-medium text-ink">
+					<img
+						alt=""
+						src={`/images/home/tutor-${tutor.id}.jpg`}
+						className="size-7 rounded-full object-cover object-top"
+					/>
+					{tutor.name}
+				</span>
+				<time dateTime={session.createdAt}>
+					{shortDate(session.createdAt, i18n.language)}
+				</time>
+				{session.durationSeconds ? (
+					<span className="flex items-center gap-1.5">
+						<ClockIcon className="size-4" />
+						{clock(session.durationSeconds)}
+					</span>
+				) : null}
+				{words > 0 && <span>{t("report.words", { count: words })}</span>}
+			</div>
+		</header>
+	);
+}
+
+/** The mistake bank entry behind each correction. */
+function byProblem(entries: BankEntry[] = []) {
+	return new Map(
+		entries.flatMap((entry) =>
+			entry.problemIds.map((id) => [id, entry] as const),
+		),
+	);
+}
 
 export function ConversationReviewScreen({
 	session,
@@ -40,6 +169,8 @@ export function ConversationReviewScreen({
 	error,
 	retrying,
 	onRetry,
+	view: requested,
+	item,
 }: {
 	session: ReviewResponse["session"];
 	messages: ReviewResponse["messages"];
@@ -47,394 +178,210 @@ export function ConversationReviewScreen({
 	error: boolean;
 	retrying: boolean;
 	onRetry: () => void;
+	/** The part of the report that the URL asks for. */
+	view: Place["view"];
+	/** The correction that the URL asks for. */
+	item?: string;
 }) {
 	const { t } = useTranslation("app");
 	const trpc = useTRPC();
-	const queryClient = useQueryClient();
-	const { openDialog } = useUpgradeDialog();
-	const [page, setPage] = useState("report");
-	const [expanded, setExpanded] = useState(false);
-	const [practiceId, setPracticeId] = useState<string>();
-	const root = useRef<HTMLDivElement>(null);
+	const navigate = useNavigate({ from: "/conversation/$sessionId" });
+	const hash = useLocation({ select: (location) => location.hash });
 	const sessionId = session.id;
 	const tutor = getCallTutor(session.tutorId);
-	const meta = getConversationSessionMeta(session);
+	const status = feedback?.reviewStatus;
 	const failed =
 		error ||
-		feedback?.reviewStatus === "failed" ||
-		(feedback?.reviewStatus === "completed" && !feedback.review);
+		status === "failed" ||
+		(status === "completed" && !feedback?.review);
 	const ready =
-		feedback?.reviewStatus === "completed" && !failed ? feedback.review : null;
+		!failed && status === "completed" ? (feedback?.review ?? null) : null;
 	const tooShort = ready?.availability === "not_enough_messages";
 	const review = tooShort ? null : ready;
-	const pending = !failed && !ready;
+	const view = review ? requested : undefined;
+
 	const transcript = useMemo(
 		() =>
 			messages.filter(
-				(m) =>
-					(m.role === "assistant" || m.role === "user") && m.content.trim(),
+				({ role, content }) =>
+					(role === "assistant" || role === "user") && content.trim(),
 			),
 		[messages],
 	);
-	const problems = useMemo(
-		() => anchorFeedback(review?.problems ?? [], transcript),
-		[review, transcript],
-	);
-	const groups = useMemo(() => groupFeedback(problems), [problems]);
-	const taskMap = useMemo(
-		() => new Map(review?.tasks.map((task) => [task.problemId, task])),
-		[review],
-	);
-	const attemptMap = useMemo(
-		() =>
-			new Map(feedback?.attempts.map((attempt) => [attempt.taskId, attempt])),
-		[feedback],
-	);
-	const recordings = useMemo(
-		() => new Map(transcript.map((m) => [m.id, m.audioUrl])),
+	const replies = useMemo(
+		() => transcript.filter(({ role }) => role === "user"),
 		[transcript],
 	);
-	const hidden =
-		!!review &&
-		!!feedback?.reportAccess.locked &&
-		review.stats.totalProblems > problems.length;
-	const saveTask = useMutation(
-		trpc.conversation.saveReviewTaskResult.mutationOptions({
-			scope: { id: sessionId },
-			onSuccess: (result) =>
-				queryClient.setQueryData(
-					trpc.conversation.getReview.queryKey({ sessionId }),
-					result,
+	const problems = useMemo(() => {
+		const all = review?.problems ?? [];
+		return view === "feedback"
+			? inReadingOrder(all)
+			: inTalkOrder(all, replies);
+	}, [review, replies, view]);
+	const skills = useMemo(
+		() => (review ? shownSkills(review, problems) : []),
+		[review, problems],
+	);
+	const { data: bank, isError: bankFailed } = useQuery({
+		...trpc.mistakeBank.session.queryOptions({ sessionId }),
+		enabled: Boolean(review),
+		staleTime: 0,
+		retry: 1,
+	});
+	const { root, goTo } = useReportScroll(view, { view: requested, id: hash });
+	const active = useSkillInView(
+		skills.map(({ skill }) => skill),
+		{ enabled: view === "feedback", hash },
+	);
+	const report = useMemo(
+		() =>
+			review && {
+				sessionId,
+				tutor,
+				view,
+				goTo,
+				review,
+				problems,
+				replies,
+				bank: byProblem(
+					bank && [...bank.patterns, ...bank.phrases, ...bank.sounds],
 				),
-			onError: () => toast.error(t("report.saveError")),
-		}),
+				lesson: bank
+					? lessonItems(bank, { session: sessionId })
+					: bankFailed
+						? []
+						: undefined,
+			},
+		[sessionId, tutor, view, goTo, review, problems, replies, bank, bankFailed],
 	);
 
-	const exercises = [
-		...groups.mistakes,
-		...groups.extra,
-		...groups.rephrases,
-		...groups.pronunciation,
-		...groups.phrases,
-	].flatMap((problem) => {
-		const task = taskMap.get(problem.id);
-		if (!task) return [];
-		const status = attemptMap.get(task.id)?.status;
-		return status === "completed" ? [] : [{ problemId: problem.id, status }];
-	});
-	const next = exercises.find((e) => e.status !== "skipped") ?? exercises[0];
-
-	function startPractice() {
-		if (!next) return;
-		setPracticeId(next.problemId);
-		navigate("report", `feedback-${next.problemId}`);
-	}
-
-	function navigate(next: string, target?: string) {
-		if (
-			next === "report" &&
-			target &&
-			groups.extra.some((p) => target === `feedback-${p.id}`)
-		)
-			setExpanded(true);
-		setPage(next);
-		requestAnimationFrame(() => {
-			const element = target ? document.getElementById(target) : null;
-			element?.focus({ preventScroll: true });
-			(element ?? root.current)?.scrollIntoView({
-				block: element ? "center" : "start",
-			});
-		});
-	}
-	const showTranscript = (id: string) => navigate("transcript", `turn-${id}`);
-	function card(problem: ReviewProblem) {
-		const task = taskMap.get(problem.id);
-		return (
-			<ReviewTaskCard
-				key={problem.id}
-				sessionId={sessionId}
-				open={practiceId === problem.id}
-				onOpenChange={(open) => setPracticeId(open ? problem.id : undefined)}
-				problem={problem}
-				task={task}
-				attempt={task && attemptMap.get(task.id)}
-				saving={saveTask.isPending && saveTask.variables?.taskId === task?.id}
-				onSave={(input) => saveTask.mutate({ sessionId, ...input })}
-				audioUrl={recordings.get(messageIdForProblemFocus(problem) ?? "")}
-				onTranscript={showTranscript}
-			/>
-		);
-	}
-	const mistakesTitle =
-		groups.mistakes.length === 3 ? t("report.topThree") : t("report.mistakes");
-	const sections = [
-		{
-			id: "mistakes",
-			title: mistakesTitle,
-			show: groups.mistakes.length > 0,
-		},
-		{
-			id: "native",
-			title: t("report.rephrases"),
-			show: groups.rephrases.length > 0,
-		},
-		{
-			id: "speech",
-			title: t("tutor.scores.pronunciation"),
-			show: !!review?.speech || groups.pronunciation.length > 0,
-		},
-	].filter((s) => s.show);
-	const hasSummary =
-		review &&
-		(review.overallScore != null ||
-			Object.values(review.scores).some((s) => s != null) ||
-			review.strength);
 	return (
-		<Tabs
-			ref={root}
-			value={page}
-			onValueChange={(value) => navigate(value)}
-			className="min-h-full flex-none bg-[#F5F7FA] pb-16 text-[#172033]"
-		>
-			<nav className="sticky top-0 z-10 border-[#172033]/[0.06] border-b bg-[#F5F7FA]">
-				<div className="mx-auto grid max-w-5xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-3 sm:px-6">
-					<Link
-						to="/practice/tutor"
-						aria-label={t("call.backToPractice")}
-						className="flex min-h-11 min-w-11 items-center justify-center gap-1 justify-self-start rounded-full bg-white text-[#5B6478] text-sm hover:text-[#0062CC] sm:bg-transparent"
-					>
-						<ChevronLeftIcon className="size-5 rtl:rotate-180" />
-						<span className="hidden sm:inline">{t("call.backToPractice")}</span>
-					</Link>
-					<TabsList
+		<ReportContext.Provider value={report}>
+			<ReportAudio>
+				<div ref={root} className="min-h-full shrink-0 bg-white pb-20 text-ink">
+					<nav
 						aria-label={t("report.title")}
-						className="grid h-auto grid-cols-2 rounded-full bg-[#172033]/[0.08] p-1"
+						className="sticky top-0 z-20 border-rule border-b bg-white"
 					>
-						{(["report", "transcript"] as const).map((value) => (
-							<TabsTrigger
-								key={value}
-								value={value}
-								className="min-h-9 cursor-pointer rounded-full px-3 font-semibold text-[#5B6478] text-sm data-[state=active]:bg-white data-[state=active]:text-[#172033] data-[state=active]:shadow-sm sm:px-7"
+						<div className="mx-auto grid min-h-15 max-w-[1168px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-2 sm:px-4">
+							<Link
+								to="/practice/tutor"
+								aria-label={t("call.backToPractice")}
+								className={cn(
+									navLink,
+									"justify-self-start text-slate-ink sm:pe-3",
+								)}
 							>
-								{t(`report.${value}`)}
-							</TabsTrigger>
-						))}
-					</TabsList>
-					<Link
-						to="/practice/tutor"
-						aria-label={t("tutor.new")}
-						className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 justify-self-end rounded-full border border-[#172033]/10 bg-white font-medium text-[#172033] text-sm hover:text-[#0062CC] sm:px-4"
-					>
-						<PlusIcon className="size-[18px]" />
-						<span className="hidden sm:inline">{t("tutor.new")}</span>
-					</Link>
-				</div>
-			</nav>
-			<div className="mx-auto max-w-5xl px-3 pt-6 sm:px-6 sm:pt-8">
-				<SessionHeading
-					title={meta.title}
-					tutor={tutor}
-					duration={session.durationSeconds}
-					messages={transcript}
-				/>
-				<TabsContent value="report" className="mt-0">
-					<ReportAudio>
+								<ChevronLeftIcon className="size-5 rtl:rotate-180" />
+								<span className="hidden md:inline">
+									{t("call.backToPractice")}
+								</span>
+							</Link>
+							{report ? <ViewTabs /> : <span />}
+							<Link
+								to="/practice/tutor"
+								aria-label={t("tutor.new")}
+								className={cn(navLink, "justify-self-end font-medium sm:px-3")}
+							>
+								<PlusIcon className="size-[18px]" />
+								<span className="hidden md:inline">{t("tutor.new")}</span>
+							</Link>
+						</div>
+					</nav>
+					<div className="mx-auto max-w-[1168px] px-4 sm:px-6">
+						{view === "feedback" && (
+							<SkillBar skills={skills} active={active} />
+						)}
 						<div
 							className={cn(
-								"mx-auto grid items-start gap-4 lg:gap-6",
-								hasSummary
-									? "max-w-2xl lg:max-w-none lg:grid-cols-[minmax(0,0.83fr)_minmax(0,1.4fr)]"
-									: "max-w-2xl",
+								"grid items-start gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_1fr] lg:pt-10",
+								view !== "feedback" && "pt-7",
 							)}
 						>
-							{hasSummary && feedback && (
-								<aside className="min-w-0 lg:sticky lg:top-24">
-									<ScoreSummary
-										review={review}
-										progress={feedback.practiceProgress}
-										onPractice={next ? startPractice : undefined}
-										preview={hidden}
-										onTranscript={showTranscript}
+							<SessionHeading
+								session={session}
+								replies={replies}
+								className={cn(view === "feedback" && "max-lg:sr-only")}
+							/>
+							<aside
+								className={cn(
+									"lg:sticky lg:top-[85px] lg:col-start-2 lg:row-span-2 lg:row-start-1",
+									view === "feedback" && "max-lg:hidden",
+								)}
+							>
+								{report ? (
+									<ScoreCard
+										skills={skills}
+										previous={feedback?.previous ?? null}
+										active={active}
+										hidden={
+											feedback?.reportAccess.locked
+												? report.review.stats.totalProblems - problems.length
+												: 0
+										}
 									/>
-									{(groups.mistakes.length > 0 ||
-										groups.rephrases.length > 0) && (
-										<div className="mt-3 flex flex-wrap gap-x-4 px-2">
-											{groups.mistakes.length > 0 && (
-												<Link
-													to="/mistake-bank"
-													className="flex min-h-10 items-center gap-1 font-medium text-[#0062CC] text-sm hover:underline"
-												>
-													{t("bank.open")}
-													<ChevronRightIcon className="size-4 rtl:rotate-180" />
-												</Link>
-											)}
-											{groups.rephrases.length > 0 && (
-												<Link
-													to="/mistake-bank"
-													search={{ tab: "phrases" }}
-													className="flex min-h-10 items-center gap-1 font-medium text-[#0062CC] text-sm hover:underline"
-												>
-													{t("bank.viewDeck")}
-													<ChevronRightIcon className="size-4 rtl:rotate-180" />
-												</Link>
-											)}
-										</div>
-									)}
-									{sections.length > 1 && (
-										<div className="mt-4 hidden px-2 lg:block">
-											{sections.map((s) => (
-												<button
-													type="button"
-													key={s.id}
-													onClick={() =>
-														document
-															.getElementById(s.id)
-															?.scrollIntoView({ block: "start" })
-													}
-													className="flex min-h-11 w-full cursor-pointer items-center justify-between rounded-xl px-3 font-medium text-[#5B6478] text-[15px] hover:bg-white hover:text-[#0062CC]"
-												>
-													{s.title}
-													<ChevronRightIcon className="size-4 rtl:rotate-180" />
-												</button>
-											))}
-										</div>
-									)}
-								</aside>
-							)}
-							<div className="min-w-0 space-y-4 lg:space-y-5">
-								{pending ? (
-									<div aria-live="polite" className="rounded-3xl bg-white p-6">
-										<p className="flex items-center gap-2 font-medium">
-											<LoaderIcon className="size-5 text-[#0062CC] motion-safe:animate-spin" />
-											{t("call.preparingReview")}
-										</p>
-										<div
-											aria-hidden
-											className="my-6 space-y-3 motion-safe:animate-pulse"
-										>
-											<div className="h-7 rounded-full bg-[#EEF1F5]" />
-											<div className="h-4 w-2/3 rounded-full bg-[#EEF1F5]" />
-										</div>
-										<Button
-											variant="outline"
-											onClick={() => navigate("transcript")}
-										>
-											{t("report.openTranscript")}
-										</Button>
-									</div>
-								) : failed || tooShort ? (
-									<ReviewSection
-										title={t(failed ? "tutor.reviewFailed" : "tutor.tooShort")}
-										detail={t(
-											failed ? "tutor.reviewFailedBody" : "tutor.tooShortBody",
-										)}
+								) : failed ? (
+									<NoticeCard
+										title={t("tutor.reviewFailed")}
+										body={t("tutor.reviewFailedBody")}
 									>
-										<div className="mt-5 flex flex-wrap gap-2">
-											{failed && (
-												<Button onClick={onRetry} disabled={retrying}>
-													{retrying && (
-														<LoaderIcon className="size-4 motion-safe:animate-spin" />
-													)}
-													{t("tutor.retry")}
-												</Button>
-											)}
-											<Button
-												variant="outline"
-												onClick={() => navigate("transcript")}
-											>
-												{t("report.openTranscript")}
-											</Button>
-										</div>
-									</ReviewSection>
+										<Button
+											variant="cobalt"
+											size="lg"
+											loading={retrying}
+											onClick={onRetry}
+										>
+											{t("tutor.retry")}
+										</Button>
+									</NoticeCard>
+								) : tooShort ? (
+									<NoticeCard
+										title={t("tutor.tooShort")}
+										body={t("tutor.tooShortBody")}
+									/>
 								) : (
+									<PreparingCard />
+								)}
+							</aside>
+							<div className="min-w-0">
+								{report && view === "feedback" ? (
 									<>
-										{groups.mistakes.length > 0 ? (
-											<ReviewSection id="mistakes" title={mistakesTitle}>
-												{groups.mistakes.map(card)}
-												{expanded && groups.extra.map(card)}
-												{groups.extra.length > 0 && (
-													<button
-														type="button"
-														className="min-h-11 w-full cursor-pointer pt-3 font-medium text-[#0062CC] text-sm"
-														aria-expanded={expanded}
-														onClick={() => setExpanded(!expanded)}
-													>
-														{t(expanded ? "report.less" : "report.more", {
-															count: groups.extra.length,
-														})}
-													</button>
-												)}
-											</ReviewSection>
-										) : (
-											!hidden && (
-												<ReviewSection title={t("report.clean")}>
-													<p className="mt-2 text-[#5B6478] text-[15px]">
-														{t("report.cleanBody")}
-													</p>
-												</ReviewSection>
-											)
-										)}
-										{groups.rephrases.length > 0 && (
-											<ReviewSection
-												id="native"
-												title={t("report.rephrases")}
-												detail={t("report.rephrasesBody")}
-											>
-												{groups.rephrases.map(card)}
-											</ReviewSection>
-										)}
-										{(review?.speech || groups.pronunciation.length > 0) && (
-											<ReviewSection
-												id="speech"
-												title={t("tutor.scores.pronunciation")}
-												detail={
-													review?.speech?.assessedReplies
-														? t("report.assessed", {
-																count: review.speech.assessedReplies,
-															})
-														: undefined
-												}
-											>
-												{review?.speech && (
-													<SpeechSummary speech={review.speech} />
-												)}
-												{groups.pronunciation.map(card)}
-											</ReviewSection>
-										)}
-										{groups.phrases.length > 0 && (
-											<ReviewSection title={t("report.phrases")}>
-												{groups.phrases.map(card)}
-											</ReviewSection>
-										)}
-										{hidden && (
-											<Button
-												type="button"
-												variant="cobalt"
-												size="xl"
-												onClick={() => openDialog()}
-												className="w-full rounded-2xl p-4"
-											>
-												<LockIcon className="size-4" />
-												{t("report.unlock")}
-											</Button>
-										)}
+										<Feedback skills={skills} />
+										<div className="mt-2 lg:hidden">
+											<PracticeSession />
+										</div>
 									</>
+								) : (
+									<ReportTranscript
+										tutor={tutor}
+										messages={transcript}
+										problems={problems}
+										strength={review?.strength}
+										focused={
+											hash.startsWith("turn-") ? hash.slice(5) : undefined
+										}
+									/>
 								)}
 							</div>
 						</div>
-					</ReportAudio>
-				</TabsContent>
-				<TabsContent value="transcript" className="mx-auto mt-0 max-w-2xl">
-					<ReportAudio>
-						<TranscriptReviewRail
-							tutor={tutor}
-							messages={transcript}
-							problems={problems}
-							onFeedback={(id) => navigate("report", `feedback-${id}`)}
-						/>
-					</ReportAudio>
-				</TabsContent>
-			</div>
-		</Tabs>
+					</div>
+				</div>
+				{report && (
+					<CorrectionDialog
+						problem={problems.find(({ id }) => id === item)}
+						close={() =>
+							void navigate({
+								to: ".",
+								search: ({ item: _, ...rest }) => rest,
+								hash: true,
+								replace: true,
+								resetScroll: false,
+								hashScrollIntoView: false,
+							})
+						}
+					/>
+				)}
+			</ReportAudio>
+		</ReportContext.Provider>
 	);
 }

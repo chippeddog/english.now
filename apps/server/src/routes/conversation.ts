@@ -1,14 +1,14 @@
-import { transcribeAudio } from "@english.now/api/lib/speech";
-import { getOwnedStorageKey, storage } from "@english.now/api/lib/storage";
-import { countLearnerReplies } from "@english.now/api/services/call-tutors";
-import { buildFallbackConversationSystemPrompt } from "@english.now/api/services/conversation-prompt";
 import {
-	buildSessionCapAccessSummary,
-	countExpectedAssistantReplies,
-} from "@english.now/api/services/feature-gating";
+	synthesizeTutorSpeech,
+	transcribeAudio,
+} from "@english.now/api/lib/speech";
+import {
+	countLearnerReplies,
+	getCallTutor,
+} from "@english.now/api/services/call-tutors";
+import { tooShortReport } from "@english.now/api/services/conversation-report";
 import { withAdvisoryLock } from "@english.now/api/services/feature-usage";
 import { recordActivity } from "@english.now/api/services/record-activity";
-import { getSubscriptionSummaryForUser } from "@english.now/api/services/subscription";
 import { auth } from "@english.now/auth";
 import {
 	and,
@@ -22,12 +22,9 @@ import {
 	or,
 	sql,
 } from "@english.now/db";
-import { env } from "@english.now/env/server";
-import { FREE_CONVERSATION_MAX_AI_REPLIES } from "@english.now/shared/feature-limit-config";
 import { ne, notExists } from "drizzle-orm";
 import type { Context, Next } from "hono";
 import { Hono } from "hono";
-import { streamText } from "hono/streaming";
 import { z } from "zod";
 import { audioBodyLimit, jsonBodyLimit } from "@/middleware/body-limit";
 import { rateLimit } from "@/middleware/rate-limit";
@@ -35,7 +32,6 @@ import {
 	enqueueAddConversationVocabulary,
 	enqueueGenerateConversationFeedback,
 } from "../jobs";
-import { generateTTSBase64 } from "../services/tts";
 import { getQueue } from "../utils/queue";
 
 type Variables = {
@@ -44,26 +40,10 @@ type Variables = {
 
 const conversation = new Hono<{ Variables: Variables }>();
 
-// Schema for send message request
-const sendMessageSchema = z.object({
-	sessionId: z.string(),
-	content: z.string().trim().min(1).max(2000),
-	includeAudio: z.boolean().default(true),
-	inputType: z.enum(["text", "voice"]).default("text"),
-	audioUrl: z.string().optional(),
-});
-
-// Schema for legacy JSON transcribe request (Deepgram integration)
-const transcribeJsonSchema = z.object({
-	audio: z.string(), // base64 encoded audio
-	sessionId: z.string(),
-	mimeType: z.string().optional(),
-});
-
 // Schema for TTS request
 const speakSchema = z.object({
 	text: z.string().min(1).max(5000),
-	voice: z.string().default("aura-asteria-en"), // Deepgram voice model
+	tutorId: z.string().max(64).optional(),
 });
 
 const enqueueConversationVocabularySchema = z.object({
@@ -71,16 +51,6 @@ const enqueueConversationVocabularySchema = z.object({
 	text: z.string().min(1).max(300),
 	mode: z.enum(["word", "phrase"]),
 });
-
-function getSseEventData(event: string) {
-	const data = event
-		.split("\n")
-		.filter((line) => line.startsWith("data: "))
-		.map((line) => line.slice(6))
-		.join("\n");
-
-	return data.trim();
-}
 
 function normalizeAudioMimeType(mimeType?: string) {
 	const normalized = mimeType?.split(";")[0]?.trim().toLowerCase();
@@ -156,66 +126,25 @@ function inferAudioMimeType(audioBuffer: Buffer, mimeType?: string) {
 	return "audio/webm";
 }
 
-function getAudioFileExtension(mimeType: string) {
-	switch (mimeType) {
-		case "audio/mp4":
-			return "mp4";
-		case "audio/webm":
-			return "webm";
-		case "audio/ogg":
-			return "ogg";
-		case "audio/wav":
-		case "audio/wave":
-		case "audio/x-wav":
-			return "wav";
-		case "audio/mpeg":
-			return "mp3";
-		case "audio/aac":
-			return "aac";
-		default:
-			return "bin";
-	}
-}
-
 async function parseTranscribeRequest(c: Context<{ Variables: Variables }>) {
-	const contentType = c.req.header("content-type") ?? "";
+	const formData = await c.req.formData();
+	const sessionId = z.string().min(1).parse(formData.get("sessionId"));
+	const audioEntry = formData.get("audio");
 
-	if (contentType.includes("multipart/form-data")) {
-		const formData = await c.req.formData();
-		const sessionId = z.string().min(1).parse(formData.get("sessionId"));
-		const audioEntry = formData.get("audio");
-
-		if (!audioEntry || typeof audioEntry === "string") {
-			throw new Error("Missing audio file");
-		}
-
-		const requestedMimeType = formData.get("mimeType");
-		const audioBuffer = Buffer.from(await audioEntry.arrayBuffer());
-		const mimeType = inferAudioMimeType(
-			audioBuffer,
-			typeof requestedMimeType === "string" && requestedMimeType
-				? requestedMimeType
-				: audioEntry.type,
-		);
-
-		return {
-			audioBuffer,
-			sessionId,
-			mimeType,
-			question: formData.get("purpose") === "question",
-		};
+	if (!audioEntry || typeof audioEntry === "string") {
+		throw new Error("Missing audio file");
 	}
 
-	const body = await c.req.json();
-	const { audio, sessionId, mimeType } = transcribeJsonSchema.parse(body);
-	const audioBuffer = Buffer.from(audio, "base64");
-
-	return {
+	const requestedMimeType = formData.get("mimeType");
+	const audioBuffer = Buffer.from(await audioEntry.arrayBuffer());
+	const mimeType = inferAudioMimeType(
 		audioBuffer,
-		sessionId,
-		question: false,
-		mimeType: inferAudioMimeType(audioBuffer, mimeType),
-	};
+		typeof requestedMimeType === "string" && requestedMimeType
+			? requestedMimeType
+			: audioEntry.type,
+	);
+
+	return { audioBuffer, sessionId, mimeType };
 }
 
 // Middleware to check auth
@@ -235,312 +164,35 @@ const requireAuth = async (
 	return next();
 };
 
-// Send message and stream AI response
-conversation.post(
-	"/send",
-	jsonBodyLimit,
-	requireAuth,
-	rateLimit({ max: 20, windowMs: 60_000 }),
-	async (c) => {
-		const session = c.get("session");
-		if (!session) {
-			return c.json({ error: "Unauthorized" }, 401);
-		}
-		const parsedInput = sendMessageSchema.safeParse(
-			await c.req.json().catch(() => null),
-		);
-		if (!parsedInput.success) {
-			return c.json({ error: "Invalid request" }, 400);
-		}
-		const input = parsedInput.data;
-
-		if (
-			input.audioUrl &&
-			!getOwnedStorageKey(session.user.id, "audio", input.audioUrl)
-		) {
-			return c.json({ error: "Invalid audio URL" }, 400);
-		}
-
-		// Verify session belongs to user
-		const conversationSessionResult = await db
-			.select()
-			.from(conversationSession)
-			.where(eq(conversationSession.id, input.sessionId))
-			.limit(1);
-
-		const sessionData = conversationSessionResult[0];
-		if (
-			!sessionData ||
-			sessionData.deletedAt ||
-			sessionData.userId !== session.user.id
-		) {
-			return c.json({ error: "Session not found" }, 404);
-		}
-
-		const subscription = await getSubscriptionSummaryForUser(session.user.id);
-		const userMessageId = crypto.randomUUID();
-
-		// Count and insert under a per-session lock so parallel sends cannot exceed the cap.
-		const replyCheck = await withAdvisoryLock(
-			`conversation-replies:${input.sessionId}`,
-			async (tx) => {
-				const [active] = await tx
-					.select({ id: conversationSession.id })
-					.from(conversationSession)
-					.where(
-						and(
-							eq(conversationSession.id, input.sessionId),
-							eq(conversationSession.status, "active"),
-							isNull(conversationSession.deletedAt),
-						),
-					);
-				if (!active) return { ended: true as const };
-				const existingMessages = await tx
-					.select({ role: conversationMessage.role })
-					.from(conversationMessage)
-					.where(
-						and(
-							eq(conversationMessage.sessionId, input.sessionId),
-							eq(conversationMessage.channel, "messages"),
-						),
-					)
-					.orderBy(conversationMessage.createdAt);
-				const assistantReplies = countExpectedAssistantReplies(
-					existingMessages.map((message) => message.role),
-				);
-				const replyAccess = buildSessionCapAccessSummary({
-					isPro: subscription.isPro,
-					used: assistantReplies,
-					freeLimit: FREE_CONVERSATION_MAX_AI_REPLIES,
-				});
-
-				if (!replyAccess.isPro && replyAccess.reachedLimit) {
-					return { allowed: false as const, used: assistantReplies };
-				}
-
-				await tx.insert(conversationMessage).values({
-					id: userMessageId,
-					sessionId: input.sessionId,
-					role: "user",
-					content: input.content,
-					audioUrl: input.audioUrl,
-					metadata: { transcribedFrom: input.inputType },
-					createdAt: new Date(),
-				});
-				return { allowed: true as const, used: assistantReplies };
-			},
-		);
-
-		if ("ended" in replyCheck) return c.json({ error: "SESSION_ENDED" }, 409);
-		if (!replyCheck.allowed) {
-			return c.json(
-				{
-					error: "FREE_REPLY_LIMIT_REACHED",
-					limit: FREE_CONVERSATION_MAX_AI_REPLIES,
-					used: replyCheck.used,
-				},
-				403,
-			);
-		}
-
-		// Get conversation history
-		const history = await db
-			.select()
-			.from(conversationMessage)
-			.where(eq(conversationMessage.sessionId, input.sessionId))
-			.orderBy(conversationMessage.createdAt);
-
-		// Build messages for AI
-		const context = sessionData.context as {
-			systemPrompt: string;
-			scenarioDescription: string;
-		} | null;
-
-		const messages = [
-			{
-				role: "system" as const,
-				content:
-					context?.systemPrompt ||
-					buildFallbackConversationSystemPrompt(sessionData.level),
-			},
-			...history.map((m) => ({
-				role: m.role as "user" | "assistant",
-				content: m.content,
-			})),
-		];
-
-		// Stream AI response
-		return streamText(c, async (stream) => {
-			const aiMessageId = crypto.randomUUID();
-			let fullResponse = "";
-			let saved = false;
-
-			try {
-				// Use OpenAI for real response
-				const response = await fetch(
-					"https://api.openai.com/v1/chat/completions",
-					{
-						method: "POST",
-						headers: {
-							"Content-Type": "application/json",
-							Authorization: `Bearer ${env.OPENAI_API_KEY}`,
-						},
-						body: JSON.stringify({
-							// model: "gpt-4o-mini",
-							model: "gpt-4.1-mini",
-							messages,
-							stream: true,
-							max_tokens: 500,
-							temperature: 0.7,
-						}),
-					},
-				);
-
-				if (!response.ok) {
-					throw new Error(`OpenAI API error: ${response.statusText}`);
-				}
-
-				const reader = response.body?.getReader();
-				const decoder = new TextDecoder();
-				let sseBuffer = "";
-
-				if (!reader) {
-					throw new Error("No response body");
-				}
-
-				while (true) {
-					const { done, value } = await reader.read();
-					sseBuffer += decoder.decode(value ?? new Uint8Array(), {
-						stream: !done,
-					});
-					sseBuffer = sseBuffer.replace(/\r\n/g, "\n");
-
-					let boundaryIndex = sseBuffer.indexOf("\n\n");
-					while (boundaryIndex !== -1) {
-						const event = sseBuffer.slice(0, boundaryIndex);
-						sseBuffer = sseBuffer.slice(boundaryIndex + 2);
-
-						const data = getSseEventData(event);
-						if (!data || data === "[DONE]") {
-							boundaryIndex = sseBuffer.indexOf("\n\n");
-							continue;
-						}
-
-						try {
-							const parsed = JSON.parse(data);
-							const content = parsed.choices?.[0]?.delta?.content;
-							if (content) {
-								await stream.write(content);
-								fullResponse += content;
-							}
-						} catch {
-							// Ignore malformed SSE events and keep streaming.
-						}
-
-						boundaryIndex = sseBuffer.indexOf("\n\n");
-					}
-
-					if (done) break;
-				}
-
-				const trailingData = getSseEventData(sseBuffer);
-				if (trailingData && trailingData !== "[DONE]") {
-					try {
-						const parsed = JSON.parse(trailingData);
-						const content = parsed.choices?.[0]?.delta?.content;
-						if (content) {
-							await stream.write(content);
-							fullResponse += content;
-						}
-					} catch {
-						// Ignore trailing malformed SSE event.
-					}
-				}
-
-				if (!fullResponse.trim()) throw new Error("Empty tutor response");
-				await withAdvisoryLock(
-					`conversation-replies:${input.sessionId}`,
-					async (tx) => {
-						const [active] = await tx
-							.update(conversationSession)
-							.set({ updatedAt: new Date() })
-							.where(
-								and(
-									eq(conversationSession.id, input.sessionId),
-									eq(conversationSession.status, "active"),
-									isNull(conversationSession.deletedAt),
-								),
-							)
-							.returning({ id: conversationSession.id });
-						if (!active) throw new Error("Session ended");
-						await tx.insert(conversationMessage).values({
-							id: aiMessageId,
-							sessionId: input.sessionId,
-							role: "assistant",
-							content: fullResponse,
-							createdAt: new Date(),
-						});
-					},
-				);
-
-				saved = true;
-				// Generate TTS audio for the assistant response
-				if (input.includeAudio) {
-					const audioBase64 = await generateTTSBase64(fullResponse);
-					if (audioBase64) {
-						// Send a special delimiter followed by audio data
-						// Format: \n__TTS_AUDIO__<base64_audio_data>
-						await stream.write(`\n__TTS_AUDIO__${audioBase64}`);
-					}
-				}
-			} catch (error) {
-				console.error("Error generating AI response:", error);
-				if (saved) return;
-				// Release the reply reservation only while the session is still open.
-				await withAdvisoryLock(
-					`conversation-replies:${input.sessionId}`,
-					async (tx) => {
-						const [active] = await tx
-							.select({ id: conversationSession.id })
-							.from(conversationSession)
-							.where(
-								and(
-									eq(conversationSession.id, input.sessionId),
-									eq(conversationSession.status, "active"),
-									isNull(conversationSession.deletedAt),
-								),
-							);
-						if (active)
-							await tx
-								.delete(conversationMessage)
-								.where(eq(conversationMessage.id, userMessageId));
-					},
-				);
-				await stream.write("\n__TUTOR_ERROR__");
-			}
-		});
-	},
-);
-
-// Text-to-speech using Deepgram
+// Replay for messages without saved audio, such as those in older sessions.
+// Live turns replay their saved audio directly.
 conversation.post(
 	"/speak",
 	jsonBodyLimit,
 	requireAuth,
 	rateLimit({ max: 20, windowMs: 60_000 }),
 	async (c) => {
-		const body = await c.req.json();
-		const { text, voice } = speakSchema.parse(body);
+		const parsed = speakSchema.safeParse(await c.req.json().catch(() => null));
+		if (!parsed.success) return c.json({ error: "Invalid request" }, 400);
+		const { text, tutorId } = parsed.data;
 
 		try {
-			const audioBase64 = await generateTTSBase64(text, voice);
+			const audio = await synthesizeTutorSpeech(
+				text,
+				getCallTutor(tutorId).voice,
+			);
 
-			if (!audioBase64) {
+			if (!audio) {
 				return c.json({ error: "Failed to generate speech" }, 500);
 			}
 
+			if (c.req.header("accept") === "audio/mpeg") {
+				return c.body(new Uint8Array(audio), 200, {
+					"Content-Type": "audio/mpeg",
+				});
+			}
 			return c.json({
-				audio: audioBase64,
+				audio: audio.toString("base64"),
 				contentType: "audio/mp3",
 			});
 		} catch (error) {
@@ -550,7 +202,7 @@ conversation.post(
 	},
 );
 
-// Only practice replies are stored for feedback. Questions stay out of the transcript.
+// A private spoken question never enters Gemini or the practice transcript.
 conversation.post(
 	"/transcribe",
 	audioBodyLimit,
@@ -563,7 +215,7 @@ conversation.post(
 		}
 
 		try {
-			const { audioBuffer, sessionId, mimeType, question } =
+			const { audioBuffer, sessionId, mimeType } =
 				await parseTranscribeRequest(c);
 
 			const [ownedSession] = await db
@@ -586,29 +238,8 @@ conversation.post(
 
 			if (ownedSession.status !== "active")
 				return c.json({ error: "SESSION_ENDED" }, 409);
-			const { transcript, confidence } = await transcribeAudio(
-				audioBuffer,
-				mimeType,
-				question ? "auto" : "en",
-			);
-			if (question) return c.json({ transcript, confidence });
-
-			// Keep the raw audio for later feedback analysis
-			let audioUrl: string | undefined;
-			try {
-				const messageId = crypto.randomUUID();
-				const extension = getAudioFileExtension(mimeType);
-				const key = `${session.user.id}/${sessionId}/${messageId}.${extension}`;
-				audioUrl = await storage.put("audio", key, audioBuffer, mimeType);
-			} catch (uploadError) {
-				console.error("Audio upload error:", uploadError);
-			}
-
-			return c.json({
-				transcript,
-				confidence,
-				audioUrl,
-			});
+			const transcript = await transcribeAudio(audioBuffer, mimeType);
+			return c.json({ transcript });
 		} catch (error) {
 			console.error("Transcription error:", error);
 			return c.json({ error: "Failed to transcribe audio" }, 500);
@@ -846,20 +477,7 @@ conversation.post("/finish", jsonBodyLimit, requireAuth, async (c) => {
 					reviewStatus: status,
 					updatedAt: now,
 					reviewGeneratedAt: canGenerateFeedback ? null : now,
-					review: canGenerateFeedback
-						? null
-						: {
-								availability: "not_enough_messages",
-								overallScore: null,
-								scores: {
-									grammar: null,
-									vocabulary: null,
-									pronunciation: null,
-								},
-								problems: [],
-								tasks: [],
-								stats: { totalProblems: 0, totalTasks: 0 },
-							},
+					review: canGenerateFeedback ? null : tooShortReport(),
 				})
 				.where(eq(conversationSession.id, sessionId));
 			return {

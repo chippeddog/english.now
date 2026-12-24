@@ -161,7 +161,6 @@ export const profileRouter = router({
 				interests: z.array(z.string().max(64)).max(20).optional(),
 				goal: z.string().max(200).optional(),
 				timezone: timeZoneSchema.optional(),
-				voiceModel: z.string().max(64).optional(),
 				preferredTutorId: z.enum(CALL_TUTORS.map(({ id }) => id)).optional(),
 			}),
 		)
@@ -182,7 +181,6 @@ export const profileRouter = router({
 					await getTimeZoneUpdate(ctx.session.user.id, input.timezone),
 				);
 			}
-			if (input.voiceModel !== undefined) updates.voiceModel = input.voiceModel;
 			if (input.preferredTutorId !== undefined)
 				updates.preferredTutorId = input.preferredTutorId;
 

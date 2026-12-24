@@ -53,7 +53,7 @@ export default function Hero() {
 					</div>
 				</DialogContent>
 			</Dialog>
-			<h1 className="mt-6 mb-2 text-center font-bold font-lyon text-5xl tracking-tight md:text-7xl 2xl:text-7xl">
+			<h1 className="mt-6 mb-2 text-center font-geist-serif font-normal text-5xl tracking-tight md:text-7xl 2xl:text-7xl">
 				The only English learning app <br className="hidden md:block" />
 				you’ll ever need.
 			</h1>

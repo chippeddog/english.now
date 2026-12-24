@@ -1,7 +1,7 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { XIcon } from "lucide-react";
 import type * as React from "react";
 import { Button } from "@/components/ui/button";
+import { XIcon } from "@/components/ui/icons";
 import {
 	modalCenteredMotionClassName,
 	modalCloseButtonClassName,
@@ -63,7 +63,7 @@ function DialogContent({
 				data-slot="dialog-content"
 				data-close-button={showCloseButton}
 				className={cn(
-					"group/dialog fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-5 rounded-3xl p-6 outline-none sm:max-w-lg",
+					"group/dialog -translate-x-1/2 -translate-y-1/2 fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] gap-5 rounded-3xl p-6 outline-none sm:max-w-lg",
 					modalSurfaceClassName,
 					modalCenteredMotionClassName,
 					className,
@@ -89,10 +89,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
 	return (
 		<div
 			data-slot="dialog-header"
-			className={cn(
-				"flex flex-col gap-1.5 text-start",
-				className,
-			)}
+			className={cn("flex flex-col gap-1.5 text-start", className)}
 			{...props}
 		/>
 	);

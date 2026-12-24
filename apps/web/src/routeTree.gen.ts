@@ -17,13 +17,11 @@ import { Route as LessonRouteImport } from './routes/_lesson'
 import { Route as LoginRouteImport } from './routes/_login'
 import { Route as PronunciationRouteImport } from './routes/_pronunciation'
 import { Route as PublicRouteImport } from './routes/_public'
-import { Route as SessionRouteImport } from './routes/_session'
 import { Route as BusinessRouteImport } from './routes/business'
 import { Route as GeneratingRouteImport } from './routes/generating'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as DashboardCoursesRouteImport } from './routes/_dashboard.courses'
 import { Route as DashboardDashboardRouteImport } from './routes/_dashboard.dashboard'
 import { Route as DashboardJourneyRouteImport } from './routes/_dashboard.journey'
 import { Route as DashboardLessonsRouteImport } from './routes/_dashboard.lessons'
@@ -52,12 +50,11 @@ import { Route as PublicTermsRouteImport } from './routes/_public.terms'
 import { Route as PublicToolsRouteImport } from './routes/_public.tools'
 import { Route as BusinessIndexRouteImport } from './routes/business.index'
 import { Route as BusinessMembersRouteImport } from './routes/business.members'
+import { Route as FeedbackSessionIdRouteImport } from './routes/feedback.$sessionId'
 import { Route as MistakeBankPracticeRouteImport } from './routes/mistake-bank.practice'
 import { Route as CallCallSessionIdRouteImport } from './routes/_call.call.$sessionId'
 import { Route as ConversationConversationIndexRouteImport } from './routes/_conversation.conversation.index'
 import { Route as ConversationConversationSessionIdRouteImport } from './routes/_conversation.conversation.$sessionId'
-import { Route as DashboardCoursesIndexRouteImport } from './routes/_dashboard.courses.index'
-import { Route as DashboardCoursesCourseIdRouteImport } from './routes/_dashboard.courses.$courseId'
 import { Route as DashboardPracticeGrammarRouteImport } from './routes/_dashboard.practice.grammar'
 import { Route as DashboardPracticeTutorRouteImport } from './routes/_dashboard.practice.tutor'
 import { Route as GrammarGrammarSessionIdRouteImport } from './routes/_grammar.grammar.$sessionId'
@@ -66,9 +63,6 @@ import { Route as PronunciationPronunciationIndexRouteImport } from './routes/_p
 import { Route as PronunciationPronunciationSessionIdRouteImport } from './routes/_pronunciation.pronunciation.$sessionId'
 import { Route as PublicBlogIndexRouteImport } from './routes/_public.blog.index'
 import { Route as PublicBlogSlugRouteImport } from './routes/_public.blog.$slug'
-import { Route as SessionFeedbackSessionIdRouteImport } from './routes/_session.feedback.$sessionId'
-import { Route as SessionSessionIndexRouteImport } from './routes/_session.session.index'
-import { Route as SessionSessionSessionIdRouteImport } from './routes/_session.session.$sessionId'
 import { Route as DashboardPracticeGrammarSlugRouteImport } from './routes/_dashboard.practice.grammar.$slug'
 
 const CallRoute = CallRouteImport.update({
@@ -103,10 +97,6 @@ const PublicRoute = PublicRouteImport.update({
   id: '/_public',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SessionRoute = SessionRouteImport.update({
-  id: '/_session',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const BusinessRoute = BusinessRouteImport.update({
   id: '/business',
   path: '/business',
@@ -131,11 +121,6 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardCoursesRoute = DashboardCoursesRouteImport.update({
-  id: '/courses',
-  path: '/courses',
-  getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardDashboardRoute = DashboardDashboardRouteImport.update({
   id: '/dashboard',
@@ -277,6 +262,11 @@ const BusinessMembersRoute = BusinessMembersRouteImport.update({
   path: '/members',
   getParentRoute: () => BusinessRoute,
 } as any)
+const FeedbackSessionIdRoute = FeedbackSessionIdRouteImport.update({
+  id: '/feedback/$sessionId',
+  path: '/feedback/$sessionId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MistakeBankPracticeRoute = MistakeBankPracticeRouteImport.update({
   id: '/mistake-bank/practice',
   path: '/mistake-bank/practice',
@@ -298,17 +288,6 @@ const ConversationConversationSessionIdRoute =
     id: '/conversation/$sessionId',
     path: '/conversation/$sessionId',
     getParentRoute: () => ConversationRoute,
-  } as any)
-const DashboardCoursesIndexRoute = DashboardCoursesIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => DashboardCoursesRoute,
-} as any)
-const DashboardCoursesCourseIdRoute =
-  DashboardCoursesCourseIdRouteImport.update({
-    id: '/$courseId',
-    path: '/$courseId',
-    getParentRoute: () => DashboardCoursesRoute,
   } as any)
 const DashboardPracticeGrammarRoute =
   DashboardPracticeGrammarRouteImport.update({
@@ -353,22 +332,6 @@ const PublicBlogSlugRoute = PublicBlogSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => PublicBlogRoute,
 } as any)
-const SessionFeedbackSessionIdRoute =
-  SessionFeedbackSessionIdRouteImport.update({
-    id: '/feedback/$sessionId',
-    path: '/feedback/$sessionId',
-    getParentRoute: () => SessionRoute,
-  } as any)
-const SessionSessionIndexRoute = SessionSessionIndexRouteImport.update({
-  id: '/session/',
-  path: '/session/',
-  getParentRoute: () => SessionRoute,
-} as any)
-const SessionSessionSessionIdRoute = SessionSessionSessionIdRouteImport.update({
-  id: '/session/$sessionId',
-  path: '/session/$sessionId',
-  getParentRoute: () => SessionRoute,
-} as any)
 const DashboardPracticeGrammarSlugRoute =
   DashboardPracticeGrammarSlugRouteImport.update({
     id: '/$slug',
@@ -383,7 +346,6 @@ export interface FileRoutesByFullPath {
   '/llms.txt': typeof LlmsDottxtRoute
   '/onboarding': typeof OnboardingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/courses': typeof DashboardCoursesRouteWithChildren
   '/dashboard': typeof DashboardDashboardRoute
   '/journey': typeof DashboardJourneyRoute
   '/lessons': typeof DashboardLessonsRoute
@@ -410,24 +372,20 @@ export interface FileRoutesByFullPath {
   '/terms': typeof PublicTermsRoute
   '/tools': typeof PublicToolsRoute
   '/business/members': typeof BusinessMembersRoute
+  '/feedback/$sessionId': typeof FeedbackSessionIdRoute
   '/mistake-bank/practice': typeof MistakeBankPracticeRoute
   '/business/': typeof BusinessIndexRoute
   '/call/$sessionId': typeof CallCallSessionIdRoute
   '/conversation/$sessionId': typeof ConversationConversationSessionIdRoute
-  '/courses/$courseId': typeof DashboardCoursesCourseIdRoute
   '/practice/grammar': typeof DashboardPracticeGrammarRouteWithChildren
   '/practice/tutor': typeof DashboardPracticeTutorRoute
   '/grammar/$sessionId': typeof GrammarGrammarSessionIdRoute
   '/lesson/$lessonId': typeof LessonLessonLessonIdRoute
   '/pronunciation/$sessionId': typeof PronunciationPronunciationSessionIdRoute
   '/blog/$slug': typeof PublicBlogSlugRoute
-  '/feedback/$sessionId': typeof SessionFeedbackSessionIdRoute
-  '/session/$sessionId': typeof SessionSessionSessionIdRoute
   '/conversation/': typeof ConversationConversationIndexRoute
-  '/courses/': typeof DashboardCoursesIndexRoute
   '/pronunciation/': typeof PronunciationPronunciationIndexRoute
   '/blog/': typeof PublicBlogIndexRoute
-  '/session/': typeof SessionSessionIndexRoute
   '/practice/grammar/$slug': typeof DashboardPracticeGrammarSlugRoute
 }
 export interface FileRoutesByTo {
@@ -461,24 +419,20 @@ export interface FileRoutesByTo {
   '/terms': typeof PublicTermsRoute
   '/tools': typeof PublicToolsRoute
   '/business/members': typeof BusinessMembersRoute
+  '/feedback/$sessionId': typeof FeedbackSessionIdRoute
   '/mistake-bank/practice': typeof MistakeBankPracticeRoute
   '/business': typeof BusinessIndexRoute
   '/call/$sessionId': typeof CallCallSessionIdRoute
   '/conversation/$sessionId': typeof ConversationConversationSessionIdRoute
-  '/courses/$courseId': typeof DashboardCoursesCourseIdRoute
   '/practice/grammar': typeof DashboardPracticeGrammarRouteWithChildren
   '/practice/tutor': typeof DashboardPracticeTutorRoute
   '/grammar/$sessionId': typeof GrammarGrammarSessionIdRoute
   '/lesson/$lessonId': typeof LessonLessonLessonIdRoute
   '/pronunciation/$sessionId': typeof PronunciationPronunciationSessionIdRoute
   '/blog/$slug': typeof PublicBlogSlugRoute
-  '/feedback/$sessionId': typeof SessionFeedbackSessionIdRoute
-  '/session/$sessionId': typeof SessionSessionSessionIdRoute
   '/conversation': typeof ConversationConversationIndexRoute
-  '/courses': typeof DashboardCoursesIndexRoute
   '/pronunciation': typeof PronunciationPronunciationIndexRoute
   '/blog': typeof PublicBlogIndexRoute
-  '/session': typeof SessionSessionIndexRoute
   '/practice/grammar/$slug': typeof DashboardPracticeGrammarSlugRoute
 }
 export interface FileRoutesById {
@@ -491,13 +445,11 @@ export interface FileRoutesById {
   '/_login': typeof LoginRouteWithChildren
   '/_pronunciation': typeof PronunciationRouteWithChildren
   '/_public': typeof PublicRouteWithChildren
-  '/_session': typeof SessionRouteWithChildren
   '/business': typeof BusinessRouteWithChildren
   '/generating': typeof GeneratingRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/onboarding': typeof OnboardingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/_dashboard/courses': typeof DashboardCoursesRouteWithChildren
   '/_dashboard/dashboard': typeof DashboardDashboardRoute
   '/_dashboard/journey': typeof DashboardJourneyRoute
   '/_dashboard/lessons': typeof DashboardLessonsRoute
@@ -524,25 +476,21 @@ export interface FileRoutesById {
   '/_public/terms': typeof PublicTermsRoute
   '/_public/tools': typeof PublicToolsRoute
   '/business/members': typeof BusinessMembersRoute
+  '/feedback/$sessionId': typeof FeedbackSessionIdRoute
   '/mistake-bank/practice': typeof MistakeBankPracticeRoute
   '/_public/': typeof PublicIndexRoute
   '/business/': typeof BusinessIndexRoute
   '/_call/call/$sessionId': typeof CallCallSessionIdRoute
   '/_conversation/conversation/$sessionId': typeof ConversationConversationSessionIdRoute
-  '/_dashboard/courses/$courseId': typeof DashboardCoursesCourseIdRoute
   '/_dashboard/practice/grammar': typeof DashboardPracticeGrammarRouteWithChildren
   '/_dashboard/practice/tutor': typeof DashboardPracticeTutorRoute
   '/_grammar/grammar/$sessionId': typeof GrammarGrammarSessionIdRoute
   '/_lesson/lesson/$lessonId': typeof LessonLessonLessonIdRoute
   '/_pronunciation/pronunciation/$sessionId': typeof PronunciationPronunciationSessionIdRoute
   '/_public/blog/$slug': typeof PublicBlogSlugRoute
-  '/_session/feedback/$sessionId': typeof SessionFeedbackSessionIdRoute
-  '/_session/session/$sessionId': typeof SessionSessionSessionIdRoute
   '/_conversation/conversation/': typeof ConversationConversationIndexRoute
-  '/_dashboard/courses/': typeof DashboardCoursesIndexRoute
   '/_pronunciation/pronunciation/': typeof PronunciationPronunciationIndexRoute
   '/_public/blog/': typeof PublicBlogIndexRoute
-  '/_session/session/': typeof SessionSessionIndexRoute
   '/_dashboard/practice/grammar/$slug': typeof DashboardPracticeGrammarSlugRoute
 }
 export interface FileRouteTypes {
@@ -554,7 +502,6 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/onboarding'
     | '/sitemap.xml'
-    | '/courses'
     | '/dashboard'
     | '/journey'
     | '/lessons'
@@ -581,24 +528,20 @@ export interface FileRouteTypes {
     | '/terms'
     | '/tools'
     | '/business/members'
+    | '/feedback/$sessionId'
     | '/mistake-bank/practice'
     | '/business/'
     | '/call/$sessionId'
     | '/conversation/$sessionId'
-    | '/courses/$courseId'
     | '/practice/grammar'
     | '/practice/tutor'
     | '/grammar/$sessionId'
     | '/lesson/$lessonId'
     | '/pronunciation/$sessionId'
     | '/blog/$slug'
-    | '/feedback/$sessionId'
-    | '/session/$sessionId'
     | '/conversation/'
-    | '/courses/'
     | '/pronunciation/'
     | '/blog/'
-    | '/session/'
     | '/practice/grammar/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -632,24 +575,20 @@ export interface FileRouteTypes {
     | '/terms'
     | '/tools'
     | '/business/members'
+    | '/feedback/$sessionId'
     | '/mistake-bank/practice'
     | '/business'
     | '/call/$sessionId'
     | '/conversation/$sessionId'
-    | '/courses/$courseId'
     | '/practice/grammar'
     | '/practice/tutor'
     | '/grammar/$sessionId'
     | '/lesson/$lessonId'
     | '/pronunciation/$sessionId'
     | '/blog/$slug'
-    | '/feedback/$sessionId'
-    | '/session/$sessionId'
     | '/conversation'
-    | '/courses'
     | '/pronunciation'
     | '/blog'
-    | '/session'
     | '/practice/grammar/$slug'
   id:
     | '__root__'
@@ -661,13 +600,11 @@ export interface FileRouteTypes {
     | '/_login'
     | '/_pronunciation'
     | '/_public'
-    | '/_session'
     | '/business'
     | '/generating'
     | '/llms.txt'
     | '/onboarding'
     | '/sitemap.xml'
-    | '/_dashboard/courses'
     | '/_dashboard/dashboard'
     | '/_dashboard/journey'
     | '/_dashboard/lessons'
@@ -694,25 +631,21 @@ export interface FileRouteTypes {
     | '/_public/terms'
     | '/_public/tools'
     | '/business/members'
+    | '/feedback/$sessionId'
     | '/mistake-bank/practice'
     | '/_public/'
     | '/business/'
     | '/_call/call/$sessionId'
     | '/_conversation/conversation/$sessionId'
-    | '/_dashboard/courses/$courseId'
     | '/_dashboard/practice/grammar'
     | '/_dashboard/practice/tutor'
     | '/_grammar/grammar/$sessionId'
     | '/_lesson/lesson/$lessonId'
     | '/_pronunciation/pronunciation/$sessionId'
     | '/_public/blog/$slug'
-    | '/_session/feedback/$sessionId'
-    | '/_session/session/$sessionId'
     | '/_conversation/conversation/'
-    | '/_dashboard/courses/'
     | '/_pronunciation/pronunciation/'
     | '/_public/blog/'
-    | '/_session/session/'
     | '/_dashboard/practice/grammar/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -725,12 +658,12 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRouteWithChildren
   PronunciationRoute: typeof PronunciationRouteWithChildren
   PublicRoute: typeof PublicRouteWithChildren
-  SessionRoute: typeof SessionRouteWithChildren
   BusinessRoute: typeof BusinessRouteWithChildren
   GeneratingRoute: typeof GeneratingRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   OnboardingRoute: typeof OnboardingRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  FeedbackSessionIdRoute: typeof FeedbackSessionIdRoute
   MistakeBankPracticeRoute: typeof MistakeBankPracticeRoute
 }
 
@@ -792,13 +725,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_session': {
-      id: '/_session'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof SessionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/business': {
       id: '/business'
       path: '/business'
@@ -833,13 +759,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/_dashboard/courses': {
-      id: '/_dashboard/courses'
-      path: '/courses'
-      fullPath: '/courses'
-      preLoaderRoute: typeof DashboardCoursesRouteImport
-      parentRoute: typeof DashboardRoute
     }
     '/_dashboard/dashboard': {
       id: '/_dashboard/dashboard'
@@ -1037,6 +956,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BusinessMembersRouteImport
       parentRoute: typeof BusinessRoute
     }
+    '/feedback/$sessionId': {
+      id: '/feedback/$sessionId'
+      path: '/feedback/$sessionId'
+      fullPath: '/feedback/$sessionId'
+      preLoaderRoute: typeof FeedbackSessionIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mistake-bank/practice': {
       id: '/mistake-bank/practice'
       path: '/mistake-bank/practice'
@@ -1064,20 +990,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/conversation/$sessionId'
       preLoaderRoute: typeof ConversationConversationSessionIdRouteImport
       parentRoute: typeof ConversationRoute
-    }
-    '/_dashboard/courses/': {
-      id: '/_dashboard/courses/'
-      path: '/'
-      fullPath: '/courses/'
-      preLoaderRoute: typeof DashboardCoursesIndexRouteImport
-      parentRoute: typeof DashboardCoursesRoute
-    }
-    '/_dashboard/courses/$courseId': {
-      id: '/_dashboard/courses/$courseId'
-      path: '/$courseId'
-      fullPath: '/courses/$courseId'
-      preLoaderRoute: typeof DashboardCoursesCourseIdRouteImport
-      parentRoute: typeof DashboardCoursesRoute
     }
     '/_dashboard/practice/grammar': {
       id: '/_dashboard/practice/grammar'
@@ -1135,27 +1047,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicBlogSlugRouteImport
       parentRoute: typeof PublicBlogRoute
     }
-    '/_session/feedback/$sessionId': {
-      id: '/_session/feedback/$sessionId'
-      path: '/feedback/$sessionId'
-      fullPath: '/feedback/$sessionId'
-      preLoaderRoute: typeof SessionFeedbackSessionIdRouteImport
-      parentRoute: typeof SessionRoute
-    }
-    '/_session/session/': {
-      id: '/_session/session/'
-      path: '/session'
-      fullPath: '/session/'
-      preLoaderRoute: typeof SessionSessionIndexRouteImport
-      parentRoute: typeof SessionRoute
-    }
-    '/_session/session/$sessionId': {
-      id: '/_session/session/$sessionId'
-      path: '/session/$sessionId'
-      fullPath: '/session/$sessionId'
-      preLoaderRoute: typeof SessionSessionSessionIdRouteImport
-      parentRoute: typeof SessionRoute
-    }
     '/_dashboard/practice/grammar/$slug': {
       id: '/_dashboard/practice/grammar/$slug'
       path: '/$slug'
@@ -1191,19 +1082,6 @@ const ConversationRouteWithChildren = ConversationRoute._addFileChildren(
   ConversationRouteChildren,
 )
 
-interface DashboardCoursesRouteChildren {
-  DashboardCoursesCourseIdRoute: typeof DashboardCoursesCourseIdRoute
-  DashboardCoursesIndexRoute: typeof DashboardCoursesIndexRoute
-}
-
-const DashboardCoursesRouteChildren: DashboardCoursesRouteChildren = {
-  DashboardCoursesCourseIdRoute: DashboardCoursesCourseIdRoute,
-  DashboardCoursesIndexRoute: DashboardCoursesIndexRoute,
-}
-
-const DashboardCoursesRouteWithChildren =
-  DashboardCoursesRoute._addFileChildren(DashboardCoursesRouteChildren)
-
 interface DashboardPracticeGrammarRouteChildren {
   DashboardPracticeGrammarSlugRoute: typeof DashboardPracticeGrammarSlugRoute
 }
@@ -1219,7 +1097,6 @@ const DashboardPracticeGrammarRouteWithChildren =
   )
 
 interface DashboardRouteChildren {
-  DashboardCoursesRoute: typeof DashboardCoursesRouteWithChildren
   DashboardDashboardRoute: typeof DashboardDashboardRoute
   DashboardJourneyRoute: typeof DashboardJourneyRoute
   DashboardLessonsRoute: typeof DashboardLessonsRoute
@@ -1234,7 +1111,6 @@ interface DashboardRouteChildren {
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
-  DashboardCoursesRoute: DashboardCoursesRouteWithChildren,
   DashboardDashboardRoute: DashboardDashboardRoute,
   DashboardJourneyRoute: DashboardJourneyRoute,
   DashboardLessonsRoute: DashboardLessonsRoute,
@@ -1354,21 +1230,6 @@ const PublicRouteChildren: PublicRouteChildren = {
 const PublicRouteWithChildren =
   PublicRoute._addFileChildren(PublicRouteChildren)
 
-interface SessionRouteChildren {
-  SessionFeedbackSessionIdRoute: typeof SessionFeedbackSessionIdRoute
-  SessionSessionSessionIdRoute: typeof SessionSessionSessionIdRoute
-  SessionSessionIndexRoute: typeof SessionSessionIndexRoute
-}
-
-const SessionRouteChildren: SessionRouteChildren = {
-  SessionFeedbackSessionIdRoute: SessionFeedbackSessionIdRoute,
-  SessionSessionSessionIdRoute: SessionSessionSessionIdRoute,
-  SessionSessionIndexRoute: SessionSessionIndexRoute,
-}
-
-const SessionRouteWithChildren =
-  SessionRoute._addFileChildren(SessionRouteChildren)
-
 interface BusinessRouteChildren {
   BusinessMembersRoute: typeof BusinessMembersRoute
   BusinessIndexRoute: typeof BusinessIndexRoute
@@ -1392,12 +1253,12 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRouteWithChildren,
   PronunciationRoute: PronunciationRouteWithChildren,
   PublicRoute: PublicRouteWithChildren,
-  SessionRoute: SessionRouteWithChildren,
   BusinessRoute: BusinessRouteWithChildren,
   GeneratingRoute: GeneratingRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   OnboardingRoute: OnboardingRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  FeedbackSessionIdRoute: FeedbackSessionIdRoute,
   MistakeBankPracticeRoute: MistakeBankPracticeRoute,
 }
 export const routeTree = rootRouteImport

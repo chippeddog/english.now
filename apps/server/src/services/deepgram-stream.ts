@@ -1,8 +1,11 @@
 import type { IncomingMessage } from "node:http";
-import { auth } from "@english.now/auth";
 import { capabilities, env } from "@english.now/env/server";
 import type { WebSocket } from "ws";
 import { WebSocket as WS } from "ws";
+import {
+	getWebSocketUser,
+	isAllowedWebSocketOrigin,
+} from "./websocket-session";
 
 const DEEPGRAM_WS_URL = "wss://api.deepgram.com/v1/listen";
 
@@ -18,38 +21,6 @@ const DG_PARAMS = new URLSearchParams({
 
 const MAX_SESSION_MS = 10 * 60 * 1000;
 const MAX_PENDING_BYTES = 2 * 1024 * 1024;
-
-const LOCAL_DEV_ORIGIN =
-	/^http:\/\/(localhost|127\.0\.0\.1|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}):\d+$/;
-
-export function isAllowedWebSocketOrigin(origin: string | undefined) {
-	// Native apps do not send an Origin header; they still need a valid session.
-	if (!origin) return true;
-	if (origin === env.CORS_ORIGIN || origin === env.APP_URL) return true;
-	return env.NODE_ENV === "development" && LOCAL_DEV_ORIGIN.test(origin);
-}
-
-async function authenticateFromRequest(req: IncomingMessage): Promise<boolean> {
-	try {
-		const headers = new Headers();
-		for (const [key, value] of Object.entries(req.headers)) {
-			if (!value) continue;
-			if (Array.isArray(value)) {
-				const firstValue = value[0];
-				if (firstValue) {
-					headers.set(key, firstValue);
-				}
-				continue;
-			}
-			headers.set(key, value);
-		}
-
-		const session = await auth.api.getSession({ headers });
-		return !!session;
-	} catch {
-		return false;
-	}
-}
 
 export async function handleDeepgramProxy(ws: WebSocket, req: IncomingMessage) {
 	if (!capabilities.deepgram) {
@@ -100,7 +71,7 @@ export async function handleDeepgramProxy(ws: WebSocket, req: IncomingMessage) {
 		}
 	});
 
-	const authenticated = await authenticateFromRequest(req);
+	const authenticated = await getWebSocketUser(req);
 	if (!authenticated) {
 		ws.close(4001, "Unauthorized");
 		return;

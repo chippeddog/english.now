@@ -2,7 +2,22 @@ import type { ConversationSessionMeta } from "./types";
 
 export const conversationSystemPromptKey = "conversation-system";
 export const conversationSystemPromptVersion = "1.0.0";
-export const conversationSystemModel = "gpt-4o-mini";
+export const conversationSystemModel = "gemini-4-live";
+
+/** Sent to the model, never shown or saved, so that the tutor speaks first. */
+export const conversationOpeningCue =
+	"(The learner has just joined and is listening. Speak first: say one short, natural greeting in character, then ask one easy question that fits the topic. In a roleplay, say your character's first line. Do not mention this note.)";
+
+/** Applied on connection so resumed sessions get the same live delivery. */
+export function liveVoiceInstructions(prompt: string) {
+	return [
+		prompt,
+		"You're speaking on a live call. Match the learner's pace and mood. Use contractions, natural pauses and expressive intonation.",
+		"React to a specific detail in what they just said. Keep it to one or two short sentences, then give them the floor. Skip routine praise and vary how you respond.",
+		"If they interrupt, follow their new thought. If you missed something, ask them to repeat it. Give them space to finish a thought.",
+		"Only correct a clear mistake, at most one, by using the improved phrase in your reply. Save grammar explanations for the review unless asked.",
+	].join("\n");
+}
 
 function formatGoals(goals: string[]) {
 	return goals.map((goal) => `- ${goal}`).join("\n");
@@ -92,21 +107,4 @@ export function buildConversationSystemPrompt(
 	]
 		.filter(Boolean)
 		.join("\n\n");
-}
-
-export function buildConversationGreeting(
-	meta: ConversationSessionMeta,
-	level: string,
-) {
-	if (meta.mode === "roleplay") {
-		return `I'll be the ${meta.participants.aiRole}. ${meta.subtitle} What would you say first?`;
-	}
-
-	if (meta.mode === "mini-class") {
-		return `Hi! Today we'll work on ${meta.title}. ${meta.subtitle} Let's begin with a quick warm up.`;
-	}
-
-	return level === "beginner"
-		? `Hi! Let's talk about ${meta.title}. What comes to mind first?`
-		: `Let's talk about ${meta.title}. What's your experience with this?`;
 }

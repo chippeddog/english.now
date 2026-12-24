@@ -298,7 +298,7 @@ function LessonPage() {
 								<Badge variant={lessonData.level}>{lessonData.level}</Badge>
 							</div>
 						)}
-						<h1 className="mb-2 font-bold font-lyon text-3xl">
+						<h1 className="mb-2 font-geist-serif font-normal text-3xl">
 							{lessonData?.title}
 						</h1>
 						{lessonData?.subtitle && (

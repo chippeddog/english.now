@@ -53,7 +53,7 @@ export const PUBLIC_PAGES = {
 		name: PAGE_TITLE.product,
 		title: createTitle(PAGE_TITLE.product),
 		description:
-			"How English Now works: CEFR lessons and a personalized learning path, AI conversations and voice calls, pronunciation scoring, grammar feedback, spaced-repetition vocabulary, and progress tracking.",
+			"How English Now works: CEFR lessons and a personalized learning path, AI conversations with hands-free speaking practice, pronunciation scoring, grammar feedback, spaced-repetition vocabulary, and progress tracking.",
 		changefreq: "monthly",
 		priority: "0.8",
 	},

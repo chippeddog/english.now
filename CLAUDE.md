@@ -73,7 +73,7 @@ pnpm check            # runs biome check --write .
 ### Background Jobs (pg-boss via PostgreSQL)
 
 Registered in `apps/server/src/jobs/index.ts`:
-- `generate-conversation-feedback`, `generate-pronunciation-feedback`, `process-pronunciation-session`, `add-conversation-vocabulary`, `generate-learning-path`, `cleanup-rate-limits`
+- `generate-conversation-feedback`, `generate-pronunciation-feedback`, `process-pronunciation-session`, `add-conversation-vocabulary`, `cleanup-rate-limits`
 
 ### Auth (Better Auth)
 

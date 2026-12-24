@@ -22,14 +22,13 @@
   </p>
 </div>
 
-An open-source platform for learning practical English: AI conversation practice, real-time tutor calls, pronunciation feedback, grammar drills, spaced-repetition vocabulary and CEFR-aligned lessons (A1 to C2). It runs as a web app, an API server and an Expo mobile app that share one TypeScript codebase.
+An open-source platform for learning practical English: live AI tutor conversations, pronunciation feedback, grammar drills, spaced-repetition vocabulary and CEFR-aligned lessons (A1 to C2). It runs as a web app, an API server and an Expo mobile app that share one TypeScript codebase.
 
 The project is a foundation that anyone can run, study and extend. Only a PostgreSQL database and an OpenAI API key are required; every other integration is optional, and the features that depend on it are hidden until you configure it.
 
 ## Features
 
-- **AI conversations**: topic and roleplay chats with hints, translation and a review of grammar and vocabulary mistakes
-- **Tutor calls**: real-time voice calls over the OpenAI Realtime API, with live captions
+- **AI tutor conversations** support live speech and typing in one Gemini 4 Live session, with hands-free or hold-to-talk input, captions, hints and a review
 - **Pronunciation**: read-aloud practice with phoneme-level scoring (Azure Speech)
 - **Grammar**: topic explanations, drills and a prerequisite graph
 - **Vocabulary**: words and phrases with translations, audio and SM-2 spaced repetition
@@ -51,6 +50,7 @@ cp apps/server/.env.example apps/server/.env
 cp apps/web/.env.example apps/web/.env
 #    In apps/server/.env, set OPENAI_API_KEY and a random BETTER_AUTH_SECRET:
 #    openssl rand -base64 32
+#    Set GEMINI_API_KEY on the server to enable AI tutor conversations.
 
 # 3. Create the schema and load starter content
 pnpm db:migrate
@@ -74,13 +74,18 @@ The server prints the enabled integrations on startup, for example `[capabilitie
 | Google sign-in | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google button is hidden |
 | Apple sign-in | `APPLE_CLIENT_ID`, `APPLE_CLIENT_SECRET` | Apple button is hidden |
 | Email (Loops) | `LOOPS_API_KEY`, `LOOPS_VERIFY_EMAIL_TRANSACTIONAL_ID`, `LOOPS_RESET_PASSWORD_TRANSACTIONAL_ID` (optional: `LOOPS_CONTACT_TRANSACTIONAL_ID`, `LOOPS_SIGNUP_MAILING_LIST_ID`) | No email verification; emails are logged |
-| Deepgram | `DEEPGRAM_API_KEY` | Speech-to-text and text-to-speech use OpenAI; live read-aloud transcription is off |
+| Gemini 4 Live | `GEMINI_API_KEY` | New AI tutor sessions are unavailable. Existing history and reviews stay accessible. |
+| Deepgram | `DEEPGRAM_API_KEY` | Text-to-speech uses OpenAI; live read-aloud transcription is off |
 | Azure Speech | `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` | Pronunciation practice is hidden; conversation reviews skip pronunciation scores |
 | Cloudflare R2 | `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_PUBLIC_URL` | Audio and avatars are stored on local disk (`LOCAL_STORAGE_DIR`) and served from `/files` |
 | Paddle web billing | `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET`, `PADDLE_ENVIRONMENT`, optional `PADDLE_PRODUCT_ID` (+ web client token and environment) | Web checkout is unavailable |
 | RevenueCat native billing | `REVENUECAT_*` on the API and `EXPO_PUBLIC_REVENUECAT_*` in Expo | In-app checkout is unavailable |
 | Langfuse | `LANGFUSE_*` | No LLM tracing |
 | Sentry | `SENTRY_DSN`, `VITE_SENTRY_DSN` | No error reporting |
+
+For tutor conversations, forward WebSocket upgrades for `/ws/tutor` to the API server and set `CORS_ORIGIN` to the web app origin. The browser streams mono PCM to the server, which authenticates the session and connects to Gemini. Keep `GEMINI_API_KEY` on the server. The microphone needs HTTPS or localhost.
+
+Hands-free streams microphone audio to Gemini while listening, including pauses and tutor playback, so learners can interrupt naturally. Mute, typing, settings and private help suspend the microphone. Only detected learner turns are saved for pronunciation review. Hold-to-talk streams during a press and sends the turn on release.
 
 Read-aloud pronunciation practice needs both Deepgram (live transcript) and Azure Speech (scoring).
 
@@ -113,7 +118,7 @@ packages/
 ```
 
 - The web and native apps call the API over tRPC (`/trpc`) with cookie or bearer sessions; streaming chat, audio upload and webhooks use REST routes under `/api`.
-- Background work (feedback generation, learning path setup, pronunciation scoring) runs in pg-boss queues stored in PostgreSQL, so no extra infrastructure is needed.
+- Background work (feedback generation, pronunciation scoring, vocabulary sync) runs in pg-boss queues stored in PostgreSQL, so no extra infrastructure is needed.
 - Free-tier limits live in `packages/shared/src/feature-limit-config.ts` and are enforced atomically on the server in `packages/api/src/services/feature-usage.ts`.
 
 ## Self-hosting

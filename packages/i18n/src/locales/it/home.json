@@ -27,10 +27,10 @@
 			},
 			"skills": {
 				"title": "Parlare, ascoltare, grammatica, vocabolario. Insegnato correttamente.",
-				"description": "Role-play e chiamate vocali con un tutor AI, oltre alle lezioni ed esercizi che rendono l'inglese nuovo duraturo.",
+				"description": "Esercitati con un tutor IA tramite giochi di ruolo, lezioni e conversazioni quotidiane.",
 				"chips": {
 					"roleplays": "Role-play",
-					"calls": "Chiamate vocali",
+					"calls": "Pratica orale con IA",
 					"pronunciation": "Pronuncia",
 					"grammar": "Grammatica",
 					"vocabulary": "Vocabolario",
@@ -164,7 +164,7 @@
 					"Feedback e correzioni AI completi",
 					"Pratica vocabolario illimitata",
 					"Percorso di apprendimento personalizzato",
-					"Chiamate vocali AI di 20 minuti"
+					"Conversazioni e giochi di ruolo illimitati con IA"
 				]
 			},
 			"business": {

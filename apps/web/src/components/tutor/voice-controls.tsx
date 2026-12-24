@@ -1,289 +1,380 @@
 import { useTranslation } from "@english.now/i18n";
-import { type ReactNode, useEffect, useId, useRef } from "react";
-import { Button } from "@/components/ui/button";
 import {
-	CaptionsIcon,
-	CheckIcon,
-	LightbulbIcon,
+	type ComponentProps,
+	type CSSProperties,
+	type PointerEvent,
+	type ReactNode,
+	useEffect,
+	useId,
+	useRef,
+	useState,
+} from "react";
+import {
+	type AppIcon,
+	ArrowUpIcon,
+	ChevronLeftIcon,
+	ChevronRightIcon,
 	LoaderIcon,
+	LockOpenIcon,
 	MicIcon,
 	MicOffIcon,
-	PhoneOffIcon,
+	TrashIcon,
 	WaveformIcon,
-	XIcon,
 } from "@/components/ui/icons";
 import { Switch } from "@/components/ui/switch";
-import type { useRealtimeCall } from "@/hooks/use-realtime-call";
+import type { useTutorVoice } from "@/hooks/use-tutor-voice";
 import { cn } from "@/lib/utils";
 
-type Call = ReturnType<typeof useRealtimeCall>;
+type Microphone = ReturnType<typeof useTutorVoice>;
 
 export function duration(seconds: number) {
 	return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
-function VoiceMeter({ read }: { read: () => number }) {
-	const ref = useRef<HTMLSpanElement>(null);
-	useEffect(() => {
-		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-		let frame = 0;
-		const update = () => {
-			const level = read();
-			const bars = ref.current?.children;
-			if (bars)
-				for (const [index, bar] of Array.from(bars).entries()) {
-					(bar as HTMLElement).style.transform =
-						`scaleY(${0.15 + level * (1 - 0.2 * Math.abs(2 - index))})`;
-				}
-			frame = requestAnimationFrame(update);
-		};
-		update();
-		return () => cancelAnimationFrame(frame);
-	}, [read]);
+export function VoiceSwitch({
+	label,
+	checked,
+	onChange,
+	disabled,
+	description,
+	className,
+}: {
+	className?: string;
+	label: ReactNode;
+	checked: boolean;
+	onChange: (enabled: boolean) => void;
+	disabled?: boolean;
+	description?: string;
+}) {
+	const id = useId();
 	return (
-		<span
-			aria-hidden="true"
-			ref={ref}
-			className="flex h-5 items-center gap-0.5 text-[#0062CC]"
+		<label
+			htmlFor={id}
+			className={cn(
+				"flex min-h-11 cursor-pointer items-center gap-2 font-medium text-ink text-sm sm:gap-3 sm:text-base",
+				className,
+			)}
 		>
-			{["a", "b", "c", "d", "e"].map((key) => (
-				<span key={key} className="h-4 w-0.5 rounded-full bg-current" />
-			))}
-		</span>
+			{label}
+			<Switch
+				id={id}
+				checked={checked}
+				onCheckedChange={onChange}
+				disabled={disabled}
+				aria-describedby={description}
+				className="rtl:data-[state=checked]:[&>span]:-translate-x-5 data-[state=checked]:bg-cobalt data-[state=unchecked]:bg-[#8892A4]"
+			/>
+		</label>
 	);
 }
 
-export function VoiceControls({
-	askTutor,
-	noRush,
-	onNoRushChange,
-	prompt,
-	onDismissPrompt,
-	...controls
-}: VoiceActionsProps & {
-	askTutor: ReactNode;
-	noRush: boolean;
-	onNoRushChange: (enabled: boolean) => void;
-	prompt?: string;
-	onDismissPrompt: () => void;
+export function HandsFreeStatus({
+	mic,
+	name,
+}: {
+	mic: Microphone;
+	name: string;
 }) {
 	const { t } = useTranslation("app");
-	const { call } = controls;
-	const descriptionId = useId();
-	const switchId = useId();
-	const live = call.status === "live";
-	const finishing = call.turn === "finishing" || call.turn === "ready";
+	const silent = mic.muted || mic.paused;
+	const playing = mic.audio.active && !mic.audio.active.loading;
+	const label = mic.muted
+		? t("call.muted")
+		: mic.paused
+			? t("tutorHelp.paused")
+			: mic.opening
+				? t("tutorMic.starting")
+				: mic.recording
+					? t("call.youAreSpeaking")
+					: playing
+						? t("call.speaking", { name })
+						: t("call.listening");
+	const Icon = silent ? MicOffIcon : WaveformIcon;
+	return (
+		<output
+			className={cn(
+				"mb-1.5 flex items-center justify-center gap-1.5 py-1 font-medium text-xs sm:text-sm",
+				silent ? "text-[#5B6478]" : "text-cobalt",
+			)}
+		>
+			<Icon className="size-4" />
+			{label}
+		</output>
+	);
+}
+
+// One of the round buttons on either side of the microphone.
+export function SideButton({
+	icon: Icon,
+	label,
+	tone = "neutral",
+	...props
+}: {
+	icon: AppIcon;
+	label: string;
+	tone?: "neutral" | "active" | "danger";
+} & ComponentProps<"button">) {
+	return (
+		<button
+			type="button"
+			aria-label={label}
+			title={label}
+			className={cn(
+				"grid size-12 cursor-pointer place-items-center rounded-full outline-none transition-[background-color,color,transform] duration-150 focus-visible:ring-[3px] focus-visible:ring-signal/40 focus-visible:ring-offset-2 disabled:cursor-default disabled:opacity-50 motion-safe:active:scale-[0.97] sm:size-14",
+				tone === "active"
+					? "bg-cobalt text-white hover:bg-cobalt-hover"
+					: tone === "danger"
+						? "bg-red-50 text-red-600 hover:bg-red-100"
+						: "bg-[#EEF1F5] text-[#172033] hover:bg-[#E5EAF2]",
+			)}
+			{...props}
+		>
+			<Icon className="size-5" />
+		</button>
+	);
+}
+
+// Where the learner can slide the held button. `reach` is how close it is,
+// from 0 to 1, and negative while it moves the other way.
+function SlideTarget({
+	action,
+	reach,
+}: {
+	action: "delete" | "lock";
+	reach: number;
+}) {
+	const chevron =
+		"size-4 rtl:rotate-180 motion-safe:animate-[slide-hint_1.2s_ease-in-out_infinite]";
+	return (
+		<div
+			aria-hidden="true"
+			className={cn(
+				"fade-in zoom-in-90 pointer-events-none flex h-12 w-[76px] items-center justify-center gap-1.5 rounded-full ring-1 ring-inset transition-[scale,opacity,background-color,color] duration-100 motion-safe:animate-in",
+				action === "lock"
+					? "bg-[#EEF7FF] text-cobalt ring-cobalt/15"
+					: reach < 1
+						? "bg-red-50 text-red-600 ring-red-600/15"
+						: "bg-red-600 text-white ring-red-600",
+			)}
+			style={{
+				scale: 1 + Math.max(0, reach) * 0.12,
+				opacity: 1 + Math.min(0, reach) * 0.65,
+			}}
+		>
+			{action === "delete" ? (
+				<>
+					<TrashIcon variant="filled" className="size-5" />
+					<ChevronLeftIcon
+						className={cn(
+							chevron,
+							"[--slide-hint:-3px] rtl:[--slide-hint:3px]",
+						)}
+					/>
+				</>
+			) : (
+				<>
+					<ChevronRightIcon
+						className={cn(
+							chevron,
+							"[--slide-hint:3px] rtl:[--slide-hint:-3px]",
+						)}
+					/>
+					<LockOpenIcon variant="filled" className="size-5" />
+				</>
+			)}
+		</div>
+	);
+}
+
+const SLIDE_PX = 64;
+
+export function HoldToTalk({
+	mic,
+	start,
+	end,
+	onCancelChange,
+}: {
+	mic: Microphone;
+	/** The buttons on either side while the learner is not recording. */
+	start: ReactNode;
+	end: ReactNode;
+	onCancelChange: (cancel: boolean) => void;
+}) {
+	const { t } = useTranslation("app");
+	const press = useRef<number | string | null>(null);
+	const origin = useRef(0);
+	const ignoreClick = useRef(false);
+	// From -1 (delete) to 1 (lock) in reading direction.
+	const [slide, setSlide] = useState(0);
+	const cancel = slide === -1;
+	const { holding: grip, locked } = mic;
+	// The button always accepts a press. Speaking again before the reply adds to
+	// the same message, and speaking over the reply interrupts it.
+	const working = mic.opening || (mic.waiting && !grip);
+	const label = mic.opening
+		? t("tutorMic.starting")
+		: locked
+			? t("tutorMic.send")
+			: grip
+				? t(cancel ? "tutorMic.cancel" : "tutorMic.release")
+				: mic.waiting
+					? t("tutorMic.processing")
+					: t("tutorMic.hold");
+
+	function update(next: number) {
+		if ((next === -1) !== cancel) {
+			onCancelChange(next === -1);
+			if (next === -1) navigator.vibrate?.(10);
+		}
+		setSlide(next);
+	}
+	function begin(id: string | number) {
+		if (press.current != null) return;
+		press.current = id;
+		update(0);
+		mic.hold();
+	}
+	function release(discard: boolean) {
+		press.current = null;
+		update(0);
+		if (discard) mic.discard();
+		else mic.finish();
+	}
+	function lock() {
+		press.current = null;
+		// Lifting the finger that locked the button must not press Send.
+		ignoreClick.current = true;
+		update(0);
+		navigator.vibrate?.(10);
+		mic.lock();
+	}
+	function slideTo({ clientX, currentTarget }: PointerEvent<HTMLElement>) {
+		const distance = (clientX - origin.current) / SLIDE_PX;
+		const next = isRtl(currentTarget) ? -distance : distance;
+		// Some slack keeps Delete from flickering at its edge.
+		if (next <= (cancel ? -0.75 : -1)) return -1;
+		return Math.min(1, next);
+	}
+	useEffect(() => {
+		if (!grip) {
+			press.current = null;
+			setSlide(0);
+			onCancelChange(false);
+		}
+	}, [grip, onCancelChange]);
+
 	return (
 		<>
-			{prompt && (
-				<div className="mx-auto mb-2 flex max-h-[18dvh] max-w-xl items-start gap-2 overflow-auto rounded-2xl bg-[#EEF7FF] py-2 ps-4 pe-2">
-					<p
-						lang="en"
-						dir="ltr"
-						className="min-w-0 flex-1 py-1.5 text-base [overflow-wrap:anywhere] xl:text-lg"
-					>
-						{prompt}
-					</p>
-					<Button
-						variant="ghost"
-						size="icon"
-						aria-label={t("tutor.dismiss")}
-						onClick={onDismissPrompt}
-					>
-						<XIcon />
-					</Button>
-				</div>
+			{locked ? (
+				<SideButton
+					icon={TrashIcon}
+					label={t("tutorMic.delete")}
+					tone="danger"
+					onClick={mic.discard}
+				/>
+			) : grip ? (
+				<SlideTarget action="delete" reach={-slide} />
+			) : (
+				start
 			)}
-			<div className="mb-3 flex flex-wrap items-center justify-center gap-x-5 font-medium text-sm sm:gap-x-7 sm:text-base">
-				{(live || call.status === "idle") && (
-					<label
-						htmlFor={switchId}
-						className="flex min-h-11 cursor-pointer items-center gap-2"
-					>
-						<Switch
-							id={switchId}
-							checked={noRush}
-							onCheckedChange={onNoRushChange}
-							aria-describedby={descriptionId}
-							className="rtl:[&>span]:-translate-x-5 data-[state=checked]:bg-[#0062CC] data-[state=unchecked]:bg-[#8892A4] rtl:data-[state=checked]:[&>span]:translate-x-0"
-						/>
-						{t("tutorHelp.noRush")}
-					</label>
-				)}
-				{askTutor}
-			</div>
 			<div
-				className={
-					noRush && live
-						? "mx-auto mb-3 flex max-w-md items-center justify-center gap-3 rounded-2xl bg-[#EEF7FF] px-4 py-2 text-start text-sm"
-						: "sr-only"
-				}
+				className="relative flex h-[72px] translate-x-[calc(var(--slide)*24px)] items-center justify-center transition-[translate] duration-100 sm:h-[76px] rtl:translate-x-[calc(var(--slide)*-24px)]"
+				style={{ "--slide": slide } as CSSProperties}
 			>
-				<p id={descriptionId}>{t("tutorHelp.wait")}</p>
-				{live && noRush && (
-					<Button
-						variant="cobalt"
-						className="h-11 rounded-xl"
-						onClick={call.finishTurn}
-						disabled={call.turn === "idle" || finishing}
-					>
-						{finishing ? (
-							<LoaderIcon className="motion-safe:animate-spin" />
-						) : (
-							<CheckIcon />
-						)}
-						{t("tutorHelp.done")}
-					</Button>
-				)}
+				<button
+					type="button"
+					aria-label={label}
+					title={label}
+					aria-keyshortcuts="Space Enter"
+					onContextMenu={(event) => event.preventDefault()}
+					onPointerDown={(event) => {
+						if (!event.isPrimary || event.button !== 0 || press.current != null)
+							return;
+						ignoreClick.current = false;
+						if (locked) return;
+						event.currentTarget.setPointerCapture(event.pointerId);
+						origin.current = event.clientX;
+						begin(event.pointerId);
+					}}
+					onPointerMove={(event) => {
+						if (press.current !== event.pointerId) return;
+						const next = slideTo(event);
+						if (next === 1) lock();
+						else update(next);
+					}}
+					onPointerUp={(event) => {
+						if (press.current !== event.pointerId) return;
+						const next = slideTo(event);
+						if (next === 1) lock();
+						else release(next === -1);
+					}}
+					onPointerCancel={(event) => {
+						if (press.current === event.pointerId) release(true);
+					}}
+					onLostPointerCapture={(event) => {
+						if (press.current === event.pointerId) release(true);
+					}}
+					onKeyDown={(event) => {
+						if (event.key === "Escape" && grip) return release(true);
+						// The same slide for a learner holding the key down.
+						if (
+							press.current != null &&
+							event.key ===
+								(isRtl(event.currentTarget) ? "ArrowLeft" : "ArrowRight")
+						)
+							return lock();
+						if (event.key !== " " && event.key !== "Enter") return;
+						event.preventDefault();
+						if (event.repeat) return;
+						if (locked) release(false);
+						else begin(event.key);
+					}}
+					onKeyUp={(event) => {
+						if (press.current !== event.key) return;
+						event.preventDefault();
+						release(false);
+					}}
+					onBlur={() => {
+						if (press.current !== null) release(true);
+					}}
+					onClick={(event) => {
+						// Switch access and screen readers may synthesize only a click.
+						// They cannot hold, so their recording starts locked.
+						const assistive = event.detail === 0;
+						if (locked) {
+							if (assistive || !ignoreClick.current) release(false);
+						} else if (assistive && !grip) {
+							begin("assistive");
+							lock();
+						}
+					}}
+					className={cn(
+						"relative grid size-[72px] cursor-pointer touch-none select-none place-items-center rounded-full text-white outline-none transition-[background-color,transform] duration-150 [-webkit-touch-callout:none] focus-visible:ring-[3px] focus-visible:ring-signal/40 focus-visible:ring-offset-2 motion-safe:active:scale-[0.97] sm:size-[76px]",
+						cancel
+							? "bg-red-600 hover:bg-red-700"
+							: grip && !locked
+								? "bg-ink"
+								: "bg-cobalt hover:bg-cobalt-hover",
+					)}
+				>
+					{working ? (
+						<LoaderIcon className="size-7 motion-safe:animate-spin" />
+					) : locked ? (
+						<ArrowUpIcon className="size-7" />
+					) : cancel ? (
+						<TrashIcon className="size-7" />
+					) : grip ? (
+						<WaveformIcon className="size-7" />
+					) : (
+						<MicIcon className="size-7" />
+					)}
+				</button>
 			</div>
-			<VoiceActions {...controls} />
+			{grip && !locked ? <SlideTarget action="lock" reach={slide} /> : end}
 		</>
 	);
 }
 
-type VoiceActionsProps = {
-	call: Call;
-	name: string;
-	captions: boolean;
-	onCaptions: () => void;
-	onMessages: () => void;
-	onFinish: () => void;
-};
-
-function VoiceActions({
-	call,
-	name,
-	captions,
-	onCaptions,
-	onMessages,
-	onFinish,
-}: VoiceActionsProps) {
-	const { t } = useTranslation("app");
-	if (call.status !== "live") {
-		const pending = call.status === "ringing" || call.status === "ending";
-		return (
-			<div className="space-y-3 text-center">
-				{call.error && (
-					<p role="alert" className="mx-auto max-w-md text-[#5B6478] text-sm">
-						{t(`call.errors.${call.error}`)}
-					</p>
-				)}
-				<div className="flex flex-wrap items-center justify-center gap-2">
-					{call.error !== "TIME_EXPIRED" && call.error !== "CALL_ENDED" && (
-						<Button
-							variant="cobalt"
-							disabled={pending}
-							size="lg"
-							onClick={() => void call.start()}
-						>
-							{pending ? (
-								<LoaderIcon className="motion-safe:animate-spin" />
-							) : (
-								<WaveformIcon />
-							)}
-							{t(
-								pending
-									? "tutor.connecting"
-									: call.error
-										? "tutor.retry"
-										: "tutor.startVoice",
-							)}
-						</Button>
-					)}
-					<Button
-						variant="outline"
-						size="lg"
-						disabled={call.status === "ending"}
-						onClick={onMessages}
-					>
-						{t("tutor.useMessages")}
-					</Button>
-				</div>
-			</div>
-		);
-	}
-	const status = call.paused
-		? t("tutorHelp.paused")
-		: call.tutorSpeaking
-			? t("call.speaking", { name })
-			: call.isMuted
-				? t("call.muted")
-				: call.learnerSpeaking
-					? t("call.youAreSpeaking")
-					: t("call.listening");
-	const controls = [
-		{
-			label: t(call.isMuted ? "call.unmute" : "call.mute"),
-			icon: call.isMuted ? MicOffIcon : MicIcon,
-			action: call.toggleMute,
-			active: call.isMuted,
-		},
-		{
-			label: t("call.captions"),
-			icon: CaptionsIcon,
-			action: onCaptions,
-			active: captions,
-		},
-		{
-			label: t("call.help"),
-			icon: LightbulbIcon,
-			action: call.requestHint,
-			disabled: !call.canRequestHint,
-		},
-		{ label: t("call.end"), icon: PhoneOffIcon, action: onFinish, end: true },
-	];
-	return (
-		<div>
-			<div className="mb-4 flex items-center justify-center gap-2 text-sm">
-				{call.paused ? (
-					<MicOffIcon className="size-4" />
-				) : (
-					<VoiceMeter
-						read={
-							call.tutorSpeaking ? call.getTutorLevel : call.getLearnerLevel
-						}
-					/>
-				)}
-				<output className="font-medium">{status}</output>
-				{call.remainingSeconds !== null && (
-					<span
-						className={cn(
-							"ms-1 border-[#172033]/15 border-s ps-3 text-[#5B6478] tabular-nums",
-							call.remainingSeconds <= 30 && "font-medium text-amber-800",
-						)}
-					>
-						{t("call.timeLeft", { time: duration(call.remainingSeconds) })}
-					</span>
-				)}
-			</div>
-			<div className="mx-auto grid max-w-sm grid-cols-4 gap-1">
-				{controls.map(
-					({ label, icon: Icon, action, active, disabled, end }) => (
-						<button
-							key={label}
-							type="button"
-							onClick={action}
-							aria-pressed={active}
-							disabled={disabled}
-							className="group flex cursor-pointer flex-col items-center gap-1.5 rounded-xl font-medium text-[#5B6478] text-xs disabled:cursor-default disabled:opacity-50"
-						>
-							<span
-								className={cn(
-									"grid size-12 place-items-center rounded-full transition-colors sm:size-14",
-									end
-										? "bg-red-600 text-white group-hover:bg-red-700"
-										: active
-											? "bg-[#0062CC] text-white group-hover:bg-[#0056B3]"
-											: "bg-[#EEF1F5] text-[#172033] group-hover:bg-[#E5EAF2]",
-								)}
-							>
-								<Icon className="size-5" />
-							</span>
-							{label}
-						</button>
-					),
-				)}
-			</div>
-		</div>
-	);
+function isRtl(element: Element) {
+	return getComputedStyle(element).direction === "rtl";
 }

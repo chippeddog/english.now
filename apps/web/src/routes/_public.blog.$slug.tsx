@@ -86,7 +86,7 @@ function RouteComponent() {
 						<span>•</span>
 						<span>{post.readingTime} min read</span>
 					</div>
-					<h1 className="mb-4 font-bold font-lyon text-4xl tracking-tight md:text-5xl">
+					<h1 className="mb-4 font-geist-serif font-normal text-4xl tracking-tight md:text-5xl">
 						{post.title}
 					</h1>
 					<p className="max-w-2xl text-balance text-lg text-muted-foreground">

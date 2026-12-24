@@ -1,6 +1,12 @@
 import { useTranslation } from "@english.now/i18n";
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
+import {
+	createFileRoute,
+	redirect,
+	useCanGoBack,
+	useNavigate,
+	useRouter,
+} from "@tanstack/react-router";
 import RouteLoader from "@/components/loader";
 import {
 	lessonItems,
@@ -19,38 +25,66 @@ export const Route = createFileRoute("/mistake-bank/practice")({
 		if (!session) throw redirect({ to: "/login" });
 		return { session };
 	},
-	validateSearch: (search: Record<string, unknown>): PracticeSearch => {
-		if (search.deck === "phrases") return { deck: "phrases" };
-		if (typeof search.pattern === "string") return { pattern: search.pattern };
-		return search.from === "dashboard" ? { from: "dashboard" } : {};
-	},
+	validateSearch: ({
+		from,
+		deck,
+		item,
+		session,
+	}: Record<string, unknown>): PracticeSearch => ({
+		...(from === "dashboard" && { from }),
+		...((deck === "phrases" || deck === "sounds") && { deck }),
+		...(typeof item === "string" && { item }),
+		...(typeof session === "string" && { session }),
+	}),
 	head: dashboardHead,
 	pendingComponent: RouteLoader,
 	component: PracticeRoute,
 });
 
+const fresh = {
+	staleTime: 0,
+	gcTime: 0,
+	retry: 1,
+	refetchOnWindowFocus: false,
+	refetchOnReconnect: false,
+};
+
 function PracticeRoute() {
 	const { t } = useTranslation("app");
 	const search = Route.useSearch();
-	const { from, deck, pattern } = search;
+	const { from, deck, item, session } = search;
 	const navigate = useNavigate();
+	const { history } = useRouter();
+	const canGoBack = useCanGoBack();
 	const trpc = useTRPC();
-	const bank = useQuery({
+	const whole = useQuery({
 		...trpc.mistakeBank.get.queryOptions(),
-		staleTime: 0,
-		gcTime: 0,
-		retry: 1,
-		refetchOnWindowFocus: false,
-		refetchOnReconnect: false,
+		...fresh,
+		enabled: !session,
 		refetchInterval: ({ state }) =>
 			state.data?.processing &&
-			!lessonItems(state.data, search).some((item) => item.due)
+			!lessonItems(state.data, search).some((entry) => entry.due)
 				? 10000
 				: false,
 	});
+	const talk = useQuery({
+		...trpc.mistakeBank.session.queryOptions({ sessionId: session ?? "" }),
+		...fresh,
+		enabled: Boolean(session),
+	});
+	const bank = session ? talk : whole;
 
 	function close() {
-		if (from === "dashboard") {
+		if (session) {
+			// Back to the same spot in the report, open correction included.
+			if (canGoBack) history.back();
+			else
+				void navigate({
+					to: "/conversation/$sessionId",
+					params: { sessionId: session },
+					replace: true,
+				});
+		} else if (from === "dashboard") {
 			void navigate({ to: "/dashboard", replace: true });
 		} else {
 			void navigate({
@@ -91,25 +125,33 @@ function PracticeRoute() {
 
 	const items = lessonItems(data, search);
 
-	if (!items.some((item) => item.due)) {
+	if (!items.some((entry) => entry.due)) {
 		return (
 			<LessonPage close={close}>
 				<h1 className="mb-6 font-geist-serif text-3xl tracking-tight">
-					{t(data.processing ? "call.preparingReview" : "bank.noDue")}
+					{t(
+						data.processing && !session ? "call.preparingReview" : "bank.noDue",
+					)}
 				</h1>
 				<Button size="lg" onClick={close}>
 					{t(
-						from === "dashboard"
-							? "bank.home"
-							: deck
-								? "bank.viewDeck"
-								: "bank.open",
+						session
+							? "bank.done"
+							: from === "dashboard"
+								? "bank.home"
+								: deck === "phrases"
+									? "bank.viewDeck"
+									: "bank.open",
 					)}
 				</Button>
 			</LessonPage>
 		);
 	}
 	return (
-		<Practice key={pattern ?? deck ?? "focus"} items={items} close={close} />
+		<Practice
+			key={item ?? session ?? deck ?? "focus"}
+			items={items}
+			close={close}
+		/>
 	);
 }

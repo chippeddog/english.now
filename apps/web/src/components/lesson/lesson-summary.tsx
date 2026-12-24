@@ -63,7 +63,7 @@ export default function LessonSummary({
 				</div>
 
 				<div className="text-center">
-					<h2 className="font-bold font-lyon text-2xl">
+					<h2 className="font-geist-serif font-normal text-2xl">
 						{isGreat
 							? "Great job!"
 							: isOk

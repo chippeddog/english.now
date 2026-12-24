@@ -18,7 +18,6 @@ import { type ReactNode, useEffect, useState } from "react";
 import { FeedbackDialog } from "@/components/app/feedback-dialog";
 import Streak from "@/components/app/navbar/streak";
 import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
-import VoicesDialog from "@/components/dashboard/voices-dialog";
 import Logo from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import {
@@ -40,11 +39,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 import {
 	type AppIcon,
-	BookAIcon,
 	CheckIcon,
 	ChevronRightIcon,
 	ChevronsUpDownIcon,
-	HeadphonesIcon,
+	FlashcardsIcon,
 	HomeIcon,
 	LanguagesIcon,
 	LogOutIcon,
@@ -111,7 +109,7 @@ function useNavItems(): NavItem[] {
 	return [
 		{ to: "/dashboard", label: t("nav.home"), icon: HomeIcon },
 		{ to: "/journey", label: t("nav.journey"), icon: MapIcon },
-		{ to: "/vocabulary", label: t("nav.vocabulary"), icon: BookAIcon },
+		{ to: "/vocabulary", label: t("nav.vocabulary"), icon: FlashcardsIcon },
 		{ to: "/profile", label: t("nav.profile"), icon: UserIcon },
 	];
 }
@@ -417,13 +415,7 @@ function UpgradeCard({ onUpgrade }: { onUpgrade: () => void }) {
 	);
 }
 
-function AccountSwitcher({
-	onOpenVoices,
-	onOpenFeedback,
-}: {
-	onOpenVoices: () => void;
-	onOpenFeedback: () => void;
-}) {
+function AccountSwitcher({ onOpenFeedback }: { onOpenFeedback: () => void }) {
 	const { t } = useTranslation("app");
 	const { session, isPending, isPro } = useAccount();
 	const [language, selectLanguage] = useLanguage();
@@ -495,13 +487,6 @@ function AccountSwitcher({
 							{t("nav.settings")}
 						</Link>
 					</DropdownMenuItem>
-					<DropdownMenuItem
-						onSelect={onOpenVoices}
-						className={PROFILE_MENU_ITEM_CLASS}
-					>
-						<HeadphonesIcon className="size-4 text-[#5B6478]" />
-						{t("nav.voices")}
-					</DropdownMenuItem>
 					<DropdownMenuSub>
 						<DropdownMenuSubTrigger
 							className={cn(
@@ -565,7 +550,6 @@ export function AppSidebar() {
 	const reduceMotion = useReducedMotion();
 	const { isPro, isProfilePending } = useAccount();
 	const { openDialog } = useUpgradeDialog();
-	const [voicesOpen, setVoicesOpen] = useState(false);
 	const [feedbackOpen, setFeedbackOpen] = useState(false);
 
 	const pillTransition = reduceMotion
@@ -635,13 +619,9 @@ export function AppSidebar() {
 				</div>
 
 				<div className="shrink-0 border-[rgba(23,32,51,0.08)] border-t px-3 py-3">
-					<AccountSwitcher
-						onOpenVoices={() => setVoicesOpen(true)}
-						onOpenFeedback={() => setFeedbackOpen(true)}
-					/>
+					<AccountSwitcher onOpenFeedback={() => setFeedbackOpen(true)} />
 				</div>
 			</div>
-			<VoicesDialog open={voicesOpen} onOpenChange={setVoicesOpen} />
 			<FeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} />
 		</aside>
 	);
@@ -699,7 +679,6 @@ function AccountSheet({
 	const [language, selectLanguage] = useLanguage();
 	const { openDialog } = useUpgradeDialog();
 	const signOut = useSignOut();
-	const [voicesOpen, setVoicesOpen] = useState(false);
 	const [feedbackOpen, setFeedbackOpen] = useState(false);
 
 	const closeThen = (action: () => void) => {
@@ -791,7 +770,6 @@ function AccountSheet({
 					</div>
 				</DrawerContent>
 			</Drawer>
-			<VoicesDialog open={voicesOpen} onOpenChange={setVoicesOpen} />
 			<FeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} />
 		</>
 	);

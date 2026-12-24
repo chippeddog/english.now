@@ -13,6 +13,8 @@ export type PhonemeResult = {
 	accuracyScore: number;
 	offset?: number;
 	duration?: number;
+	/** What Azure heard in this spot, best match first. */
+	spoken?: Array<{ phoneme: string; score: number }>;
 };
 
 export type WordResult = {
@@ -27,6 +29,7 @@ export type WordResult = {
 		| "MissingBreak"
 		| "Monotone";
 	phonemes: PhonemeResult[];
+	syllables?: Array<{ letters: string; offset: number; duration: number }>;
 	offset?: number;
 	duration?: number;
 };
@@ -34,6 +37,8 @@ export type WordResult = {
 export type PronunciationAssessmentResult = {
 	accuracyScore: number;
 	fluencyScore: number;
+	/** Azure's own fluency, which allows for natural breaks between sentences. */
+	spokenFluencyScore: number;
 	completenessScore: number;
 	prosodyScore: number;
 	pronunciationScore: number;
@@ -45,8 +50,13 @@ type AzurePhoneme = {
 	Phoneme: string;
 	Offset?: number;
 	Duration?: number;
-	PronunciationAssessment: { AccuracyScore: number };
+	PronunciationAssessment: {
+		AccuracyScore: number;
+		NBestPhonemes?: Array<{ Phoneme: string; Score: number }>;
+	};
 };
+
+type AzureSyllable = { Grapheme?: string; Offset: number; Duration: number };
 
 type AzureWord = {
 	Word: string;
@@ -57,6 +67,7 @@ type AzureWord = {
 		ErrorType: string;
 	};
 	Phonemes?: AzurePhoneme[];
+	Syllables?: AzureSyllable[];
 };
 
 // ─── Audio Conversion ─────────────────────────────────────────────────────────
@@ -198,7 +209,7 @@ function computeAlignedWords(
 	return result;
 }
 
-function toWordResult(w: AzureWord): WordResult {
+function toWordResult(w: AzureWord, detailed: boolean): WordResult {
 	return {
 		word: w.Word,
 		accuracyScore: w.PronunciationAssessment?.AccuracyScore ?? 0,
@@ -211,15 +222,33 @@ function toWordResult(w: AzureWord): WordResult {
 			accuracyScore: p.PronunciationAssessment?.AccuracyScore ?? 0,
 			offset: p.Offset,
 			duration: p.Duration,
+			...(detailed && {
+				spoken: p.PronunciationAssessment?.NBestPhonemes?.map((heard) => ({
+					phoneme: heard.Phoneme,
+					score: heard.Score,
+				})),
+			}),
 		})),
+		...(detailed && {
+			syllables: w.Syllables?.map((s) => ({
+				letters: s.Grapheme ?? "",
+				offset: s.Offset,
+				duration: s.Duration,
+			})),
+		}),
 	};
 }
 
 // ─── Assessment (continuous mode) ─────────────────────────────────────────────
 
+/**
+ * `detailed` adds the sounds Azure heard and the letters of each syllable.
+ * Leave it off where every word result is stored.
+ */
 export async function assessPronunciation(
 	audioBuffer: Buffer,
 	referenceText: string,
+	{ detailed = false } = {},
 ): Promise<PronunciationAssessmentResult> {
 	if (!env.AZURE_SPEECH_KEY || !env.AZURE_SPEECH_REGION) {
 		throw new Error("PRONUNCIATION_ASSESSMENT_UNAVAILABLE");
@@ -246,6 +275,7 @@ export async function assessPronunciation(
 		false,
 	);
 	pronunciationConfig.enableProsodyAssessment = true;
+	if (detailed) pronunciationConfig.nbestPhonemeCount = 5;
 
 	const audioConfig = sdk.AudioConfig.fromWavFileInput(wavBuffer);
 	const recognizer = new sdk.SpeechRecognizer(speechConfig, audioConfig);
@@ -283,6 +313,7 @@ export async function assessPronunciation(
 			const allAzureWords: AzureWord[] = [];
 			const recognizedStrList: string[] = [];
 			const prosodyScores: number[] = [];
+			const segments: Array<{ fluency: number; duration: number }> = [];
 			const durations: number[] = [];
 			let startOffset = 0;
 			let endOffset = 0;
@@ -307,6 +338,12 @@ export async function assessPronunciation(
 
 					if (nBest.PronunciationAssessment?.ProsodyScore != null) {
 						prosodyScores.push(nBest.PronunciationAssessment.ProsodyScore);
+					}
+					if (nBest.PronunciationAssessment?.FluencyScore != null) {
+						segments.push({
+							fluency: nBest.PronunciationAssessment.FluencyScore,
+							duration: json.Duration ?? 0,
+						});
 					}
 
 					if (startOffset === 0 && nBest.Words.length > 0) {
@@ -384,6 +421,12 @@ export async function assessPronunciation(
 									: 0,
 							);
 
+							const spokenTime = segments.reduce((n, s) => n + s.duration, 0);
+							const spokenFluencyScore = spokenTime
+								? segments.reduce((n, s) => n + s.fluency * s.duration, 0) /
+									spokenTime
+								: fluencyScore;
+
 							// Microsoft's scoring formula for scripted (read-aloud) scenario
 							const sorted = [
 								accuracyScore,
@@ -408,11 +451,12 @@ export async function assessPronunciation(
 							resolve({
 								accuracyScore: Math.round(accuracyScore),
 								fluencyScore: Math.round(fluencyScore),
+								spokenFluencyScore: Math.round(spokenFluencyScore),
 								completenessScore: Math.round(completenessScore),
 								prosodyScore: Math.round(prosodyScore),
 								pronunciationScore: Math.round(pronunciationScore),
 								transcript: recognizedStrList.join(" "),
-								words: alignedWords.map(toWordResult),
+								words: alignedWords.map((w) => toWordResult(w, detailed)),
 							});
 						} catch (err) {
 							reject(err);

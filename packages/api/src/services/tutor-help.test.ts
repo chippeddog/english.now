@@ -4,34 +4,9 @@ import {
 	tutorAnswerSchema,
 	tutorQuestionSchema,
 } from "../prompts/conversation/ask";
-import {
-	advanceLearnerTurn,
-	countLearnerReplies,
-	shouldReply,
-} from "./call-tutors";
+import { countLearnerReplies } from "./call-tutors";
 
-describe("No rush", () => {
-	it("holds multiple pauses until Done or a switch back to automatic replies", () => {
-		const first = advanceLearnerTurn("speaking", "commit");
-		expect(shouldReply(first, true)).toBe(false);
-		const next = advanceLearnerTurn(first, "start");
-		expect(shouldReply(next, false)).toBe(false);
-		const second = advanceLearnerTurn(next, "commit");
-		expect(shouldReply(second, true)).toBe(false);
-		expect(shouldReply(second, false)).toBe(true);
-		expect(shouldReply(advanceLearnerTurn(second, "done"), true)).toBe(true);
-	});
-
-	it("waits for the last audio commit when Done arrives mid-speech", () => {
-		const finishing = advanceLearnerTurn("speaking", "done");
-		expect(shouldReply(finishing, true)).toBe(false);
-		expect(advanceLearnerTurn(finishing, "done")).toBe(finishing);
-		expect(shouldReply(advanceLearnerTurn(finishing, "commit"), true)).toBe(
-			true,
-		);
-		expect(advanceLearnerTurn("idle", "done")).toBe("idle");
-	});
-
+describe("replies saved as several recordings", () => {
 	it("counts a split voice reply once alongside older and typed replies", () => {
 		const metadata = { voiceReplyId: "first" };
 		expect(

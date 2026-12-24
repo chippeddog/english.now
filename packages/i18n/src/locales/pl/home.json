@@ -27,10 +27,10 @@
 			},
 			"skills": {
 				"title": "Mówienie, słuchanie, gramatyka, słownictwo. Nauczane właściwie.",
-				"description": "Odegranie ról i rozmowy głosowe z AI, plus lekcje i ćwiczenia, które utrwalają nowy angielski.",
+				"description": "Ćwicz z korepetytorem AI podczas odgrywania scenek, lekcji i codziennych rozmów.",
 				"chips": {
 					"roleplays": "Odegranie ról",
-					"calls": "Rozmowy głosowe",
+					"calls": "Ćwiczenie mówienia z AI",
 					"pronunciation": "Wymowa",
 					"grammar": "Gramatyka",
 					"vocabulary": "Słownictwo",
@@ -164,7 +164,7 @@
 					"Pełne opinie i poprawki AI",
 					"Nieograniczone ćwiczenia słownictwa",
 					"Spersonalizowana ścieżka nauki",
-					"20-minutowe rozmowy głosowe AI"
+					"Rozmowy i scenki z AI bez limitu"
 				]
 			},
 			"business": {

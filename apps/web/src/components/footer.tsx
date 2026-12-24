@@ -88,7 +88,7 @@ export default function Footer() {
 									<h5 className="mb-3.5 font-semibold text-sm leading-none tracking-tight">
 										{label}
 									</h5>
-									<ul className="flex flex-col gap-3">
+									<ul className="wrap-anywhere flex flex-col gap-3 hyphens-auto">
 										{items.map((item) => (
 											<li key={item.to ?? item.href}>
 												{item.href ? (

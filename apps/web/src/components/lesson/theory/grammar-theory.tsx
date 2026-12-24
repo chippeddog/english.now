@@ -41,7 +41,7 @@ export default function GrammarTheory({
 		<div className="container mx-auto max-w-2xl px-4 py-8">
 			{headerSlot}
 
-			<h2 className="mb-2 font-bold font-lyon text-2xl">
+			<h2 className="mb-2 font-geist-serif font-normal text-2xl">
 				{title ?? objectives[0] ?? "Grammar Rules"}
 			</h2>
 			<p className="mb-8 text-muted-foreground">

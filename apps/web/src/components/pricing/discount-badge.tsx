@@ -1,5 +1,6 @@
 import type { PaddlePlan } from "@english.now/api/services/paddle-pricing";
 import { useTranslation } from "@english.now/i18n";
+import { cn } from "@/lib/utils";
 
 type Discount = NonNullable<PaddlePlan["discount"]>;
 
@@ -10,9 +11,24 @@ export function DiscountLabel({ discount }: { discount: Discount }) {
 		: t("upgrade.discount.amountOff", { amount: discount.amountFormatted });
 }
 
-export function DiscountBadge({ discount }: { discount: Discount }) {
+export function DiscountBadge({
+	discount,
+	selected = true,
+	className,
+}: {
+	discount: Discount;
+	selected?: boolean;
+	className?: string;
+}) {
 	return (
-		<span className="inline-flex rounded-full bg-[#ECFDF5] px-2 py-0.5 font-semibold text-[#047857] text-[11px] tabular-nums leading-tight ring-1 ring-[#A7F3D0]/70">
+		<span
+			dir="ltr"
+			className={cn(
+				"inline-flex rounded-full px-2 py-0.5 font-semibold text-[11px] tabular-nums leading-tight transition-colors",
+				selected ? "bg-red-600 text-white" : "bg-ink/10 text-slate-ink",
+				className,
+			)}
+		>
 			<DiscountLabel discount={discount} />
 		</span>
 	);

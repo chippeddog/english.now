@@ -22,7 +22,13 @@ import {
 	StopIcon,
 	TrashIcon,
 } from "@/components/ui/icons";
-import useAudioRecorder from "@/hooks/use-audio-recoder";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
+import useQuestionRecorder from "@/hooks/use-question-recorder";
+import { cn } from "@/lib/utils";
 import { useTRPC } from "@/utils/trpc";
 import { duration } from "./voice-controls";
 
@@ -47,16 +53,26 @@ export function AskTutor({
 	const { t } = useTranslation("app");
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogTrigger asChild>
-				<button
-					type="button"
-					className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg px-1 text-[#0062CC] hover:bg-[#EEF7FF] focus-visible:ring-2 focus-visible:ring-[#0062CC] disabled:opacity-50"
-					disabled={disabled}
-				>
-					<LanguagesIcon className="size-[18px] shrink-0 xl:size-[1.2em]" />
-					{t("tutorHelp.ask")}
-				</button>
-			</DialogTrigger>
+			<Tooltip>
+				<TooltipTrigger asChild>
+					<DialogTrigger asChild>
+						<button
+							type="button"
+							aria-label={t("tutorHelp.ask")}
+							disabled={disabled}
+							className={cn(
+								"grid size-9 shrink-0 cursor-pointer place-items-center rounded-full outline-none transition-[background-color,color,transform] duration-150 focus-visible:ring-[3px] focus-visible:ring-signal/40 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 motion-safe:active:scale-[0.97] sm:size-10",
+								open
+									? "bg-cobalt text-white hover:bg-cobalt-hover"
+									: "bg-[#EEF1F5] text-[#172033] hover:bg-[#E5EAF2]",
+							)}
+						>
+							<LanguagesIcon className="size-[18px]" />
+						</button>
+					</DialogTrigger>
+				</TooltipTrigger>
+				<TooltipContent side="bottom">{t("tutorHelp.ask")}</TooltipContent>
+			</Tooltip>
 			{open && <Question {...props} />}
 		</Dialog>
 	);
@@ -80,13 +96,12 @@ function Question({
 		ask.reset();
 		setQuestion(text);
 	}
-	const recorder = useAudioRecorder(
+	const recorder = useQuestionRecorder(
 		sessionId,
-		async (text) => {
+		(text) => {
 			edit([question.trimEnd(), text.trim()].filter(Boolean).join(" "));
 		},
 		deviceId,
-		"question",
 	);
 	const recording = recorder.recordingState === "recording";
 	const processing =

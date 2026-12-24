@@ -138,7 +138,7 @@ function DialogTopicsPronunciation({
 		<Dialog open={open} onOpenChange={setOpen}>
 			<DialogContent showCloseButton={false}>
 				<div className="mb-8 flex flex-col gap-2 text-center">
-					<h1 className="font-bold font-lyon text-3xl tracking-tight">
+					<h1 className="font-geist-serif font-normal text-3xl tracking-tight">
 						{t("practice.pronunciation")}
 					</h1>
 					<p className="text-md text-muted-foreground">

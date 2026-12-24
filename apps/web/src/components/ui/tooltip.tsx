@@ -27,9 +27,22 @@ function Tooltip({
 }
 
 function TooltipTrigger({
+	onFocus,
 	...props
 }: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
-	return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
+	return (
+		<TooltipPrimitive.Trigger
+			data-slot="tooltip-trigger"
+			onFocus={(event) => {
+				onFocus?.(event);
+				// Closing a drawer or menu by touch or mouse returns focus to its
+				// button. Only keyboard focus should open the tooltip.
+				if (!event.currentTarget.matches(":focus-visible"))
+					event.preventDefault();
+			}}
+			{...props}
+		/>
+	);
 }
 
 function TooltipContent({

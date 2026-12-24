@@ -245,7 +245,7 @@ export function GrammarTopicDetailView({
 				<div className="flex flex-col gap-4 p-6">
 					<DialogTitle
 						className={cn(
-							"font-lyon font-semibold text-3xl leading-tight",
+							"font-geist-serif font-normal text-3xl leading-tight",
 							(!topic || isLoading) && "sr-only",
 						)}
 					>

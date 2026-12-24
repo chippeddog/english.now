@@ -76,13 +76,15 @@ export default function SessionReview({
 						<p className="text-muted-foreground text-sm uppercase tracking-wider">
 							{t("grammar.review.complete")}
 						</p>
-						<h1 className="mt-1 font-bold font-lyon text-3xl">{topicTitle}</h1>
+						<h1 className="mt-1 font-geist-serif font-normal text-3xl">
+							{topicTitle}
+						</h1>
 					</div>
 					<div className="flex items-center gap-6">
 						<div className="text-right">
 							<p
 								className={cn(
-									"font-bold font-lyon text-5xl leading-none",
+									"font-bold text-5xl tabular-nums leading-none",
 									scoreColor,
 								)}
 							>

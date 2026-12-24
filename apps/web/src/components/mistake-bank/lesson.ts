@@ -3,56 +3,83 @@ import type { inferRouterInputs, inferRouterOutputs } from "@trpc/server";
 
 type Bank = inferRouterOutputs<AppRouter>["mistakeBank"];
 export type Item = Bank["get"]["patterns"][number];
+export type Sound = Bank["get"]["sounds"][number];
+export type Entry = Item | Sound;
 export type PracticeSearch = {
 	from?: "dashboard";
-	deck?: "phrases";
-	pattern?: string;
+	deck?: "phrases" | "sounds";
+	/** One entry, by its key. */
+	item?: string;
+	/** What came up in one conversation. */
+	session?: string;
 };
 export type Answer =
 	inferRouterInputs<AppRouter>["mistakeBank"]["answer"]["answer"];
 export type Result = Bank["answer"];
 
-export function duePhrases(items: Item[]) {
-	return items.filter((item) => item.due).slice(0, 10);
+export function dueItems<T extends Entry>(items: T[], limit = 10) {
+	return items.filter((item) => item.due).slice(0, limit);
 }
 
 export function lessonItems(
-	data: Bank["get"],
-	{ deck, pattern }: PracticeSearch,
-) {
-	if (deck === "phrases") return duePhrases(data.phrases);
-	if (pattern !== undefined)
-		return data.patterns.filter((item) => item.key === pattern);
-	return data.focus;
+	data: Pick<Bank["get"], "patterns" | "phrases" | "sounds"> & {
+		focus?: Item[];
+	},
+	{ deck, item, session }: PracticeSearch,
+): Entry[] {
+	const { patterns, phrases, sounds, focus = [] } = data;
+	if (item)
+		return [...patterns, ...phrases, ...sounds].filter(
+			({ key }) => key === item,
+		);
+	// Enough for a few minutes right after a talk. The rest stays due.
+	if (session)
+		return [
+			...dueItems(patterns, 3),
+			...dueItems(sounds, 2),
+			...dueItems(phrases, 2),
+		];
+	return deck ? dueItems<Entry>(data[deck]) : focus;
 }
 
 const stages = ["rewrite", "fill", "speak"] as const;
 
-export type Exercise = {
-	item: Item;
-	task: (typeof stages)[number] | "recall";
-	revision: number;
-};
+/** A pattern takes three tasks. Phrases and sounds take one. */
+function tasksIn(item: Entry) {
+	return item.kind === "phrase" || item.kind === "sound" ? 1 : stages.length;
+}
 
-export function buildLesson(items: Item[]) {
+export function lessonMinutes(items: Entry[]) {
+	const tasks = items.reduce(
+		(sum, item) => sum + (item.due ? tasksIn(item) - item.step : 0),
+		0,
+	);
+	return Math.ceil(tasks / 3);
+}
+
+export type Exercise = { revision: number } & (
+	| { item: Item; task: (typeof stages)[number] | "recall" }
+	| { item: Sound; task: "say" }
+);
+
+export function buildLesson(items: Entry[]) {
 	// Alternate patterns before revisiting a sentence from memory. Each saved
 	// answer advances only that pattern's revision, even in a resumed lesson.
 	const queue: Exercise[] = [];
 	for (const [step, stage] of stages.entries()) {
 		for (const item of items) {
-			if (!item.due || step < item.step) continue;
-			if (item.kind === "phrase" && step > 0) continue;
-			queue.push({
-				item,
-				task: item.kind === "phrase" ? "recall" : stage,
-				revision: item.revision + step - item.step,
-			});
+			if (!item.due || step < item.step || step >= tasksIn(item)) continue;
+			const revision = item.revision + step - item.step;
+			if (item.kind === "sound") queue.push({ item, task: "say", revision });
+			else
+				queue.push({
+					item,
+					task: item.kind === "phrase" ? "recall" : stage,
+					revision,
+				});
 		}
 	}
-	const total = items.reduce(
-		(sum, item) => sum + (item.kind === "phrase" ? 1 : stages.length),
-		0,
-	);
+	const total = items.reduce((sum, item) => sum + tasksIn(item), 0);
 	return { queue, total };
 }
 

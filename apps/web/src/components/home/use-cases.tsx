@@ -71,7 +71,7 @@ function VocabularyCard() {
 					<div className="mb-2 rounded-full bg-white/60 px-3 py-1 font-medium text-black/60 text-xs uppercase tracking-wider">
 						Tap to reveal
 					</div>
-					<span className="font-bold font-lyon text-3xl text-black/90 transition-all duration-300 group-hover:scale-105">
+					<span className="font-bold text-3xl text-black/90 transition-all duration-300 group-hover:scale-105">
 						{words[currentWord].word}
 					</span>
 					<div className="mt-4 flex gap-1.5">
@@ -97,7 +97,7 @@ function VocabularyCard() {
 					<span className="mb-1 font-medium text-[#7CB518] text-sm">
 						Definition
 					</span>
-					<span className="mb-4 text-center font-bold font-lyon text-black/90 text-xl">
+					<span className="mb-4 text-center font-bold text-black/90 text-xl">
 						{words[currentWord].definition}
 					</span>
 					<div className="rounded-2xl bg-[#F5FFE0] px-4 py-2 text-center text-black/70 text-sm">
@@ -270,9 +270,7 @@ function PronunciationPractice() {
 				<span className="font-medium text-white/40 text-xs uppercase tracking-wider">
 					Say this word
 				</span>
-				<div className="mt-1 font-bold font-lyon text-2xl text-white">
-					Pronunciation
-				</div>
+				<div className="mt-1 font-bold text-2xl text-white">Pronunciation</div>
 				<div className="mt-1 text-[#C6F64D]/80 text-sm">/prəˌnʌnsiˈeɪʃən/</div>
 			</div>
 
@@ -307,7 +305,7 @@ function PronunciationPractice() {
 				) : score !== null ? (
 					<div className="flex flex-col items-center">
 						<div className="flex items-baseline gap-1">
-							<span className="font-bold font-lyon text-3xl text-[#C6F64D]">
+							<span className="font-bold text-3xl text-[#C6F64D] tabular-nums">
 								{score}
 							</span>
 							<span className="text-sm text-white/40">/ 100</span>
@@ -360,7 +358,7 @@ export function UseCases() {
 				<span className="inline-block rounded-full bg-[#F5FFE0] px-4 py-1.5 font-medium text-[#5A7D00] text-sm">
 					Interactive Learning
 				</span>
-				<h2 className="mt-4 font-bold font-lyon text-3xl tracking-tight md:text-4xl">
+				<h2 className="mt-4 font-geist-serif font-normal text-3xl tracking-tight md:text-4xl">
 					Learn by doing, not by tapping.
 				</h2>
 				<p className="mx-auto mt-2 max-w-lg text-muted-foreground">

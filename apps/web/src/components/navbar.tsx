@@ -142,7 +142,7 @@ export default function Navbar() {
 								<Link to="/signup" onClick={() => setIsMobileMenuOpen(false)}>
 									{t("auth.signUp")}{" "}
 									<span className="text-neutral-500 text-sm">-</span>
-									<span className="font-lyon text-lg text-neutral-500 italic">
+									<span className="text-lg text-neutral-500">
 										free
 									</span>
 								</Link>

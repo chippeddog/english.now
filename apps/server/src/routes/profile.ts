@@ -8,8 +8,6 @@ import { Hono } from "hono";
 import { z } from "zod";
 import { jsonBodyLimit } from "@/middleware/body-limit";
 import { rateLimit } from "@/middleware/rate-limit";
-import { enqueueGenerateLearningPath } from "../jobs";
-import { getQueue } from "../utils/queue";
 
 type Variables = {
 	session: Awaited<ReturnType<typeof auth.api.getSession>>;
@@ -61,12 +59,6 @@ profile.post(
 		}
 		const input = parsed.data;
 
-		const [existing] = await db
-			.select({ isOnboardingCompleted: userProfile.isOnboardingCompleted })
-			.from(userProfile)
-			.where(eq(userProfile.userId, userId))
-			.limit(1);
-
 		let timeZoneUpdate: Awaited<ReturnType<typeof getTimeZoneUpdate>> = {};
 		if (input.timezone) {
 			try {
@@ -93,12 +85,6 @@ profile.post(
 				updatedAt: new Date(),
 			})
 			.where(eq(userProfile.userId, userId));
-
-		// Re-submitting onboarding must not re-run AI generation.
-		if (!existing?.isOnboardingCompleted) {
-			const boss = getQueue();
-			await enqueueGenerateLearningPath(boss, { userId });
-		}
 
 		return c.json({ success: true });
 	},

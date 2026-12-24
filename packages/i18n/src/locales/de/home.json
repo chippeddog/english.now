@@ -27,10 +27,10 @@
 			},
 			"skills": {
 				"title": "Sprechen, Hören, Grammatik, Wortschatz. Richtig gelehrt.",
-				"description": "Rollenspiele und Sprachanrufe mit einem KI-Tutor, plus die Lektionen und Übungen, die neues Englisch festigen.",
+				"description": "Übe mit einem KI-Tutor in Rollenspielen, Lektionen und Alltagsgesprächen.",
 				"chips": {
 					"roleplays": "Rollenspiele",
-					"calls": "Sprachanrufe",
+					"calls": "Sprechübungen mit KI",
 					"pronunciation": "Aussprache",
 					"grammar": "Grammatik",
 					"vocabulary": "Wortschatz",
@@ -164,7 +164,7 @@
 					"Vollständiges KI-Feedback und Korrekturen",
 					"Unbegrenzte Wortschatzübungen",
 					"Personalisierter Lernweg",
-					"20-minütige KI-Sprachanrufe"
+					"Unbegrenzte Gespräche und Rollenspiele mit KI"
 				]
 			},
 			"business": {

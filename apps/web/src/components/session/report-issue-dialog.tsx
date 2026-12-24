@@ -59,7 +59,9 @@ const ISSUE_CATEGORIES: Record<
 export default function ReportIssueDialog({
 	sessionId,
 	sessionType,
+	onOpenChange,
 }: {
+	onOpenChange?: (open: boolean) => void;
 	sessionId: string;
 	sessionType: ReportSessionType;
 }) {
@@ -96,6 +98,7 @@ export default function ReportIssueDialog({
 			open={flagOpen}
 			onOpenChange={(open) => {
 				setFlagOpen(open);
+				onOpenChange?.(open);
 				if (!open) {
 					setSelectedCategory("");
 					setFeedbackText("");

@@ -67,7 +67,7 @@ function LearningPathOverview({
 		<section className="border-border/70 border-b pb-6">
 			<div className="flex justify-between gap-5 lg:items-end">
 				<div className="min-w-0">
-					<h1 className="font-bold font-lyon text-2xl tracking-tight md:text-3xl">
+					<h1 className="font-geist-serif font-normal text-2xl tracking-tight md:text-3xl">
 						{t("nav.lessons")}
 					</h1>
 					<p className="mt-3 max-w-2xl text-muted-foreground text-sm leading-6 md:text-base">
@@ -277,7 +277,7 @@ function RouteComponent() {
 							units={units}
 						/>
 					) : (
-						<h1 className="font-bold font-lyon text-3xl tracking-tight md:text-3xl">
+						<h1 className="font-geist-serif font-normal text-3xl tracking-tight">
 							{t("nav.lessons")}
 						</h1>
 					)}

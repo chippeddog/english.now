@@ -1,24 +1,23 @@
-import { changedWords } from "@/lib/conversation-review-ui";
-import type { Item } from "./lesson";
+import { slipIn } from "@english.now/api/services/report-view";
 
-export function Slip({ item }: { item: Item }) {
-	const { start, end } = changedWords(item.source, item.correction);
-	// For a missing article there is no wrong word. Mark its neighbor.
-	const offset = Math.min(item.gap.before.length, item.source.length);
-	const after = item.source.slice(offset).match(/[\p{L}\p{N}’']+/u);
-	const from = end
-		? start
-		: after
-			? offset + (after.index ?? 0)
-			: item.source.search(/\S+\s*$/);
-	const to = end || (after ? from + after[0].length : item.source.length);
+/** How a mistake is marked everywhere: a wavy line, never colored text. */
+export const slipMark =
+	"underline decoration-[#F43F5E] decoration-wavy underline-offset-4";
+
+/** The learner's line with the slip marked. */
+export function Slip({
+	source,
+	correction,
+}: {
+	source: string;
+	correction: string;
+}) {
+	const { start, end } = slipIn(source, correction);
 	return (
 		<>
-			{item.source.slice(0, from)}
-			<span className="underline decoration-[#F43F5E] decoration-wavy underline-offset-4">
-				{item.source.slice(from, to)}
-			</span>
-			{item.source.slice(to)}
+			{source.slice(0, start)}
+			<span className={slipMark}>{source.slice(start, end)}</span>
+			{source.slice(end)}
 		</>
 	);
 }

@@ -16,20 +16,17 @@ import { Panel, RULE, SKILL_TINT } from "@/components/dashboard/home/shared";
 import { LogoMark } from "@/components/logo";
 import {
 	type AppIcon,
-	BookAIcon,
-	CaptionsIcon,
 	ChevronLeftIcon,
 	FlameIcon,
+	FlashcardsIcon,
 	HomeIcon,
 	LanguagesIcon,
 	LightbulbIcon,
 	MapIcon,
-	MessageIcon,
 	MicIcon,
-	PhoneOffIcon,
+	PhoneIcon,
 	SettingsIcon,
 	UserIcon,
-	WaveformIcon,
 } from "@/components/ui/icons";
 import { SegmentedDeckRing } from "@/components/vocabulary/review-deck-card";
 import { cn } from "@/lib/utils";
@@ -60,7 +57,7 @@ type NavItem = {
 const NAV_ITEMS: readonly NavItem[] = [
 	{ label: "Dashboard", icon: HomeIcon, active: true },
 	{ label: "Journey", icon: MapIcon },
-	{ label: "Vocabulary", icon: BookAIcon },
+	{ label: "Vocabulary", icon: FlashcardsIcon },
 	{ label: "Profile", icon: UserIcon },
 ];
 
@@ -125,13 +122,6 @@ const CONVERSATION_MESSAGES = [
 		role: "assistant" as const,
 		text: "Sure thing! Would you like the croissant warmed up?",
 	},
-] as const;
-
-const VOICE_CONTROLS = [
-	{ label: "Mute", icon: MicIcon, state: "idle" as const },
-	{ label: "Captions", icon: CaptionsIcon, state: "active" as const },
-	{ label: "Help me", icon: LightbulbIcon, state: "idle" as const },
-	{ label: "End", icon: PhoneOffIcon, state: "end" as const },
 ] as const;
 
 function BrowserChrome({ url }: { url: string }) {
@@ -575,33 +565,6 @@ function PhoneFrame({
 	);
 }
 
-function LiveVoiceMeter() {
-	const reduceMotion = useReducedMotion();
-	return (
-		<span className="flex h-3.5 items-center gap-[2px] text-[#0062CC]">
-			{[0.45, 0.85, 1, 0.7, 0.4].map((peak, index) => (
-				<motion.span
-					// biome-ignore lint/suspicious/noArrayIndexKey: static 5-bar audio meter
-					key={index}
-					className="h-3 w-[2px] rounded-full bg-current"
-					initial={{ scaleY: peak * 0.6 }}
-					animate={
-						reduceMotion
-							? { scaleY: peak * 0.75 }
-							: { scaleY: [0.25, peak, 0.4, peak * 0.85] }
-					}
-					transition={{
-						duration: 0.9 + (index % 3) * 0.16,
-						repeat: Number.POSITIVE_INFINITY,
-						repeatType: "mirror",
-						ease: "easeInOut",
-					}}
-				/>
-			))}
-		</span>
-	);
-}
-
 function ConversationPhone() {
 	return (
 		<PhoneFrame className="w-[246px] xl:w-[270px]">
@@ -612,14 +575,7 @@ function ConversationPhone() {
 				<span className="min-w-0 flex-1 truncate font-semibold text-[#172033] text-[11.5px] tracking-tight">
 					Ordering at a café
 				</span>
-				<div className="flex shrink-0 items-center gap-1">
-					<span className="grid size-6 place-items-center rounded-lg text-[#5B6478]">
-						<SettingsIcon className="size-3.5" />
-					</span>
-					<span className="inline-flex items-center rounded-lg bg-primary px-2 py-1 font-medium text-[10px] text-white leading-none">
-						Finish
-					</span>
-				</div>
+				<SettingsIcon className="size-3.5 shrink-0 text-[#5B6478]" />
 			</div>
 
 			<div className="flex min-h-0 flex-1 flex-col px-3 pt-2.5 pb-2.5">
@@ -632,18 +588,12 @@ function ConversationPhone() {
 						decoding="async"
 						className="size-7 shrink-0 rounded-full object-cover object-top"
 					/>
-					<div className="grid min-w-0 flex-1 grid-cols-2 gap-0.5 rounded-xl bg-[#EEF1F5] p-0.5">
-						<span className="flex items-center justify-center gap-1 whitespace-nowrap rounded-[9px] bg-white px-1.5 py-1.5 font-medium text-[#172033] text-[10px] leading-none shadow-[0_1px_2px_rgba(23,32,51,0.12)]">
-							<WaveformIcon className="size-3 shrink-0" />
-							Live voice
-						</span>
-						<span className="flex items-center justify-center gap-1 whitespace-nowrap rounded-[9px] px-1.5 py-1.5 font-medium text-[#5B6478] text-[10px] leading-none">
-							<MessageIcon className="size-3 shrink-0" />
-							Messages
-						</span>
-					</div>
+					<span className="font-semibold text-[11px] text-ink">Emma</span>
+					<span className="ms-auto flex items-center gap-1 rounded-full bg-destructive px-2 py-1 font-semibold text-[10px] text-white">
+						<PhoneIcon variant="filled" className="size-3 rotate-135" />
+						Finish
+					</span>
 				</div>
-
 				<div className="flex min-h-0 flex-1 flex-col justify-end gap-2.5 overflow-hidden py-1.5">
 					{CONVERSATION_MESSAGES.map((message) => {
 						const learner = message.role === "user";
@@ -676,50 +626,23 @@ function ConversationPhone() {
 				</div>
 
 				<div className="shrink-0 pt-1.5">
-					<div className="mb-2.5 flex items-center justify-center gap-3 font-medium text-[9.5px]">
-						<span className="flex items-center gap-1.5 text-[#172033]">
-							<span className="flex h-3.5 w-6 items-center rounded-full bg-[#8892A4] p-0.5">
-								<span className="size-2.5 rounded-full bg-white" />
-							</span>
-							No rush
+					<div className="mb-2 flex items-center gap-2.5 font-medium text-[9.5px] text-cobalt">
+						<span className="flex items-center gap-1">
+							<LightbulbIcon className="size-3" />
+							Get a hint
 						</span>
-						<span className="flex items-center gap-1 text-[#0062CC]">
-							<LanguagesIcon className="size-3 shrink-0" />
+						<span className="flex items-center gap-1">
+							<LanguagesIcon className="size-3" />
 							Ask in your language
 						</span>
 					</div>
-
-					<div className="mb-2.5 flex items-center justify-center gap-1.5 text-[10px]">
-						<LiveVoiceMeter />
-						<span className="font-medium text-[#172033]">Listening</span>
-						<span className="border-[#172033]/15 border-s ps-2 text-[#5B6478] tabular-nums">
-							14:28 left
+					<div className="flex items-center justify-between rounded-xl border border-rule-strong p-1.5 ps-2.5 text-[#5B6478] text-[10px]">
+						Message Emma…
+						<span className="flex items-center gap-1 rounded-lg bg-cobalt px-2 py-2 font-medium text-white">
+							<MicIcon className="size-3" />
+							Hold to talk
 						</span>
 					</div>
-
-					<div className="grid grid-cols-4 gap-1">
-						{VOICE_CONTROLS.map(({ label, icon: Icon, state }) => (
-							<div
-								key={label}
-								className="flex flex-col items-center gap-1 font-medium text-[#5B6478] text-[9px] leading-none"
-							>
-								<span
-									className={cn(
-										"grid size-9 place-items-center rounded-full xl:size-10",
-										state === "end"
-											? "bg-red-600 text-white"
-											: state === "active"
-												? "bg-[#0062CC] text-white"
-												: "bg-[#EEF1F5] text-[#172033]",
-									)}
-								>
-									<Icon className="size-4" />
-								</span>
-								{label}
-							</div>
-						))}
-					</div>
-
 					<div className="mx-auto mt-2.5 h-[3.5px] w-24 rounded-full bg-[#172033]/20" />
 				</div>
 			</div>

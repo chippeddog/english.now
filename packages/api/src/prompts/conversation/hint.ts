@@ -3,8 +3,6 @@ import type { ConversationSessionMeta } from "./types";
 
 export const conversationHintPromptKey = "conversation-hint";
 export const conversationHintPromptVersion = "1.0.0";
-export const conversationHintModel = "gpt-4o-mini";
-export const conversationHintTemperature = 0.7;
 
 export const conversationHintSchema = z.object({
 	text: z.string(),

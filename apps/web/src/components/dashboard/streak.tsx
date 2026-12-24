@@ -71,7 +71,7 @@ export default function Streak({
 		>
 			<div className="mt-1 mb-3 flex flex-col gap-3 pr-1.5 pl-1.5 font-medium">
 				<div className="relative flex items-center gap-1.5">
-					<span className="font-lyon text-3xl">{streak}</span>
+					<span className="text-3xl tabular-nums">{streak}</span>
 					<sub className="flex items-center gap-2 font-semibold text-sm">
 						Day Streak
 						{/* <Trans>{t("streak.title", { count: streak })}</Trans> */}

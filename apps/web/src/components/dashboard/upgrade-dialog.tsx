@@ -10,7 +10,6 @@ import {
 	AudioWaveform,
 	BookmarkCheck,
 	BookOpen,
-	Check,
 	Compass,
 	LockKeyhole,
 	PhoneCall,
@@ -343,13 +342,24 @@ export default function UpgradeDialog({
 									return (
 										<label
 											key={key}
-											className="flex min-h-[72px] w-full cursor-pointer items-center gap-3 rounded-2xl border-2 border-transparent bg-mist px-3.5 py-3 text-start hover:bg-track has-disabled:cursor-wait has-checked:border-sky-bottom has-checked:bg-[#EEF7FF] has-focus-visible:ring-2 has-focus-visible:ring-cobalt has-focus-visible:ring-offset-2 sm:gap-4 sm:px-4"
+											className="relative flex min-h-[72px] w-full cursor-pointer items-center rounded-2xl border-2 border-transparent bg-mist px-3.5 py-3 text-start hover:bg-track has-disabled:cursor-wait has-checked:border-sky-bottom has-checked:bg-[#EEF7FF] has-focus-visible:ring-2 has-focus-visible:ring-cobalt has-focus-visible:ring-offset-2 sm:px-4"
 										>
+											<input
+												type="radio"
+												name="upgrade-plan"
+												value={key}
+												checked={plan === key}
+												onChange={() => setSelectedKey(key)}
+												className="sr-only"
+											/>
 											<span className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-0.5 sm:gap-y-1">
 												<span className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 font-semibold text-base leading-tight [overflow-wrap:anywhere] sm:gap-x-2">
 													<bdi>{getPlanName(key)}</bdi>
 													{discount ? (
-														<DiscountBadge discount={discount} />
+														<DiscountBadge
+															discount={discount}
+															selected={plan === key}
+														/>
 													) : savings > 0 ? (
 														<span className="text-cobalt text-xs">
 															{t("upgrade.save", { percent: savings })}
@@ -368,21 +378,6 @@ export default function UpgradeDialog({
 													</bdi>
 													{t("upgrade.perMonthShort")}
 												</span>
-											</span>
-											<span className="relative flex size-[22px] shrink-0 items-center justify-center">
-												<input
-													type="radio"
-													name="upgrade-plan"
-													value={key}
-													checked={plan === key}
-													onChange={() => setSelectedKey(key)}
-													className="peer size-full cursor-pointer appearance-none rounded-full border-2 border-rule-strong bg-white outline-none checked:border-cobalt checked:bg-cobalt disabled:cursor-wait forced-colors:appearance-auto"
-												/>
-												<Check
-													aria-hidden="true"
-													className="pointer-events-none absolute hidden size-3.5 text-white peer-checked:block forced-colors:invisible"
-													strokeWidth={3.5}
-												/>
 											</span>
 										</label>
 									);

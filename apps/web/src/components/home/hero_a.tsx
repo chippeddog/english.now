@@ -60,7 +60,7 @@ export default function Hero() {
 				<div className="mb-16 flex flex-1 flex-col items-start gap-6 text-center sm:mb-6 md:mb-0 md:text-left">
 					<h1
 						className={cn(
-							"font-bold font-lyon text-5xl text-zinc-900 tracking-tight lg:text-6xl dark:text-white",
+							"font-geist-serif font-normal text-5xl text-zinc-900 tracking-tight lg:text-6xl dark:text-white",
 							// {
 							// 	"text-4xl  sm:text-4xl lg:text-5xl":
 							// 		i18n.language === "uk",
@@ -85,7 +85,7 @@ export default function Hero() {
 						>
 							<Link to="/login">
 								{t("hero.getStarted")}
-								{/* <span className="hidden font-lyon text-neutral-500 text-xl italic md:inline">
+								{/* <span className="hidden text-neutral-500 text-xl italic md:inline">
 									for free
 								</span> */}
 							</Link>
@@ -123,7 +123,7 @@ export default function Hero() {
 								{avatarLetters.map(({ id, letter }) => (
 									<div
 										key={id}
-										className="flex size-7 items-center justify-center rounded-full border-2 border-white bg-[radial-gradient(100%_100%_at_50%_0%,#EFFF9B_0%,#D8FF76_60%,#C6F64D_100%)] font-bold font-lyon text-lime-800 text-xs shadow-xs"
+										className="flex size-7 items-center justify-center rounded-full border-2 border-white bg-[radial-gradient(100%_100%_at_50%_0%,#EFFF9B_0%,#D8FF76_60%,#C6F64D_100%)] font-bold text-lime-800 text-xs shadow-xs"
 									>
 										{letter}
 									</div>

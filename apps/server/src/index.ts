@@ -17,7 +17,6 @@ import { requestId } from "hono/request-id";
 import { WebSocketServer } from "ws";
 import { ZodError } from "zod";
 import { registerAllWorkers } from "./jobs";
-import callRoutes from "./routes/call";
 import contentRoutes from "./routes/content";
 import conversationRoutes from "./routes/conversation";
 import filesRoutes from "./routes/files";
@@ -27,6 +26,8 @@ import pronunciationRoutes from "./routes/pronunciation";
 import revenueCatRoutes from "./routes/revenuecat";
 import uploadRoutes from "./routes/upload";
 import { handleDeepgramProxy } from "./services/deepgram-stream";
+import { handleLiveTutor } from "./services/live-tutor";
+import { isAllowedWebSocketOrigin } from "./services/websocket-session";
 import { getQueue } from "./utils/queue";
 
 const app = new Hono();
@@ -120,11 +121,8 @@ app.route("/api/profile", profileRoutes);
 // REST API routes for content generation (SSE streaming)
 app.route("/api/content", contentRoutes);
 
-// REST API routes for conversation (streaming support)
+// Conversation progress, review and private questions
 app.route("/api/conversation", conversationRoutes);
-
-// REST API routes for live tutor phone calls (OpenAI Realtime)
-app.route("/api/call", callRoutes);
 
 // REST API routes for pronunciation assessment (Azure Speech)
 app.route("/api/pronunciation", pronunciationRoutes);
@@ -191,9 +189,24 @@ const server = serve(
 );
 
 const wss = new WebSocketServer({ noServer: true });
+const tutorSockets = new WebSocketServer({
+	noServer: true,
+	maxPayload: 32 * 1024,
+});
 
 server.on("upgrade", (request, socket, head) => {
-	if (request.url === "/ws/deepgram") {
+	if (request.url?.startsWith("/ws/tutor?") && !isShuttingDown) {
+		if (
+			!request.headers.origin ||
+			!isAllowedWebSocketOrigin(request.headers.origin)
+		) {
+			socket.end("HTTP/1.1 403 Forbidden\r\n\r\n");
+			return;
+		}
+		tutorSockets.handleUpgrade(request, socket, head, (ws) => {
+			handleLiveTutor(ws, request);
+		});
+	} else if (request.url === "/ws/deepgram") {
 		wss.handleUpgrade(request, socket, head, (ws) => {
 			handleDeepgramProxy(ws, request);
 		});
@@ -208,6 +221,8 @@ async function shutdown(signal: NodeJS.Signals) {
 	}
 
 	isShuttingDown = true;
+	for (const client of tutorSockets.clients) client.close(1001, "Restarting");
+	tutorSockets.close();
 	console.log(`Received ${signal}, shutting down...`);
 
 	try {

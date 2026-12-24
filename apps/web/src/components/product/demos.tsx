@@ -1,6 +1,7 @@
-import { Captions, Check, Lock, Mic, PhoneOff, Volume2 } from "lucide-react";
+import { Check, Lock, Mic, Volume2 } from "lucide-react";
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
+import { PhoneIcon, WaveformIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 export { HeroProductShot } from "./dashboard-preview";
@@ -45,26 +46,9 @@ function CefrBadge({ level }: { level: Cefr }) {
 	);
 }
 
-function NowMark({ className }: { className?: string }) {
-	return (
-		<span
-			className={cn(
-				"relative inline-flex size-7 shrink-0 overflow-hidden rounded-[9px] border border-[#C6F64D] bg-now-gradient",
-				className,
-			)}
-		>
-			<img
-				src="/logo.svg"
-				alt=""
-				className="-bottom-1 absolute h-[118%] w-full object-contain"
-			/>
-		</span>
-	);
-}
-
 function NowBubble({ children }: { children: ReactNode }) {
 	return (
-		<p className="w-fit max-w-[85%] rounded-[18px] rounded-bl-md bg-[#E9E9EB] px-3 py-1.5 text-[#172033] text-[13px] leading-snug">
+		<p className="w-fit max-w-[85%] rounded-[18px] rounded-bl-md bg-[#F0F2F6] px-3 py-1.5 text-[#172033] text-[13px] leading-snug">
 			{children}
 		</p>
 	);
@@ -72,7 +56,7 @@ function NowBubble({ children }: { children: ReactNode }) {
 
 function YouBubble({ children }: { children: ReactNode }) {
 	return (
-		<p className="ml-auto w-fit max-w-[85%] rounded-[18px] rounded-br-md bg-[#007AFF] px-3 py-1.5 text-[13px] text-white leading-snug">
+		<p className="ml-auto w-fit max-w-[85%] rounded-[18px] rounded-br-md bg-cobalt px-3 py-1.5 text-[13px] text-white leading-snug">
 			{children}
 		</p>
 	);
@@ -118,7 +102,7 @@ function FakeButton({
 
 function TypingDots() {
 	return (
-		<span className="flex w-fit items-center gap-1 rounded-[18px] rounded-bl-md bg-[#E9E9EB] px-3 py-2.5">
+		<span className="flex w-fit items-center gap-1 rounded-[18px] rounded-bl-md bg-[#F0F2F6] px-3 py-2.5">
 			{[0, 1, 2].map((dot) => (
 				<motion.span
 					key={dot}
@@ -335,13 +319,17 @@ export function ConversationDemo() {
 						hairline,
 					)}
 				>
-					<NowMark />
+					<img
+						src="/images/home/tutor-emma.jpg"
+						className="size-8 rounded-full object-cover object-top"
+						alt=""
+					/>
 					<div className="min-w-0 flex-1">
 						<p className="font-semibold text-[#172033] text-[13px] leading-tight">
 							Checking in at a hotel
 						</p>
 						<p className="text-[#5B6478] text-[11px]">
-							You're the guest. Now is the receptionist.
+							You're the guest. Emma is the receptionist.
 						</p>
 					</div>
 					<span className="rounded-md bg-[#F5F7FA] px-1.5 py-0.5 font-medium text-[#5B6478] text-[11px]">
@@ -387,17 +375,11 @@ export function ConversationDemo() {
 					<YouBubble>Sure, here you go. Is breakfast included?</YouBubble>
 					<TypingDots />
 				</div>
-				<div className="flex items-center gap-2 px-4 pt-1 pb-8">
-					<span
-						className={cn(
-							"flex h-9 flex-1 items-center rounded-full border px-3.5 text-[#9AA2B1] text-[12px]",
-							hairline,
-						)}
-					>
-						Type your reply or hold to speak
-					</span>
-					<span className="flex size-9 items-center justify-center rounded-full border border-[#C6F64D] bg-now-gradient">
-						<Mic className="size-4 text-lime-900" />
+				<div className="mx-3 mb-8 flex shrink-0 items-center justify-between gap-1 rounded-xl border border-rule-strong p-1.5 ps-3 text-[#5B6478] text-xs">
+					Type a reply…
+					<span className="flex items-center gap-1 rounded-lg bg-cobalt px-2 py-2 font-medium text-white">
+						<Mic className="size-3.5" />
+						Hold to talk
 					</span>
 				</div>
 			</div>
@@ -406,48 +388,44 @@ export function ConversationDemo() {
 }
 
 // ---------------------------------------------------------------------------
-// Speak: a live voice call with captions
+// Speak: hands-free conversation
 // ---------------------------------------------------------------------------
 
-export function CallDemo() {
+export function HandsFreeDemo() {
 	return (
 		<DemoStage className="flex justify-center">
-			<div className="-bottom-6 absolute top-10 flex w-[320px] flex-col rounded-[28px] bg-[#172033] p-5 pb-14 text-white shadow-[0_24px_48px_-16px_rgba(23,32,51,0.45)]">
-				<div className="flex flex-col items-center pt-4">
-					<span className="flex size-20 items-center justify-center rounded-full bg-[radial-gradient(100%_100%_at_50%_0%,#E4DAFF_0%,#B9A3F0_100%)] font-semibold text-[#3B2A72] text-[28px]">
-						L
+			<div
+				className={cn(
+					"absolute inset-y-5 flex w-[min(368px,92%)] flex-col rounded-2xl bg-white p-4 text-ink text-xs md:inset-y-8",
+					lifted,
+				)}
+			>
+				<div className="flex items-center gap-2">
+					<img
+						src="/images/home/tutor-leo.jpg"
+						className="size-9 rounded-full object-cover object-top"
+						alt=""
+					/>
+					<span className="font-semibold text-sm">Leo</span>
+					<span className="ms-auto flex items-center gap-1.5 rounded-full bg-destructive px-3 py-1.5 font-semibold text-white">
+						<PhoneIcon variant="filled" className="size-4 rotate-135" />
+						Finish
 					</span>
-					<p className="mt-3 font-semibold text-[17px]">Leo</p>
-					<p className="text-[12px] text-white/60">Work and interview coach</p>
-					<p className="mt-1.5 font-medium text-[12px] text-white/80 tabular-nums">
-						04:12
-					</p>
 				</div>
-
-				<div className="mt-5 space-y-2 rounded-2xl bg-white/[0.07] p-3.5">
-					<p className="text-[12px] leading-snug">
-						<span className="text-white/50">Leo </span>
-						So, tell me about a project you're proud of.
-					</p>
-					<p className="text-[12px] leading-snug">
-						<span className="text-white/50">You </span>
-						Last year I led the redesign of our booking app.
-					</p>
-					<p className="text-[12px] leading-snug">
-						<span className="text-white/50">Leo </span>
-						Nice! What was the hardest part?
-					</p>
+				<div className="mt-5 space-y-3">
+					<NowBubble>Tell me about a project you’re proud of.</NowBubble>
+					<YouBubble>I led the redesign of our booking app.</YouBubble>
+					<NowBubble>What was the hardest part?</NowBubble>
+					<Volume2 className="ms-2 size-4 text-[#5B6478]" />
 				</div>
-
-				<div className="mt-auto flex items-center justify-center gap-4">
-					<span className="flex size-11 items-center justify-center rounded-full bg-white/10">
-						<Mic className="size-[18px]" />
-					</span>
-					<span className="flex size-11 items-center justify-center rounded-full bg-white text-[#172033]">
-						<Captions className="size-[18px]" />
-					</span>
-					<span className="flex size-11 items-center justify-center rounded-full bg-[#FF3B30]">
-						<PhoneOff className="size-[18px]" />
+				<div className="mt-auto flex items-center justify-center gap-1.5 pb-3 font-medium text-cobalt">
+					<Mic className="size-4" /> Listening
+				</div>
+				<div className="flex items-center justify-between rounded-xl border border-rule-strong p-1.5 ps-3 text-[#5B6478]">
+					Type a reply…
+					<span className="flex items-center gap-1 rounded-lg bg-[#EEF1F5] px-2 py-2 font-medium text-cobalt">
+						<WaveformIcon className="size-3.5" />
+						Hands-free
 					</span>
 				</div>
 			</div>

@@ -93,7 +93,7 @@ export default function PronunciationSettingsDrawer({
 				aria-describedby="pronunciation-settings-description"
 			>
 				<DrawerHeader className="gap-1.5 border-black/5 border-b px-6 py-5 text-left">
-					<DrawerTitle className="font-bold font-lyon text-xl">
+					<DrawerTitle className="font-semibold text-xl">
 						{t("settings.title")}
 					</DrawerTitle>
 					<DrawerClose asChild>

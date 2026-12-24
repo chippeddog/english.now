@@ -42,7 +42,9 @@ export function LessonDetailDrawer({
 				</button>
 
 				<div className="text-center">
-					<h2 className="font-bold font-lyon text-2xl">{lesson.title}</h2>
+					<h2 className="font-geist-serif font-normal text-2xl">
+						{lesson.title}
+					</h2>
 					<p className="mt-1 text-muted-foreground text-sm">
 						{lesson.subtitle}
 					</p>

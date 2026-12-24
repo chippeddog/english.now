@@ -57,6 +57,8 @@ const requireAssessment = async (
 const assessSchema = z.object({
 	audio: z.string().min(1),
 	referenceText: z.string().min(1).max(2000),
+	/** Include the sounds that were heard, not only how well they matched. */
+	detailed: z.boolean().default(false),
 });
 
 pronunciation.post(
@@ -73,7 +75,7 @@ pronunciation.post(
 		if (!parsed.success) {
 			return c.json({ error: "Invalid request" }, 400);
 		}
-		const { audio, referenceText } = parsed.data;
+		const { audio, referenceText, detailed } = parsed.data;
 
 		try {
 			const audioBuffer = Buffer.from(audio, "base64");
@@ -87,7 +89,7 @@ pronunciation.post(
 				});
 
 			const [result, audioUrl] = await Promise.all([
-				assessPronunciation(audioBuffer, referenceText),
+				assessPronunciation(audioBuffer, referenceText, { detailed }),
 				uploadPromise,
 			]);
 

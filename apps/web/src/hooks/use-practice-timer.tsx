@@ -1,48 +1,36 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
-export function usePracticeTimer() {
-	const [elapsedSeconds, setElapsedSeconds] = useState(0);
-	const startTimeRef = useRef<number | null>(performance.now());
+/** Counts visible practice time. Reading it never re-renders the page. */
+export function usePracticeTimer(running = true) {
+	const startTimeRef = useRef<number | null>(null);
 	const accumulatedMsRef = useRef(0);
 
 	useEffect(() => {
-		const interval = setInterval(() => {
-			if (startTimeRef.current !== null) {
-				const total =
-					accumulatedMsRef.current + (performance.now() - startTimeRef.current);
-				setElapsedSeconds(Math.floor(total / 1000));
-			}
-		}, 1000);
-
-		const handleVisibility = () => {
-			if (document.hidden) {
-				if (startTimeRef.current !== null) {
-					accumulatedMsRef.current += performance.now() - startTimeRef.current;
-					startTimeRef.current = null;
-				}
-			} else {
-				startTimeRef.current = performance.now();
-			}
+		if (!running) return;
+		const pause = () => {
+			if (startTimeRef.current === null) return;
+			accumulatedMsRef.current += performance.now() - startTimeRef.current;
+			startTimeRef.current = null;
 		};
-
-		document.addEventListener("visibilitychange", handleVisibility);
-
+		const update = () => {
+			if (document.hidden) pause();
+			else startTimeRef.current ??= performance.now();
+		};
+		update();
+		document.addEventListener("visibilitychange", update);
 		return () => {
-			clearInterval(interval);
-			document.removeEventListener("visibilitychange", handleVisibility);
+			pause();
+			document.removeEventListener("visibilitychange", update);
 		};
-	}, []);
+	}, [running]);
 
 	const getElapsedSeconds = useCallback(() => {
-		if (startTimeRef.current !== null) {
-			return Math.floor(
-				(accumulatedMsRef.current +
-					(performance.now() - startTimeRef.current)) /
-					1000,
-			);
-		}
-		return Math.floor(accumulatedMsRef.current / 1000);
+		const current =
+			startTimeRef.current === null
+				? 0
+				: performance.now() - startTimeRef.current;
+		return Math.floor((accumulatedMsRef.current + current) / 1000);
 	}, []);
 
-	return { elapsedSeconds, getElapsedSeconds };
+	return { getElapsedSeconds };
 }

@@ -48,6 +48,9 @@
 	--color-night: #0b111d;
 	--color-mist: #f5f7fa;
 	--color-track: #eef1f5;
+	--color-slate-ink: #5b6478;
+	--color-ice: #eef7ff;
+	--color-rule: rgb(23 32 51 / 0.08);
 	--color-rule-strong: rgb(23 32 51 / 0.14);
 	--color-sky-top: #28a4fe;
 	--color-sky-bottom: #1d92fb;
@@ -472,6 +475,14 @@ a:focus-visible .logo-mark .logo-eye-lag {
 	55% {
 		opacity: 1;
 		animation-timing-function: ease-in-out;
+	}
+}
+
+/* Chevrons beside the hold-to-talk button show which way to slide. */
+@keyframes slide-hint {
+	50% {
+		translate: var(--slide-hint) 0;
+		opacity: 0.45;
 	}
 }
 

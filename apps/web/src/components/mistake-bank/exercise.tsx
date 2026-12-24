@@ -4,11 +4,10 @@ import {
 	CheckCircle2,
 	CornerDownLeft,
 	Languages,
-	Loader2,
 	Mic,
 	PenLine,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { PracticeRecording } from "@/components/conversation/review/practice-recording";
 import {
 	Listen,
@@ -24,24 +23,35 @@ import {
 	exerciseTitle,
 	Original,
 	primary,
+	Rating,
 	Writing,
 } from "./exercise-ui";
 import {
 	type Answer,
+	type Entry,
 	type Exercise,
 	type Item,
 	type Result,
 	rewriteAnswer,
 } from "./lesson";
+import { SaySound } from "./say";
 
 // A second pass is for recall only. The first pass already scheduled each review.
 export function RetryExercise({
 	item,
 	next,
 }: {
-	item: Item;
+	item: Entry;
 	next: () => void;
 }) {
+	return item.kind === "sound" ? (
+		<SaySound item={item} answer={next} />
+	) : (
+		<Dictation item={item} next={next} />
+	);
+}
+
+function Dictation({ item, next }: { item: Item; next: () => void }) {
 	const { t } = useTranslation("app");
 	const [attempt, setAttempt] = useState("");
 	const nextButton = useRef<HTMLButtonElement>(null);
@@ -107,21 +117,18 @@ export function LessonExercise({
 	next: (result: Result) => void;
 	close: () => void;
 }) {
-	const { task, item, revision } = exercise;
+	const { item, revision } = exercise;
 	const { t } = useTranslation("app");
 	const trpc = useTRPC();
 	const client = useQueryClient();
 	const { recording, stop } = useReportAudio();
-	const [revealed, setRevealed] = useState(false);
-	const [draft, setDraft] = useState("");
 	const mounted = useRef(true);
-	const nextButton = useRef<HTMLButtonElement>(null);
-	const heading = useRef<HTMLHeadingElement>(null);
-	const comparison = useRef<HTMLHeadingElement>(null);
-	const rating = useRef<HTMLFieldSetElement>(null);
-	const spoken = task === "speak";
-	const selfCheck = spoken || task === "recall";
-	const Icon = spoken ? Mic : item.kind === "grammar" ? PenLine : Languages;
+	useEffect(() => {
+		mounted.current = true;
+		return () => {
+			mounted.current = false;
+		};
+	}, []);
 	const mutation = useMutation(
 		trpc.mistakeBank.answer.mutationOptions({
 			gcTime: 0,
@@ -140,24 +147,6 @@ export function LessonExercise({
 	const result = mutation.data;
 	const conflict = mutation.error?.data?.code === "CONFLICT";
 	const disabled = mutation.isPending || recording || conflict;
-	useEffect(() => {
-		mounted.current = true;
-		window.scrollTo(0, 0);
-		if (spoken || !window.matchMedia("(pointer: fine)").matches) {
-			heading.current?.focus({ preventScroll: true });
-		}
-		return () => {
-			mounted.current = false;
-		};
-	}, [spoken]);
-	useEffect(() => {
-		if (result && !selfCheck) nextButton.current?.focus();
-	}, [result, selfCheck]);
-	useEffect(() => {
-		if (!revealed) return;
-		comparison.current?.focus({ preventScroll: true });
-		rating.current?.scrollIntoView({ block: "nearest" });
-	}, [revealed]);
 
 	function save(answer: Answer) {
 		if (disabled || result) return;
@@ -171,7 +160,8 @@ export function LessonExercise({
 				revision,
 				answer,
 			},
-			{ onSuccess: selfCheck ? next : undefined },
+			// Learners who judge themselves have already seen the answer.
+			{ onSuccess: "remembered" in answer ? next : undefined },
 		);
 	}
 
@@ -187,6 +177,77 @@ export function LessonExercise({
 			</div>
 		);
 	}
+	const answering = {
+		pending: mutation.isPending,
+		disabled,
+		error: mutation.error && (
+			<p role="alert" className="mt-4 text-destructive">
+				{t("bank.saveError")}
+			</p>
+		),
+	};
+	return exercise.task === "say" ? (
+		<SaySound
+			{...answering}
+			item={exercise.item}
+			answer={(remembered) => save({ task: "say", remembered })}
+		/>
+	) : (
+		<LineExercise
+			{...answering}
+			exercise={exercise}
+			result={result}
+			save={save}
+			clearError={() => {
+				if (mutation.isError) mutation.reset();
+			}}
+			next={next}
+		/>
+	);
+}
+
+/** A task on one line of English: write it, fill a gap, or say it. */
+function LineExercise({
+	exercise: { task, item },
+	pending,
+	disabled,
+	error,
+	result,
+	save,
+	clearError,
+	next,
+}: {
+	exercise: Exclude<Exercise, { task: "say" }>;
+	pending: boolean;
+	disabled: boolean;
+	error: ReactNode;
+	result?: Result;
+	save: (answer: Answer) => void;
+	clearError: () => void;
+	next: (result: Result) => void;
+}) {
+	const { t } = useTranslation("app");
+	const { stop } = useReportAudio();
+	const [revealed, setRevealed] = useState(false);
+	const [draft, setDraft] = useState("");
+	const nextButton = useRef<HTMLButtonElement>(null);
+	const heading = useRef<HTMLHeadingElement>(null);
+	const comparison = useRef<HTMLHeadingElement>(null);
+	const spoken = task === "speak";
+	const selfCheck = spoken || task === "recall";
+	const Icon = spoken ? Mic : item.kind === "grammar" ? PenLine : Languages;
+	useEffect(() => {
+		window.scrollTo(0, 0);
+		if (spoken || !window.matchMedia("(pointer: fine)").matches) {
+			heading.current?.focus({ preventScroll: true });
+		}
+	}, [spoken]);
+	useEffect(() => {
+		if (result && !selfCheck) nextButton.current?.focus();
+	}, [result, selfCheck]);
+	useEffect(() => {
+		if (revealed) comparison.current?.focus({ preventScroll: true });
+	}, [revealed]);
 
 	return (
 		<>
@@ -214,18 +275,14 @@ export function LessonExercise({
 				tabIndex={-1}
 				className={exerciseTitle}
 			>
-				{t(
-					spoken ? "bank.speak" : task === "fill" ? "bank.fill" : "bank.recall",
-				)}
+				{t(`bank.${task}`)}
 			</h1>
 			{!spoken && !revealed && !result && (
 				<Writing
 					item={item}
 					task={task}
-					pending={mutation.isPending}
-					clearError={() => {
-						if (mutation.isError) mutation.reset();
-					}}
+					pending={pending}
+					clearError={clearError}
 					submit={(text) => {
 						setDraft(text);
 						if (task === "recall") {
@@ -307,11 +364,7 @@ export function LessonExercise({
 					</p>
 				</div>
 			)}
-			{mutation.error && (
-				<p role="alert" className="mt-4 text-destructive">
-					{t("bank.saveError")}
-				</p>
-			)}
+			{error}
 			{result && !selfCheck ? (
 				<div className="mt-6 flex justify-end">
 					<Button
@@ -326,33 +379,14 @@ export function LessonExercise({
 					</Button>
 				</div>
 			) : revealed && selfCheck ? (
-				<fieldset ref={rating} className="mt-6 scroll-mb-6" disabled={disabled}>
-					<legend className="mb-3 font-medium">
-						{t("vocabulary.session.ratePrompt")}
-					</legend>
-					<div className="grid grid-cols-2 gap-3">
-						{[false, true].map((remembered) => (
-							<Button
-								key={String(remembered)}
-								size="lg"
-								variant={remembered ? "cobalt" : "outline"}
-								className={
-									remembered
-										? primary
-										: "h-auto min-h-12 cursor-pointer whitespace-normal px-3 text-base"
-								}
-								onClick={() => save({ task, remembered })}
-							>
-								{mutation.isPending &&
-									mutation.variables.answer.task === task &&
-									mutation.variables.answer.remembered === remembered && (
-										<Loader2 className="motion-safe:animate-spin" />
-									)}
-								{t(remembered ? "bank.remembered" : "bank.again")}
-							</Button>
-						))}
-					</div>
-				</fieldset>
+				<div className="mt-6">
+					<Rating
+						question={t("vocabulary.session.ratePrompt")}
+						disabled={disabled}
+						pending={pending}
+						rate={(remembered) => save({ task, remembered })}
+					/>
+				</div>
 			) : null}
 		</>
 	);

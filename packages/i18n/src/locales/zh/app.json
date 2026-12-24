@@ -7,7 +7,6 @@
 		"vocabulary": "词汇",
 		"settings": "设置",
 		"preferences": "偏好",
-		"voices": "语音",
 		"signOut": "退出",
 		"more": "更多",
 		"language": "语言",
@@ -53,7 +52,7 @@
 		},
 		"tutor": {
 			"title": "与导师练习",
-			"subtitle": "在实时语音通话中大声说话，并获得即时的英语反馈。"
+			"subtitle": "通过角色扮演、课程和日常对话，跟 AI 导师一起练习英语口语。"
 		},
 		"today": {
 			"title": "今天",
@@ -341,7 +340,7 @@
 		"title": "升级到专业版",
 		"description": "加入 <highlight>{{count}}+</highlight> 学习者，今天就开始你的流利之旅。",
 		"features": {
-			"conversations": "无限制的AI对话",
+			"conversations": "无限次 AI 对话和角色扮演",
 			"feedback": "高级AI反馈",
 			"vocabulary": "完整词汇库",
 			"learningPath": "个性化学习路径",
@@ -356,13 +355,6 @@
 		"startTrial": "开始7天免费试用",
 		"legal": "继续即表示你同意我们的 <terms>服务条款</terms>、<privacy>隐私政策</privacy> 和 <refund>退款与取消政策</refund>。",
 		"subscriptionSuccess": "订阅成功"
-	},
-	"voicesDialog": {
-		"title": "选择AI语音",
-		"description": "选择AI对话和发音练习的语音",
-		"loading": "加载中…",
-		"updated": "语音已更新",
-		"updateError": "更新语音失败"
 	},
 	"pronunciation": {
 		"title": "发音练习",
@@ -515,6 +507,14 @@
 		"moduleProgress": "你已说了 {{talked}} 分钟。再说 {{remaining}} 分钟以完成模块。"
 	},
 	"tutor": {
+		"settings": "练习设置",
+		"finish": "结束",
+		"finishTitle": "结束练习？",
+		"finishBody": "导师会点评你的语法和词汇；如有音频，还会点评发音。",
+		"review": "获得反馈",
+		"shortTitle": "再多聊一会儿？",
+		"short": "回复满 {{needed}} 次即可获得反馈，目前：{{sent}} 次。你也可以先离开，稍后继续。",
+		"leave": "离开",
 		"try": "你可以这样说",
 		"listen": "收听",
 		"stop": "停止播放",
@@ -524,11 +524,11 @@
 		"discard": "丢弃录音",
 		"recordError": "无法录音，请检查麦克风权限。",
 		"transcribeError": "无法识别录音，请重试或输入文字。",
-		"hint": "提示"
+		"hint": "提示",
+		"message": "给{{name}}发消息…",
+		"goal": "练习目标"
 	},
 	"tutorHelp": {
-		"noRush": "慢慢说",
-		"wait": "老师会等你点按“说完了”再回答。",
 		"done": "说完了",
 		"ask": "用母语提问",
 		"title": "用自己的语言提问",
@@ -542,13 +542,32 @@
 		"again": "再问一个",
 		"practice": "试着说出来",
 		"insert": "添加到回复",
-		"paused": "通话麦克风已暂停"
+		"paused": "麦克风已暂停"
+	},
+	"tutorSettings": {
+		"handsFreeHelp": "无需按住按钮即可说话。返回练习时，麦克风会自动开启。",
+		"autoPlay": "朗读回复",
+		"autoTranslate": "自动翻译回复",
+		"microphone": "麦克风",
+		"speed": "语速"
+	},
+	"tutorMic": {
+		"type": "输入回复…",
+		"typeButton": "输入",
+		"voiceButton": "语音",
+		"recording": "录音中",
+		"handsFree": "免按说话",
+		"hold": "按住说话",
+		"release": "松开发送",
+		"cancel": "松开删除",
+		"delete": "删除",
+		"send": "发送",
+		"connecting": "正在连接…",
+		"starting": "正在开启麦克风…",
+		"processing": "处理中…",
+		"full": "已达录音上限"
 	},
 	"call": {
-		"entryTitle": "呼叫导师",
-		"entryDescription": "在实时语音通话中练习口语",
-		"pickerTitle": "呼叫导师",
-		"pickerSubtitle": "在实时语音通话中与导师大声交谈。挂断后，您将获得英语复习。",
 		"backToPractice": "返回练习",
 		"myTutor": "我的导师",
 		"tutorSaveError": "未能保存你的选择。请重新选择导师。",
@@ -561,42 +580,16 @@
 			"leo": "职场与面试辅导"
 		},
 		"chooseTutor": "选择您的导师",
+		"hearVoice": "收听{{name}}的声音",
+		"voiceError": "无法播放声音，请重试。",
 		"chooseTopic": "您想谈论什么？",
-		"anyTopic": "任何话题",
-		"callTutor": "呼叫 {{name}}",
-		"starting": "开始通话...",
-		"startError": "通话未开始。稍后再试。",
-		"freeLimitCaption": "免费计划通话最长 {{minutes}} 分钟。",
-		"proLimitCaption": "通话最长 {{minutes}} 分钟。",
-		"headphonesTip": "耳机提供最清晰的声音。",
-		"phoneCall": "电话通话",
-		"calling": "呼叫中...",
-		"tapToCall": "开始通话",
-		"startCall": "开始通话",
 		"youAreSpeaking": "您正在说话",
 		"listening": "正在听",
 		"speaking": "{{name}} 正在说话",
 		"muted": "您已静音",
-		"timeLeft": "剩余时间 {{time}}",
-		"endingSoon": "剩余30秒。{{name}} 将结束通话。",
 		"mute": "静音",
 		"unmute": "取消静音",
-		"captions": "字幕",
-		"captionsEmpty": "字幕会在您说话时显示在这里。",
-		"help": "帮助我",
-		"end": "结束",
-		"callEnded": "通话已结束",
-		"preparingReview": "准备您的复习...",
-		"callAgain": "再次呼叫",
-		"endCall": "结束通话",
-		"seeReview": "查看您的复习",
-		"errors": {
-			"MIC_DENIED": "麦克风被阻止。在浏览器设置中允许麦克风访问，然后再次呼叫。",
-			"CALL_ENDED": "此通话已结束。",
-			"TIME_EXPIRED": "此通话时间已到。",
-			"UNAVAILABLE": "无法连接通话。检查您的互联网连接并重试。",
-			"CONNECTION_LOST": "通话中断。返回呼叫以继续。"
-		}
+		"preparingReview": "准备您的复习..."
 	},
 	"grammar": {
 		"title": "语法",

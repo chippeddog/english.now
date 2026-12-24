@@ -1065,7 +1065,7 @@
 // 								Back to modes
 // 							</button>
 // 						)}
-// 						<h1 className="font-bold font-lyon text-4xl tracking-tight">
+// 						<h1 className="font-geist-serif font-normal text-4xl tracking-tight">
 // 							{view.type === "practice"
 // 								? MODES.find((m) => m.id === view.mode)?.name
 // 								: "Pronunciation Practice"}

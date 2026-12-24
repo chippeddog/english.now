@@ -248,7 +248,9 @@ export default function DailyReviewCards() {
 						</>
 					)}
 				</div>
-				<LibraryLink due={bank.data?.patternsDue} />
+				<LibraryLink
+					due={bank.data && bank.data.patternsDue + bank.data.soundsDue}
+				/>
 			</Panel>
 		</section>
 	);

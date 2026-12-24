@@ -9,15 +9,20 @@ import { Button } from "@/components/ui/button";
 import { ChevronLeftIcon, LoaderIcon } from "@/components/ui/icons";
 import { useTRPC } from "@/utils/trpc";
 
+/** What a finished session's report shows. */
+type ReportSearch = { view?: "feedback"; item?: string };
+
 export const Route = createFileRoute("/_conversation/conversation/$sessionId")({
+	validateSearch: ({ view, item }: Record<string, unknown>): ReportSearch => ({
+		...(view === "feedback" && { view }),
+		...(typeof item === "string" && { item }),
+	}),
 	component: ConversationPage,
-	validateSearch: (search: Record<string, unknown>): { voice?: boolean } =>
-		search.voice === true || search.voice === "true" ? { voice: true } : {},
 });
 
 function ConversationPage() {
 	const { sessionId } = Route.useParams();
-	const { voice } = Route.useSearch();
+	const { view, item } = Route.useSearch();
 	const { t } = useTranslation("app");
 	const trpc = useTRPC();
 	const session = useQuery({
@@ -59,24 +64,22 @@ function ConversationPage() {
 		onError: () => toast.error(t("report.retryError")),
 	});
 	if (session.data?.session.status === "active") {
-		return (
-			<PracticeView
-				key={sessionId}
-				data={session.data}
-				initialVoice={Boolean(voice)}
-			/>
-		);
+		return <PracticeView key={sessionId} data={session.data} />;
 	}
-	if (completed && session.data) {
+	// Coming back from practice, the report is still cached and shows at once.
+	const finished = review.data ?? (completed ? session.data : undefined);
+	if (finished) {
 		return (
 			<ConversationReviewScreen
 				key={sessionId}
-				session={session.data.session}
-				messages={review.data?.messages ?? session.data.messages}
+				session={finished.session}
+				messages={finished.messages}
 				feedback={review.data}
 				error={review.isError && review.data?.reviewStatus !== "completed"}
 				retrying={retryReview.isPending}
 				onRetry={() => retryReview.mutate()}
+				view={view}
+				item={item}
 			/>
 		);
 	}

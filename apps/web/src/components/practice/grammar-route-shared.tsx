@@ -144,7 +144,7 @@ export function GrammarEmptyState() {
 					<div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-2xl bg-muted">
 						<BookOpen className="size-5 text-muted-foreground" />
 					</div>
-					<h1 className="font-bold font-lyon text-3xl tracking-tight">
+					<h1 className="font-geist-serif font-normal text-3xl tracking-tight">
 						Grammar
 					</h1>
 					<p className="mx-auto mt-3 max-w-md text-muted-foreground">

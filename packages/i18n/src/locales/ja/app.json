@@ -7,7 +7,6 @@
 		"vocabulary": "語彙",
 		"settings": "設定",
 		"preferences": "設定",
-		"voices": "音声",
 		"signOut": "サインアウト",
 		"more": "その他",
 		"language": "言語",
@@ -53,7 +52,7 @@
 		},
 		"tutor": {
 			"title": "チューターと練習",
-			"subtitle": "ライブ音声通話で声に出して話し、英語の即時フィードバックを受け取ります。"
+			"subtitle": "ロールプレイやレッスン、日常会話を通じて、AI講師と英会話を練習しましょう。"
 		},
 		"today": {
 			"title": "今日",
@@ -341,7 +340,7 @@
 		"title": "Proにアップグレード",
 		"description": "<highlight>{{count}}+</highlight>の学習者に参加して、今日から流暢さへの旅を始めましょう。",
 		"features": {
-			"conversations": "無制限のAI会話",
+			"conversations": "AIとの会話とロールプレイが無制限",
 			"feedback": "高度なAIフィードバック",
 			"vocabulary": "完全な語彙ライブラリ",
 			"learningPath": "個別化された学習パス",
@@ -356,13 +355,6 @@
 		"startTrial": "7日間の無料トライアルを開始",
 		"legal": "続行することで、<terms>利用規約</terms>、<privacy>プライバシー</privacy>、および<refund>返金とキャンセルポリシー</refund>に同意したものとみなされます。",
 		"subscriptionSuccess": "サブスクリプションが成功しました"
-	},
-	"voicesDialog": {
-		"title": "AI音声を選択",
-		"description": "AI会話と発音練習のための音声を選択してください",
-		"loading": "読み込み中…",
-		"updated": "音声が更新されました",
-		"updateError": "音声の更新に失敗しました"
 	},
 	"pronunciation": {
 		"title": "発音練習",
@@ -515,6 +507,14 @@
 		"moduleProgress": "あなたは{{talked}}分話しました。モジュールを完了するためにあと{{remaining}}分話してください。"
 	},
 	"tutor": {
+		"settings": "練習の設定",
+		"finish": "終了",
+		"finishTitle": "練習を終了しますか？",
+		"finishBody": "チューターが文法と語彙を、音声がある場合は発音も確認します。",
+		"review": "フィードバックを受け取る",
+		"shortTitle": "もう少し続けますか？",
+		"short": "フィードバックは{{needed}}回返信すると受け取れます。現在：{{sent}}回。今は退出して、後で続けることもできます。",
+		"leave": "退出する",
 		"try": "こんな言い方ができます",
 		"listen": "聞く",
 		"stop": "再生を停止",
@@ -524,11 +524,11 @@
 		"discard": "録音を破棄",
 		"recordError": "録音できませんでした。マイクの許可を確認してください。",
 		"transcribeError": "音声を認識できませんでした。もう一度録音するか入力してください。",
-		"hint": "ヒント"
+		"hint": "ヒント",
+		"message": "{{name}}にメッセージ…",
+		"goal": "今回の目標"
 	},
 	"tutorHelp": {
-		"noRush": "ゆっくり話す",
-		"wait": "「話し終わった」を押すまで先生が待ちます。",
 		"done": "話し終わった",
 		"ask": "母語で質問",
 		"title": "自分の言葉で質問する",
@@ -542,13 +542,32 @@
 		"again": "別の質問",
 		"practice": "声に出してみる",
 		"insert": "返信に追加",
-		"paused": "通話マイクは一時停止中"
+		"paused": "マイクを一時停止中"
+	},
+	"tutorSettings": {
+		"handsFreeHelp": "ボタンを押し続けずに話せます。練習に戻るとマイクがオンになります。",
+		"autoPlay": "返答を読み上げる",
+		"autoTranslate": "返答を自動翻訳する",
+		"microphone": "マイク",
+		"speed": "話す速さ"
+	},
+	"tutorMic": {
+		"type": "返信を入力…",
+		"typeButton": "入力",
+		"voiceButton": "話す",
+		"recording": "録音中",
+		"handsFree": "ハンズフリー",
+		"hold": "長押しして話す",
+		"release": "離して送信",
+		"cancel": "離して削除",
+		"delete": "削除",
+		"send": "送信",
+		"connecting": "接続中…",
+		"starting": "マイクを起動中…",
+		"processing": "処理中…",
+		"full": "録音上限に達しました"
 	},
 	"call": {
-		"entryTitle": "チューターに電話",
-		"entryDescription": "ライブ音声通話で話す練習",
-		"pickerTitle": "チューターに電話",
-		"pickerSubtitle": "リアルタイム音声通話でチューターと声に出して話します。通話終了後、英語のレビューを受け取ります。",
 		"backToPractice": "練習に戻る",
 		"myTutor": "マイチューター",
 		"tutorSaveError": "選択を保存できませんでした。もう一度チューターを選んでください。",
@@ -561,42 +580,16 @@
 			"leo": "仕事と面接の練習"
 		},
 		"chooseTutor": "チューターを選択",
+		"hearVoice": "{{name}}の声を聞く",
+		"voiceError": "音声を再生できませんでした。もう一度お試しください。",
 		"chooseTopic": "何について話したいですか？",
-		"anyTopic": "何でも",
-		"callTutor": "{{name}} に電話",
-		"starting": "通話を開始中...",
-		"startError": "通話が開始されませんでした。しばらくしてから再試行してください。",
-		"freeLimitCaption": "無料プランの通話は最大 {{minutes}} 分です。",
-		"proLimitCaption": "通話は最大 {{minutes}} 分です。",
-		"headphonesTip": "ヘッドフォンを使用すると最もクリアな音が得られます。",
-		"phoneCall": "電話",
-		"calling": "発信中...",
-		"tapToCall": "通話を開始",
-		"startCall": "通話を開始",
 		"youAreSpeaking": "あなたが話しています",
 		"listening": "聞いています",
 		"speaking": "{{name}} が話しています",
 		"muted": "ミュートされています",
-		"timeLeft": "残り {{time}}",
-		"endingSoon": "残り30秒。{{name}} が通話を終了します。",
 		"mute": "ミュート",
 		"unmute": "ミュート解除",
-		"captions": "キャプション",
-		"captionsEmpty": "話すとキャプションがここに表示されます。",
-		"help": "助けて",
-		"end": "終了",
-		"callEnded": "通話終了",
-		"preparingReview": "レビューを準備中...",
-		"callAgain": "再度電話",
-		"endCall": "通話を終了",
-		"seeReview": "レビューを見る",
-		"errors": {
-			"MIC_DENIED": "マイクがブロックされています。ブラウザの設定でマイクアクセスを許可し、再度電話してください。",
-			"CALL_ENDED": "この通話はすでに終了しています。",
-			"TIME_EXPIRED": "この通話は時間切れです。",
-			"UNAVAILABLE": "通話を接続できませんでした。インターネット接続を確認して再試行してください。",
-			"CONNECTION_LOST": "通話が切断されました。再度電話して続けてください。"
-		}
+		"preparingReview": "レビューを準備中..."
 	},
 	"grammar": {
 		"title": "文法",

@@ -1,4 +1,8 @@
 import { getOwnedStorageKey, storage } from "@english.now/api/lib/storage";
+import {
+	findSoundProblems,
+	type SpeechSample,
+} from "@english.now/api/services/speech-report";
 import type {
 	ParagraphItem,
 	PronunciationSessionSummary,
@@ -95,6 +99,7 @@ async function processPronunciationSession(sessionId: string, userId: string) {
 
 	// --- Phase 1: Assess each attempt ---
 
+	const samples = new Map<string, SpeechSample>();
 	await Promise.allSettled(
 		attempts.map(async (attempt) => {
 			if (!attempt.audioUrl) return;
@@ -111,14 +116,31 @@ async function processPronunciationSession(sessionId: string, userId: string) {
 				const audioBuffer = await storage.get("audio", key);
 				if (!audioBuffer) return;
 
-				const result = await assessPronunciation(audioBuffer, referenceText);
+				const result = await assessPronunciation(audioBuffer, referenceText, {
+					detailed: true,
+				});
+				samples.set(attempt.id, {
+					messageId: attempt.id,
+					referenceText,
+					fluencyScore: result.spokenFluencyScore,
+					completenessScore: result.completenessScore,
+					prosodyScore: result.prosodyScore,
+					words: result.words,
+				});
 
 				const wordResults: WordResult[] = result.words.map((w) => ({
 					word: w.word,
 					correct: w.errorType === "None",
 					accuracyScore: w.accuracyScore,
 					errorType: w.errorType as WordResult["errorType"],
-					phonemes: w.phonemes,
+					phonemes: w.phonemes.map(
+						({ phoneme, accuracyScore, offset, duration }) => ({
+							phoneme,
+							accuracyScore,
+							offset,
+							duration,
+						}),
+					),
 					offset: w.offset,
 					duration: w.duration,
 				}));
@@ -223,6 +245,12 @@ async function processPronunciationSession(sessionId: string, userId: string) {
 	}
 	weakPhonemes.sort((a, b) => a.score - b.score);
 
+	// Repeats of the same text show progress, so judge the latest reading.
+	const latest = updatedAttempts
+		.filter(({ id }) => samples.has(id))
+		.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0];
+	const reading = latest && samples.get(latest.id);
+
 	const summary: PronunciationSessionSummary = {
 		averageScore: avg(scores),
 		averageAccuracy: avg(accuracyScores),
@@ -234,6 +262,7 @@ async function processPronunciationSession(sessionId: string, userId: string) {
 		worstScore: Math.min(...scores),
 		weakWords,
 		weakPhonemes,
+		soundProblems: reading && findSoundProblems([reading]),
 	};
 
 	await db

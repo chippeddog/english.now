@@ -7,7 +7,6 @@
 		"vocabulary": "어휘",
 		"settings": "설정",
 		"preferences": "환경 설정",
-		"voices": "음성",
 		"signOut": "로그아웃",
 		"more": "더보기",
 		"language": "언어",
@@ -53,7 +52,7 @@
 		},
 		"tutor": {
 			"title": "튜터와 연습하기",
-			"subtitle": "실시간 음성 통화로 크게 말하고 영어에 대한 즉각적인 피드백을 받으세요."
+			"subtitle": "역할극, 수업, 일상 대화를 통해 AI 튜터와 영어 말하기를 연습하세요."
 		},
 		"today": {
 			"title": "오늘",
@@ -341,7 +340,7 @@
 		"title": "Pro로 업그레이드",
 		"description": "<highlight>{{count}}+</highlight>명의 학습자와 함께 오늘 유창함을 향한 여정을 시작하세요.",
 		"features": {
-			"conversations": "무제한 AI 대화",
+			"conversations": "AI와 무제한 대화 및 역할극",
 			"feedback": "고급 AI 피드백",
 			"vocabulary": "전체 어휘 라이브러리",
 			"learningPath": "개인화된 학습 경로",
@@ -356,13 +355,6 @@
 		"startTrial": "7일 무료 체험 시작",
 		"legal": "계속함으로써, 귀하는 우리의 <terms>서비스 약관</terms>, <privacy>개인정보 보호정책</privacy> 및 <refund>환불 및 취소 정책</refund>에 동의하는 것입니다.",
 		"subscriptionSuccess": "구독이 성공적으로 완료되었습니다"
-	},
-	"voicesDialog": {
-		"title": "AI 음성 선택",
-		"description": "AI 대화 및 발음 연습을 위한 음성을 선택하세요",
-		"loading": "로딩 중…",
-		"updated": "음성이 업데이트되었습니다",
-		"updateError": "음성 업데이트에 실패했습니다"
 	},
 	"pronunciation": {
 		"title": "발음 연습",
@@ -515,6 +507,14 @@
 		"moduleProgress": "당신은 {{talked}}분 동안 말했습니다. 모듈을 완료하려면 {{remaining}}분 더 말하세요."
 	},
 	"tutor": {
+		"settings": "연습 설정",
+		"finish": "종료",
+		"finishTitle": "연습을 끝낼까요?",
+		"finishBody": "튜터가 문법과 어휘를 살펴보고, 음성이 있으면 발음도 확인해 드려요.",
+		"review": "피드백 받기",
+		"shortTitle": "조금 더 이야기해 볼까요?",
+		"short": "{{needed}}번 답하면 피드백을 받을 수 있어요. 지금까지: {{sent}}번. 지금 나갔다가 나중에 이어서 해도 돼요.",
+		"leave": "나가기",
 		"try": "이렇게 말해 보세요",
 		"listen": "듣기",
 		"stop": "재생 중지",
@@ -524,11 +524,11 @@
 		"discard": "녹음 삭제",
 		"recordError": "녹음할 수 없어요. 마이크 권한을 확인하세요.",
 		"transcribeError": "녹음을 이해하지 못했어요. 다시 녹음하거나 입력해 주세요.",
-		"hint": "힌트"
+		"hint": "힌트",
+		"message": "{{name}}에게 메시지…",
+		"goal": "연습 목표"
 	},
 	"tutorHelp": {
-		"noRush": "천천히 말하기",
-		"wait": "“다 말했어요”를 누를 때까지 튜터가 기다려요.",
 		"done": "다 말했어요",
 		"ask": "모국어로 질문",
 		"title": "편한 언어로 질문하세요",
@@ -542,13 +542,32 @@
 		"again": "다른 질문",
 		"practice": "말해 보기",
 		"insert": "답변에 추가",
-		"paused": "통화 마이크 일시 정지"
+		"paused": "마이크 일시 중지"
+	},
+	"tutorSettings": {
+		"handsFreeHelp": "버튼을 누르고 있지 않아도 돼요. 연습으로 돌아가면 마이크가 켜져요.",
+		"autoPlay": "답변 읽어 주기",
+		"autoTranslate": "답변 자동 번역",
+		"microphone": "마이크",
+		"speed": "말하기 속도"
+	},
+	"tutorMic": {
+		"type": "답장 입력…",
+		"typeButton": "입력",
+		"voiceButton": "말하기",
+		"recording": "녹음 중",
+		"handsFree": "핸즈프리",
+		"hold": "길게 눌러 말하기",
+		"release": "놓아서 보내기",
+		"cancel": "놓아서 삭제",
+		"delete": "삭제",
+		"send": "보내기",
+		"connecting": "연결 중…",
+		"starting": "마이크 켜는 중…",
+		"processing": "처리 중…",
+		"full": "녹음 한도 도달"
 	},
 	"call": {
-		"entryTitle": "튜터에게 전화하기",
-		"entryDescription": "실시간 음성 통화로 말하기 연습",
-		"pickerTitle": "튜터에게 전화하기",
-		"pickerSubtitle": "실시간 음성 통화로 튜터와 크게 말하세요. 전화를 끊으면 영어에 대한 리뷰를 받습니다.",
 		"backToPractice": "연습으로 돌아가기",
 		"myTutor": "내 튜터",
 		"tutorSaveError": "선택을 저장하지 못했어요. 튜터를 다시 선택해 주세요.",
@@ -561,42 +580,16 @@
 			"leo": "직장 영어와 면접 코칭"
 		},
 		"chooseTutor": "튜터 선택",
+		"hearVoice": "{{name}} 목소리 듣기",
+		"voiceError": "목소리를 재생할 수 없어요. 다시 시도해 주세요.",
 		"chooseTopic": "무엇에 대해 이야기하고 싶으신가요?",
-		"anyTopic": "아무거나",
-		"callTutor": "{{name}}에게 전화하기",
-		"starting": "통화 시작 중...",
-		"startError": "통화가 시작되지 않았습니다. 잠시 후 다시 시도하세요.",
-		"freeLimitCaption": "무료 플랜 통화는 최대 {{minutes}}분 동안 지속됩니다.",
-		"proLimitCaption": "통화는 최대 {{minutes}}분 동안 지속됩니다.",
-		"headphonesTip": "헤드폰이 가장 깨끗한 소리를 제공합니다.",
-		"phoneCall": "전화 통화",
-		"calling": "통화 중...",
-		"tapToCall": "통화 시작",
-		"startCall": "통화 시작",
 		"youAreSpeaking": "당신이 말하고 있습니다",
 		"listening": "듣고 있습니다",
 		"speaking": "{{name}}이(가) 말하고 있습니다",
 		"muted": "음소거되었습니다",
-		"timeLeft": "{{time}} 남음",
-		"endingSoon": "30초 남았습니다. {{name}}이(가) 통화를 마무리할 것입니다.",
 		"mute": "음소거",
 		"unmute": "음소거 해제",
-		"captions": "자막",
-		"captionsEmpty": "말할 때 자막이 여기에 표시됩니다.",
-		"help": "도와주세요",
-		"end": "종료",
-		"callEnded": "통화 종료",
-		"preparingReview": "리뷰 준비 중...",
-		"callAgain": "다시 전화하기",
-		"endCall": "통화 종료",
-		"seeReview": "리뷰 보기",
-		"errors": {
-			"MIC_DENIED": "마이크가 차단되었습니다. 브라우저 설정에서 마이크 접근을 허용한 후 다시 전화하세요.",
-			"CALL_ENDED": "이 통화는 이미 종료되었습니다.",
-			"TIME_EXPIRED": "이 통화는 시간이 초과되었습니다.",
-			"UNAVAILABLE": "통화를 연결할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요.",
-			"CONNECTION_LOST": "통화가 끊겼습니다. 다시 전화하여 중단된 부분부터 시작하세요."
-		}
+		"preparingReview": "리뷰 준비 중..."
 	},
 	"grammar": {
 		"title": "문법",

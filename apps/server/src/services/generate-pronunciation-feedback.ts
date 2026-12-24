@@ -1,3 +1,4 @@
+import { openai } from "@english.now/api/ai/providers";
 import type {
 	CefrLevel,
 	ParagraphItem,
@@ -13,7 +14,6 @@ import {
 } from "@english.now/db";
 import { generateText, Output } from "ai";
 import { z } from "zod";
-import { openai } from "../utils/ai";
 
 const feedbackSchema = z.object({
 	mistakePatterns: z

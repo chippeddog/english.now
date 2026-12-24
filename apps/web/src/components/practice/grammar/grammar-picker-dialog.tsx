@@ -212,7 +212,7 @@ export function GrammarPickerDialog({
 					<>
 						<div className="flex items-center gap-3 border-border/60 border-b px-6 py-4">
 							<div className="min-w-0 flex-1">
-								<DialogTitle className="font-lyon font-semibold text-2xl">
+								<DialogTitle className="font-geist-serif font-normal text-2xl">
 									Grammar Topics
 								</DialogTitle>
 							</div>
