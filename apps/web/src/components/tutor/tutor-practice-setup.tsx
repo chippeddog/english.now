@@ -7,14 +7,13 @@ import { useTranslation } from "@english.now/i18n";
 import { usePostHog } from "@posthog/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
 import { Button } from "@/components/ui/button";
 import {
 	ChevronRightIcon,
 	LoaderIcon,
 	LockIcon,
-	RefreshIcon,
 	TargetIcon,
 } from "@/components/ui/icons";
 import { unlockTutorAudio } from "@/hooks/use-tutor-audio";
@@ -23,13 +22,6 @@ import { cn } from "@/lib/utils";
 import { useTRPC } from "@/utils/trpc";
 
 type TopicTab = "topics" | "roleplays" | "custom";
-type Activity = {
-	id: string;
-	name: string;
-	description: string;
-	aiRole?: string;
-	kind: TutorActivityInput["scenarioType"];
-};
 
 export function TutorPracticeSetup() {
 	const { t } = useTranslation("app");
@@ -40,9 +32,8 @@ export function TutorPracticeSetup() {
 	const { openDialog } = useUpgradeDialog();
 	const { data: profile } = useQuery(trpc.profile.get.queryOptions());
 	const [tab, setTab] = useState<TopicTab>("topics");
-	const [selection, setSelection] = useState<Activity>();
+	const [selection, setSelection] = useState<string>();
 	const [custom, setCustom] = useState("");
-	const generated = useRef(false);
 	const access = useQuery(trpc.practice.getAccess.queryOptions());
 	const { data: recent } = useQuery(
 		trpc.practice.getRecentSessions.queryOptions({
@@ -55,48 +46,15 @@ export function TutorPracticeSetup() {
 	const locked = Boolean(
 		access.data && !access.data.conversation.hasAccess && !access.data.isPro,
 	);
-	const suggestions = useQuery({
-		...trpc.conversation.getSuggestions.queryOptions(),
-		enabled: Boolean(access.data) && !locked,
-		refetchOnWindowFocus: false,
-	});
-	const refresh = useMutation(
-		trpc.conversation.regenerateSuggestions.mutationOptions({
-			onSuccess: () =>
-				queryClient.invalidateQueries({
-					queryKey: trpc.conversation.getSuggestions.queryKey(),
-				}),
-		}),
-	);
-	const { mutate: regenerate } = refresh;
-	useEffect(() => {
-		if (!locked && suggestions.data?.isStale && !generated.current) {
-			generated.current = true;
-			regenerate();
-		}
-	}, [locked, suggestions.data?.isStale, regenerate]);
 
-	const roles = tab === "roleplays";
-	const items: Activity[] = [
-		...TUTOR_ACTIVITIES.filter((item) => Boolean(item.aiRole) === roles).map(
-			(item) => ({ ...item, kind: "preset" as const }),
-		),
-		...(roles
-			? (suggestions.data?.roleplays ?? [])
-			: (suggestions.data?.topics ?? [])
-		).map((item) => ({
-			...item,
-			kind: roles ? ("roleplay" as const) : ("topic" as const),
-		})),
-	];
-	const selected =
-		items.find(
-			(item) => item.id === selection?.id && item.kind === selection.kind,
-		) ?? items[0];
+	const items = TUTOR_ACTIVITIES.filter(
+		(item) => Boolean(item.aiRole) === (tab === "roleplays"),
+	);
+	const selected = items.find((item) => item.id === selection) ?? items[0];
 	const input: TutorActivityInput =
 		tab === "custom"
 			? { scenario: custom.trim(), scenarioType: "custom" }
-			: { scenario: selected.id, scenarioType: selected.kind };
+			: { scenario: selected.id, scenarioType: "preset" };
 
 	const start = useMutation(
 		trpc.conversation.start.mutationOptions({
@@ -125,12 +83,9 @@ export function TutorPracticeSetup() {
 					void access.refetch();
 					openDialog();
 				}
-				if (error.message === "CONVERSATION_SCENARIO_NOT_FOUND")
-					void suggestions.refetch();
 			},
 		}),
 	);
-	const refreshing = refresh.isPending || suggestions.isFetching;
 	return (
 		<>
 			{active?.type === "conversation" && (
@@ -199,22 +154,6 @@ export function TutorPracticeSetup() {
 									{t(`tutor.${group}`)}
 								</button>
 							))}
-							{tab !== "custom" && !locked && (
-								<Button
-									type="button"
-									aria-label={t("tutor.refresh")}
-									title={t("tutor.refresh")}
-									variant="ghost"
-									size="icon"
-									className="ms-auto"
-									disabled={refreshing}
-									onClick={() => regenerate()}
-								>
-									<RefreshIcon
-										className={cn(refreshing && "motion-safe:animate-spin")}
-									/>
-								</Button>
-							)}
 						</div>
 						{tab === "custom" ? (
 							<textarea
@@ -233,14 +172,14 @@ export function TutorPracticeSetup() {
 							/>
 						) : (
 							<>
-								<div className="flex flex-wrap gap-2" aria-busy={refreshing}>
+								<div className="flex flex-wrap gap-2">
 									{items.map((item) => (
 										<button
-											key={`${item.kind}:${item.id}`}
+											key={item.id}
 											type="button"
 											aria-pressed={item === selected}
 											onClick={() => {
-												setSelection(item);
+												setSelection(item.id);
 												start.reset();
 											}}
 											className={cn(
@@ -254,11 +193,6 @@ export function TutorPracticeSetup() {
 										</button>
 									))}
 								</div>
-								{(suggestions.isError || refresh.isError) && (
-									<p aria-live="polite" className="mt-2 text-[#5B6478] text-sm">
-										{t("tutor.suggestionsError")}
-									</p>
-								)}
 								<div className="my-3 flex gap-3 rounded-2xl bg-[#F5F7FA] p-3 md:my-5 md:p-4">
 									<TargetIcon className="mt-0.5 size-5 shrink-0 text-[#0062CC]" />
 									<div>
@@ -284,11 +218,7 @@ export function TutorPracticeSetup() {
 					<div className="mt-4 flex flex-col items-center gap-2 md:gap-3 md:pt-2">
 						{start.isError && !isFreePracticeLimitError(start.error) && (
 							<p role="alert" className="text-center text-red-700 text-sm">
-								{t(
-									start.error.message === "CONVERSATION_SCENARIO_NOT_FOUND"
-										? "tutor.stale"
-										: "tutor.startError",
-								)}
+								{t("tutor.startError")}
 							</p>
 						)}
 						<Button

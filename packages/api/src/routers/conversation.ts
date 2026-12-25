@@ -1,7 +1,6 @@
 import {
 	conversationMessage,
 	conversationSession,
-	conversationSuggestion,
 	db,
 	userProfile,
 } from "@english.now/db";
@@ -13,7 +12,6 @@ import { z } from "zod";
 import { languageHelp } from "../ai/providers";
 import { buildAiTelemetry } from "../ai/telemetry";
 import { protectedProcedure, rateLimitedProcedure, router } from "../index";
-import { getDayKey } from "../lib/timezone";
 import {
 	buildConversationHintSystemPrompt,
 	buildConversationTranslationSystemPrompt,
@@ -35,7 +33,6 @@ import {
 	countExpectedAssistantReplies,
 	getConversationReplyAccessSummary,
 } from "../services/feature-gating";
-import { generateSuggestions } from "../services/generate-suggestions";
 import {
 	startTutorSchema,
 	startTutorSession,
@@ -64,102 +61,6 @@ function getLanguageName(language: string | null | undefined): string {
 }
 
 export const conversationRouter = router({
-	getSuggestions: protectedProcedure.query(async ({ ctx }) => {
-		const userId = ctx.session.user.id;
-
-		const profile = await db
-			.select()
-			.from(userProfile)
-			.where(eq(userProfile.userId, userId))
-			.limit(1);
-
-		const userTz = profile[0]?.timezone || "UTC";
-
-		// Check for existing suggestions
-		const existing = await db
-			.select()
-			.from(conversationSuggestion)
-			.where(eq(conversationSuggestion.userId, userId))
-			.limit(1);
-
-		if (existing[0]) {
-			// Check if suggestions are still fresh (generated today in user's timezone)
-			const todayInUserTz = getDayKey(new Date(), userTz);
-			const generatedDateInUserTz = getDayKey(existing[0].generatedAt, userTz);
-
-			if (todayInUserTz === generatedDateInUserTz) {
-				return {
-					topics: existing[0].topics,
-					roleplays: existing[0].roleplays,
-					generatedAt: existing[0].generatedAt,
-					isStale: false,
-				};
-			}
-		}
-
-		// Suggestions are stale or don't exist — return stale data + flag to regenerate
-		return {
-			topics: existing[0]?.topics ?? null,
-			roleplays: existing[0]?.roleplays ?? null,
-			generatedAt: existing[0]?.generatedAt ?? null,
-			isStale: true,
-		};
-	}),
-
-	// Regenerate personalized suggestions (called when stale)
-	regenerateSuggestions: rateLimitedProcedure(3, 60_000).mutation(
-		async ({ ctx }) => {
-			const userId = ctx.session.user.id;
-
-			const profile = await db
-				.select()
-				.from(userProfile)
-				.where(eq(userProfile.userId, userId))
-				.limit(1);
-
-			const suggestions = await generateSuggestions({
-				level: profile[0]?.level ?? null,
-				interests: profile[0]?.interests ?? null,
-				focusAreas: profile[0]?.focusAreas ?? null,
-				goal: profile[0]?.goal ?? null,
-				nativeLanguage: profile[0]?.nativeLanguage ?? null,
-			});
-
-			// Upsert: delete existing then insert new
-			const existing = await db
-				.select()
-				.from(conversationSuggestion)
-				.where(eq(conversationSuggestion.userId, userId))
-				.limit(1);
-
-			if (existing[0]) {
-				await db
-					.update(conversationSuggestion)
-					.set({
-						topics: suggestions.topics,
-						roleplays: suggestions.roleplays,
-						generatedAt: new Date(),
-					})
-					.where(eq(conversationSuggestion.userId, userId));
-			} else {
-				await db.insert(conversationSuggestion).values({
-					id: crypto.randomUUID(),
-					userId,
-					topics: suggestions.topics,
-					roleplays: suggestions.roleplays,
-					generatedAt: new Date(),
-				});
-			}
-
-			return {
-				topics: suggestions.topics,
-				roleplays: suggestions.roleplays,
-				generatedAt: new Date(),
-				isStale: false,
-			};
-		},
-	),
-
 	start: protectedProcedure
 		.input(startTutorSchema)
 		.mutation(({ ctx, input }) => {

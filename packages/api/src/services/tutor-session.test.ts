@@ -11,13 +11,7 @@ import { startTutorSchema } from "./start-tutor-session";
 import { resolveTutorActivity, TUTOR_ACTIVITIES } from "./tutor-activities";
 
 describe("tutor activities", () => {
-	it("keeps existing topic starts compatible and rejects empty topics", () => {
-		expect(
-			startTutorSchema.parse({ scenario: "books", scenarioType: "topic" }),
-		).toEqual({
-			scenario: "books",
-			scenarioType: "topic",
-		});
+	it("rejects empty and oversized topics", () => {
 		expect(
 			startTutorSchema.safeParse({ scenario: "  ", scenarioType: "custom" })
 				.success,
@@ -56,38 +50,9 @@ describe("tutor activities", () => {
 			}
 		}
 	});
-	it("looks up personalized choices in the selected group only", () => {
-		const suggestions = {
-			topics: [
-				{
-					id: "books",
-					name: "Books",
-					icon: "book",
-					description: "Describe a novel.",
-				},
-			],
-			roleplays: [],
-		};
+	it("rejects activities that are not in the catalog", () => {
 		expect(
-			resolveTutorActivity(
-				{ scenario: "books", scenarioType: "topic" },
-				suggestions,
-			)?.scenarioName,
-		).toBe("Books");
-		expect(
-			resolveTutorActivity(
-				{ scenario: "books", scenarioType: "roleplay" },
-				suggestions,
-			),
-		).toBeNull();
-		expect(
-			resolveTutorActivity({ scenario: "books", scenarioType: "topic" }),
-		).toBeNull();
-		expect(
-			resolveTutorActivity(
-				{ scenario: "books", scenarioType: "preset" },
-				suggestions,
-			),
+			resolveTutorActivity({ scenario: "books", scenarioType: "preset" }),
 		).toBeNull();
 	});
 	it("treats a custom title as discussion material even if it matches a preset id", () => {

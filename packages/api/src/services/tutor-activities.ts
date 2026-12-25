@@ -1,4 +1,3 @@
-import type { ConversationSuggestion } from "@english.now/db";
 import type { ConversationActivityPayload } from "./conversation-mode";
 
 export const TUTOR_ACTIVITIES = [
@@ -44,13 +43,12 @@ export const TUTOR_ACTIVITIES = [
 ];
 
 export type TutorActivityInput = {
-	scenarioType: "preset" | "topic" | "roleplay" | "custom";
+	scenarioType: "preset" | "custom";
 	scenario: string;
 };
 
 export function resolveTutorActivity(
 	input: TutorActivityInput,
-	suggestions?: Pick<ConversationSuggestion, "topics" | "roleplays">,
 ): ConversationActivityPayload | null {
 	const { scenario, scenarioType } = input;
 	if (scenarioType === "custom") {
@@ -62,21 +60,14 @@ export function resolveTutorActivity(
 		};
 	}
 
-	const activity =
-		scenarioType === "preset"
-			? TUTOR_ACTIVITIES.find((item) => item.id === scenario)
-			: (scenarioType === "roleplay"
-					? suggestions?.roleplays
-					: suggestions?.topics
-				)?.find((item) => item.id === scenario);
+	const activity = TUTOR_ACTIVITIES.find((item) => item.id === scenario);
 	if (!activity) return null;
 
-	const aiRole = "aiRole" in activity ? activity.aiRole : undefined;
 	return {
 		scenario: activity.id,
 		scenarioName: activity.name,
 		scenarioDescription: activity.description,
-		scenarioType: aiRole ? "roleplay" : "topic",
-		aiRole,
+		scenarioType: activity.aiRole ? "roleplay" : "topic",
+		aiRole: activity.aiRole,
 	};
 }
