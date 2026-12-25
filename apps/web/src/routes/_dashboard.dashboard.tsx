@@ -125,7 +125,7 @@ function RouteComponent() {
 
 					<DailyReviewCards />
 
-					<PracticeHub />
+					{/* <PracticeHub /> */}
 
 					<Link
 						to="/sessions"
