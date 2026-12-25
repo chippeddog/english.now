@@ -2,7 +2,13 @@ import type { JourneyProgress } from "@english.now/db";
 import { describe, expect, it } from "vitest";
 import { buildMistakeBank } from "../mistake-bank";
 import { journeyProgressToBankReports } from "../mistake-bank-sources";
-import { type Lesson, type Material, planCourse, planLesson } from "./planner";
+import {
+	type Lesson,
+	type Material,
+	planCourse,
+	planLesson,
+	previewFirstUnit,
+} from "./planner";
 import {
 	buildLesson,
 	gradeStep,
@@ -78,6 +84,18 @@ describe("Journey course", () => {
 				all.map((l) => ({ ...progress(l), completedAt: new Date() })),
 			).next,
 		).toBeUndefined();
+	});
+	it("previews the same first unit the course will open with", () => {
+		const first = course.sections[2]?.chapters[0];
+		expect(previewFirstUnit(profile)).toEqual({
+			level: "B1",
+			title: first?.unit.title,
+			lessons: first?.lessons.map(({ key, kind, title }) => ({
+				key,
+				kind,
+				title,
+			})),
+		});
 	});
 	it("all lessons and checkpoints are playable from scratch with no duplicate keys", () => {
 		expect(new Set(all.map((l) => l.key)).size).toBe(96);

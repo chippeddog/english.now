@@ -1,243 +1,171 @@
 {
-  "steps": {
-    "welcome": "Bem-vindo",
-    "nativeLanguage": "Idioma Nativo",
-    "level": "Seu Nível",
-    "goal": "Seu Objetivo",
-    "time": "Tempo Diário",
-    "focus": "Áreas de Foco",
-    "plan": "Seu Plano",
-    "paywall": "Começar",
-    "interests": "Interesses"
-  },
-  "welcome": {
-    "title": "Aprenda Inglês, De Forma Inteligente",
-    "titleHighlight": "De Forma Inteligente",
-    "subtitle": "Pratique inglês com IA, construa vocabulário e domine a gramática - tudo personalizado para você.",
-    "features": {
-      "conversations": "Conversas impulsionadas por IA",
-      "personalizedPath": "Caminho de aprendizagem personalizado",
-      "trackProgress": "Acompanhe seu progresso"
-    },
-    "greeting": "Bem-vindo, {{name}}",
-    "estimate": "Leva cerca de 1 minuto para personalizar",
-    "cta": "Personalizar meu plano",
-    "skip": "Pular introdução",
-    "mascotLabel": "Diga olá ao seu companheiro de inglês",
-    "dialogue": {
-      "stepLabel": "Mensagem {{current}} de {{total}}",
-      "greetWithName": "Ei {{name}}! Olha quem está aqui — parabéns por começar sua aventura no inglês!",
-      "greetGeneric": "Ei! Olha quem está aqui — parabéns por começar sua aventura no inglês!",
-      "journey": "Vamos conversar em voz alta <talk />, melhorar seu sotaque <mic />, e coletar palavras úteis <book /> — nada de exercícios chatos!",
-      "encourage": "Primeiro, vamos criar um plano que realmente se encaixe em você. Dê o seu melhor — estarei torcendo a cada passo!"
-    }
-  },
-  "nativeLanguage": {
-    "title": "Qual é o seu idioma nativo?",
-    "subtitle": "Usaremos isso para personalizar traduções e explicações",
-    "searchPlaceholder": "Pesquisar idioma...",
-    "noLanguagesFound": "Nenhum idioma encontrado",
-    "clearSearch": "Limpar busca",
-    "suggested": "Sugerido"
-  },
-  "level": {
-    "title": "Qual é o seu nível de inglês?",
-    "subtitle": "Isso nos ajuda a personalizar sua experiência de aprendizagem",
-    "options": {
-      "beginner": {
-        "name": "Iniciante",
-        "description": "Conheço algumas palavras e frases básicas"
-      },
-      "elementary": {
-        "name": "Elementar",
-        "description": "Posso ter conversas simples"
-      },
-      "intermediate": {
-        "name": "Intermediário",
-        "description": "Posso discutir vários tópicos"
-      },
-      "upper-intermediate": {
-        "name": "Intermediário Superior",
-        "description": "Estou confortável na maioria das situações"
-      },
-      "advanced": {
-        "name": "Avançado",
-        "description": "Quero aperfeiçoar meu inglês"
-      }
-    }
-  },
-  "goal": {
-    "title": "Qual é o seu principal objetivo?",
-    "subtitle": "Vamos criar um caminho de aprendizagem adaptado às suas necessidades",
-    "options": {
-      "career": {
-        "name": "Crescimento Profissional",
-        "description": "Obter melhores oportunidades de emprego"
-      },
-      "travel": {
-        "name": "Viagem",
-        "description": "Comunicar-se enquanto viaja"
-      },
-      "education": {
-        "name": "Educação",
-        "description": "Estudar no exterior ou passar em exames"
-      },
-      "social": {
-        "name": "Social",
-        "description": "Fazer amigos e se conectar"
-      },
-      "personal": {
-        "name": "Crescimento Pessoal",
-        "description": "Desafiar-me a aprender"
-      },
-      "content": {
-        "name": "Entretenimento",
-        "description": "Aproveitar filmes, livros e música"
-      }
-    }
-  },
-  "time": {
-    "title": "Quanto tempo você pode praticar diariamente?",
-    "subtitle": "Consistência é a chave para aprender um idioma",
-    "options": {
-      "5": {
-        "name": "5 minutos",
-        "description": "Prática diária rápida"
-      },
-      "10": {
-        "name": "10 minutos",
-        "description": "Progresso constante"
-      },
-      "15": {
-        "name": "15 minutos",
-        "description": "Progresso constante"
-      },
-      "20": {
-        "name": "20+ minutos",
-        "description": "Estudo intensivo"
-      },
-      "30": {
-        "name": "30 minutos",
-        "description": "Aprendizado sério"
-      },
-      "60": {
-        "name": "60+ minutos",
-        "description": "Estudo intensivo"
-      }
-    },
-    "recommended": "Recomendado",
-    "weeklyFormat": "{{minutes}} min / semana"
-  },
-  "focus": {
-    "title": "Em que você quer focar?",
-    "subtitle": "Selecione todos que se aplicam — você pode mudar isso depois",
-    "options": {
-      "speaking": "Fala",
-      "vocabulary": "Vocabulário",
-      "grammar": "Gramática",
-      "pronunciation": "Pronúncia"
-    },
-    "selectedCount": "{{count}} selecionados",
-    "descriptions": {
-      "speaking": "Interpretações de papéis em tempo real com IA e diálogos do dia a dia",
-      "vocabulary": "Frases úteis salvas e revisadas com repetição espaçada",
-      "grammar": "Correções suaves no contexto sem exercícios de livros didáticos",
-      "pronunciation": "Clareza a nível de fonema e entonação natural"
-    }
-  },
-  "planSummary": {
-    "title": "Seu Plano Pessoal Está Pronto!",
-    "subtitle": "Com base nas suas preferências, criamos um caminho de aprendizagem personalizado",
-    "profileTitle": "Seu Perfil de Aprendizagem",
-    "currentLevel": "Nível Atual",
-    "mainGoal": "Objetivo Principal",
-    "dailyPractice": "Prática Diária",
-    "focusAreas": "Áreas de Foco",
-    "all": "Todos",
-    "minutes": "minutos",
-    "projection": "Com {{time}} min/dia, você pode alcançar o próximo nível em ~8 semanas",
-    "startLearning": "Começar a Aprender",
-    "nativeLanguage": "Idioma Nativo",
-    "interests": "Interesses",
-    "edit": "Editar",
-    "minutesPerDay": "{{time}} min / dia",
-    "startNow": "Construir meu curso"
-  },
-  "paywall": {
-    "title": "Desbloqueie Todo o Seu Potencial",
-    "subtitle": "Junte-se a milhares de alunos melhorando seu inglês todos os dias",
-    "learnersThisMonth": "alunos este mês",
-    "mostPopular": "Mais Popular",
-    "bestValue": "Melhor Valor",
-    "startTrial": "Iniciar Teste Gratuito de 7 Dias",
-    "trialNote": "Cancele a qualquer momento. Não é necessário cartão de crédito para o teste.",
-    "skipToLimited": "Continuar com recursos limitados",
-    "securePayment": "Pagamento seguro",
-    "moneyBack": "Garantia de devolução de 30 dias",
-    "cancelAnytime": "Cancele a qualquer momento",
-    "plans": {
-      "weekly": {
-        "name": "Semanal",
-        "period": "semana"
-      },
-      "yearly": {
-        "name": "Anual",
-        "period": "ano"
-      },
-      "lifetime": {
-        "name": "Vitalício",
-        "period": "uma vez"
-      },
-      "free": {
-        "name": "Grátis",
-        "description": "Experimente a experiência principal em um ritmo relaxado."
-      },
-      "pro": {
-        "name": "Pro",
-        "description": "Tudo o que você precisa para construir fluência real rapidamente."
-      }
-    },
-    "features": {
-      "unlimitedConversations": "Conversas ilimitadas com IA",
-      "personalizedPath": "Caminho de aprendizagem personalizado",
-      "progressTracking": "Acompanhamento de progresso",
-      "save77": "Economize 77%",
-      "prioritySupport": "Suporte prioritário",
-      "offlineAccess": "Acesso offline",
-      "payOnce": "Pague uma vez, tenha para sempre",
-      "futureUpdates": "Todas as atualizações futuras",
-      "premiumSupport": "Suporte premium",
-      "fullLessons": "Acesso completo às lições"
-    },
-    "savePercent": "Economize {{percent}}%",
-    "getStarted": "Continuar com Gratuito",
-    "monthly": "Mensal",
-    "yearly": "Anual",
-    "billedYearly": "Cobrado {{price}} anualmente",
-    "billedMonthly": "Cobrado mensalmente",
-    "freeForever": "Grátis para sempre, sem necessidade de cartão"
-  },
-  "header": {
-    "stepOf": "Passo {{current}} de {{total}}",
-    "backToPlan": "Voltar ao plano",
-    "signOut": "Sair"
-  },
-  "interests": {
-    "title": "Sobre o que você gosta de falar?",
-    "subtitle": "Escolha tópicos que você gosta para que suas conversas práticas nunca pareçam robóticas.",
-    "selectedCount": "{{count}} selecionados",
-    "hint": "Escolha pelo menos um tópico",
-    "options": {
-      "technology": "Tecnologia",
-      "travel": "Viagem",
-      "music": "Música",
-      "movies": "Filmes & TV",
-      "food": "Comida & Culinária",
-      "fitness": "Saúde & Fitness",
-      "business": "Negócios",
-      "art": "Arte & Design",
-      "gaming": "Jogos",
-      "books": "Livros & Literatura"
-    }
-  }
+	"header": {
+		"stepOf": "Passo {{current}} de {{total}}",
+		"backToPlan": "Voltar ao plano",
+		"signOut": "Sair"
+	},
+	"saveError": "Não foi possível salvar suas respostas. Verifique sua conexão e tente de novo.",
+	"welcome": {
+		"title": "Aprenda Inglês, De Forma Inteligente",
+		"estimate": "Leva cerca de 2 minutos",
+		"cta": "Personalizar meu plano",
+		"mascotLabel": "Diga olá ao seu companheiro de inglês",
+		"dialogue": {
+			"greetWithName": "Ei {{name}}! Olha quem está aqui — parabéns por começar sua aventura no inglês!",
+			"greetGeneric": "Ei! Olha quem está aqui — parabéns por começar sua aventura no inglês!",
+			"encourage": "Primeiro, vamos criar um plano que realmente se encaixe em você. Dê o seu melhor — estarei torcendo a cada passo!"
+		}
+	},
+	"nativeLanguage": {
+		"title": "Qual é o seu idioma nativo?",
+		"subtitle": "Usaremos isso para personalizar traduções e explicações",
+		"suggested": "Sugerido"
+	},
+	"goal": {
+		"title": "Qual é o seu principal objetivo?",
+		"subtitle": "Vamos criar um caminho de aprendizagem adaptado às suas necessidades",
+		"options": {
+			"career": {
+				"name": "Crescimento Profissional",
+				"description": "Obter melhores oportunidades de emprego"
+			},
+			"travel": {
+				"name": "Viagem",
+				"description": "Comunicar-se enquanto viaja"
+			},
+			"education": {
+				"name": "Educação",
+				"description": "Estudar no exterior ou passar em exames"
+			},
+			"social": {
+				"name": "Social",
+				"description": "Fazer amigos e se conectar"
+			},
+			"personal": {
+				"name": "Crescimento Pessoal",
+				"description": "Desafiar-me a aprender"
+			},
+			"content": {
+				"name": "Entretenimento",
+				"description": "Aproveitar filmes, livros e música"
+			}
+		}
+	},
+	"level": {
+		"title": "Qual é o seu nível de inglês?",
+		"subtitle": "Isso nos ajuda a personalizar sua experiência de aprendizagem",
+		"options": {
+			"beginner": {
+				"name": "Iniciante",
+				"description": "Conheço algumas palavras e frases básicas"
+			},
+			"elementary": {
+				"name": "Elementar",
+				"description": "Posso ter conversas simples"
+			},
+			"intermediate": {
+				"name": "Intermediário",
+				"description": "Posso discutir vários tópicos"
+			},
+			"upper-intermediate": {
+				"name": "Intermediário Superior",
+				"description": "Estou confortável na maioria das situações"
+			},
+			"advanced": {
+				"name": "Avançado",
+				"description": "Quero aperfeiçoar meu inglês"
+			}
+		}
+	},
+	"talk": {
+		"title": "Você vai falar desde o primeiro dia",
+		"subtitle": "Errar faz parte. Seu tutor ajuda você a dizer melhor, e a conversa continua.",
+		"better": "Diga assim"
+	},
+	"interests": {
+		"title": "Sobre o que você gosta de falar?",
+		"subtitle": "Escolha tópicos que você gosta para que suas conversas práticas nunca pareçam robóticas.",
+		"options": {
+			"technology": "Tecnologia",
+			"travel": "Viagem",
+			"music": "Música",
+			"movies": "Filmes & TV",
+			"food": "Comida & Culinária",
+			"fitness": "Saúde & Fitness",
+			"business": "Negócios",
+			"art": "Arte & Design",
+			"gaming": "Jogos",
+			"books": "Livros & Literatura"
+		}
+	},
+	"time": {
+		"title": "Quanto tempo você pode praticar diariamente?",
+		"subtitle": "Consistência é a chave para aprender um idioma",
+		"recommended": "Recomendado",
+		"options": {
+			"5": {
+				"name": "5 minutos",
+				"description": "Prática diária rápida"
+			},
+			"10": {
+				"name": "10 minutos",
+				"description": "Progresso constante"
+			},
+			"15": {
+				"name": "15 minutos",
+				"description": "Progresso constante"
+			},
+			"20": {
+				"name": "20+ minutos",
+				"description": "Estudo intensivo"
+			}
+		}
+	},
+	"day": {
+		"title": "Cabe no seu dia",
+		"note": "Só {{time}}. Quando tiver um tempinho.",
+		"events": {
+			"meeting": "Reunião da equipe",
+			"focus": "Foco",
+			"lunch": "Almoço",
+			"errands": "Compromissos",
+			"gym": "Academia"
+		}
+	},
+	"focus": {
+		"title": "Em que você quer focar?",
+		"subtitle": "Selecione todos que se aplicam — você pode mudar isso depois",
+		"options": {
+			"speaking": "Fala",
+			"vocabulary": "Vocabulário",
+			"grammar": "Gramática",
+			"pronunciation": "Pronúncia"
+		},
+		"descriptions": {
+			"speaking": "Interpretações de papéis em tempo real com IA e diálogos do dia a dia",
+			"vocabulary": "Frases úteis salvas e revisadas com repetição espaçada",
+			"grammar": "Correções suaves no contexto sem exercícios de livros didáticos",
+			"pronunciation": "Clareza a nível de fonema e entonação natural"
+		}
+	},
+	"growth": {
+		"title": "Pequenos passos fazem diferença",
+		"total": "{{time}} de inglês",
+		"basis": "Em {{weeks}}, com {{time}} por dia"
+	},
+	"tutor": {
+		"title": "Com quem você quer falar primeiro?",
+		"subtitle": "Ouça algumas vozes. Você pode trocar de tutor quando quiser."
+	},
+	"plan": {
+		"title": "Seu plano está pronto",
+		"pace": "{{time}} por dia com {{name}}",
+		"unit": "Primeira unidade:",
+		"answers": "Criado com as suas respostas. Toque em uma para mudar.",
+		"start": "Começar a aprender"
+	},
+	"paywall": {
+		"getStarted": "Continuar com Gratuito",
+		"freeLimits": "Primeira unidade grátis, depois 1 lição por dia e 3 sessões de IA por semana"
+	}
 }

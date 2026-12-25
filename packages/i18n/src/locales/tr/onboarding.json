@@ -1,247 +1,171 @@
 {
-  "steps": {
-    "welcome": "Hoş Geldiniz",
-    "nativeLanguage": "Ana Dil",
-    "level": "Seviyeniz",
-    "goal": "Hedefiniz",
-    "time": "Günlük Süre",
-    "focus": "Odak Alanları",
-    "plan": "Planınız",
-    "paywall": "Başlayın",
-    "interests": "İlgi Alanları"
-  },
-  "welcome": {
-    "title": "İngilizceyi Akıllı Yoldan Öğrenin",
-    "titleHighlight": "Akıllı Yoldan",
-    "subtitle": "Yapay zeka ile İngilizce pratiği yapın, kelime dağarcığınızı geliştirin ve dilbilgisini ustalaştırın - hepsi size özel.",
-    "features": {
-      "conversations": "Yapay zeka destekli konuşmalar",
-      "personalizedPath": "Kişiselleştirilmiş öğrenme yolu",
-      "trackProgress": "İlerlemenizi takip edin"
-    },
-    "greeting": "Hoş geldin, {{name}}",
-    "estimate": "Kişiselleştirmek yaklaşık 1 dakika sürer",
-    "cta": "Planımı kişiselleştir",
-    "skip": "Giriş bölümünü atla",
-    "mascotLabel": "İngilizce arkadaşına merhaba de",
-    "dialogue": {
-      "stepLabel": "Mesaj {{current}} / {{total}}",
-      "greetWithName": "Merhaba {{name}}! Kim gelmiş bak — İngilizce macerana başladığın için büyük tebrikler!",
-      "greetGeneric": "Merhaba! Kim gelmiş bak — İngilizce macerana başladığın için büyük tebrikler!",
-      "journey": "Sesli sohbet edeceğiz <talk />, aksanını geliştireceğiz <mic />, ve faydalı kelimeler toplayacağız <book /> — sıkıcı alıştırmalar yok!",
-      "encourage": "Önce, sana gerçekten uygun bir plan oluşturalım. Elinden gelenin en iyisini yap — her adımda seni destekleyeceğim!"
-    }
-  },
-  "nativeLanguage": {
-    "title": "Ana diliniz nedir?",
-    "subtitle": "Çevirileri ve açıklamaları kişiselleştirmek için bunu kullanacağız",
-    "searchPlaceholder": "Dil ara...",
-    "noLanguagesFound": "Dil bulunamadı",
-    "clearSearch": "Aramayı temizle",
-    "suggested": "Önerilen"
-  },
-  "level": {
-    "title": "İngilizce seviyeniz nedir?",
-    "subtitle": "Bu, öğrenme deneyiminizi kişiselleştirmemize yardımcı olur",
-    "options": {
-      "beginner": {
-        "name": "Başlangıç",
-        "description": "Bazı temel kelimeleri ve ifadeleri biliyorum"
-      },
-      "elementary": {
-        "name": "Temel",
-        "description": "Basit konuşmalar yapabilirim"
-      },
-      "intermediate": {
-        "name": "Orta",
-        "description": "Çeşitli konuları tartışabilirim"
-      },
-      "upperIntermediate": {
-        "name": "Orta Üstü",
-        "description": "Çoğu durumda rahatım"
-      },
-      "advanced": {
-        "name": "İleri",
-        "description": "İngilizcemi mükemmelleştirmek istiyorum"
-      },
-      "upper-intermediate": {
-        "name": "Üst Orta",
-        "description": "Çoğu durumda rahatım"
-      }
-    }
-  },
-  "goal": {
-    "title": "Ana hedefiniz nedir?",
-    "subtitle": "İhtiyaçlarınıza göre özel bir öğrenme yolu oluşturacağız",
-    "options": {
-      "career": {
-        "name": "Kariyer Gelişimi",
-        "description": "Daha iyi iş fırsatları elde edin"
-      },
-      "travel": {
-        "name": "Seyahat",
-        "description": "Seyahat ederken iletişim kurun"
-      },
-      "education": {
-        "name": "Eğitim",
-        "description": "Yurtdışında eğitim alın veya sınavları geçin"
-      },
-      "social": {
-        "name": "Sosyal",
-        "description": "Arkadaş edinin ve bağlantı kurun"
-      },
-      "personal": {
-        "name": "Kişisel Gelişim",
-        "description": "Kendimi öğrenmeye zorlamak"
-      },
-      "content": {
-        "name": "Eğlence",
-        "description": "Filmler, kitaplar ve müziklerin tadını çıkarın"
-      }
-    }
-  },
-  "time": {
-    "title": "Günlük ne kadar süre pratik yapabilirsiniz?",
-    "subtitle": "Dil öğrenmede tutarlılık anahtardır",
-    "options": {
-      "5": {
-        "name": "5 dakika",
-        "description": "Hızlı günlük pratik"
-      },
-      "10": {
-        "name": "10 dakika",
-        "description": "İstikrarlı ilerleme"
-      },
-      "15": {
-        "name": "15 dakika",
-        "description": "Düzenli ilerleme"
-      },
-      "20": {
-        "name": "20+ dakika",
-        "description": "Yoğun çalışma"
-      },
-      "30": {
-        "name": "30 dakika",
-        "description": "Ciddi öğrenme"
-      },
-      "60": {
-        "name": "60+ dakika",
-        "description": "Yoğun çalışma"
-      }
-    },
-    "recommended": "Önerilen",
-    "weeklyFormat": "{{minutes}} dk / hafta"
-  },
-  "focus": {
-    "title": "Neye odaklanmak istiyorsunuz?",
-    "subtitle": "Uygun olanları seçin — bunu daha sonra değiştirebilirsiniz",
-    "options": {
-      "speaking": "Konuşma",
-      "vocabulary": "Kelime Dağarcığı",
-      "grammar": "Dilbilgisi",
-      "pronunciation": "Telaffuz"
-    },
-    "selectedCount": "{{count}} seçildi",
-    "descriptions": {
-      "speaking": "Gerçek zamanlı AI rol yapma ve günlük diyaloglar",
-      "vocabulary": "Faydalı ifadeler kaydedilir ve aralıklı tekrar ile gözden geçirilir",
-      "grammar": "Kuru ders kitabı alıştırmaları olmadan nazik bağlam içi düzeltmeler",
-      "pronunciation": "Fonem düzeyinde netlik ve doğal tonlama"
-    }
-  },
-  "planSummary": {
-    "title": "Kişisel Planınız Hazır!",
-    "subtitle": "Tercihlerinize göre özel bir öğrenme yolu oluşturduk",
-    "profileTitle": "Öğrenme Profiliniz",
-    "currentLevel": "Mevcut Seviye",
-    "mainGoal": "Ana Hedef",
-    "dailyPractice": "Günlük Pratik",
-    "focusAreas": "Odak Alanları",
-    "all": "Hepsi",
-    "minutes": "dakika",
-    "projection": "{{time}} dk/gün ile, ~8 hafta içinde bir sonraki seviyeye ulaşabilirsiniz",
-    "startLearning": "Öğrenmeye Başla",
-    "nativeLanguage": "Ana Dil",
-    "interests": "İlgi Alanları",
-    "edit": "Düzenle",
-    "minutesPerDay": "{{time}} dk / gün",
-    "startNow": "Kursumu oluştur"
-  },
-  "paywall": {
-    "title": "Tam Potansiyelinizi Açığa Çıkarın",
-    "subtitle": "Her gün İngilizcelerini geliştiren binlerce öğrenciye katılın",
-    "learnersThisMonth": "bu ayki öğrenciler",
-    "mostPopular": "En Popüler",
-    "bestValue": "En İyi Değer",
-    "startTrial": "7 Günlük Ücretsiz Deneme Başlat",
-    "trialNote": "İstediğiniz zaman iptal edin. Deneme için kredi kartı gerekmez.",
-    "skipToLimited": "Sınırlı özelliklerle devam et",
-    "securePayment": "Güvenli ödeme",
-    "moneyBack": "30 gün para iade garantisi",
-    "cancelAnytime": "İstediğiniz zaman iptal edin",
-    "plans": {
-      "weekly": {
-        "name": "Haftalık",
-        "period": "hafta"
-      },
-      "yearly": {
-        "name": "Yıllık",
-        "period": "yıl"
-      },
-      "lifetime": {
-        "name": "Ömür Boyu",
-        "period": "bir kez"
-      },
-      "free": {
-        "name": "Ücretsiz",
-        "description": "Temel deneyimi rahat bir tempoda deneyin."
-      },
-      "pro": {
-        "name": "Pro",
-        "description": "Gerçek akıcılığı hızla inşa etmek için ihtiyacınız olan her şey."
-      }
-    },
-    "features": {
-      "unlimitedConversations": "Sınırsız yapay zeka konuşmaları",
-      "personalizedPath": "Kişiselleştirilmiş öğrenme yolu",
-      "progressTracking": "İlerleme takibi",
-      "save77": "%77 tasarruf edin",
-      "prioritySupport": "Öncelikli destek",
-      "offlineAccess": "Çevrimdışı erişim",
-      "payOnce": "Bir kez öde, sonsuza kadar sahip ol",
-      "futureUpdates": "Tüm gelecekteki güncellemeler",
-      "premiumSupport": "Premium destek",
-      "fullLessons": "Tam ders erişimi"
-    },
-    "savePercent": "%{{percent}} tasarruf et",
-    "getStarted": "Ücretsiz Devam Et",
-    "monthly": "Aylık",
-    "yearly": "Yıllık",
-    "billedYearly": "Yıllık {{price}} faturalandırılır",
-    "billedMonthly": "Aylık faturalandırılır",
-    "freeForever": "Sonsuza kadar ücretsiz, kart gerekmez"
-  },
-  "header": {
-    "stepOf": "Adım {{current}} / {{total}}",
-    "backToPlan": "Plana geri dön",
-    "signOut": "Çıkış yap"
-  },
-  "interests": {
-    "title": "Hangi konular hakkında konuşmayı seversin?",
-    "subtitle": "Sevdiğin konuları seç ki pratik konuşmaların asla yapay hissettirmesin.",
-    "selectedCount": "{{count}} seçildi",
-    "hint": "En az bir konu seç",
-    "options": {
-      "technology": "Teknoloji",
-      "travel": "Seyahat",
-      "music": "Müzik",
-      "movies": "Filmler & TV",
-      "food": "Yemek & Yemek Pişirme",
-      "fitness": "Sağlık & Fitness",
-      "business": "İş",
-      "art": "Sanat & Tasarım",
-      "gaming": "Oyun",
-      "books": "Kitaplar & Edebiyat"
-    }
-  }
+	"header": {
+		"stepOf": "Adım {{current}} / {{total}}",
+		"backToPlan": "Plana geri dön",
+		"signOut": "Çıkış yap"
+	},
+	"saveError": "Yanıtların kaydedilemedi. Bağlantını kontrol edip tekrar dene.",
+	"welcome": {
+		"title": "İngilizceyi Akıllı Yoldan Öğrenin",
+		"estimate": "Yaklaşık 2 dakika sürer",
+		"cta": "Planımı kişiselleştir",
+		"mascotLabel": "İngilizce arkadaşına merhaba de",
+		"dialogue": {
+			"greetWithName": "Merhaba {{name}}! Kim gelmiş bak — İngilizce macerana başladığın için büyük tebrikler!",
+			"greetGeneric": "Merhaba! Kim gelmiş bak — İngilizce macerana başladığın için büyük tebrikler!",
+			"encourage": "Önce, sana gerçekten uygun bir plan oluşturalım. Elinden gelenin en iyisini yap — her adımda seni destekleyeceğim!"
+		}
+	},
+	"nativeLanguage": {
+		"title": "Ana diliniz nedir?",
+		"subtitle": "Çevirileri ve açıklamaları kişiselleştirmek için bunu kullanacağız",
+		"suggested": "Önerilen"
+	},
+	"goal": {
+		"title": "Ana hedefiniz nedir?",
+		"subtitle": "İhtiyaçlarınıza göre özel bir öğrenme yolu oluşturacağız",
+		"options": {
+			"career": {
+				"name": "Kariyer Gelişimi",
+				"description": "Daha iyi iş fırsatları elde edin"
+			},
+			"travel": {
+				"name": "Seyahat",
+				"description": "Seyahat ederken iletişim kurun"
+			},
+			"education": {
+				"name": "Eğitim",
+				"description": "Yurtdışında eğitim alın veya sınavları geçin"
+			},
+			"social": {
+				"name": "Sosyal",
+				"description": "Arkadaş edinin ve bağlantı kurun"
+			},
+			"personal": {
+				"name": "Kişisel Gelişim",
+				"description": "Kendimi öğrenmeye zorlamak"
+			},
+			"content": {
+				"name": "Eğlence",
+				"description": "Filmler, kitaplar ve müziklerin tadını çıkarın"
+			}
+		}
+	},
+	"level": {
+		"title": "İngilizce seviyeniz nedir?",
+		"subtitle": "Bu, öğrenme deneyiminizi kişiselleştirmemize yardımcı olur",
+		"options": {
+			"beginner": {
+				"name": "Başlangıç",
+				"description": "Bazı temel kelimeleri ve ifadeleri biliyorum"
+			},
+			"elementary": {
+				"name": "Temel",
+				"description": "Basit konuşmalar yapabilirim"
+			},
+			"intermediate": {
+				"name": "Orta",
+				"description": "Çeşitli konuları tartışabilirim"
+			},
+			"advanced": {
+				"name": "İleri",
+				"description": "İngilizcemi mükemmelleştirmek istiyorum"
+			},
+			"upper-intermediate": {
+				"name": "Üst Orta",
+				"description": "Çoğu durumda rahatım"
+			}
+		}
+	},
+	"talk": {
+		"title": "İlk günden konuşacaksın",
+		"subtitle": "Hata yapmak serbest. Eğitmenin daha iyi söylemene yardım eder, sen konuşmaya devam edersin.",
+		"better": "Şöyle söyle"
+	},
+	"interests": {
+		"title": "Hangi konular hakkında konuşmayı seversin?",
+		"subtitle": "Sevdiğin konuları seç ki pratik konuşmaların asla yapay hissettirmesin.",
+		"options": {
+			"technology": "Teknoloji",
+			"travel": "Seyahat",
+			"music": "Müzik",
+			"movies": "Filmler & TV",
+			"food": "Yemek & Yemek Pişirme",
+			"fitness": "Sağlık & Fitness",
+			"business": "İş",
+			"art": "Sanat & Tasarım",
+			"gaming": "Oyun",
+			"books": "Kitaplar & Edebiyat"
+		}
+	},
+	"time": {
+		"title": "Günlük ne kadar süre pratik yapabilirsiniz?",
+		"subtitle": "Dil öğrenmede tutarlılık anahtardır",
+		"recommended": "Önerilen",
+		"options": {
+			"5": {
+				"name": "5 dakika",
+				"description": "Hızlı günlük pratik"
+			},
+			"10": {
+				"name": "10 dakika",
+				"description": "İstikrarlı ilerleme"
+			},
+			"15": {
+				"name": "15 dakika",
+				"description": "Düzenli ilerleme"
+			},
+			"20": {
+				"name": "20+ dakika",
+				"description": "Yoğun çalışma"
+			}
+		}
+	},
+	"day": {
+		"title": "Gününe uyar",
+		"note": "Sadece {{time}}. Boş bir an bulduğunda yap.",
+		"events": {
+			"meeting": "Ekip toplantısı",
+			"focus": "Odaklanma",
+			"lunch": "Öğle yemeği",
+			"errands": "Günlük işler",
+			"gym": "Spor salonu"
+		}
+	},
+	"focus": {
+		"title": "Neye odaklanmak istiyorsunuz?",
+		"subtitle": "Uygun olanları seçin — bunu daha sonra değiştirebilirsiniz",
+		"options": {
+			"speaking": "Konuşma",
+			"vocabulary": "Kelime Dağarcığı",
+			"grammar": "Dilbilgisi",
+			"pronunciation": "Telaffuz"
+		},
+		"descriptions": {
+			"speaking": "Gerçek zamanlı AI rol yapma ve günlük diyaloglar",
+			"vocabulary": "Faydalı ifadeler kaydedilir ve aralıklı tekrar ile gözden geçirilir",
+			"grammar": "Kuru ders kitabı alıştırmaları olmadan nazik bağlam içi düzeltmeler",
+			"pronunciation": "Fonem düzeyinde netlik ve doğal tonlama"
+		}
+	},
+	"growth": {
+		"title": "Küçük adımlar birikir",
+		"total": "{{time}} İngilizce",
+		"basis": "{{weeks}}, günde {{time}}"
+	},
+	"tutor": {
+		"title": "Önce kiminle konuşmak istersin?",
+		"subtitle": "Birkaç sesi dinle. Eğitmenini istediğin zaman değiştirebilirsin."
+	},
+	"plan": {
+		"title": "Planın hazır",
+		"pace": "Günde {{time}}, eğitmen: {{name}}",
+		"unit": "İlk ünite:",
+		"answers": "Yanıtlarına göre hazırlandı. Değiştirmek için birine dokun.",
+		"start": "Öğrenmeye başla"
+	},
+	"paywall": {
+		"getStarted": "Ücretsiz Devam Et",
+		"freeLimits": "İlk ünite ücretsiz, sonra günde 1 ders ve haftada 3 yapay zekâ pratiği"
+	}
 }

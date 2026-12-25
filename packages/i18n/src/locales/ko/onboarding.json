@@ -1,247 +1,171 @@
 {
-  "steps": {
-    "welcome": "환영합니다",
-    "nativeLanguage": "모국어",
-    "level": "당신의 수준",
-    "goal": "당신의 목표",
-    "time": "일일 시간",
-    "focus": "집중 분야",
-    "plan": "당신의 계획",
-    "paywall": "시작하기",
-    "interests": "관심사"
-  },
-  "welcome": {
-    "title": "스마트하게 영어 배우기",
-    "titleHighlight": "스마트하게",
-    "subtitle": "AI와 함께 영어를 연습하고, 어휘를 쌓고, 문법을 마스터하세요 - 모두 당신에게 맞춤화되어 있습니다.",
-    "features": {
-      "conversations": "AI 기반 대화",
-      "personalizedPath": "맞춤 학습 경로",
-      "trackProgress": "진행 상황 추적"
-    },
-    "greeting": "환영합니다, {{name}}",
-    "estimate": "개인화하는 데 약 1분 소요",
-    "cta": "내 계획 개인화하기",
-    "skip": "소개 건너뛰기",
-    "mascotLabel": "당신의 영어 동반자에게 인사하세요",
-    "dialogue": {
-      "stepLabel": "{{total}} 메시지 중 {{current}} 메시지",
-      "greetWithName": "안녕 {{name}}! 여기 누가 왔는지 보세요 — 영어 모험을 시작한 것을 진심으로 축하합니다!",
-      "greetGeneric": "안녕하세요! 여기 누가 왔는지 보세요 — 영어 모험을 시작한 것을 진심으로 축하합니다!",
-      "journey": "우리는 소리 내어 대화하고 <talk />, 당신의 억양을 조정하고 <mic />, 유용한 단어를 수집할 것입니다 <book /> — 지루한 훈련은 없습니다!",
-      "encourage": "먼저, 실제로 당신에게 맞는 계획을 세워봅시다. 최선을 다하세요 — 매 단계마다 응원할게요!"
-    }
-  },
-  "nativeLanguage": {
-    "title": "당신의 모국어는 무엇인가요?",
-    "subtitle": "번역과 설명을 맞춤화하기 위해 사용됩니다",
-    "searchPlaceholder": "언어 검색...",
-    "noLanguagesFound": "찾은 언어가 없습니다",
-    "clearSearch": "검색 지우기",
-    "suggested": "추천"
-  },
-  "level": {
-    "title": "당신의 영어 수준은 무엇인가요?",
-    "subtitle": "학습 경험을 맞춤화하는 데 도움이 됩니다",
-    "options": {
-      "beginner": {
-        "name": "초급",
-        "description": "기본적인 단어와 구문을 알고 있습니다"
-      },
-      "elementary": {
-        "name": "초등",
-        "description": "간단한 대화를 할 수 있습니다"
-      },
-      "intermediate": {
-        "name": "중급",
-        "description": "다양한 주제를 논의할 수 있습니다"
-      },
-      "upperIntermediate": {
-        "name": "상급 중급",
-        "description": "대부분의 상황에서 편안합니다"
-      },
-      "advanced": {
-        "name": "고급",
-        "description": "영어를 완벽하게 하고 싶습니다"
-      },
-      "upper-intermediate": {
-        "name": "상급 중급",
-        "description": "대부분의 상황에서 편안합니다"
-      }
-    }
-  },
-  "goal": {
-    "title": "당신의 주요 목표는 무엇인가요?",
-    "subtitle": "당신의 필요에 맞춘 학습 경로를 만듭니다",
-    "options": {
-      "career": {
-        "name": "경력 성장",
-        "description": "더 나은 직업 기회를 얻으세요"
-      },
-      "travel": {
-        "name": "여행",
-        "description": "여행 중 소통하기"
-      },
-      "education": {
-        "name": "교육",
-        "description": "유학하거나 시험에 합격하기"
-      },
-      "social": {
-        "name": "사회적",
-        "description": "친구를 사귀고 연결하기"
-      },
-      "personal": {
-        "name": "개인 성장",
-        "description": "스스로에게 도전하기"
-      },
-      "content": {
-        "name": "엔터테인먼트",
-        "description": "영화, 책, 음악 즐기기"
-      }
-    }
-  },
-  "time": {
-    "title": "매일 얼마나 연습할 수 있나요?",
-    "subtitle": "언어 학습의 핵심은 일관성입니다",
-    "options": {
-      "5": {
-        "name": "5분",
-        "description": "빠른 일일 연습"
-      },
-      "10": {
-        "name": "10분",
-        "description": "꾸준한 진행"
-      },
-      "15": {
-        "name": "15분",
-        "description": "꾸준한 진전"
-      },
-      "20": {
-        "name": "20분 이상",
-        "description": "집중적인 학습"
-      },
-      "30": {
-        "name": "30분",
-        "description": "진지한 학습"
-      },
-      "60": {
-        "name": "60+ 분",
-        "description": "집중 학습"
-      }
-    },
-    "recommended": "추천",
-    "weeklyFormat": "주당 {{minutes}} 분"
-  },
-  "focus": {
-    "title": "어디에 집중하고 싶으신가요?",
-    "subtitle": "적용 가능한 모든 것을 선택하세요 — 나중에 변경할 수 있습니다",
-    "options": {
-      "speaking": "말하기",
-      "vocabulary": "어휘",
-      "grammar": "문법",
-      "pronunciation": "발음"
-    },
-    "selectedCount": "{{count}}개 선택됨",
-    "descriptions": {
-      "speaking": "실시간 AI 역할극 및 일상 대화",
-      "vocabulary": "유용한 구문을 저장하고 간격 반복으로 복습",
-      "grammar": "지루한 교과서 훈련 없이 부드러운 맥락 내 수정",
-      "pronunciation": "음소 수준의 명확성과 자연스러운 억양"
-    }
-  },
-  "planSummary": {
-    "title": "당신의 맞춤 계획이 준비되었습니다!",
-    "subtitle": "당신의 선호도에 따라 맞춤 학습 경로를 만들었습니다",
-    "profileTitle": "당신의 학습 프로필",
-    "currentLevel": "현재 수준",
-    "mainGoal": "주요 목표",
-    "dailyPractice": "일일 연습",
-    "focusAreas": "집중 분야",
-    "all": "모두",
-    "minutes": "분",
-    "projection": "{{time}} 분/일로, 약 8주 후에 다음 수준에 도달할 수 있습니다",
-    "startLearning": "학습 시작하기",
-    "nativeLanguage": "모국어",
-    "interests": "관심사",
-    "edit": "편집",
-    "minutesPerDay": "하루 {{time}} 분",
-    "startNow": "내 코스 만들기"
-  },
-  "paywall": {
-    "title": "당신의 잠재력을 최대한 발휘하세요",
-    "subtitle": "매일 영어를 향상시키는 수천 명의 학습자에 합류하세요",
-    "learnersThisMonth": "이번 달 학습자",
-    "mostPopular": "가장 인기 있는",
-    "bestValue": "최고의 가치",
-    "startTrial": "7일 무료 체험 시작",
-    "trialNote": "언제든지 취소 가능합니다. 체험을 위해 신용카드는 필요하지 않습니다.",
-    "skipToLimited": "제한된 기능으로 계속하기",
-    "securePayment": "안전한 결제",
-    "moneyBack": "30일 환불 보장",
-    "cancelAnytime": "언제든지 취소 가능",
-    "plans": {
-      "weekly": {
-        "name": "주간",
-        "period": "주"
-      },
-      "yearly": {
-        "name": "연간",
-        "period": "년"
-      },
-      "lifetime": {
-        "name": "평생",
-        "period": "한 번"
-      },
-      "free": {
-        "name": "무료",
-        "description": "여유로운 속도로 핵심 경험을 시도해보세요."
-      },
-      "pro": {
-        "name": "프로",
-        "description": "실제 유창함을 빠르게 구축하는 데 필요한 모든 것."
-      }
-    },
-    "features": {
-      "unlimitedConversations": "무제한 AI 대화",
-      "personalizedPath": "맞춤 학습 경로",
-      "progressTracking": "진행 상황 추적",
-      "save77": "77% 절약",
-      "prioritySupport": "우선 지원",
-      "offlineAccess": "오프라인 접근",
-      "payOnce": "한 번 결제, 영원히 소유",
-      "futureUpdates": "모든 미래 업데이트",
-      "premiumSupport": "프리미엄 지원",
-      "fullLessons": "전체 강의 접근"
-    },
-    "savePercent": "{{percent}}% 절약",
-    "getStarted": "무료로 계속하기",
-    "monthly": "월간",
-    "yearly": "연간",
-    "billedYearly": "연간 {{price}} 청구",
-    "billedMonthly": "월간 청구",
-    "freeForever": "영원히 무료, 카드 필요 없음"
-  },
-  "header": {
-    "stepOf": "{{total}} 단계 중 {{current}} 단계",
-    "backToPlan": "계획으로 돌아가기",
-    "signOut": "로그아웃"
-  },
-  "interests": {
-    "title": "어떤 주제에 대해 이야기하는 것을 좋아하나요?",
-    "subtitle": "연습 대화가 로봇처럼 느껴지지 않도록 좋아하는 주제를 선택하세요.",
-    "selectedCount": "{{count}}개 선택됨",
-    "hint": "최소한 하나의 주제를 선택하세요",
-    "options": {
-      "technology": "기술",
-      "travel": "여행",
-      "music": "음악",
-      "movies": "영화 & TV",
-      "food": "음식 & 요리",
-      "fitness": "건강 & 피트니스",
-      "business": "비즈니스",
-      "art": "예술 & 디자인",
-      "gaming": "게임",
-      "books": "책 & 문학"
-    }
-  }
+	"header": {
+		"stepOf": "{{total}} 단계 중 {{current}} 단계",
+		"backToPlan": "계획으로 돌아가기",
+		"signOut": "로그아웃"
+	},
+	"saveError": "답변을 저장하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.",
+	"welcome": {
+		"title": "스마트하게 영어 배우기",
+		"estimate": "약 2분 걸려요",
+		"cta": "내 계획 개인화하기",
+		"mascotLabel": "당신의 영어 동반자에게 인사하세요",
+		"dialogue": {
+			"greetWithName": "안녕 {{name}}! 여기 누가 왔는지 보세요 — 영어 모험을 시작한 것을 진심으로 축하합니다!",
+			"greetGeneric": "안녕하세요! 여기 누가 왔는지 보세요 — 영어 모험을 시작한 것을 진심으로 축하합니다!",
+			"encourage": "먼저, 실제로 당신에게 맞는 계획을 세워봅시다. 최선을 다하세요 — 매 단계마다 응원할게요!"
+		}
+	},
+	"nativeLanguage": {
+		"title": "당신의 모국어는 무엇인가요?",
+		"subtitle": "번역과 설명을 맞춤화하기 위해 사용됩니다",
+		"suggested": "추천"
+	},
+	"goal": {
+		"title": "당신의 주요 목표는 무엇인가요?",
+		"subtitle": "당신의 필요에 맞춘 학습 경로를 만듭니다",
+		"options": {
+			"career": {
+				"name": "경력 성장",
+				"description": "더 나은 직업 기회를 얻으세요"
+			},
+			"travel": {
+				"name": "여행",
+				"description": "여행 중 소통하기"
+			},
+			"education": {
+				"name": "교육",
+				"description": "유학하거나 시험에 합격하기"
+			},
+			"social": {
+				"name": "사회적",
+				"description": "친구를 사귀고 연결하기"
+			},
+			"personal": {
+				"name": "개인 성장",
+				"description": "스스로에게 도전하기"
+			},
+			"content": {
+				"name": "엔터테인먼트",
+				"description": "영화, 책, 음악 즐기기"
+			}
+		}
+	},
+	"level": {
+		"title": "당신의 영어 수준은 무엇인가요?",
+		"subtitle": "학습 경험을 맞춤화하는 데 도움이 됩니다",
+		"options": {
+			"beginner": {
+				"name": "초급",
+				"description": "기본적인 단어와 구문을 알고 있습니다"
+			},
+			"elementary": {
+				"name": "초등",
+				"description": "간단한 대화를 할 수 있습니다"
+			},
+			"intermediate": {
+				"name": "중급",
+				"description": "다양한 주제를 논의할 수 있습니다"
+			},
+			"advanced": {
+				"name": "고급",
+				"description": "영어를 완벽하게 하고 싶습니다"
+			},
+			"upper-intermediate": {
+				"name": "상급 중급",
+				"description": "대부분의 상황에서 편안합니다"
+			}
+		}
+	},
+	"talk": {
+		"title": "첫날부터 말하게 돼요",
+		"subtitle": "틀려도 괜찮아요. 튜터가 더 나은 표현을 알려 주고, 대화는 계속돼요.",
+		"better": "이렇게 말해 보세요"
+	},
+	"interests": {
+		"title": "어떤 주제에 대해 이야기하는 것을 좋아하나요?",
+		"subtitle": "연습 대화가 로봇처럼 느껴지지 않도록 좋아하는 주제를 선택하세요.",
+		"options": {
+			"technology": "기술",
+			"travel": "여행",
+			"music": "음악",
+			"movies": "영화 & TV",
+			"food": "음식 & 요리",
+			"fitness": "건강 & 피트니스",
+			"business": "비즈니스",
+			"art": "예술 & 디자인",
+			"gaming": "게임",
+			"books": "책 & 문학"
+		}
+	},
+	"time": {
+		"title": "매일 얼마나 연습할 수 있나요?",
+		"subtitle": "언어 학습의 핵심은 일관성입니다",
+		"recommended": "추천",
+		"options": {
+			"5": {
+				"name": "5분",
+				"description": "빠른 일일 연습"
+			},
+			"10": {
+				"name": "10분",
+				"description": "꾸준한 진행"
+			},
+			"15": {
+				"name": "15분",
+				"description": "꾸준한 진전"
+			},
+			"20": {
+				"name": "20분 이상",
+				"description": "집중적인 학습"
+			}
+		}
+	},
+	"day": {
+		"title": "하루 일과에 쏙 들어가요",
+		"note": "딱 {{time}}. 잠깐 시간이 날 때 하세요.",
+		"events": {
+			"meeting": "팀 회의",
+			"focus": "집중 시간",
+			"lunch": "점심",
+			"errands": "볼일",
+			"gym": "헬스장"
+		}
+	},
+	"focus": {
+		"title": "어디에 집중하고 싶으신가요?",
+		"subtitle": "적용 가능한 모든 것을 선택하세요 — 나중에 변경할 수 있습니다",
+		"options": {
+			"speaking": "말하기",
+			"vocabulary": "어휘",
+			"grammar": "문법",
+			"pronunciation": "발음"
+		},
+		"descriptions": {
+			"speaking": "실시간 AI 역할극 및 일상 대화",
+			"vocabulary": "유용한 구문을 저장하고 간격 반복으로 복습",
+			"grammar": "지루한 교과서 훈련 없이 부드러운 맥락 내 수정",
+			"pronunciation": "음소 수준의 명확성과 자연스러운 억양"
+		}
+	},
+	"growth": {
+		"title": "작은 걸음이 쌓여요",
+		"total": "영어 {{time}}",
+		"basis": "{{weeks}}, 하루 {{time}} 기준"
+	},
+	"tutor": {
+		"title": "누구와 먼저 이야기할까요?",
+		"subtitle": "목소리를 들어 보세요. 튜터는 언제든 바꿀 수 있어요."
+	},
+	"plan": {
+		"title": "플랜이 준비됐어요",
+		"pace": "{{name}}와(과) 하루 {{time}}",
+		"unit": "첫 유닛:",
+		"answers": "답변을 바탕으로 만들었어요. 바꾸려면 항목을 누르세요.",
+		"start": "학습 시작"
+	},
+	"paywall": {
+		"getStarted": "무료로 계속하기",
+		"freeLimits": "첫 유닛 무료, 이후 하루 1개 레슨과 주 3회 AI 연습"
+	}
 }

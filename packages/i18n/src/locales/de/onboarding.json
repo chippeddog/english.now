@@ -1,247 +1,171 @@
 {
-  "steps": {
-    "welcome": "Willkommen",
-    "nativeLanguage": "Muttersprache",
-    "level": "Dein Niveau",
-    "goal": "Dein Ziel",
-    "time": "Tägliche Zeit",
-    "focus": "Fokusbereiche",
-    "plan": "Dein Plan",
-    "paywall": "Loslegen",
-    "interests": "Interessen"
-  },
-  "welcome": {
-    "title": "Lerne Englisch, Der Smarte Weg",
-    "titleHighlight": "Der Smarte Weg",
-    "subtitle": "Übe Englisch mit KI, baue deinen Wortschatz auf und beherrsche die Grammatik - alles auf dich zugeschnitten.",
-    "features": {
-      "conversations": "KI-gestützte Gespräche",
-      "personalizedPath": "Personalisierter Lernpfad",
-      "trackProgress": "Verfolge deinen Fortschritt"
-    },
-    "greeting": "Willkommen, {{name}}",
-    "estimate": "Dauert etwa 1 Minute zur Personalisierung",
-    "cta": "Meinen Plan personalisieren",
-    "skip": "Intro überspringen",
-    "mascotLabel": "Sag Hallo zu deinem Englisch-Begleiter",
-    "dialogue": {
-      "stepLabel": "Nachricht {{current}} von {{total}}",
-      "greetWithName": "Hey {{name}}! Schau mal, wer da ist – herzlichen Glückwunsch zum Start deines Englisch-Abenteuers!",
-      "greetGeneric": "Hey du! Schau mal, wer da ist – herzlichen Glückwunsch zum Start deines Englisch-Abenteuers!",
-      "journey": "Wir werden laut sprechen <talk />, deinen Akzent verbessern <mic /> und nützliche Wörter sammeln <book /> – keine langweiligen Übungen!",
-      "encourage": "Zuerst erstellen wir einen Plan, der wirklich zu dir passt. Gib dein Bestes – ich feuere dich bei jedem Schritt an!"
-    }
-  },
-  "nativeLanguage": {
-    "title": "Was ist deine Muttersprache?",
-    "subtitle": "Wir verwenden dies, um Übersetzungen und Erklärungen zu personalisieren",
-    "searchPlaceholder": "Sprache suchen...",
-    "noLanguagesFound": "Keine Sprachen gefunden",
-    "clearSearch": "Suche löschen",
-    "suggested": "Vorgeschlagen"
-  },
-  "level": {
-    "title": "Wie ist dein Englisch-Niveau?",
-    "subtitle": "Das hilft uns, deine Lernerfahrung zu personalisieren",
-    "options": {
-      "beginner": {
-        "name": "Anfänger",
-        "description": "Ich kenne einige grundlegende Wörter und Sätze"
-      },
-      "elementary": {
-        "name": "Grundstufe",
-        "description": "Ich kann einfache Gespräche führen"
-      },
-      "intermediate": {
-        "name": "Mittelstufe",
-        "description": "Ich kann über verschiedene Themen diskutieren"
-      },
-      "upperIntermediate": {
-        "name": "Fortgeschrittene Mittelstufe",
-        "description": "Ich fühle mich in den meisten Situationen wohl"
-      },
-      "advanced": {
-        "name": "Fortgeschritten",
-        "description": "Ich möchte mein Englisch perfektionieren"
-      },
-      "upper-intermediate": {
-        "name": "Fortgeschrittene Mittelstufe",
-        "description": "Ich fühle mich in den meisten Situationen wohl"
-      }
-    }
-  },
-  "goal": {
-    "title": "Was ist dein Hauptziel?",
-    "subtitle": "Wir erstellen einen Lernpfad, der auf deine Bedürfnisse zugeschnitten ist",
-    "options": {
-      "career": {
-        "name": "Karrierewachstum",
-        "description": "Bessere Jobmöglichkeiten erhalten"
-      },
-      "travel": {
-        "name": "Reisen",
-        "description": "Kommunizieren beim Reisen"
-      },
-      "education": {
-        "name": "Bildung",
-        "description": "Im Ausland studieren oder Prüfungen bestehen"
-      },
-      "social": {
-        "name": "Soziales",
-        "description": "Freunde finden und Kontakte knüpfen"
-      },
-      "personal": {
-        "name": "Persönliches Wachstum",
-        "description": "Mich selbst herausfordern zu lernen"
-      },
-      "content": {
-        "name": "Unterhaltung",
-        "description": "Filme, Bücher & Musik genießen"
-      }
-    }
-  },
-  "time": {
-    "title": "Wie viel Zeit kannst du täglich üben?",
-    "subtitle": "Konsistenz ist der Schlüssel zum Sprachenlernen",
-    "options": {
-      "5": {
-        "name": "5 Minuten",
-        "description": "Schnelles tägliches Üben"
-      },
-      "10": {
-        "name": "10 Minuten",
-        "description": "Stetiger Fortschritt"
-      },
-      "15": {
-        "name": "15 Minuten",
-        "description": "Stetiger Fortschritt"
-      },
-      "20": {
-        "name": "20+ Minuten",
-        "description": "Intensives Studium"
-      },
-      "30": {
-        "name": "30 Minuten",
-        "description": "Ernsthaftes Lernen"
-      },
-      "60": {
-        "name": "60+ Minuten",
-        "description": "Intensives Studium"
-      }
-    },
-    "recommended": "Empfohlen",
-    "weeklyFormat": "{{minutes}} Min / Woche"
-  },
-  "focus": {
-    "title": "Worauf möchtest du dich konzentrieren?",
-    "subtitle": "Wähle alles aus, was zutrifft — du kannst dies später ändern",
-    "options": {
-      "speaking": "Sprechen",
-      "vocabulary": "Wortschatz",
-      "grammar": "Grammatik",
-      "pronunciation": "Aussprache"
-    },
-    "selectedCount": "{{count}} ausgewählt",
-    "descriptions": {
-      "speaking": "Echtzeit-AI-Rollenspiele und alltägliche Dialoge",
-      "vocabulary": "Nützliche Phrasen gespeichert und mit verteiltem Wiederholen überprüft",
-      "grammar": "Sanfte Korrekturen im Kontext ohne trockene Lehrbuchübungen",
-      "pronunciation": "Klarheit auf Phonem-Ebene und natürliche Intonation"
-    }
-  },
-  "planSummary": {
-    "title": "Dein persönlicher Plan ist bereit!",
-    "subtitle": "Basierend auf deinen Vorlieben haben wir einen individuellen Lernpfad erstellt",
-    "profileTitle": "Dein Lernprofil",
-    "currentLevel": "Aktuelles Niveau",
-    "mainGoal": "Hauptziel",
-    "dailyPractice": "Tägliche Übung",
-    "focusAreas": "Fokusbereiche",
-    "all": "Alle",
-    "minutes": "Minuten",
-    "projection": "Mit {{time}} Min/Tag könntest du das nächste Niveau in ~8 Wochen erreichen",
-    "startLearning": "Lernen beginnen",
-    "nativeLanguage": "Muttersprache",
-    "interests": "Interessen",
-    "edit": "Bearbeiten",
-    "minutesPerDay": "{{time}} Min / Tag",
-    "startNow": "Meinen Kurs erstellen"
-  },
-  "paywall": {
-    "title": "Entfessle dein volles Potenzial",
-    "subtitle": "Schließe dich Tausenden von Lernenden an, die täglich ihr Englisch verbessern",
-    "learnersThisMonth": "Lernende diesen Monat",
-    "mostPopular": "Am beliebtesten",
-    "bestValue": "Bester Wert",
-    "startTrial": "7-tägige kostenlose Testversion starten",
-    "trialNote": "Jederzeit kündbar. Keine Kreditkarte für die Testversion erforderlich.",
-    "skipToLimited": "Mit eingeschränkten Funktionen fortfahren",
-    "securePayment": "Sichere Zahlung",
-    "moneyBack": "30 Tage Geld-zurück-Garantie",
-    "cancelAnytime": "Jederzeit kündbar",
-    "plans": {
-      "weekly": {
-        "name": "Wöchentlich",
-        "period": "Woche"
-      },
-      "yearly": {
-        "name": "Jährlich",
-        "period": "Jahr"
-      },
-      "lifetime": {
-        "name": "Lebenslang",
-        "period": "einmalig"
-      },
-      "free": {
-        "name": "Kostenlos",
-        "description": "Erlebe das Kernerlebnis in einem entspannten Tempo."
-      },
-      "pro": {
-        "name": "Pro",
-        "description": "Alles, was du brauchst, um schnell echte Sprachgewandtheit zu erlangen."
-      }
-    },
-    "features": {
-      "unlimitedConversations": "Unbegrenzte KI-Gespräche",
-      "personalizedPath": "Personalisierter Lernpfad",
-      "progressTracking": "Fortschrittsverfolgung",
-      "save77": "Spare 77%",
-      "prioritySupport": "Priorisierter Support",
-      "offlineAccess": "Offline-Zugriff",
-      "payOnce": "Einmal zahlen, für immer besitzen",
-      "futureUpdates": "Alle zukünftigen Updates",
-      "premiumSupport": "Premium-Support",
-      "fullLessons": "Voller Zugriff auf Lektionen"
-    },
-    "savePercent": "{{percent}}% sparen",
-    "getStarted": "Kostenlos fortfahren",
-    "monthly": "Monatlich",
-    "yearly": "Jährlich",
-    "billedYearly": "Jährlich {{price}} berechnet",
-    "billedMonthly": "Monatlich berechnet",
-    "freeForever": "Für immer kostenlos, keine Karte erforderlich"
-  },
-  "header": {
-    "stepOf": "Schritt {{current}} von {{total}}",
-    "backToPlan": "Zurück zum Plan",
-    "signOut": "Abmelden"
-  },
-  "interests": {
-    "title": "Worüber sprichst du gerne?",
-    "subtitle": "Wähle Themen, die du magst, damit sich deine Übungsgespräche nie mechanisch anfühlen.",
-    "selectedCount": "{{count}} ausgewählt",
-    "hint": "Wähle mindestens ein Thema",
-    "options": {
-      "technology": "Technologie",
-      "travel": "Reisen",
-      "music": "Musik",
-      "movies": "Filme & TV",
-      "food": "Essen & Kochen",
-      "fitness": "Gesundheit & Fitness",
-      "business": "Geschäft",
-      "art": "Kunst & Design",
-      "gaming": "Gaming",
-      "books": "Bücher & Literatur"
-    }
-  }
+	"header": {
+		"stepOf": "Schritt {{current}} von {{total}}",
+		"backToPlan": "Zurück zum Plan",
+		"signOut": "Abmelden"
+	},
+	"saveError": "Deine Antworten konnten nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.",
+	"welcome": {
+		"title": "Lerne Englisch, Der Smarte Weg",
+		"estimate": "Dauert etwa 2 Minuten",
+		"cta": "Meinen Plan personalisieren",
+		"mascotLabel": "Sag Hallo zu deinem Englisch-Begleiter",
+		"dialogue": {
+			"greetWithName": "Hey {{name}}! Schau mal, wer da ist – herzlichen Glückwunsch zum Start deines Englisch-Abenteuers!",
+			"greetGeneric": "Hey du! Schau mal, wer da ist – herzlichen Glückwunsch zum Start deines Englisch-Abenteuers!",
+			"encourage": "Zuerst erstellen wir einen Plan, der wirklich zu dir passt. Gib dein Bestes – ich feuere dich bei jedem Schritt an!"
+		}
+	},
+	"nativeLanguage": {
+		"title": "Was ist deine Muttersprache?",
+		"subtitle": "Wir verwenden dies, um Übersetzungen und Erklärungen zu personalisieren",
+		"suggested": "Vorgeschlagen"
+	},
+	"goal": {
+		"title": "Was ist dein Hauptziel?",
+		"subtitle": "Wir erstellen einen Lernpfad, der auf deine Bedürfnisse zugeschnitten ist",
+		"options": {
+			"career": {
+				"name": "Karrierewachstum",
+				"description": "Bessere Jobmöglichkeiten erhalten"
+			},
+			"travel": {
+				"name": "Reisen",
+				"description": "Kommunizieren beim Reisen"
+			},
+			"education": {
+				"name": "Bildung",
+				"description": "Im Ausland studieren oder Prüfungen bestehen"
+			},
+			"social": {
+				"name": "Soziales",
+				"description": "Freunde finden und Kontakte knüpfen"
+			},
+			"personal": {
+				"name": "Persönliches Wachstum",
+				"description": "Mich selbst herausfordern zu lernen"
+			},
+			"content": {
+				"name": "Unterhaltung",
+				"description": "Filme, Bücher & Musik genießen"
+			}
+		}
+	},
+	"level": {
+		"title": "Wie ist dein Englisch-Niveau?",
+		"subtitle": "Das hilft uns, deine Lernerfahrung zu personalisieren",
+		"options": {
+			"beginner": {
+				"name": "Anfänger",
+				"description": "Ich kenne einige grundlegende Wörter und Sätze"
+			},
+			"elementary": {
+				"name": "Grundstufe",
+				"description": "Ich kann einfache Gespräche führen"
+			},
+			"intermediate": {
+				"name": "Mittelstufe",
+				"description": "Ich kann über verschiedene Themen diskutieren"
+			},
+			"advanced": {
+				"name": "Fortgeschritten",
+				"description": "Ich möchte mein Englisch perfektionieren"
+			},
+			"upper-intermediate": {
+				"name": "Fortgeschrittene Mittelstufe",
+				"description": "Ich fühle mich in den meisten Situationen wohl"
+			}
+		}
+	},
+	"talk": {
+		"title": "Du sprichst vom ersten Tag an",
+		"subtitle": "Fehler sind willkommen. Dein Tutor hilft dir, es besser zu sagen, und du sprichst weiter.",
+		"better": "Sag es so"
+	},
+	"interests": {
+		"title": "Worüber sprichst du gerne?",
+		"subtitle": "Wähle Themen, die du magst, damit sich deine Übungsgespräche nie mechanisch anfühlen.",
+		"options": {
+			"technology": "Technologie",
+			"travel": "Reisen",
+			"music": "Musik",
+			"movies": "Filme & TV",
+			"food": "Essen & Kochen",
+			"fitness": "Gesundheit & Fitness",
+			"business": "Geschäft",
+			"art": "Kunst & Design",
+			"gaming": "Gaming",
+			"books": "Bücher & Literatur"
+		}
+	},
+	"time": {
+		"title": "Wie viel Zeit kannst du täglich üben?",
+		"subtitle": "Konsistenz ist der Schlüssel zum Sprachenlernen",
+		"recommended": "Empfohlen",
+		"options": {
+			"5": {
+				"name": "5 Minuten",
+				"description": "Schnelles tägliches Üben"
+			},
+			"10": {
+				"name": "10 Minuten",
+				"description": "Stetiger Fortschritt"
+			},
+			"15": {
+				"name": "15 Minuten",
+				"description": "Stetiger Fortschritt"
+			},
+			"20": {
+				"name": "20+ Minuten",
+				"description": "Intensives Studium"
+			}
+		}
+	},
+	"day": {
+		"title": "Passt in deinen Tag",
+		"note": "Nur {{time}}. Wann immer du eine Lücke hast.",
+		"events": {
+			"meeting": "Teammeeting",
+			"focus": "Fokuszeit",
+			"lunch": "Mittagessen",
+			"errands": "Erledigungen",
+			"gym": "Fitnessstudio"
+		}
+	},
+	"focus": {
+		"title": "Worauf möchtest du dich konzentrieren?",
+		"subtitle": "Wähle alles aus, was zutrifft — du kannst dies später ändern",
+		"options": {
+			"speaking": "Sprechen",
+			"vocabulary": "Wortschatz",
+			"grammar": "Grammatik",
+			"pronunciation": "Aussprache"
+		},
+		"descriptions": {
+			"speaking": "Echtzeit-AI-Rollenspiele und alltägliche Dialoge",
+			"vocabulary": "Nützliche Phrasen gespeichert und mit verteiltem Wiederholen überprüft",
+			"grammar": "Sanfte Korrekturen im Kontext ohne trockene Lehrbuchübungen",
+			"pronunciation": "Klarheit auf Phonem-Ebene und natürliche Intonation"
+		}
+	},
+	"growth": {
+		"title": "Kleine Schritte summieren sich",
+		"total": "{{time}} Englisch",
+		"basis": "In {{weeks}}, bei {{time}} am Tag"
+	},
+	"tutor": {
+		"title": "Mit wem möchtest du zuerst sprechen?",
+		"subtitle": "Hör dir ein paar Stimmen an. Du kannst jederzeit wechseln."
+	},
+	"plan": {
+		"title": "Dein Plan ist fertig",
+		"pace": "{{time}} am Tag mit {{name}}",
+		"unit": "Erste Einheit:",
+		"answers": "Aus deinen Antworten erstellt. Tippe eine an, um sie zu ändern.",
+		"start": "Jetzt lernen"
+	},
+	"paywall": {
+		"getStarted": "Kostenlos fortfahren",
+		"freeLimits": "Erste Einheit gratis, dann 1 Lektion am Tag und 3 KI-Übungen pro Woche"
+	}
 }

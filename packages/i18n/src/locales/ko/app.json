@@ -337,7 +337,7 @@
 	},
 	"upgrade": {
 		"pro": "PRO",
-		"title": "Pro로 업그레이드",
+		"title": "Pro로 무제한 영어 연습",
 		"description": "<highlight>{{count}}+</highlight>명의 학습자와 함께 오늘 유창함을 향한 여정을 시작하세요.",
 		"features": {
 			"conversations": "AI와 무제한 대화 및 역할극",
@@ -354,7 +354,42 @@
 		"perMonth": "/월",
 		"startTrial": "7일 무료 체험 시작",
 		"legal": "계속함으로써, 귀하는 우리의 <terms>서비스 약관</terms>, <privacy>개인정보 보호정책</privacy> 및 <refund>환불 및 취소 정책</refund>에 동의하는 것입니다.",
-		"subscriptionSuccess": "구독이 성공적으로 완료되었습니다"
+		"subscriptionSuccess": "구독이 성공적으로 완료되었습니다",
+		"cancelAnytime": "언제든 취소할 수 있어요.",
+		"trialCallout": "7일 무료로 시작하세요. 언제든 취소할 수 있어요.",
+		"unavailable": "지금은 가격을 불러올 수 없어요.",
+		"retry": "다시 시도",
+		"checkout": "결제로 계속",
+		"threeMonths": "3개월",
+		"billedMonthly": "매월 결제",
+		"perMonthShort": "/월",
+		"secureCheckout": "Paddle을 통한 안전한 결제",
+		"close": "닫기",
+		"billedYearly": "매년 {{price}} 결제",
+		"billedYearlyDiscounted": "매년 <old>{{originalPrice}}</old> {{price}} 결제",
+		"billedThreeMonths": "3개월마다 {{price}} 결제",
+		"billedThreeMonthsDiscounted": "3개월마다 <old>{{originalPrice}}</old> {{price}} 결제",
+		"billedMonthlyDiscounted": "매월 <old>{{originalPrice}}</old> {{price}} 결제",
+		"trialBilling": {
+			"yearly": "오늘은 {{days}}일 동안 <bold>{{todayPrice}}</bold>, <bold>{{date}}</bold>에 <bold>{{price}}</bold>이 결제되고 이후 매년 갱신돼요.",
+			"three_months": "오늘은 {{days}}일 동안 <bold>{{todayPrice}}</bold>, <bold>{{date}}</bold>에 <bold>{{price}}</bold>이 결제되고 이후 3개월마다 갱신돼요.",
+			"monthly": "오늘은 {{days}}일 동안 <bold>{{todayPrice}}</bold>, <bold>{{date}}</bold>에 <bold>{{price}}</bold>이 결제되고 이후 매월 갱신돼요."
+		},
+		"trialBillingOnce": {
+			"yearly": "오늘은 {{days}}일 동안 <bold>{{todayPrice}}</bold>, <bold>{{date}}</bold>에 <bold>{{price}}</bold>이 결제돼요(이후 정상가 매년 {{regularPrice}}).",
+			"three_months": "오늘은 {{days}}일 동안 <bold>{{todayPrice}}</bold>, <bold>{{date}}</bold>에 <bold>{{price}}</bold>이 결제돼요(이후 정상가 3개월마다 {{regularPrice}}).",
+			"monthly": "오늘은 {{days}}일 동안 <bold>{{todayPrice}}</bold>, <bold>{{date}}</bold>에 <bold>{{price}}</bold>이 결제돼요(이후 정상가 매월 {{regularPrice}})."
+		},
+		"trialBillingLimited": {
+			"yearly": "오늘은 {{days}}일 동안 <bold>{{todayPrice}}</bold>, <bold>{{date}}</bold>에 <bold>{{price}}</bold>이 결제되고 {{cycles}}회 결제 기간 동안 유지돼요(이후 정상가 매년 {{regularPrice}}).",
+			"three_months": "오늘은 {{days}}일 동안 <bold>{{todayPrice}}</bold>, <bold>{{date}}</bold>에 <bold>{{price}}</bold>이 결제되고 {{cycles}}회 결제 기간 동안 유지돼요(이후 정상가 3개월마다 {{regularPrice}}).",
+			"monthly": "오늘은 {{days}}일 동안 <bold>{{todayPrice}}</bold>, <bold>{{date}}</bold>에 <bold>{{price}}</bold>이 결제되고 {{cycles}}회 결제 기간 동안 유지돼요(이후 정상가 매월 {{regularPrice}})."
+		},
+		"discount": {
+			"percentOff": "-{{percent}}%",
+			"amountOff": "-{{amount}}",
+			"renewal_other": "{{count}}회 결제 기간이 지나면 {{price}}(으)로 갱신돼요."
+		}
 	},
 	"pronunciation": {
 		"title": "발음 연습",
@@ -577,7 +612,11 @@
 			"emma": "따뜻한 격려와 응원",
 			"jack": "편안한 일상 대화",
 			"priya": "차분하고 명확한 설명",
-			"leo": "직장 영어와 면접 코칭"
+			"leo": "직장 영어와 면접 코칭",
+			"maya": "여행과 문화 가이드",
+			"marcus": "활기찬 회화 코치",
+			"chloe": "일상 표현과 미디어",
+			"david": "명확한 발음 코치"
 		},
 		"chooseTutor": "튜터 선택",
 		"hearVoice": "{{name}} 목소리 듣기",

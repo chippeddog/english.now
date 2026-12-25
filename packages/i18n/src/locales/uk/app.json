@@ -338,7 +338,7 @@
 	"upgrade": {
 		"pro": "PRO",
 		"account": "Акаунт",
-		"title": "PRO Акаунт",
+		"title": "Англійська без обмежень з Pro",
 		"description": "Приєднуйтесь до <highlight>{{count}}+</highlight> учнів і почніть свій шлях до вільного володіння сьогодні.",
 		"features": {
 			"conversations": "Безлімітні розмови та рольові ігри з ШІ",
@@ -352,16 +352,48 @@
 		"threeMonths": "3 місяці",
 		"monthly": "Щомісяця",
 		"trialBilling": {
-			"yearly": "Ви заплатите <bold>{{todayPrice}}</bold> сьогодні за {{days}} днів, потім <bold>{{price}}</bold> <bold>{{date}}</bold> і далі щороку.",
-			"three_months": "Ви заплатите <bold>{{todayPrice}}</bold> сьогодні за {{days}} днів, потім <bold>{{price}}</bold> <bold>{{date}}</bold> і далі кожні 3 місяці.",
-			"monthly": "Ви заплатите <bold>{{todayPrice}}</bold> сьогодні за {{days}} днів, потім <bold>{{price}}</bold> <bold>{{date}}</bold> і далі щомісяця."
+			"yearly": "Сьогодні <bold>{{todayPrice}}</bold> за {{days}} днів, потім <bold>{{price}}</bold> <bold>{{date}}</bold> і далі щороку.",
+			"three_months": "Сьогодні <bold>{{todayPrice}}</bold> за {{days}} днів, потім <bold>{{price}}</bold> <bold>{{date}}</bold> і далі кожні 3 місяці.",
+			"monthly": "Сьогодні <bold>{{todayPrice}}</bold> за {{days}} днів, потім <bold>{{price}}</bold> <bold>{{date}}</bold> і далі щомісяця."
 		},
-		"save": "Зберегти {{percent}}%",
+		"save": "Економія {{percent}}%",
 		"perYear": "/рік",
 		"perMonth": "/місяць",
 		"startTrial": "Почати 7-денний безкоштовний пробний період",
 		"legal": "Продовжуючи, ви погоджуєтеся з нашими <terms>Умовами обслуговування</terms>, <privacy>Політикою конфіденційності</privacy> та <refund>Політикою повернення та скасування</refund>.",
-		"subscriptionSuccess": "Підписка успішна"
+		"subscriptionSuccess": "Підписка успішна",
+		"cancelAnytime": "Скасуй будь-коли.",
+		"trialCallout": "Почни з 7 безкоштовних днів. Скасуй будь-коли.",
+		"unavailable": "Ціни тимчасово недоступні.",
+		"retry": "Спробувати ще раз",
+		"checkout": "Перейти до оплати",
+		"billedMonthly": "Оплата щомісяця",
+		"perMonthShort": "/міс",
+		"secureCheckout": "Безпечна оплата через Paddle",
+		"close": "Закрити",
+		"billedYearly": "{{price}} щороку",
+		"billedYearlyDiscounted": "<old>{{originalPrice}}</old> {{price}} щороку",
+		"billedThreeMonths": "{{price}} кожні 3 місяці",
+		"billedThreeMonthsDiscounted": "<old>{{originalPrice}}</old> {{price}} кожні 3 місяці",
+		"billedMonthlyDiscounted": "<old>{{originalPrice}}</old> {{price}} щомісяця",
+		"trialBillingOnce": {
+			"yearly": "Сьогодні <bold>{{todayPrice}}</bold>. Безкоштовних днів: {{days}}. Далі <bold>{{price}}</bold> <bold>{{date}}</bold> (потім звичайна ціна {{regularPrice}} на рік).",
+			"three_months": "Сьогодні <bold>{{todayPrice}}</bold>. Безкоштовних днів: {{days}}. Далі <bold>{{price}}</bold> <bold>{{date}}</bold> (потім звичайна ціна {{regularPrice}} кожні 3 місяці).",
+			"monthly": "Сьогодні <bold>{{todayPrice}}</bold>. Безкоштовних днів: {{days}}. Далі <bold>{{price}}</bold> <bold>{{date}}</bold> (потім звичайна ціна {{regularPrice}} на місяць)."
+		},
+		"trialBillingLimited": {
+			"yearly": "Сьогодні <bold>{{todayPrice}}</bold>. Безкоштовних днів: {{days}}. Далі <bold>{{price}}</bold> <bold>{{date}}</bold>, платіжних періодів за цією ціною: {{cycles}} (потім звичайна ціна {{regularPrice}} на рік).",
+			"three_months": "Сьогодні <bold>{{todayPrice}}</bold>. Безкоштовних днів: {{days}}. Далі <bold>{{price}}</bold> <bold>{{date}}</bold>, платіжних періодів за цією ціною: {{cycles}} (потім звичайна ціна {{regularPrice}} кожні 3 місяці).",
+			"monthly": "Сьогодні <bold>{{todayPrice}}</bold>. Безкоштовних днів: {{days}}. Далі <bold>{{price}}</bold> <bold>{{date}}</bold>, платіжних періодів за цією ціною: {{cycles}} (потім звичайна ціна {{regularPrice}} на місяць)."
+		},
+		"discount": {
+			"percentOff": "-{{percent}}%",
+			"amountOff": "-{{amount}}",
+			"renewal_one": "Після {{count}} платіжного періоду ціна становитиме {{price}}.",
+			"renewal_few": "Після {{count}} платіжних періодів ціна становитиме {{price}}.",
+			"renewal_many": "Після {{count}} платіжних періодів ціна становитиме {{price}}.",
+			"renewal_other": "Після {{count}} платіжного періоду ціна становитиме {{price}}."
+		}
 	},
 	"pronunciation": {
 		"title": "Практика вимови",
@@ -584,7 +616,11 @@
 			"emma": "Підтримка й мотивація",
 			"jack": "Невимушені розмови",
 			"priya": "Терплячі й чіткі пояснення",
-			"leo": "Робота та співбесіди"
+			"leo": "Робота та співбесіди",
+			"maya": "Подорожі та культура",
+			"marcus": "Енергійний тренер мовлення",
+			"chloe": "Жива мова та медіа",
+			"david": "Тренер чіткої вимови"
 		},
 		"chooseTutor": "Виберіть свого репетитора",
 		"hearVoice": "Прослухати голос: {{name}}",

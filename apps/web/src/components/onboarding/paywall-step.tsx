@@ -1,262 +1,81 @@
 import type { PaddlePlan } from "@english.now/api/services/paddle-pricing";
 import { useTranslation } from "@english.now/i18n";
+import { UpgradeMarquee } from "@/components/dashboard/upgrade-marquee";
 import {
-	ArrowRight,
-	Check,
-	RefreshCw,
-	ShieldCheck,
-	Sparkles,
-} from "lucide-react";
-import { DiscountBadge } from "@/components/pricing/discount-badge";
-import { usePlanPricing } from "@/components/pricing/plan-cards";
-import { RenewalNote } from "@/components/pricing/renewal-note";
+	ProCheckoutButton,
+	ProFeatures,
+	ProLegal,
+	type ProOffer,
+	ProPlans,
+} from "@/components/pricing/pro-offer";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import { type BillingPeriod, monthlyPrice } from "@/lib/plans";
-import { cn } from "@/lib/utils";
-import { ELEVATED_CARD_SHADOW } from "./onboarding-data";
+import { StepHeading } from "./step-heading";
 
 export type SelectedPaywallPlan = "free" | PaddlePlan["key"];
 
+/** The upgrade dialog's offer as a page, with the free plan always in reach. */
 export default function PaywallStep({
-	billingPeriod,
-	onBillingPeriodChange,
+	offer,
 	onSelectPro,
 	onSelectFree,
 	submittingPlan,
-	error,
 }: {
-	billingPeriod: BillingPeriod;
-	onBillingPeriodChange: (period: BillingPeriod) => void;
+	offer: ProOffer;
 	onSelectPro: (plan: PaddlePlan) => void;
 	onSelectFree: () => void;
 	submittingPlan: SelectedPaywallPlan | null;
-	error: string | null;
 }) {
-	const { t, i18n } = useTranslation("onboarding");
-	const { t: tHome } = useTranslation("home");
-
-	const pricing = usePlanPricing(billingPeriod);
-	const { selected, savings, originalMonthly } = pricing;
-
-	const freeFeatures = tHome("pricing.plans.free.features", {
-		returnObjects: true,
-	}) as string[];
-	const proFeatures = tHome("pricing.plans.pro.features", {
-		returnObjects: true,
-	}) as string[];
-
+	const { t } = useTranslation("onboarding");
 	const isBusy = submittingPlan !== null;
 
 	return (
-		<div className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-4 py-8 sm:px-6 lg:py-12">
-			<div className="mx-auto mb-7 max-w-xl text-center">
-				<h1 className="font-geist-serif font-normal text-[#16152a] text-[2.25rem] leading-[1.1] tracking-[-0.035em] sm:text-[2.85rem]">
-					{t("paywall.title")}
-				</h1>
-
-				{/* Monthly / Yearly Segmented Control */}
-				{pricing.canToggle && (
-					<div className="mt-6 flex flex-col items-center gap-2.5">
-						<fieldset className="relative inline-grid grid-cols-2 rounded-full bg-[rgba(23,32,51,0.06)] p-1 ring-1 ring-[rgba(23,32,51,0.06)]">
-							<legend className="sr-only">Billing period</legend>
-							<span
-								aria-hidden="true"
-								className={cn(
-									"absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-white shadow-sm ring-1 ring-black/5 transition-transform duration-300 ease-out",
-									billingPeriod === "yearly" && "translate-x-full",
-								)}
-							/>
-							{(["monthly", "yearly"] as const).map((period) => (
-								<button
-									key={period}
-									type="button"
-									disabled={isBusy}
-									aria-pressed={billingPeriod === period}
-									onClick={() => onBillingPeriodChange(period)}
-									className={cn(
-										"relative z-10 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-5 py-2 font-medium text-sm transition-colors",
-										billingPeriod === period
-											? "text-[#172033]"
-											: "text-[#5B6478] hover:text-[#172033]",
-									)}
-								>
-									<span>{t(`paywall.${period}`)}</span>
-									{period === "yearly" && savings > 0 ? (
-										<span className="rounded-full bg-[#EEF7FF] px-1.5 py-0.5 font-semibold text-[#0062CC] text-[10px]">
-											-{savings}%
-										</span>
-									) : null}
-								</button>
-							))}
-						</fieldset>
-					</div>
-				)}
-			</div>
-
-			{error ? (
-				<div className="mx-auto mb-6 w-full max-w-md rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-center text-rose-700 text-sm">
-					{error}
-				</div>
-			) : null}
-
-			{/* Side-by-side Pro & Free cards (Pro first on mobile, right-highlighted on desktop) */}
-			<div className="grid gap-5 md:grid-cols-2">
-				{/* Free Card */}
-				<div
-					className={cn(
-						"order-2 flex flex-col rounded-[28px] bg-white p-6 md:order-1",
-						ELEVATED_CARD_SHADOW,
-					)}
+		<div className="mx-auto grid w-full max-w-[480px] flex-1 content-start px-4 sm:px-6 lg:max-w-5xl lg:grid-cols-2 lg:content-center lg:gap-x-16 lg:pb-16">
+			<div className="lg:self-end">
+				<UpgradeMarquee />
+				<StepHeading
+					title={t("app:upgrade.title")}
+					className="mt-6 mb-6 lg:mb-8"
 				>
-					<div>
-						<h2 className="font-geist-serif font-normal text-2xl text-[#16152a] tracking-[-0.02em]">
-							{t("paywall.plans.free.name")}
-						</h2>
-						<p className="mt-1 text-[#5B6478] text-sm">
-							{t("paywall.plans.free.description")}
-						</p>
-					</div>
-
-					<div className="mt-5 flex items-baseline gap-1.5">
-						<span className="font-semibold text-3xl text-[#172033] tabular-nums tracking-tight">
-							$0
-						</span>
-						<span className="text-[#5B6478] text-sm">/forever</span>
-					</div>
-					<p className="mt-1 text-[#5B6478] text-xs">
-						{t("paywall.freeForever")}
-					</p>
-
-					<Button
-						size="lg"
-						variant="outline"
-						disabled={isBusy}
-						loading={submittingPlan === "free"}
-						onClick={onSelectFree}
-						className="mt-6 min-h-11 w-full"
-					>
-						{t("paywall.getStarted")}
-					</Button>
-
-					<ul className="mt-6 space-y-2.5 text-[#172033] text-sm">
-						{freeFeatures.map((feature) => (
-							<li key={feature} className="flex items-start gap-2.5">
-								<Check className="mt-0.5 size-4 shrink-0 text-[#8892A4]" />
-								<span>{feature}</span>
-							</li>
-						))}
-					</ul>
-				</div>
-
-				{/* Pro Card */}
+					{offer.selected?.trialDays === 7
+						? t("app:upgrade.trialCallout")
+						: t("app:upgrade.cancelAnytime")}
+				</StepHeading>
+			</div>
+			<div className="lg:self-end">
+				<ProPlans
+					offer={offer}
+					disabled={isBusy}
+					timezone={Intl.DateTimeFormat().resolvedOptions().timeZone}
+				/>
+			</div>
+			<ProFeatures className="mt-6 lg:mt-0" />
+			<footer className="sticky bottom-0 z-10 mt-6 bg-white pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center lg:static lg:mt-0 lg:pt-6">
 				<div
-					className={cn(
-						"relative order-1 flex flex-col rounded-[28px] border-[#28A4FE] border-[1.5px] bg-white p-6 md:order-2",
-						ELEVATED_CARD_SHADOW,
-					)}
+					aria-hidden="true"
+					className="pointer-events-none absolute inset-x-0 bottom-full h-5 bg-linear-to-t from-white to-transparent lg:hidden"
+				/>
+				<ProCheckoutButton
+					offer={offer}
+					loading={isBusy && submittingPlan !== "free"}
+					disabled={isBusy}
+					onCheckout={onSelectPro}
+				/>
+				<Button
+					variant="ghost"
+					size="xl"
+					disabled={isBusy}
+					loading={submittingPlan === "free"}
+					onClick={onSelectFree}
+					className="mt-1.5 w-full flex-col gap-0 rounded-full text-ink"
 				>
-					<div className="flex items-center justify-between gap-2">
-						<h2 className="font-geist-serif font-normal text-2xl text-[#16152a] tracking-[-0.02em]">
-							{t("paywall.plans.pro.name")}
-						</h2>
-						<span className="inline-flex items-center gap-1 rounded-full bg-[#EEF7FF] px-2.5 py-1 font-semibold text-[#0062CC] text-xs">
-							<Sparkles className="size-3" />
-							{t("paywall.mostPopular")}
-						</span>
-					</div>
-					<p className="mt-1 text-[#5B6478] text-sm">
-						{t("paywall.plans.pro.description")}
-					</p>
-
-					<div className="mt-5 flex min-h-9 items-baseline gap-2">
-						{pricing.isPending ? (
-							<Skeleton className="h-9 w-36 rounded-lg" />
-						) : (
-							<>
-								{originalMonthly ? (
-									<span className="text-[#8892A4] text-lg tabular-nums line-through">
-										{originalMonthly}
-									</span>
-								) : null}
-								<span className="font-semibold text-3xl text-[#172033] tabular-nums tracking-tight">
-									{selected
-										? monthlyPrice(selected, i18n.resolvedLanguage ?? "en")
-										: "—"}
-								</span>
-								{selected && (
-									<span className="text-[#5B6478] text-sm">
-										{tHome("pricing.priceSuffix.month")}
-									</span>
-								)}
-							</>
-						)}
-					</div>
-					<p className="mt-1 text-[#5B6478] text-xs">
-						{selected?.discount && (
-							<>
-								<DiscountBadge discount={selected.discount} />{" "}
-							</>
-						)}
-						{!selected
-							? pricing.isPending
-								? null
-								: t("app:upgrade.unavailable")
-							: selected.key === "three_months"
-								? t("app:upgrade.billedThreeMonths", {
-										price: selected.totalFormatted,
-									})
-								: selected.key === "yearly"
-									? t("paywall.billedYearly", {
-											price: selected.totalFormatted,
-										})
-									: t("paywall.billedMonthly")}
-						<RenewalNote plan={selected} />
-					</p>
-
-					<Button
-						size="lg"
-						variant="brand"
-						disabled={isBusy || pricing.isPending}
-						loading={isBusy && submittingPlan !== "free"}
-						onClick={() =>
-							selected ? onSelectPro(selected) : void pricing.refresh()
-						}
-						className="mt-6 min-h-11 w-full"
-					>
-						{!selected && !pricing.isPending
-							? t("app:upgrade.retry")
-							: selected?.trialDays === 7
-								? t("paywall.startTrial")
-								: t("app:upgrade.checkout")}
-						<ArrowRight className="rtl:rotate-180" />
-					</Button>
-
-					<ul className="mt-6 space-y-2.5 text-[#172033] text-sm">
-						{proFeatures.map((feature) => (
-							<li key={feature} className="flex items-start gap-2.5">
-								<span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#EEF7FF] text-[#0062CC]">
-									<Check className="size-3" strokeWidth={3} />
-								</span>
-								<span>{feature}</span>
-							</li>
-						))}
-					</ul>
-				</div>
-			</div>
-
-			{/* Trust strip */}
-			<div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[#5B6478] text-xs">
-				<span className="inline-flex items-center gap-1.5">
-					<ShieldCheck className="size-3.5 text-[#1D92FB]" />
-					{t("paywall.securePayment")}
-				</span>
-				<span className="inline-flex items-center gap-1.5">
-					<RefreshCw className="size-3.5 text-[#1D92FB]" />
-					{t("paywall.moneyBack")}
-				</span>
-				<span>{t("paywall.trialNote")}</span>
-			</div>
+					{t("paywall.getStarted")}
+					<span className="text-balance font-normal text-slate-ink text-xs">
+						{t("paywall.freeLimits")}
+					</span>
+				</Button>
+				<ProLegal className="mt-2 max-lg:hidden" />
+			</footer>
+			<ProLegal className="pb-6 text-center lg:hidden" />
 		</div>
 	);
 }

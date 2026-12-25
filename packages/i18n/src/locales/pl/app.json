@@ -337,7 +337,7 @@
 	},
 	"upgrade": {
 		"pro": "PRO",
-		"title": "Ulepsz do Pro",
+		"title": "Angielski bez limitów z Pro",
 		"description": "Dołącz do <highlight>{{count}}+</highlight> uczących się i rozpocznij swoją drogę do płynności już dziś.",
 		"features": {
 			"conversations": "Rozmowy i scenki z AI bez limitu",
@@ -354,7 +354,45 @@
 		"perMonth": "/miesiąc",
 		"startTrial": "Rozpocznij 7-dniowy darmowy okres próbny",
 		"legal": "Kontynuując, zgadzasz się z naszymi <terms>Warunkami usługi</terms>, <privacy>Polityką prywatności</privacy> i <refund>Polityką zwrotów i anulacji</refund>.",
-		"subscriptionSuccess": "Subskrypcja zakończona pomyślnie"
+		"subscriptionSuccess": "Subskrypcja zakończona pomyślnie",
+		"cancelAnytime": "Anuluj w dowolnej chwili.",
+		"trialCallout": "Zacznij od 7 darmowych dni. Anuluj w dowolnej chwili.",
+		"unavailable": "Ceny są chwilowo niedostępne.",
+		"retry": "Spróbuj ponownie",
+		"checkout": "Przejdź do płatności",
+		"threeMonths": "3 miesiące",
+		"billedMonthly": "Płatność co miesiąc",
+		"perMonthShort": "/mies.",
+		"secureCheckout": "Bezpieczna płatność przez Paddle",
+		"close": "Zamknij",
+		"billedYearly": "{{price}} rocznie",
+		"billedYearlyDiscounted": "<old>{{originalPrice}}</old> {{price}} rocznie",
+		"billedThreeMonths": "{{price}} co 3 miesiące",
+		"billedThreeMonthsDiscounted": "<old>{{originalPrice}}</old> {{price}} co 3 miesiące",
+		"billedMonthlyDiscounted": "<old>{{originalPrice}}</old> {{price}} miesięcznie",
+		"trialBilling": {
+			"yearly": "Dziś płacisz <bold>{{todayPrice}}</bold>. Darmowe dni: {{days}}. Potem <bold>{{price}}</bold> w dniu <bold>{{date}}</bold> i dalej co rok.",
+			"three_months": "Dziś płacisz <bold>{{todayPrice}}</bold>. Darmowe dni: {{days}}. Potem <bold>{{price}}</bold> w dniu <bold>{{date}}</bold> i dalej co 3 miesiące.",
+			"monthly": "Dziś płacisz <bold>{{todayPrice}}</bold>. Darmowe dni: {{days}}. Potem <bold>{{price}}</bold> w dniu <bold>{{date}}</bold> i dalej co miesiąc."
+		},
+		"trialBillingOnce": {
+			"yearly": "Dziś płacisz <bold>{{todayPrice}}</bold>. Darmowe dni: {{days}}. Potem <bold>{{price}}</bold> w dniu <bold>{{date}}</bold> (później zwykła cena {{regularPrice}} rocznie).",
+			"three_months": "Dziś płacisz <bold>{{todayPrice}}</bold>. Darmowe dni: {{days}}. Potem <bold>{{price}}</bold> w dniu <bold>{{date}}</bold> (później zwykła cena {{regularPrice}} co 3 miesiące).",
+			"monthly": "Dziś płacisz <bold>{{todayPrice}}</bold>. Darmowe dni: {{days}}. Potem <bold>{{price}}</bold> w dniu <bold>{{date}}</bold> (później zwykła cena {{regularPrice}} miesięcznie)."
+		},
+		"trialBillingLimited": {
+			"yearly": "Dziś płacisz <bold>{{todayPrice}}</bold>. Darmowe dni: {{days}}. Potem <bold>{{price}}</bold> w dniu <bold>{{date}}</bold>, liczba okresów w tej cenie: {{cycles}} (później zwykła cena {{regularPrice}} rocznie).",
+			"three_months": "Dziś płacisz <bold>{{todayPrice}}</bold>. Darmowe dni: {{days}}. Potem <bold>{{price}}</bold> w dniu <bold>{{date}}</bold>, liczba okresów w tej cenie: {{cycles}} (później zwykła cena {{regularPrice}} co 3 miesiące).",
+			"monthly": "Dziś płacisz <bold>{{todayPrice}}</bold>. Darmowe dni: {{days}}. Potem <bold>{{price}}</bold> w dniu <bold>{{date}}</bold>, liczba okresów w tej cenie: {{cycles}} (później zwykła cena {{regularPrice}} miesięcznie)."
+		},
+		"discount": {
+			"percentOff": "-{{percent}}%",
+			"amountOff": "-{{amount}}",
+			"renewal_one": "Po pierwszym okresie rozliczeniowym cena wyniesie {{price}}.",
+			"renewal_few": "Po {{count}} okresach rozliczeniowych cena wyniesie {{price}}.",
+			"renewal_many": "Po {{count}} okresach rozliczeniowych cena wyniesie {{price}}.",
+			"renewal_other": "Po {{count}} okresach rozliczeniowych cena wyniesie {{price}}."
+		}
 	},
 	"pronunciation": {
 		"title": "Ćwiczenia wymowy",
@@ -577,7 +615,11 @@
 			"emma": "Ciepła i wspierająca",
 			"jack": "Swobodne rozmowy na co dzień",
 			"priya": "Cierpliwa i konkretna",
-			"leo": "Praca i rozmowy kwalifikacyjne"
+			"leo": "Praca i rozmowy kwalifikacyjne",
+			"maya": "Podróże i kultura",
+			"marcus": "Energiczny trener mówienia",
+			"chloe": "Codzienny język i media",
+			"david": "Trener wyraźnej wymowy"
 		},
 		"chooseTutor": "Wybierz swojego nauczyciela",
 		"hearVoice": "Posłuchaj głosu: {{name}}",

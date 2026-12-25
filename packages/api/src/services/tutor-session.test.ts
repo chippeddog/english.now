@@ -140,6 +140,7 @@ describe("tutor continuity", () => {
 	});
 	it("gives every tutor a voice of their own", () => {
 		const voices = CALL_TUTORS.map(({ voice }) => voice);
+		expect(CALL_TUTORS).toHaveLength(8);
 		expect(new Set(voices).size).toBe(CALL_TUTORS.length);
 	});
 	it("keeps the selected personality and level in a speech-friendly prompt", () => {

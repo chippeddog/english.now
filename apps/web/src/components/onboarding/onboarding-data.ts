@@ -1,3 +1,4 @@
+import { CALL_TUTORS } from "@english.now/api/services/call-tutors";
 import {
 	AudioWaveform,
 	BookOpen,
@@ -17,17 +18,7 @@ import {
 	Users,
 	UtensilsCrossed,
 } from "lucide-react";
-
-export type OnboardingStepId =
-	| "welcome"
-	| "native-language"
-	| "level"
-	| "goal"
-	| "time"
-	| "focus"
-	| "interests"
-	| "plan"
-	| "paywall";
+import type { TutorId } from "@/components/tutor/tutor-picker";
 
 export type OnboardingData = {
 	nativeLanguage: string;
@@ -36,6 +27,8 @@ export type OnboardingData = {
 	time: string;
 	focus: string[];
 	interests: string[];
+	/** Empty until the learner changes the suggested tutor. */
+	tutor: TutorId | "";
 };
 
 export const defaultOnboardingData: OnboardingData = {
@@ -45,39 +38,54 @@ export const defaultOnboardingData: OnboardingData = {
 	time: "",
 	focus: [],
 	interests: [],
+	tutor: "",
 };
 
-export const ALL_STEPS: readonly {
-	id: OnboardingStepId;
-	isQuestion: boolean;
-}[] = [
-	{ id: "welcome", isQuestion: false },
-	{ id: "native-language", isQuestion: true },
-	{ id: "level", isQuestion: true },
-	{ id: "goal", isQuestion: true },
-	{ id: "time", isQuestion: true },
-	{ id: "focus", isQuestion: true },
-	{ id: "interests", isQuestion: true },
-	{ id: "plan", isQuestion: false },
-	{ id: "paywall", isQuestion: false },
+/**
+ * The order of the flow. An "instant" question moves on as soon as an option
+ * is picked, a "confirm" question waits for Continue, and a "story" is a value
+ * screen (an interstitial) that builds on the answers before it.
+ */
+export const STEPS = [
+	{ id: "welcome", kind: "stage" },
+	{ id: "native-language", kind: "instant" },
+	{ id: "goal", kind: "instant" },
+	{ id: "level", kind: "instant" },
+	{ id: "talk", kind: "story" },
+	{ id: "interests", kind: "confirm" },
+	{ id: "time", kind: "instant" },
+	{ id: "day", kind: "story" },
+	{ id: "focus", kind: "confirm" },
+	{ id: "growth", kind: "story" },
+	{ id: "tutor", kind: "confirm" },
+	{ id: "plan", kind: "stage" },
+	{ id: "paywall", kind: "stage" },
 ] as const;
 
-export const QUESTION_STEP_IDS: readonly OnboardingStepId[] = [
-	"native-language",
-	"level",
-	"goal",
-	"time",
-	"focus",
-	"interests",
-] as const;
+export type OnboardingStepId = (typeof STEPS)[number]["id"];
+
+/** Whether the learner has answered a step. Steps without a question always pass. */
+export function isAnswered(stepId: OnboardingStepId, data: OnboardingData) {
+	switch (stepId) {
+		case "native-language":
+			return Boolean(data.nativeLanguage);
+		case "level":
+		case "goal":
+		case "time":
+			return Boolean(data[stepId]);
+		case "focus":
+		case "interests":
+			return data[stepId].length > 0;
+		default:
+			return true;
+	}
+}
 
 export type NativeLanguageOption = {
 	id: string;
 	name: string;
 	nativeName: string;
 	flag: string;
-	/** Sample translation of "pick up" for the live learning preview. */
-	sampleTranslation: string;
 };
 
 export const LANGUAGES: readonly NativeLanguageOption[] = [
@@ -86,98 +94,84 @@ export const LANGUAGES: readonly NativeLanguageOption[] = [
 		name: "Ukrainian",
 		nativeName: "Українська",
 		flag: "🇺🇦",
-		sampleTranslation: "підхопити / забрати",
 	},
 	{
 		id: "es",
 		name: "Spanish",
 		nativeName: "Español",
 		flag: "🇪🇸",
-		sampleTranslation: "recoger / aprender",
 	},
 	{
 		id: "fr",
 		name: "French",
 		nativeName: "Français",
 		flag: "🇫🇷",
-		sampleTranslation: "ramasser / apprendre",
 	},
 	{
 		id: "de",
 		name: "German",
 		nativeName: "Deutsch",
 		flag: "🇩🇪",
-		sampleTranslation: "abholen / aufschnappen",
 	},
 	{
 		id: "pt",
 		name: "Portuguese",
 		nativeName: "Português",
 		flag: "🇵🇹",
-		sampleTranslation: "pegar / aprender",
 	},
 	{
 		id: "it",
 		name: "Italian",
 		nativeName: "Italiano",
 		flag: "🇮🇹",
-		sampleTranslation: "prendere / imparare",
 	},
 	{
 		id: "pl",
 		name: "Polish",
 		nativeName: "Polski",
 		flag: "🇵🇱",
-		sampleTranslation: "odebrać / podchwycić",
 	},
 	{
 		id: "ja",
 		name: "Japanese",
 		nativeName: "日本語",
 		flag: "🇯🇵",
-		sampleTranslation: "拾う・身につける",
 	},
 	{
 		id: "ko",
 		name: "Korean",
 		nativeName: "한국어",
 		flag: "🇰🇷",
-		sampleTranslation: "집다 · 익히다",
 	},
 	{
 		id: "zh",
 		name: "Chinese",
 		nativeName: "中文",
 		flag: "🇨🇳",
-		sampleTranslation: "学会・顺便去拿",
 	},
 	{
 		id: "ar",
 		name: "Arabic",
 		nativeName: "العربية",
 		flag: "🇸🇦",
-		sampleTranslation: "يلتقط / يتعلم بسرعة",
 	},
 	{
 		id: "hi",
 		name: "Hindi",
 		nativeName: "हिन्दी",
 		flag: "🇮🇳",
-		sampleTranslation: "सीखना / उठाना",
 	},
 	{
 		id: "tr",
 		name: "Turkish",
 		nativeName: "Türkçe",
 		flag: "🇹🇷",
-		sampleTranslation: "almak / kapmak",
 	},
 	{
 		id: "en",
 		name: "English",
 		nativeName: "English",
 		flag: "🇬🇧",
-		sampleTranslation: "learn naturally or collect",
 	},
 ] as const;
 
@@ -185,8 +179,6 @@ export type LevelOption = {
 	id: string;
 	cefr: "A1" | "A2" | "B1" | "B2" | "C1";
 	bars: number;
-	badgeClass: string;
-	unitPreview: string;
 };
 
 export const LEVELS: readonly LevelOption[] = [
@@ -194,36 +186,26 @@ export const LEVELS: readonly LevelOption[] = [
 		id: "beginner",
 		cefr: "A1",
 		bars: 1,
-		badgeClass: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70",
-		unitPreview: "Everyday Introductions & Essentials",
 	},
 	{
 		id: "elementary",
 		cefr: "A2",
 		bars: 2,
-		badgeClass: "bg-teal-50 text-teal-700 ring-1 ring-teal-200/70",
-		unitPreview: "Daily Routines & Ordering Naturally",
 	},
 	{
 		id: "intermediate",
 		cefr: "B1",
 		bars: 3,
-		badgeClass: "bg-blue-50 text-blue-700 ring-1 ring-blue-200/70",
-		unitPreview: "Confident Conversations & Opinions",
 	},
 	{
 		id: "upper-intermediate",
 		cefr: "B2",
 		bars: 4,
-		badgeClass: "bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/70",
-		unitPreview: "Nuanced Expression & Fluency Flow",
 	},
 	{
 		id: "advanced",
 		cefr: "C1",
 		bars: 5,
-		badgeClass: "bg-purple-50 text-purple-700 ring-1 ring-purple-200/70",
-		unitPreview: "Executive Clarity & Native Idioms",
 	},
 ] as const;
 
@@ -232,11 +214,15 @@ export type GoalOption = {
 	icon: LucideIcon;
 	tintClass: string;
 	iconClass: string;
-	tutor: {
-		name: string;
-		image: string;
-		scenario: string;
-		prompt: string;
+	/** The tutor suggested for this goal. */
+	tutorId: TutorId;
+	/** One exchange with that tutor, with a slip the learner might make. */
+	exchange: {
+		opening: string;
+		before: string;
+		slip: string;
+		fix: string;
+		after: string;
 	};
 };
 
@@ -246,11 +232,13 @@ export const GOALS: readonly GoalOption[] = [
 		icon: Briefcase,
 		tintClass: "bg-[#E8F2FF]",
 		iconClass: "text-[#0062CC]",
-		tutor: {
-			name: "Emma",
-			image: "/images/home/tutor-emma.jpg",
-			scenario: "Small talk before a client call",
-			prompt: "Tell me a bit about the project you're leading this quarter.",
+		tutorId: "leo",
+		exchange: {
+			opening: "How long have you been on this project?",
+			before: "I ",
+			slip: "work",
+			fix: "have been working",
+			after: " on it since March.",
 		},
 	},
 	{
@@ -258,11 +246,13 @@ export const GOALS: readonly GoalOption[] = [
 		icon: Plane,
 		tintClass: "bg-[#E2F7EE]",
 		iconClass: "text-emerald-700",
-		tutor: {
-			name: "Jack",
-			image: "/images/home/tutor-jack.jpg",
-			scenario: "Ordering & chatting at a café",
-			prompt: "Morning! What can I get started for you today?",
+		tutorId: "maya",
+		exchange: {
+			opening: "You look a little lost. Can I help?",
+			before: "Could you tell me where ",
+			slip: "is the station",
+			fix: "the station is",
+			after: "?",
 		},
 	},
 	{
@@ -270,11 +260,13 @@ export const GOALS: readonly GoalOption[] = [
 		icon: GraduationCap,
 		tintClass: "bg-[#EFE8FF]",
 		iconClass: "text-indigo-700",
-		tutor: {
-			name: "Priya",
-			image: "/images/home/tutor-priya.jpg",
-			scenario: "Discussing ideas in a seminar",
-			prompt: "How would you summarize the main argument in your own words?",
+		tutorId: "priya",
+		exchange: {
+			opening: "What did you think of the lecture?",
+			before: "I ",
+			slip: "am agree",
+			fix: "agree",
+			after: " with the main idea.",
 		},
 	},
 	{
@@ -282,11 +274,13 @@ export const GOALS: readonly GoalOption[] = [
 		icon: Users,
 		tintClass: "bg-[#FFEBD9]",
 		iconClass: "text-orange-700",
-		tutor: {
-			name: "Leo",
-			image: "/images/home/tutor-leo.jpg",
-			scenario: "Catching up with a new friend",
-			prompt: "So how long have you been living in this neighborhood?",
+		tutorId: "jack",
+		exchange: {
+			opening: "What did you get up to at the weekend?",
+			before: "I ",
+			slip: "have been hiking",
+			fix: "went hiking",
+			after: " with friends on Saturday.",
 		},
 	},
 	{
@@ -294,11 +288,13 @@ export const GOALS: readonly GoalOption[] = [
 		icon: Target,
 		tintClass: "bg-[#FFF3D1]",
 		iconClass: "text-amber-700",
-		tutor: {
-			name: "Emma",
-			image: "/images/home/tutor-emma.jpg",
-			scenario: "Everyday fluency check-in",
-			prompt: "What's something interesting that happened to you this week?",
+		tutorId: "emma",
+		exchange: {
+			opening: "Tell me something new about you!",
+			before: "Three weeks ago I ",
+			slip: "start",
+			fix: "started",
+			after: " learning guitar.",
 		},
 	},
 	{
@@ -306,55 +302,40 @@ export const GOALS: readonly GoalOption[] = [
 		icon: Sparkles,
 		tintClass: "bg-[#FCE7F3]",
 		iconClass: "text-rose-700",
-		tutor: {
-			name: "Jack",
-			image: "/images/home/tutor-jack.jpg",
-			scenario: "Talking about a film you loved",
-			prompt: "What's the last show or movie that really hooked you?",
+		tutorId: "chloe",
+		exchange: {
+			opening: "Seen anything good lately?",
+			before: "A film, but the ending was so ",
+			slip: "bored",
+			fix: "boring",
+			after: ".",
 		},
 	},
 ] as const;
 
-export type TimeOption = {
+export function getGoal(id: string) {
+	return GOALS.find((goal) => goal.id === id) ?? GOALS[4];
+}
+
+/** The chosen tutor, or the one suggested for the goal. */
+export function getTutorId(data: Pick<OnboardingData, "tutor" | "goal">) {
+	return data.tutor || getGoal(data.goal).tutorId;
+}
+
+export const TIME_OPTIONS = [
+	{ id: "5", minutes: 5 },
+	{ id: "10", minutes: 10, recommended: true },
+	{ id: "15", minutes: 15 },
+	{ id: "20", minutes: 20 },
+] as const satisfies readonly {
 	id: string;
 	minutes: number;
-	shortLabel: string;
-	pace: string;
-	weeklyMinutes: number;
 	recommended?: boolean;
-};
+}[];
 
-export const TIME_OPTIONS: readonly TimeOption[] = [
-	{
-		id: "5",
-		minutes: 5,
-		shortLabel: "5m",
-		pace: "Light",
-		weeklyMinutes: 35,
-	},
-	{
-		id: "10",
-		minutes: 10,
-		shortLabel: "10m",
-		pace: "Steady",
-		weeklyMinutes: 70,
-		recommended: true,
-	},
-	{
-		id: "15",
-		minutes: 15,
-		shortLabel: "15m",
-		pace: "Focused",
-		weeklyMinutes: 105,
-	},
-	{
-		id: "20",
-		minutes: 20,
-		shortLabel: "20m+",
-		pace: "Intensive",
-		weeklyMinutes: 140,
-	},
-] as const;
+export function getMinutes(time: string) {
+	return TIME_OPTIONS.find((option) => option.id === time)?.minutes ?? 10;
+}
 
 export type FocusAreaOption = {
 	id: string;
@@ -362,7 +343,8 @@ export type FocusAreaOption = {
 	/** Matches SKILL_TINT from dashboard/home/shared.tsx */
 	tintClass: string;
 	iconClass: string;
-	pillClass: string;
+	/** Line color in the practice forecast. Tested for color blindness in this order. */
+	lineColor: string;
 };
 
 export const FOCUS_AREAS: readonly FocusAreaOption[] = [
@@ -371,28 +353,28 @@ export const FOCUS_AREAS: readonly FocusAreaOption[] = [
 		icon: MessageCircle,
 		tintClass: "bg-[#C5E0FF]",
 		iconClass: "text-[#0F3D75]",
-		pillClass: "bg-[#C5E0FF]/20 text-[#9AD0FF] ring-1 ring-[#C5E0FF]/30",
+		lineColor: "#1D92FB",
 	},
 	{
 		id: "vocabulary",
 		icon: BookOpen,
 		tintClass: "bg-[#FFE3A3]",
 		iconClass: "text-[#6E4905]",
-		pillClass: "bg-[#FFE3A3]/20 text-[#FFE3A3] ring-1 ring-[#FFE3A3]/30",
+		lineColor: "#D99A00",
 	},
 	{
 		id: "grammar",
 		icon: GraduationCap,
 		tintClass: "bg-[#E3D4FF]",
 		iconClass: "text-[#462683]",
-		pillClass: "bg-[#E3D4FF]/20 text-[#E3D4FF] ring-1 ring-[#E3D4FF]/30",
+		lineColor: "#8B5CF6",
 	},
 	{
 		id: "pronunciation",
 		icon: AudioWaveform,
 		tintClass: "bg-[#FFD0B5]",
 		iconClass: "text-[#7A3010]",
-		pillClass: "bg-[#FFD0B5]/20 text-[#FFD0B5] ring-1 ring-[#FFD0B5]/30",
+		lineColor: "#E8743B",
 	},
 ] as const;
 
@@ -416,43 +398,52 @@ export const INTERESTS: readonly InterestOption[] = [
 
 const STORAGE_KEY = "onboarding-progress";
 
-export function loadSavedProgress(maxStepIndex: number): {
+export function loadSavedProgress(): {
 	data: OnboardingData;
-	step: number;
+	step: OnboardingStepId;
 } | null {
 	try {
 		const saved = localStorage.getItem(STORAGE_KEY);
 		if (!saved) return null;
 		const parsed = JSON.parse(saved) as {
-			data?: Partial<OnboardingData>;
-			step?: number;
+			data?: Partial<Record<keyof OnboardingData, unknown>>;
+			step?: unknown;
+		};
+		const text = (key: keyof OnboardingData) => {
+			const value = parsed.data?.[key];
+			return typeof value === "string" ? value : "";
+		};
+		const list = (key: keyof OnboardingData) => {
+			const value = parsed.data?.[key];
+			return Array.isArray(value)
+				? value.filter((item): item is string => typeof item === "string")
+				: [];
 		};
 		const data: OnboardingData = {
-			nativeLanguage:
-				typeof parsed.data?.nativeLanguage === "string"
-					? parsed.data.nativeLanguage
-					: "",
-			level: typeof parsed.data?.level === "string" ? parsed.data.level : "",
-			goal: typeof parsed.data?.goal === "string" ? parsed.data.goal : "",
-			time: typeof parsed.data?.time === "string" ? parsed.data.time : "",
-			focus: Array.isArray(parsed.data?.focus)
-				? parsed.data.focus.filter((v): v is string => typeof v === "string")
-				: [],
-			interests: Array.isArray(parsed.data?.interests)
-				? parsed.data.interests.filter(
-						(v): v is string => typeof v === "string",
-					)
-				: [],
+			nativeLanguage: text("nativeLanguage"),
+			level: text("level"),
+			goal: text("goal"),
+			time: text("time"),
+			focus: list("focus"),
+			interests: list("interests"),
+			tutor: CALL_TUTORS.find(({ id }) => id === text("tutor"))?.id ?? "",
 		};
-		const rawStep = typeof parsed.step === "number" ? parsed.step : 0;
-		const step = Math.min(Math.max(0, rawStep), maxStepIndex);
-		return { data, step };
+		// Older progress holds an index into a different set of steps. Keep the
+		// answers, and never resume past a question that has none.
+		const reached = STEPS.findIndex((step) => step.id === parsed.step);
+		const last = reached === -1 && data.nativeLanguage ? "plan" : "welcome";
+		const step = STEPS[reached]?.id ?? last;
+		const missing = STEPS.slice(
+			0,
+			STEPS.findIndex(({ id }) => id === step),
+		).find(({ id }) => !isAnswered(id, data));
+		return { data, step: missing?.id ?? step };
 	} catch {
 		return null;
 	}
 }
 
-export function saveProgress(data: OnboardingData, step: number) {
+export function saveProgress(data: OnboardingData, step: OnboardingStepId) {
 	try {
 		localStorage.setItem(STORAGE_KEY, JSON.stringify({ data, step }));
 	} catch {
@@ -473,6 +464,3 @@ export const ELEVATED_CARD_SHADOW =
 
 export const OPTION_CARD_SHADOW =
 	"shadow-[0_0_0_1px_rgba(23,32,51,0.07),0_1px_2px_rgba(23,32,51,0.04)]";
-
-export const NAVY_SURFACE =
-	"bg-[radial-gradient(120%_150%_at_100%_0%,#3479D7_0%,#20264F_34%,#181633_64%)]";

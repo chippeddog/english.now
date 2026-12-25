@@ -1,104 +1,66 @@
 import { useTranslation } from "@english.now/i18n";
-import { ArrowRight, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { CheckIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
-import { FOCUS_AREAS, OPTION_CARD_SHADOW } from "./onboarding-data";
+import { FOCUS_AREAS } from "./onboarding-data";
+import { OptionCard } from "./option-card";
+import { StepHeading } from "./step-heading";
 
 export default function FocusAreasStep({
 	selected,
 	onToggle,
-	onNext,
-	canProceed,
-	ctaLabel,
 }: {
 	selected: string[];
 	onToggle: (id: string) => void;
-	onNext: () => void;
-	canProceed: boolean;
-	ctaLabel?: string;
 }) {
 	const { t } = useTranslation("onboarding");
-	const { t: tCommon } = useTranslation("common");
 
 	return (
-		<div className="flex flex-col">
-			<div className="mb-7 text-center">
-				<h1 className="font-geist-serif font-normal text-[#16152a] text-[2rem] leading-[1.12] tracking-[-0.035em] sm:text-[2.5rem]">
-					{t("focus.title")}
-				</h1>
-			</div>
-
-			<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+		<>
+			<StepHeading title={t("focus.title")}>{t("focus.subtitle")}</StepHeading>
+			<fieldset className="grid gap-2.5 sm:grid-cols-2">
+				<legend className="sr-only">{t("focus.title")}</legend>
 				{FOCUS_AREAS.map((area) => {
 					const isSelected = selected.includes(area.id);
-
 					return (
-						<button
+						<OptionCard
 							key={area.id}
-							type="button"
-							aria-pressed={isSelected}
+							selected={isSelected}
 							onClick={() => onToggle(area.id)}
-							className={cn(
-								"group relative flex cursor-pointer flex-col items-start rounded-2xl border p-4 text-left transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28A4FE]/60 active:scale-[0.99]",
-								isSelected
-									? "border-[#28A4FE] bg-[#EEF7FF]/80 shadow-[0_0_0_1px_#28A4FE]"
-									: cn(
-											"border-transparent bg-white hover:bg-[#FAFBFD]",
-											OPTION_CARD_SHADOW,
-										),
-							)}
+							className="gap-3.5 p-3.5 pe-4 sm:flex-col sm:items-start sm:gap-4 sm:p-4"
 						>
-							<div className="flex w-full items-start justify-between gap-2">
-								<span
-									className={cn(
-										"flex size-11 items-center justify-center rounded-xl transition-transform duration-150",
-										area.tintClass,
-									)}
-								>
-									<area.icon className={cn("size-5", area.iconClass)} />
-								</span>
-								<span
-									className={cn(
-										"flex size-5 items-center justify-center rounded-md border transition-all",
-										isSelected
-											? "border-[#1D92FB] bg-[#1D92FB] text-white"
-											: "border-[rgba(23,32,51,0.18)] bg-white group-hover:border-[rgba(23,32,51,0.3)]",
-									)}
-								>
-									{isSelected ? (
-										<Check className="size-3.5" strokeWidth={3} />
-									) : null}
-								</span>
-							</div>
-
-							<span className="mt-3.5 font-semibold text-[#172033] text-[15px]">
-								{t(`focus.options.${area.id}`)}
+							<span
+								className={cn(
+									"flex size-11 shrink-0 items-center justify-center rounded-xl",
+									area.tintClass,
+								)}
+							>
+								<area.icon className={cn("size-5", area.iconClass)} />
 							</span>
-							<p className="mt-1 text-[#5B6478] text-[13px] leading-snug">
-								{t(`focus.descriptions.${area.id}`)}
-							</p>
-						</button>
+							<span className="min-w-0 flex-1">
+								<span className="block font-semibold text-[15px] text-ink">
+									{t(`focus.options.${area.id}`)}
+								</span>
+								<span className="mt-0.5 block text-[13.5px] text-slate-ink leading-snug">
+									{t(`focus.descriptions.${area.id}`)}
+								</span>
+							</span>
+							<span
+								aria-hidden="true"
+								className={cn(
+									"flex size-5 shrink-0 items-center justify-center rounded-md border transition-colors sm:absolute sm:end-4 sm:top-4",
+									isSelected
+										? "border-sky-bottom bg-sky-bottom text-white"
+										: "border-ink/20 bg-white",
+								)}
+							>
+								{isSelected ? (
+									<CheckIcon className="size-3.5" strokeWidth={3.5} />
+								) : null}
+							</span>
+						</OptionCard>
 					);
 				})}
-			</div>
-
-			<div className="mt-7 flex flex-col items-center gap-2.5">
-				<Button
-					size="xl"
-					variant="brand"
-					className="w-full"
-					disabled={!canProceed}
-					onClick={onNext}
-				>
-					{ctaLabel ?? tCommon("actions.continue")}
-					<ArrowRight className="rtl:rotate-180" />
-				</Button>
-				{selected.length > 0 ? (
-					<span className="font-medium text-[#5B6478] text-xs tabular-nums">
-						{t("focus.selectedCount", { count: selected.length })}
-					</span>
-				) : null}
-			</div>
-		</div>
+			</fieldset>
+		</>
 	);
 }

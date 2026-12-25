@@ -337,7 +337,7 @@
 	},
 	"upgrade": {
 		"pro": "PRO",
-		"title": "Proにアップグレード",
+		"title": "Proで英語を無制限に練習",
 		"description": "<highlight>{{count}}+</highlight>の学習者に参加して、今日から流暢さへの旅を始めましょう。",
 		"features": {
 			"conversations": "AIとの会話とロールプレイが無制限",
@@ -354,7 +354,42 @@
 		"perMonth": "/月",
 		"startTrial": "7日間の無料トライアルを開始",
 		"legal": "続行することで、<terms>利用規約</terms>、<privacy>プライバシー</privacy>、および<refund>返金とキャンセルポリシー</refund>に同意したものとみなされます。",
-		"subscriptionSuccess": "サブスクリプションが成功しました"
+		"subscriptionSuccess": "サブスクリプションが成功しました",
+		"cancelAnytime": "いつでも解約できます。",
+		"trialCallout": "7日間無料でお試し。いつでも解約できます。",
+		"unavailable": "現在、料金を表示できません。",
+		"retry": "もう一度試す",
+		"checkout": "お支払いへ進む",
+		"threeMonths": "3か月",
+		"billedMonthly": "毎月のお支払い",
+		"perMonthShort": "/月",
+		"secureCheckout": "Paddleによる安全な決済",
+		"close": "閉じる",
+		"billedYearly": "年額{{price}}",
+		"billedYearlyDiscounted": "年額<old>{{originalPrice}}</old> {{price}}",
+		"billedThreeMonths": "3か月ごとに{{price}}",
+		"billedThreeMonthsDiscounted": "3か月ごとに<old>{{originalPrice}}</old> {{price}}",
+		"billedMonthlyDiscounted": "月額<old>{{originalPrice}}</old> {{price}}",
+		"trialBilling": {
+			"yearly": "本日のお支払いは<bold>{{todayPrice}}</bold>（{{days}}日間）、<bold>{{date}}</bold>に<bold>{{price}}</bold>、以降は毎年更新されます。",
+			"three_months": "本日のお支払いは<bold>{{todayPrice}}</bold>（{{days}}日間）、<bold>{{date}}</bold>に<bold>{{price}}</bold>、以降は3か月ごとに更新されます。",
+			"monthly": "本日のお支払いは<bold>{{todayPrice}}</bold>（{{days}}日間）、<bold>{{date}}</bold>に<bold>{{price}}</bold>、以降は毎月更新されます。"
+		},
+		"trialBillingOnce": {
+			"yearly": "本日のお支払いは<bold>{{todayPrice}}</bold>（{{days}}日間）、<bold>{{date}}</bold>に<bold>{{price}}</bold>（以降は通常価格年額{{regularPrice}}）。",
+			"three_months": "本日のお支払いは<bold>{{todayPrice}}</bold>（{{days}}日間）、<bold>{{date}}</bold>に<bold>{{price}}</bold>（以降は通常価格3か月ごとに{{regularPrice}}）。",
+			"monthly": "本日のお支払いは<bold>{{todayPrice}}</bold>（{{days}}日間）、<bold>{{date}}</bold>に<bold>{{price}}</bold>（以降は通常価格月額{{regularPrice}}）。"
+		},
+		"trialBillingLimited": {
+			"yearly": "本日のお支払いは<bold>{{todayPrice}}</bold>（{{days}}日間）、<bold>{{date}}</bold>に<bold>{{price}}</bold>、この価格は{{cycles}}回の請求期間に適用されます（以降は通常価格年額{{regularPrice}}）。",
+			"three_months": "本日のお支払いは<bold>{{todayPrice}}</bold>（{{days}}日間）、<bold>{{date}}</bold>に<bold>{{price}}</bold>、この価格は{{cycles}}回の請求期間に適用されます（以降は通常価格3か月ごとに{{regularPrice}}）。",
+			"monthly": "本日のお支払いは<bold>{{todayPrice}}</bold>（{{days}}日間）、<bold>{{date}}</bold>に<bold>{{price}}</bold>、この価格は{{cycles}}回の請求期間に適用されます（以降は通常価格月額{{regularPrice}}）。"
+		},
+		"discount": {
+			"percentOff": "-{{percent}}%",
+			"amountOff": "-{{amount}}",
+			"renewal_other": "{{count}}回目の請求期間の後は{{price}}で更新されます。"
+		}
 	},
 	"pronunciation": {
 		"title": "発音練習",
@@ -577,7 +612,11 @@
 			"emma": "やさしく励ましてくれる",
 			"jack": "気軽な日常会話",
 			"priya": "丁寧でわかりやすい",
-			"leo": "仕事と面接の練習"
+			"leo": "仕事と面接の練習",
+			"maya": "旅行と文化のガイド",
+			"marcus": "元気な会話コーチ",
+			"chloe": "日常表現とエンタメ",
+			"david": "クリアな発音コーチ"
 		},
 		"chooseTutor": "チューターを選択",
 		"hearVoice": "{{name}}の声を聞く",

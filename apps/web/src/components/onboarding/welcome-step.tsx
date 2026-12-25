@@ -1,5 +1,5 @@
-import { Trans, useTranslation } from "@english.now/i18n";
-import { ArrowRight, Clock } from "lucide-react";
+import { useTranslation } from "@english.now/i18n";
+import { ArrowRight } from "lucide-react";
 import {
 	AnimatePresence,
 	motion,
@@ -13,6 +13,7 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { Mascot, type MascotMood } from "@/components/mascot";
 import { Button } from "@/components/ui/button";
 import { WelcomeBackdrop } from "./welcome-backdrop";
@@ -23,25 +24,13 @@ interface DialogueBeat {
 	content: ReactNode;
 }
 
-function InlineDialogueIcon({ src }: { src: string }) {
-	return (
-		<img
-			src={src}
-			alt=""
-			aria-hidden="true"
-			width={28}
-			height={28}
-			decoding="async"
-			className="mx-0.5 inline-block size-[1.22em] select-none align-[-0.22em]"
-		/>
-	);
-}
-
 export default function WelcomeStep({
 	onNext,
+	onSignOut,
 	firstName,
 }: {
 	onNext: () => void;
+	onSignOut: () => void;
 	firstName?: string | null;
 }) {
 	const { t } = useTranslation("onboarding");
@@ -59,25 +48,6 @@ export default function WelcomeStep({
 			content: firstName
 				? t("welcome.dialogue.greetWithName", { name: firstName })
 				: t("welcome.dialogue.greetGeneric"),
-		},
-		{
-			id: "journey",
-			mood: "curious",
-			content: (
-				<Trans
-					i18nKey="welcome.dialogue.journey"
-					ns="onboarding"
-					components={{
-						talk: (
-							<InlineDialogueIcon src="/images/home/icons/speech-bubbles.webp" />
-						),
-						mic: (
-							<InlineDialogueIcon src="/images/home/icons/microphone.webp" />
-						),
-						book: <InlineDialogueIcon src="/images/home/icons/book.webp" />,
-					}}
-				/>
-			),
 		},
 		{
 			id: "encourage",
@@ -257,22 +227,19 @@ export default function WelcomeStep({
 					)}
 				</Button>
 
-				<div className="flex h-5 items-center justify-center">
-					<AnimatePresence mode="wait" initial={false}>
-						{isLastBeat ? (
-							<motion.span
-								key="estimate"
-								initial={reduceMotion ? false : { opacity: 0, y: 3 }}
-								animate={{ opacity: 1, y: 0 }}
-								exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -3 }}
-								transition={{ duration: 0.16 }}
-								className="flex items-center gap-1.5 text-[#5B6478] text-xs"
-							>
-								<Clock className="size-3.5" />
-								{t("welcome.estimate")}
-							</motion.span>
-						) : null}
-					</AnimatePresence>
+				<p className="text-slate-ink text-xs">{t("welcome.estimate")}</p>
+
+				{/* App language and account live here, out of the way of the questions. */}
+				<div className="mt-3 flex flex-wrap items-center justify-center gap-1 sm:mt-6">
+					<LanguageSwitcher className="font-normal text-slate-ink" />
+					<Button
+						variant="ghost"
+						size="sm"
+						className="min-h-9 font-normal text-slate-ink hover:text-ink"
+						onClick={onSignOut}
+					>
+						{t("header.signOut")}
+					</Button>
 				</div>
 			</div>
 		</div>

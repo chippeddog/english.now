@@ -2,7 +2,15 @@
 export const TUTOR_INPUT_RATE = 16_000;
 export const TUTOR_OUTPUT_RATE = 24_000;
 
-export type TutorVoice = "Aoede" | "Puck" | "Kore" | "Charon";
+export type TutorVoice =
+	| "Aoede"
+	| "Puck"
+	| "Kore"
+	| "Charon"
+	| "Zephyr"
+	| "Fenrir"
+	| "Leda"
+	| "Orus";
 
 export type TutorLiveMessage = {
 	id: string;

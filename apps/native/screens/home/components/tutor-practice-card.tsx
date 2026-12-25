@@ -89,11 +89,9 @@ export function TutorPracticeCard({
 	);
 
 	const active = data?.items.find((item) => item.status === "active");
-	const tutor = getCallTutor(
-		active?.type === "conversation"
-			? active.tutorId
-			: profile?.preferredTutorId,
-	);
+	const tutor = getCallTutor(profile?.preferredTutorId);
+	const activeTutor =
+		active?.type === "conversation" ? getCallTutor(active.tutorId) : tutor;
 
 	const bgStart = isDarkColorScheme ? "#111E32" : "#F5FAFF";
 	const bgMid = isDarkColorScheme ? "#132238" : "#EEF7FF";
@@ -164,7 +162,7 @@ export function TutorPracticeCard({
 						numberOfLines={3}
 					>
 						{active
-							? `Continue “${active.title}” with ${tutor.name}.`
+							? `Continue “${active.title}” with ${activeTutor.name}.`
 							: "Choose a topic, speak or type, then review your English together."}
 					</Text>
 				</View>

@@ -6,20 +6,25 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { toast } from "sonner";
+import { CefrBadge } from "@/components/dashboard/home/shared";
 import Loader from "@/components/loader";
+import DayStep from "@/components/onboarding/day-step";
 import FocusAreasStep from "@/components/onboarding/focus-areas-step";
+import GrowthStep from "@/components/onboarding/growth-step";
 import InterestsStep from "@/components/onboarding/interests-step";
 import NativeLanguageStep from "@/components/onboarding/nativelanguage-step";
 import {
-	ALL_STEPS,
 	clearSavedProgress,
 	defaultOnboardingData,
 	GOALS,
+	getMinutes,
+	getTutorId,
+	isAnswered,
 	LEVELS,
 	loadSavedProgress,
 	type OnboardingData,
 	type OnboardingStepId,
+	STEPS,
 	saveProgress,
 	TIME_OPTIONS,
 } from "@/components/onboarding/onboarding-data";
@@ -27,14 +32,21 @@ import { OnboardingHeader } from "@/components/onboarding/onboarding-header";
 import PaywallStep, {
 	type SelectedPaywallPlan,
 } from "@/components/onboarding/paywall-step";
-import PlanSummaryStep from "@/components/onboarding/plan-summary-step";
-import SelectionStep from "@/components/onboarding/selection-step";
+import PlanStep from "@/components/onboarding/plan-step";
+import SelectionStep, {
+	HourDial,
+	LevelBars,
+} from "@/components/onboarding/selection-step";
+import TalkStep from "@/components/onboarding/talk-step";
+import TutorStep from "@/components/onboarding/tutor-step";
 import WelcomeStep from "@/components/onboarding/welcome-step";
+import { useProOffer } from "@/components/pricing/pro-offer";
+import { Button } from "@/components/ui/button";
 import { getProfile } from "@/functions/get-profile";
 import { useCapabilities } from "@/hooks/use-capabilities";
 import { authClient } from "@/lib/auth-client";
 import { openCheckout } from "@/lib/paddle";
-import type { BillingPeriod } from "@/lib/plans";
+import { cn } from "@/lib/utils";
 import { dashboardHead } from "@/utils/title";
 
 export const Route = createFileRoute("/onboarding")({
@@ -49,8 +61,28 @@ export const Route = createFileRoute("/onboarding")({
 	component: OnboardingPage,
 });
 
+type SaveInput = {
+	nativeLanguage: string;
+	proficiencyLevel: string;
+	dailyGoal: number;
+	focusAreas: string[];
+	interests: string[];
+	goal: string;
+	preferredTutorId: string;
+	timezone: string;
+};
+
+/** Keys typed into a field, or meant for the focused control, are not for us. */
+function isControl(target: EventTarget | null) {
+	return (
+		target instanceof HTMLElement &&
+		!!target.closest("a, button, input, textarea, select, [role=menu]")
+	);
+}
+
 function OnboardingPage() {
 	const { t } = useTranslation("onboarding");
+	const { t: tCommon } = useTranslation("common");
 	const posthog = usePostHog();
 	const queryClient = useQueryClient();
 	const navigate = useNavigate();
@@ -60,46 +92,97 @@ function OnboardingPage() {
 
 	const hasPaywall = capabilities.billing && capabilities.paddle;
 	const steps = useMemo(
-		() =>
-			hasPaywall
-				? ALL_STEPS
-				: ALL_STEPS.filter((step) => step.id !== "paywall"),
+		() => STEPS.filter((step) => hasPaywall || step.id !== "paywall"),
 		[hasPaywall],
 	);
 
 	const [isHydrated, setIsHydrated] = useState(false);
-	const [isScrolled, setIsScrolled] = useState(false);
-	const [currentStep, setCurrentStep] = useState(0);
+	const [data, setData] = useState<OnboardingData>(defaultOnboardingData);
+	const [savedStep, setSavedStep] = useState<OnboardingStepId>("welcome");
 	const [direction, setDirection] = useState<1 | -1>(1);
 	const [returnToPlan, setReturnToPlan] = useState(false);
-	const [data, setData] = useState<OnboardingData>(defaultOnboardingData);
-	const [billingPeriod, setBillingPeriod] = useState<BillingPeriod>("yearly");
+	/** Set on the way back, when an instant question needs a way forward. */
+	const [wasAnswered, setWasAnswered] = useState(false);
 	const [submittingPlan, setSubmittingPlan] =
 		useState<SelectedPaywallPlan | null>(null);
 	const [submitError, setSubmitError] = useState<string | null>(null);
+	const advanceTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+	const continueRef = useRef<HTMLButtonElement>(null);
 
-	const isInitialMount = useRef(true);
-	const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+	// The paywall can disappear once the server reports what it supports.
+	const step = steps.find(({ id }) => id === savedStep) ?? {
+		id: "plan" as const,
+		kind: "stage" as const,
+	};
+	const index = steps.findIndex(({ id }) => id === step.id);
+	const planIndex = steps.findIndex(({ id }) => id === "plan");
+	const offer = useProOffer(hasPaywall && index >= planIndex);
 
-	const clearAdvanceTimer = useCallback(() => {
-		if (advanceTimerRef.current) {
-			clearTimeout(advanceTimerRef.current);
-			advanceTimerRef.current = null;
+	useEffect(() => () => clearTimeout(advanceTimer.current), []);
+
+	// Hydrate saved progress once on mount
+	useEffect(() => {
+		const saved = loadSavedProgress();
+		if (saved) {
+			setData(saved.data);
+			setSavedStep(saved.step);
+			setWasAnswered(isAnswered(saved.step, saved.data));
 		}
+		setIsHydrated(true);
 	}, []);
 
-	useEffect(() => clearAdvanceTimer, [clearAdvanceTimer]);
+	useEffect(() => {
+		if (isHydrated) saveProgress(data, savedStep);
+	}, [data, savedStep, isHydrated]);
 
-	const saveOnboardingMutation = useMutation({
-		mutationFn: async (input: {
-			nativeLanguage: string;
-			proficiencyLevel: string;
-			dailyGoal: number;
-			focusAreas: string[];
-			interests: string[];
-			goal: string;
-			timezone: string;
-		}) => {
+	useEffect(() => {
+		if (isHydrated) {
+			posthog.capture("onboarding_step_viewed", { step: step.id });
+		}
+	}, [isHydrated, posthog, step.id]);
+
+	const goToStep = useCallback(
+		(id: OnboardingStepId, dir: 1 | -1) => {
+			clearTimeout(advanceTimer.current);
+			setSubmitError(null);
+			setDirection(dir);
+			setWasAnswered(isAnswered(id, data));
+			setSavedStep(id);
+			window.scrollTo({ top: 0, behavior: "instant" });
+		},
+		[data],
+	);
+
+	const move = useCallback(
+		(dir: 1 | -1) => {
+			// An answer changed from the plan leads straight back to it.
+			const target = returnToPlan ? "plan" : steps[index + dir]?.id;
+			setReturnToPlan(false);
+			if (target) goToStep(target, dir);
+		},
+		[goToStep, index, returnToPlan, steps],
+	);
+
+	const answerAndMove = (
+		key: "nativeLanguage" | "level" | "goal" | "time",
+		value: string,
+	) => {
+		clearTimeout(advanceTimer.current);
+		setData((prev) => ({ ...prev, [key]: value }));
+		// Long enough to see the choice land.
+		advanceTimer.current = setTimeout(() => move(1), 240);
+	};
+
+	const toggle = (key: "focus" | "interests", id: string) =>
+		setData((prev) => ({
+			...prev,
+			[key]: prev[key].includes(id)
+				? prev[key].filter((item) => item !== id)
+				: [...prev[key], id],
+		}));
+
+	const saveOnboarding = useMutation({
+		mutationFn: async (input: SaveInput) => {
 			const response = await fetch(
 				`${env.VITE_SERVER_URL}/api/profile/onboarding`,
 				{
@@ -110,243 +193,83 @@ function OnboardingPage() {
 				},
 			);
 			if (!response.ok) {
-				const body = (await response.json().catch(() => null)) as {
-					error?: string;
-				} | null;
-				throw new Error(body?.error || "Failed to save onboarding preferences");
+				throw new Error(`Saving onboarding failed: ${response.status}`);
 			}
-			return response.json();
 		},
 	});
 
-	// Hydrate saved progress once on mount
-	useEffect(() => {
-		const saved = loadSavedProgress(ALL_STEPS.length - 1);
-		if (saved) {
-			setData(saved.data);
-			setCurrentStep(Math.min(saved.step, steps.length - 1));
-		}
-		setIsHydrated(true);
-	}, [steps.length]);
+	const completeOnboarding = async (plan: PaddlePlan | "free") => {
+		if (submittingPlan !== null) return;
+		const planKey = plan === "free" ? "free" : plan.key;
+		const answers: SaveInput = {
+			nativeLanguage: data.nativeLanguage || "en",
+			proficiencyLevel: data.level || "beginner",
+			dailyGoal: getMinutes(data.time),
+			focusAreas: data.focus.length > 0 ? data.focus : ["speaking"],
+			interests: data.interests,
+			goal: data.goal || "personal",
+			preferredTutorId: getTutorId(data),
+			timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+		};
+		setSubmitError(null);
+		setSubmittingPlan(planKey);
 
-	// Keep currentStep within bounds if capabilities resolve without paywall
-	useEffect(() => {
-		setCurrentStep((prev) => Math.min(prev, steps.length - 1));
-	}, [steps.length]);
+		try {
+			await saveOnboarding.mutateAsync(answers);
 
-	// Persist progress to localStorage
-	useEffect(() => {
-		if (!isHydrated) return;
-		if (isInitialMount.current) {
-			isInitialMount.current = false;
-			return;
-		}
-		saveProgress(data, currentStep);
-	}, [data, currentStep, isHydrated]);
+			posthog.capture("onboarding_completed", {
+				selected_plan: planKey,
+				level: answers.proficiencyLevel,
+				goal: answers.goal,
+				daily_goal_minutes: answers.dailyGoal,
+				focus_areas: answers.focusAreas,
+				interests: answers.interests,
+				native_language: answers.nativeLanguage,
+				tutor: answers.preferredTutorId,
+				has_paid_plan: plan !== "free",
+			});
 
-	// Track header scroll state
-	useEffect(() => {
-		const handleScroll = () => setIsScrolled(window.scrollY > 4);
-		handleScroll();
-		window.addEventListener("scroll", handleScroll, { passive: true });
-		return () => window.removeEventListener("scroll", handleScroll);
-	}, []);
-
-	const activeStep = steps[currentStep] ?? steps[0];
-	const stepId: OnboardingStepId = activeStep.id;
-	const planStepIndex = steps.findIndex((s) => s.id === "plan");
-
-	const goToStep = useCallback(
-		(targetIndex: number, dir: 1 | -1) => {
-			clearAdvanceTimer();
-			setSubmitError(null);
-			setDirection(dir);
-			setCurrentStep(Math.max(0, Math.min(targetIndex, steps.length - 1)));
-			window.scrollTo({ top: 0, behavior: "instant" });
-		},
-		[clearAdvanceTimer, steps.length],
-	);
-
-	const nextStep = useCallback(() => {
-		if (returnToPlan && planStepIndex !== -1) {
-			setReturnToPlan(false);
-			goToStep(planStepIndex, 1);
-			return;
-		}
-		if (currentStep < steps.length - 1) {
-			goToStep(currentStep + 1, 1);
-		}
-	}, [currentStep, goToStep, planStepIndex, returnToPlan, steps.length]);
-
-	const prevStep = useCallback(() => {
-		if (returnToPlan && planStepIndex !== -1) {
-			setReturnToPlan(false);
-			goToStep(planStepIndex, -1);
-			return;
-		}
-		if (currentStep > 0) {
-			goToStep(currentStep - 1, -1);
-		}
-	}, [currentStep, goToStep, planStepIndex, returnToPlan]);
-
-	const handleEditFromPlan = useCallback(
-		(targetStepId: OnboardingStepId) => {
-			const idx = steps.findIndex((s) => s.id === targetStepId);
-			if (idx === -1) return;
-			setReturnToPlan(true);
-			goToStep(idx, -1);
-		},
-		[goToStep, steps],
-	);
-
-	const selectSingleAndAdvance = useCallback(
-		(key: "nativeLanguage" | "level" | "goal" | "time", value: string) => {
-			clearAdvanceTimer();
-			setData((prev) => ({ ...prev, [key]: value }));
-			advanceTimerRef.current = setTimeout(() => {
-				advanceTimerRef.current = null;
-				nextStep();
-			}, 240);
-		},
-		[clearAdvanceTimer, nextStep],
-	);
-
-	const toggleFocus = useCallback((focusId: string) => {
-		setData((prev) => ({
-			...prev,
-			focus: prev.focus.includes(focusId)
-				? prev.focus.filter((f) => f !== focusId)
-				: [...prev.focus, focusId],
-		}));
-	}, []);
-
-	const toggleInterest = useCallback((interestId: string) => {
-		setData((prev) => ({
-			...prev,
-			interests: prev.interests.includes(interestId)
-				? prev.interests.filter((i) => i !== interestId)
-				: [...prev.interests, interestId],
-		}));
-	}, []);
-
-	const canProceed = useCallback(() => {
-		switch (stepId) {
-			case "native-language":
-				return Boolean(data.nativeLanguage);
-			case "level":
-				return Boolean(data.level);
-			case "goal":
-				return Boolean(data.goal);
-			case "time":
-				return Boolean(data.time);
-			case "focus":
-				return data.focus.length > 0;
-			case "interests":
-				return data.interests.length > 0;
-			default:
-				return true;
-		}
-	}, [data, stepId]);
-
-	const completeOnboarding = useCallback(
-		async (plan: PaddlePlan | "free") => {
-			const planKey = plan === "free" ? "free" : plan.key;
-			if (submittingPlan !== null) return;
-			setSubmitError(null);
-			setSubmittingPlan(planKey);
-
+			clearSavedProgress();
 			try {
-				const dailyGoalMinutes = Number.parseInt(data.time, 10) || 10;
-
-				await saveOnboardingMutation.mutateAsync({
-					nativeLanguage: data.nativeLanguage || "en",
-					proficiencyLevel: data.level || "beginner",
-					dailyGoal: dailyGoalMinutes,
-					focusAreas: data.focus.length > 0 ? data.focus : ["speaking"],
-					interests: data.interests,
-					goal: data.goal || "personal",
-					timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-				});
-
-				posthog.capture("onboarding_completed", {
-					selected_plan: planKey,
-					level: data.level || "beginner",
-					goal: data.goal || "personal",
-					daily_goal_minutes: dailyGoalMinutes,
-					focus_areas: data.focus,
-					interests: data.interests,
-					native_language: data.nativeLanguage || "en",
-					has_paid_plan: plan !== "free",
-				});
-
-				clearSavedProgress();
-				try {
-					localStorage.setItem("selected-plan", planKey);
-				} catch {
-					// Ignore storage errors
-				}
-
-				if (plan !== "free" && session?.user) {
-					if (!(await openCheckout(plan, session.user.email))) {
-						void queryClient.invalidateQueries({ queryKey: ["paddle-prices"] });
-					}
-					setSubmittingPlan(null);
-					return;
-				}
-
-				navigate({ to: "/journey" });
-			} catch (err) {
-				const message =
-					err instanceof Error
-						? err.message
-						: "Something went wrong saving your preferences. Please try again.";
-				setSubmitError(message);
-				toast.error(message);
-				setSubmittingPlan(null);
+				localStorage.setItem("selected-plan", planKey);
+			} catch {
+				// Ignore storage errors
 			}
-		},
-		[
-			data,
-			navigate,
-			posthog,
-			queryClient,
-			saveOnboardingMutation,
-			session,
-			submittingPlan,
-		],
-	);
 
-	// Subtle keyboard navigation: Escape goes back when not typing
-	useEffect(() => {
-		const handleKeyDown = (event: KeyboardEvent) => {
-			if (event.key !== "Escape" || currentStep === 0) return;
-			const target = event.target as HTMLElement | null;
-			if (
-				target &&
-				(target.tagName === "INPUT" ||
-					target.tagName === "TEXTAREA" ||
-					target.isContentEditable)
-			) {
+			if (plan !== "free" && session?.user) {
+				if (!(await openCheckout(plan, session.user.email))) {
+					void queryClient.invalidateQueries({ queryKey: ["paddle-prices"] });
+				}
+				setSubmittingPlan(null);
 				return;
 			}
-			prevStep();
+
+			navigate({ to: "/dashboard" });
+		} catch (error) {
+			console.error(error);
+			setSubmitError(t("saveError"));
+			setSubmittingPlan(null);
+		}
+	};
+
+	// Escape goes back. Enter continues, unless a control has the focus.
+	useEffect(() => {
+		const handleKeyDown = (event: KeyboardEvent) => {
+			if (event.defaultPrevented || step.id === "welcome") return;
+			if (event.key === "Escape") move(-1);
+			if (event.key === "Enter" && !isControl(event.target)) {
+				event.preventDefault();
+				continueRef.current?.click();
+			}
 		};
 		window.addEventListener("keydown", handleKeyDown);
 		return () => window.removeEventListener("keydown", handleKeyDown);
-	}, [currentStep, prevStep]);
+	}, [move, step.id]);
 
-	const handleSignOut = useCallback(() => {
+	const handleSignOut = () =>
 		authClient.signOut({
-			fetchOptions: {
-				onSuccess: () => {
-					navigate({ to: "/" });
-				},
-			},
+			fetchOptions: { onSuccess: () => navigate({ to: "/" }) },
 		});
-	}, [navigate]);
-
-	const firstName = session?.user?.name?.trim().split(/\s+/)[0] || null;
-	const editCtaLabel = returnToPlan ? t("header.backToPlan") : undefined;
 
 	if (!isHydrated) {
 		return (
@@ -356,45 +279,64 @@ function OnboardingPage() {
 		);
 	}
 
-	const renderQuestionContent = () => {
-		switch (stepId) {
+	const renderStep = () => {
+		switch (step.id) {
 			case "native-language":
 				return (
 					<NativeLanguageStep
 						selected={data.nativeLanguage}
-						onSelect={(id) => selectSingleAndAdvance("nativeLanguage", id)}
-					/>
-				);
-			case "level":
-				return (
-					<SelectionStep
-						title={t("level.title")}
-						options={LEVELS.map((l) => ({
-							id: l.id,
-							name: t(`level.options.${l.id}.name`),
-							description: t(`level.options.${l.id}.description`),
-							cefr: l.cefr,
-							cefrBadgeClass: l.badgeClass,
-							levelBars: l.bars,
-						}))}
-						selected={data.level}
-						onSelect={(id) => selectSingleAndAdvance("level", id)}
+						onSelect={(id) => answerAndMove("nativeLanguage", id)}
 					/>
 				);
 			case "goal":
 				return (
 					<SelectionStep
 						title={t("goal.title")}
-						options={GOALS.map((g) => ({
-							id: g.id,
-							name: t(`goal.options.${g.id}.name`),
-							description: t(`goal.options.${g.id}.description`),
-							IconComponent: g.icon,
-							tintClass: g.tintClass,
-							iconClass: g.iconClass,
+						subtitle={t("goal.subtitle")}
+						columns={2}
+						options={GOALS.map((goal) => ({
+							id: goal.id,
+							name: t(`goal.options.${goal.id}.name`),
+							description: t(`goal.options.${goal.id}.description`),
+							leading: (
+								<span
+									className={cn(
+										"flex size-11 shrink-0 items-center justify-center rounded-xl",
+										goal.tintClass,
+										goal.iconClass,
+									)}
+								>
+									<goal.icon className="size-5" />
+								</span>
+							),
 						}))}
 						selected={data.goal}
-						onSelect={(id) => selectSingleAndAdvance("goal", id)}
+						onSelect={(id) => answerAndMove("goal", id)}
+					/>
+				);
+			case "level":
+				return (
+					<SelectionStep
+						title={t("level.title")}
+						subtitle={t("level.subtitle")}
+						options={LEVELS.map((level) => ({
+							id: level.id,
+							name: t(`level.options.${level.id}.name`),
+							description: t(`level.options.${level.id}.description`),
+							leading: <LevelBars value={level.bars} />,
+							badge: <CefrBadge level={level.cefr} className="h-5 px-1.5" />,
+						}))}
+						selected={data.level}
+						onSelect={(id) => answerAndMove("level", id)}
+					/>
+				);
+			case "talk":
+				return <TalkStep goal={data.goal} />;
+			case "interests":
+				return (
+					<InterestsStep
+						selected={data.interests}
+						onToggle={(id) => toggle("interests", id)}
 					/>
 				);
 			case "time":
@@ -405,34 +347,48 @@ function OnboardingPage() {
 							id: option.id,
 							name: t(`time.options.${option.id}.name`),
 							description: t(`time.options.${option.id}.description`),
-							shortLabel: option.shortLabel,
-							meta: t("time.weeklyFormat", {
-								minutes: `${option.weeklyMinutes}${option.id === "20" ? "+" : ""}`,
-							}),
-							badge: option.recommended ? t("time.recommended") : undefined,
+							leading: <HourDial minutes={option.minutes} />,
+							badge:
+								"recommended" in option ? (
+									<span className="rounded-md bg-ice px-1.5 py-0.5 font-medium text-cobalt text-xs">
+										{t("time.recommended")}
+									</span>
+								) : null,
 						}))}
 						selected={data.time}
-						onSelect={(id) => selectSingleAndAdvance("time", id)}
+						onSelect={(id) => answerAndMove("time", id)}
 					/>
 				);
+			case "day":
+				return <DayStep minutes={getMinutes(data.time)} />;
 			case "focus":
 				return (
 					<FocusAreasStep
 						selected={data.focus}
-						onToggle={toggleFocus}
-						onNext={nextStep}
-						canProceed={canProceed()}
-						ctaLabel={editCtaLabel}
+						onToggle={(id) => toggle("focus", id)}
 					/>
 				);
-			case "interests":
+			case "growth":
 				return (
-					<InterestsStep
-						selected={data.interests}
-						onToggle={toggleInterest}
-						onNext={nextStep}
-						canProceed={canProceed()}
-						ctaLabel={editCtaLabel}
+					<GrowthStep minutes={getMinutes(data.time)} focus={data.focus} />
+				);
+			case "tutor":
+				return (
+					<TutorStep
+						goal={data.goal}
+						selected={getTutorId(data)}
+						onSelect={(tutor) => setData((prev) => ({ ...prev, tutor }))}
+					/>
+				);
+			case "plan":
+				return (
+					<PlanStep
+						data={data}
+						disabled={submittingPlan !== null}
+						onEditStep={(id) => {
+							goToStep(id, -1);
+							setReturnToPlan(true);
+						}}
 					/>
 				);
 			default:
@@ -440,8 +396,8 @@ function OnboardingPage() {
 		}
 	};
 
-	const transitionProps = reduceMotion
-		? { initial: false as const, animate: { opacity: 1 }, exit: { opacity: 1 } }
+	const transition = reduceMotion
+		? { initial: false as const }
 		: {
 				initial: { opacity: 0, x: direction * 16 },
 				animate: { opacity: 1, x: 0 },
@@ -449,65 +405,99 @@ function OnboardingPage() {
 				transition: { duration: 0.2, ease: [0.2, 0.8, 0.2, 1] as const },
 			};
 
-	return (
-		<div className="relative flex min-h-dvh flex-col">
-			<OnboardingHeader
-				stepId={stepId}
-				canGoBack={currentStep > 0}
-				isEditingFromPlan={returnToPlan}
-				onBack={prevStep}
-				onSignOut={handleSignOut}
-				isScrolled={isScrolled}
-			/>
+	const error = submitError ? (
+		<p
+			role="alert"
+			className="mx-auto mb-3 w-full max-w-md rounded-xl bg-rose-50 px-4 py-2.5 text-center text-rose-700 text-sm"
+		>
+			{submitError}
+		</p>
+	) : null;
 
-			<main className="flex flex-1 flex-col">
-				{activeStep.isQuestion ? (
-					<div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 pt-6 pb-14 sm:px-6 lg:py-12">
-						<AnimatePresence mode="wait" initial={false}>
-							<motion.div key={stepId} {...transitionProps}>
-								{renderQuestionContent()}
-							</motion.div>
-						</AnimatePresence>
-					</div>
-				) : (
+	if (step.id === "welcome") {
+		return (
+			<main className="flex min-h-dvh flex-col">
+				<WelcomeStep
+					onNext={() => move(1)}
+					onSignOut={handleSignOut}
+					firstName={session?.user?.name?.trim().split(/\s+/)[0] || null}
+				/>
+			</main>
+		);
+	}
+
+	const header = (
+		<OnboardingHeader
+			progress={
+				step.id === "paywall" ? null : { current: index, total: planIndex }
+			}
+			backLabel={
+				returnToPlan ? t("header.backToPlan") : tCommon("actions.back")
+			}
+			onBack={() => move(-1)}
+		/>
+	);
+
+	if (step.id === "paywall") {
+		return (
+			<div className="flex min-h-dvh flex-col">
+				{header}
+				<main className="flex flex-1 flex-col">
+					{error}
+					<PaywallStep
+						offer={offer}
+						onSelectPro={(plan) => void completeOnboarding(plan)}
+						onSelectFree={() => void completeOnboarding("free")}
+						submittingPlan={submittingPlan}
+					/>
+				</main>
+			</div>
+		);
+	}
+
+	const isLastStep = index === steps.length - 1;
+	const showContinue = step.kind !== "instant" || wasAnswered;
+
+	return (
+		<div className="flex min-h-dvh flex-col">
+			{header}
+			{/* One height for every step on larger screens, so the title and the
+			    button stay where they are from question to question. */}
+			<main
+				className={cn(
+					"mx-auto flex w-full flex-1 flex-col px-4 sm:my-auto sm:min-h-[min(calc(100dvh-4rem),50rem)] sm:flex-none sm:px-6",
+					step.id === "tutor" ? "max-w-3xl" : "max-w-xl",
+				)}
+			>
+				<div className="flex-1 pt-4 short:pt-3 pb-6 short:pb-2 sm:pt-10">
 					<AnimatePresence mode="wait" initial={false}>
-						<motion.div
-							key={stepId}
-							{...transitionProps}
-							className="flex flex-1 flex-col"
-						>
-							{stepId === "welcome" ? (
-								<WelcomeStep onNext={nextStep} firstName={firstName} />
-							) : null}
-							{stepId === "plan" ? (
-								<PlanSummaryStep
-									data={data}
-									onNext={() => {
-										if (hasPaywall) {
-											nextStep();
-										} else {
-											void completeOnboarding("free");
-										}
-									}}
-									onEditStep={handleEditFromPlan}
-									hasPaywall={hasPaywall}
-									isSubmitting={submittingPlan !== null}
-									error={submitError}
-								/>
-							) : null}
-							{stepId === "paywall" ? (
-								<PaywallStep
-									billingPeriod={billingPeriod}
-									onBillingPeriodChange={setBillingPeriod}
-									onSelectPro={(plan) => void completeOnboarding(plan)}
-									onSelectFree={() => void completeOnboarding("free")}
-									submittingPlan={submittingPlan}
-									error={submitError}
-								/>
-							) : null}
+						<motion.div key={step.id} {...transition}>
+							{renderStep()}
 						</motion.div>
 					</AnimatePresence>
-				)}
+				</div>
+				{showContinue ? (
+					<footer className="sticky bottom-0 z-10 bg-linear-to-t from-75% from-white to-transparent pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] short:pb-4 sm:pb-8">
+						{error}
+						<Button
+							ref={continueRef}
+							size="xl"
+							variant="brand"
+							className="mx-auto flex w-full max-w-md"
+							disabled={!isAnswered(step.id, data)}
+							loading={submittingPlan !== null}
+							onClick={() =>
+								isLastStep ? void completeOnboarding("free") : move(1)
+							}
+						>
+							{returnToPlan
+								? t("header.backToPlan")
+								: isLastStep
+									? t("plan.start")
+									: tCommon("actions.continue")}
+						</Button>
+					</footer>
+				) : null}
 			</main>
 		</div>
 	);

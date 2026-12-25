@@ -24,6 +24,7 @@ import {
 	type Material,
 	planCourse,
 	planLesson,
+	previewFirstUnit,
 	sceneFor,
 	type Term,
 } from "../services/journey/planner";
@@ -232,6 +233,15 @@ export const journeyRouter = router({
 			})),
 		};
 	}),
+	preview: protectedProcedure
+		.input(
+			z.object({
+				level: z.string().max(32),
+				goal: z.string().max(200),
+				interests: z.array(z.string().max(64)).max(20),
+			}),
+		)
+		.query(({ input }) => previewFirstUnit(input)),
 	start: protectedProcedure
 		.input(lessonInput)
 		.mutation(async ({ ctx, input }) => {

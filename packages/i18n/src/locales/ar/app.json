@@ -337,7 +337,7 @@
 	},
 	"upgrade": {
 		"pro": "PRO",
-		"title": "الترقية إلى برو",
+		"title": "إنجليزية بلا حدود مع Pro",
 		"description": "انضم إلى <highlight>{{count}}+</highlight> من المتعلمين وابدأ رحلتك نحو الطلاقة اليوم.",
 		"features": {
 			"conversations": "محادثات وتمثيل أدوار بلا حدود مع الذكاء الاصطناعي",
@@ -354,7 +354,47 @@
 		"perMonth": "/شهر",
 		"startTrial": "ابدأ تجربة مجانية لمدة 7 أيام",
 		"legal": "بالمتابعة، أنت توافق على <terms>شروط الخدمة</terms>، <privacy>الخصوصية</privacy> و<refund>سياسة الاسترداد والإلغاء</refund>.",
-		"subscriptionSuccess": "تم الاشتراك بنجاح"
+		"subscriptionSuccess": "تم الاشتراك بنجاح",
+		"cancelAnytime": "ألغِ في أي وقت.",
+		"trialCallout": "ابدأ بـ 7 أيام مجانية. ألغِ في أي وقت.",
+		"unavailable": "الأسعار غير متاحة مؤقتًا.",
+		"retry": "حاول مرة أخرى",
+		"checkout": "المتابعة إلى الدفع",
+		"threeMonths": "3 أشهر",
+		"billedMonthly": "دفع شهري",
+		"perMonthShort": "/شهر",
+		"secureCheckout": "دفع آمن عبر Paddle",
+		"close": "إغلاق",
+		"billedYearly": "{{price}} سنويًا",
+		"billedYearlyDiscounted": "<old>{{originalPrice}}</old> {{price}} سنويًا",
+		"billedThreeMonths": "{{price}} كل 3 أشهر",
+		"billedThreeMonthsDiscounted": "<old>{{originalPrice}}</old> {{price}} كل 3 أشهر",
+		"billedMonthlyDiscounted": "<old>{{originalPrice}}</old> {{price}} شهريًا",
+		"trialBilling": {
+			"yearly": "تدفع <bold>{{todayPrice}}</bold> اليوم. أيام التجربة: {{days}}. ثم <bold>{{price}}</bold> في <bold>{{date}}</bold> وكل سنة بعد ذلك.",
+			"three_months": "تدفع <bold>{{todayPrice}}</bold> اليوم. أيام التجربة: {{days}}. ثم <bold>{{price}}</bold> في <bold>{{date}}</bold> وكل 3 أشهر بعد ذلك.",
+			"monthly": "تدفع <bold>{{todayPrice}}</bold> اليوم. أيام التجربة: {{days}}. ثم <bold>{{price}}</bold> في <bold>{{date}}</bold> وكل شهر بعد ذلك."
+		},
+		"trialBillingOnce": {
+			"yearly": "تدفع <bold>{{todayPrice}}</bold> اليوم. أيام التجربة: {{days}}. ثم <bold>{{price}}</bold> في <bold>{{date}}</bold> (ثم السعر المعتاد {{regularPrice}} سنويًا).",
+			"three_months": "تدفع <bold>{{todayPrice}}</bold> اليوم. أيام التجربة: {{days}}. ثم <bold>{{price}}</bold> في <bold>{{date}}</bold> (ثم السعر المعتاد {{regularPrice}} كل 3 أشهر).",
+			"monthly": "تدفع <bold>{{todayPrice}}</bold> اليوم. أيام التجربة: {{days}}. ثم <bold>{{price}}</bold> في <bold>{{date}}</bold> (ثم السعر المعتاد {{regularPrice}} شهريًا)."
+		},
+		"trialBillingLimited": {
+			"yearly": "تدفع <bold>{{todayPrice}}</bold> اليوم. أيام التجربة: {{days}}. ثم <bold>{{price}}</bold> في <bold>{{date}}</bold>، وعدد فترات الفوترة بهذا السعر: {{cycles}} (ثم السعر المعتاد {{regularPrice}} سنويًا).",
+			"three_months": "تدفع <bold>{{todayPrice}}</bold> اليوم. أيام التجربة: {{days}}. ثم <bold>{{price}}</bold> في <bold>{{date}}</bold>، وعدد فترات الفوترة بهذا السعر: {{cycles}} (ثم السعر المعتاد {{regularPrice}} كل 3 أشهر).",
+			"monthly": "تدفع <bold>{{todayPrice}}</bold> اليوم. أيام التجربة: {{days}}. ثم <bold>{{price}}</bold> في <bold>{{date}}</bold>، وعدد فترات الفوترة بهذا السعر: {{cycles}} (ثم السعر المعتاد {{regularPrice}} شهريًا)."
+		},
+		"discount": {
+			"percentOff": "-{{percent}}%",
+			"amountOff": "-{{amount}}",
+			"renewal_zero": "فترات الفوترة بهذا السعر: {{count}}. بعدها يصبح السعر {{price}}.",
+			"renewal_one": "فترات الفوترة بهذا السعر: {{count}}. بعدها يصبح السعر {{price}}.",
+			"renewal_two": "فترات الفوترة بهذا السعر: {{count}}. بعدها يصبح السعر {{price}}.",
+			"renewal_few": "فترات الفوترة بهذا السعر: {{count}}. بعدها يصبح السعر {{price}}.",
+			"renewal_many": "فترات الفوترة بهذا السعر: {{count}}. بعدها يصبح السعر {{price}}.",
+			"renewal_other": "فترات الفوترة بهذا السعر: {{count}}. بعدها يصبح السعر {{price}}."
+		}
 	},
 	"pronunciation": {
 		"title": "ممارسة النطق",
@@ -577,7 +617,11 @@
 			"emma": "ودودة ومشجعة",
 			"jack": "محادثات يومية عفوية",
 			"priya": "صبورة وواضحة",
-			"leo": "التدريب على العمل والمقابلات"
+			"leo": "التدريب على العمل والمقابلات",
+			"maya": "السفر والثقافات",
+			"marcus": "مدرب محادثة حيوي",
+			"chloe": "اللغة اليومية والإعلام",
+			"david": "مدرب نطق واضح"
 		},
 		"chooseTutor": "اختر مدرسك",
 		"hearVoice": "استمع إلى صوت {{name}}",

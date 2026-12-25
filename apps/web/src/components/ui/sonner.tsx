@@ -2,7 +2,6 @@
 
 import type * as React from "react";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
-import { useTheme } from "@/components/theme-provider";
 import { buttonVariants } from "@/components/ui/button";
 import { LoaderIcon, XIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
@@ -98,12 +97,11 @@ const Toaster = ({
 	toastOptions,
 	...props
 }: ToasterProps) => {
-	const { resolvedTheme } = useTheme();
 	const classNames = toastOptions?.classNames;
 
 	return (
 		<Sonner
-			theme={resolvedTheme as ToasterProps["theme"]}
+			theme="light"
 			position="top-center"
 			gap={10}
 			offset={{ top: 20 }}

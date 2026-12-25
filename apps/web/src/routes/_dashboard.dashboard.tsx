@@ -107,7 +107,7 @@ function RouteComponent() {
 			<div className="container relative z-10 mx-auto max-w-2xl px-4 pt-4 pb-16 md:pt-6">
 				<header className="mb-6">
 					<p
-						className="mb-1 font-medium text-[#5B6478] text-sm"
+						className="mb-1 font-medium text-ink/70 text-sm"
 						suppressHydrationWarning
 					>
 						{formatTodayDate(language, timezone)}

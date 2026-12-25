@@ -577,7 +577,11 @@
 			"emma": "Warm and encouraging",
 			"jack": "Casual everyday chat",
 			"priya": "Patient and clear",
-			"leo": "Work and interview coach"
+			"leo": "Work and interview coach",
+			"maya": "Travel and culture guide",
+			"marcus": "Energetic speaking coach",
+			"chloe": "Everyday slang and media",
+			"david": "Clear pronunciation coach"
 		},
 		"chooseTutor": "Choose your tutor",
 		"hearVoice": "Hear {{name}}’s voice",

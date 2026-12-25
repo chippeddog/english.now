@@ -204,6 +204,29 @@ export function planCourse(profile: Profile, history: JourneyProgress[]) {
 	return { level, sections, next };
 }
 
+/** The first unit a new learner gets, from onboarding answers not saved yet. */
+export function previewFirstUnit(
+	answers: Pick<Profile, "level" | "goal" | "interests">,
+) {
+	const course = planCourse(
+		{ ...answers, focusAreas: null, dailyGoal: null },
+		[],
+	);
+	const chapters = course.sections.flatMap((section) => section.chapters);
+	const chapter = chapters.find(({ lessons }) =>
+		lessons.some((lesson) => lesson.key === course.next?.key),
+	);
+	return {
+		level: course.level,
+		title: chapter?.unit.title ?? "",
+		lessons: (chapter?.lessons ?? []).map(({ key, kind, title }) => ({
+			key,
+			kind,
+			title,
+		})),
+	};
+}
+
 export function planLesson(
 	lesson: Lesson,
 	profile: Profile,

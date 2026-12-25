@@ -337,7 +337,7 @@
 	},
 	"upgrade": {
 		"pro": "प्रो",
-		"title": "प्रो में अपग्रेड करें",
+		"title": "Pro के साथ असीमित अंग्रेज़ी अभ्यास",
 		"description": "<highlight>{{count}}+</highlight> शिक्षार्थियों में शामिल हों और आज ही अपनी धाराप्रवाह यात्रा शुरू करें।",
 		"features": {
 			"conversations": "AI के साथ असीमित बातचीत और रोल-प्ले",
@@ -354,7 +354,43 @@
 		"perMonth": "/माह",
 		"startTrial": "7-दिन की मुफ्त परीक्षण शुरू करें",
 		"legal": "जारी रखते हुए, आप हमारे <terms>सेवा की शर्तों</terms>, <privacy>गोपनीयता</privacy> और <refund>रिफंड और रद्दीकरण नीति</refund> से सहमत हैं।",
-		"subscriptionSuccess": "सदस्यता सफल"
+		"subscriptionSuccess": "सदस्यता सफल",
+		"cancelAnytime": "कभी भी रद्द करें।",
+		"trialCallout": "7 दिन मुफ़्त शुरू करें। कभी भी रद्द करें।",
+		"unavailable": "कीमतें अभी उपलब्ध नहीं हैं।",
+		"retry": "फिर कोशिश करें",
+		"checkout": "भुगतान पर जाएँ",
+		"threeMonths": "3 महीने",
+		"billedMonthly": "हर महीने भुगतान",
+		"perMonthShort": "/माह",
+		"secureCheckout": "Paddle से सुरक्षित भुगतान",
+		"close": "बंद करें",
+		"billedYearly": "हर साल {{price}}",
+		"billedYearlyDiscounted": "हर साल <old>{{originalPrice}}</old> {{price}}",
+		"billedThreeMonths": "हर 3 महीने {{price}}",
+		"billedThreeMonthsDiscounted": "हर 3 महीने <old>{{originalPrice}}</old> {{price}}",
+		"billedMonthlyDiscounted": "हर महीने <old>{{originalPrice}}</old> {{price}}",
+		"trialBilling": {
+			"yearly": "आज {{days}} दिनों के लिए <bold>{{todayPrice}}</bold>, फिर <bold>{{date}}</bold> को <bold>{{price}}</bold> और उसके बाद हर साल।",
+			"three_months": "आज {{days}} दिनों के लिए <bold>{{todayPrice}}</bold>, फिर <bold>{{date}}</bold> को <bold>{{price}}</bold> और उसके बाद हर 3 महीने।",
+			"monthly": "आज {{days}} दिनों के लिए <bold>{{todayPrice}}</bold>, फिर <bold>{{date}}</bold> को <bold>{{price}}</bold> और उसके बाद हर महीने।"
+		},
+		"trialBillingOnce": {
+			"yearly": "आज {{days}} दिनों के लिए <bold>{{todayPrice}}</bold>, फिर <bold>{{date}}</bold> को <bold>{{price}}</bold> (उसके बाद सामान्य कीमत हर साल {{regularPrice}})।",
+			"three_months": "आज {{days}} दिनों के लिए <bold>{{todayPrice}}</bold>, फिर <bold>{{date}}</bold> को <bold>{{price}}</bold> (उसके बाद सामान्य कीमत हर 3 महीने {{regularPrice}})।",
+			"monthly": "आज {{days}} दिनों के लिए <bold>{{todayPrice}}</bold>, फिर <bold>{{date}}</bold> को <bold>{{price}}</bold> (उसके बाद सामान्य कीमत हर महीने {{regularPrice}})।"
+		},
+		"trialBillingLimited": {
+			"yearly": "आज {{days}} दिनों के लिए <bold>{{todayPrice}}</bold>, फिर <bold>{{date}}</bold> को <bold>{{price}}</bold>, {{cycles}} बिलिंग अवधियों तक (उसके बाद सामान्य कीमत हर साल {{regularPrice}})।",
+			"three_months": "आज {{days}} दिनों के लिए <bold>{{todayPrice}}</bold>, फिर <bold>{{date}}</bold> को <bold>{{price}}</bold>, {{cycles}} बिलिंग अवधियों तक (उसके बाद सामान्य कीमत हर 3 महीने {{regularPrice}})।",
+			"monthly": "आज {{days}} दिनों के लिए <bold>{{todayPrice}}</bold>, फिर <bold>{{date}}</bold> को <bold>{{price}}</bold>, {{cycles}} बिलिंग अवधियों तक (उसके बाद सामान्य कीमत हर महीने {{regularPrice}})।"
+		},
+		"discount": {
+			"percentOff": "-{{percent}}%",
+			"amountOff": "-{{amount}}",
+			"renewal_one": "पहली बिलिंग अवधि के बाद {{price}} पर नवीनीकरण होगा।",
+			"renewal_other": "{{count}} बिलिंग अवधियों के बाद {{price}} पर नवीनीकरण होगा।"
+		}
 	},
 	"pronunciation": {
 		"title": "उच्चारण अभ्यास",
@@ -577,7 +613,11 @@
 			"emma": "मिलनसार और उत्साह बढ़ाने वाली",
 			"jack": "रोज़मर्रा की बातचीत",
 			"priya": "धैर्य से और साफ़ समझाने वाली",
-			"leo": "काम और इंटरव्यू की तैयारी"
+			"leo": "काम और इंटरव्यू की तैयारी",
+			"maya": "यात्रा और संस्कृति गाइड",
+			"marcus": "ऊर्जावान स्पीकिंग कोच",
+			"chloe": "रोज़मर्रा की बोलचाल और मीडिया",
+			"david": "स्पष्ट उच्चारण कोच"
 		},
 		"chooseTutor": "अपना ट्यूटर चुनें",
 		"hearVoice": "{{name}} की आवाज़ सुनें",

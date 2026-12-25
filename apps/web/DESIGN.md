@@ -6,7 +6,7 @@ What makes it ours:
 
 - **Sunlit sky blue, deep midnight ink, and white paper.** Cool, clear, iOS-native restraint — warm human photography supplies the warmth, not a cream background.
 - **Living product fragments instead of feature cards.** Real conversations, pronunciation rings, spaced-repetition decks, and iPhone frames show the product working rather than describing it.
-- **Two clear brand characters.** A glossy midnight-indigo mascot (with blinking pearl eyes) for brand moments and onboarding, and photographic tutors (Emma, Jack, Priya, Leo) for speaking practice.
+- **Two clear brand characters.** A glossy midnight-indigo mascot (with blinking pearl eyes) for brand moments and onboarding, and eight 3D studio tutors (Emma, Jack, Priya, Leo, Maya, Marcus, Chloe, David) for speaking practice.
 - **Selective Liquid Glass.** Tactile translucent glass appears only on three signature touchpoints — the dashboard tutor call card, the onboarding mascot bubble, and the mobile floating tab bar. Everywhere else stays flat, crisp, and quiet.
 
 ---
@@ -96,7 +96,7 @@ A1 emerald, A2 teal, B1 blue, B2 indigo, C1 purple, C2 rose — using the Tailwi
 The brand uses two distinct visual presences with non-overlapping jobs:
 
 - **The Mascot (`LogoMark` & `Mascot`):** A glossy midnight-indigo figure (`#424262` → `#1E1C3A` → `#181633` → `#3479D7`) with luminous pearl eyes (`#FFFFFF` → `#C4D6F0`). Inside `LogoMark`, it sits in a Sky Blue (`#28A4FE` → `#1D92FB`) squircle and performs a quick double-blink on hover/focus. In onboarding (`WelcomeStep`), the full-body mascot breathes, tracks pointer gaze, and reacts to dialogue beats. Never flatten it into a solid silhouette or pair it with lime.
-- **Human Tutors (`Emma`, `Jack`, `Priya`, `Leo`):** Warm photographic portraits (`/images/home/tutor-*.jpg`), always cropped with `object-cover object-[50%_18%]` or `object-top` so faces stay centered and unobstructed. Tutors carry the human presence in conversations, calls, and pronunciation coaching — replacing abstract illustrations or painted landscapes.
+- **Tutors (`Emma`, `Jack`, `Priya`, `Leo`, `Maya`, `Marcus`, `Chloe`, `David`):** Warm 3D studio portraits available in four variants — neutral with pastel studio background (`/images/home/tutor-*.jpg`), neutral transparent cutout (`/images/home/tutor-*-transparent.png`), expressive pose with pastel background (`/images/home/tutor-*-pose.jpg`), and expressive pose transparent cutout (`/images/home/tutor-*-pose-transparent.png`), always cropped with `object-cover object-[50%_18%]` or `object-top` so faces stay centered and unobstructed. Tutors carry the human presence in conversations, calls, and pronunciation coaching — replacing abstract illustrations or painted landscapes.
 
 ---
 
@@ -149,7 +149,7 @@ lead       text-[#5B6478] text-lg leading-[1.55]
 - **In-app shell (`_dashboard`):**
   - Desktop (`lg+`): Fixed `w-60` sticky white sidebar (`border-r border-[rgba(23,32,51,0.08)]`) + centered `max-w-2xl mx-auto px-4` primary column for daily focus (dashboard, profile, settings). Use `max-w-5xl` only for dense libraries (vocabulary tables, course catalogs).
   - Mobile (`< lg`): Floating Liquid Glass pill tab bar pinned above the bottom safe area (`pb-[calc(5.5rem+env(safe-area-inset-bottom))]` on `<main>`).
-- **Onboarding:** Focused single-column stage (`max-w-[440px]` welcome, narrow centered list for selections) with generous top/bottom padding and a single bottom primary CTA.
+- **Onboarding:** Focused single-column stage (`max-w-[440px]` welcome, `max-w-xl` steps, `max-w-3xl` tutor grid) with a single bottom primary CTA. The header holds a back arrow and one progress bar, nothing else. App language and sign out sit under the welcome CTA. Desktop paywall splits into two columns. Use the `short:` variant so a step still fits a small laptop window.
 
 ### Radius hierarchy
 
@@ -240,9 +240,16 @@ Never ship a bare feature-matrix checkmark table. Pair the table (with a subtle 
 └────────────┴────────────────────────────────────────┘
 ```
 
-### Onboarding welcome stage
+### Onboarding
 
-A whisper-faint monochrome SVG line backdrop (`5–7%` Ink opacity, radial edge mask) sits behind a centered Liquid Glass speech bubble with downward glass tail and the interactive full-body `Mascot`. Subsequent steps use clean Geist Serif question titles over selectable white `rounded-2xl` cards that shift to `border-[#28A4FE] bg-[#EEF7FF]/80 shadow-[0_0_0_1px_#28A4FE]` when chosen.
+A whisper-faint monochrome SVG line backdrop (`5–7%` Ink opacity, radial edge mask) sits behind a centered Liquid Glass speech bubble with downward glass tail and the interactive full-body `Mascot`. Subsequent steps use clean Geist Serif titles (`StepHeading`) over white `rounded-2xl` cards (`OptionCard`) that shift to `bg-ice` with a 2px Sky ring when chosen.
+
+Order: welcome, native language, goal, level, **talk**, interests, time, **day**, focus, **growth**, tutor, plan, paywall. The list lives in `STEPS` (`onboarding-data.ts`).
+
+- **Questions** ask only what changes the plan. One answer moves on by itself. Several answers wait for Continue.
+- **Interstitials** (bold above) ask nothing. Each one pays off the answer before it: a first exchange in the learner's chosen setting, their minutes placed in a busy day, their hours after 12 weeks. Keep them to one visual and a line or two of copy. Never put two in a row, and only show numbers worked out from the learner's answers.
+- **Plan** shows the real first unit from `journey.preview`. Every answer is a chip that opens its question and comes back.
+- **Paywall** is built from the same `ProOffer` pieces as the upgrade dialog (`components/pricing/pro-offer.tsx`), with "Continue with Free" always visible.
 
 ---
 

@@ -3,8 +3,7 @@ import {
 	getCallTutor,
 } from "@english.now/api/services/call-tutors";
 import { useTranslation } from "@english.now/i18n";
-import { AudioLines, BookOpen, Check, Volume2, X } from "lucide-react";
-import { DialogClose } from "@/components/ui/dialog";
+import { AudioLines, BookOpen, Check, Volume2 } from "lucide-react";
 
 function TutorPortrait({ id }: { id: (typeof CALL_TUTORS)[number]["id"] }) {
 	const tutor = getCallTutor(id);
@@ -85,9 +84,8 @@ function PracticeStrip() {
 }
 
 export function UpgradeMarquee() {
-	const { t } = useTranslation("app");
 	return (
-		<div className="@container relative mx-2 mt-2">
+		<div className="@container">
 			<div
 				aria-hidden="true"
 				dir="ltr"
@@ -98,12 +96,6 @@ export function UpgradeMarquee() {
 					<PracticeStrip />
 				</div>
 			</div>
-			<DialogClose
-				aria-label={t("upgrade.close")}
-				className="after:-inset-1.5 absolute top-1.5 right-1.5 inline-flex size-8 cursor-pointer items-center justify-center rounded-full bg-white text-ink shadow-[0_1px_3px_rgb(23_32_51/0.14)] outline-none transition-colors after:absolute hover:bg-mist focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
-			>
-				<X className="size-5" />
-			</DialogClose>
 		</div>
 	);
 }

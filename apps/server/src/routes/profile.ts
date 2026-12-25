@@ -1,4 +1,5 @@
 import { timeZoneSchema } from "@english.now/api/lib/timezone";
+import { CALL_TUTORS } from "@english.now/api/services/call-tutors";
 import { getTimeZoneUpdate } from "@english.now/api/services/profile-timezone";
 import { auth } from "@english.now/auth";
 import { db, eq, userProfile } from "@english.now/db";
@@ -38,6 +39,7 @@ const onboardingSchema = z.object({
 	focusAreas: z.array(z.string().max(64)).max(20).nullish(),
 	interests: z.array(z.string().max(64)).max(20).nullish(),
 	goal: z.string().max(200).nullish(),
+	preferredTutorId: z.enum(CALL_TUTORS.map(({ id }) => id)).optional(),
 	timezone: timeZoneSchema.nullish(),
 });
 
@@ -80,6 +82,7 @@ profile.post(
 				focusAreas: input.focusAreas,
 				interests: input.interests,
 				goal: input.goal,
+				preferredTutorId: input.preferredTutorId,
 				...timeZoneUpdate,
 				isOnboardingCompleted: true,
 				updatedAt: new Date(),

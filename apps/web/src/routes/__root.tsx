@@ -18,7 +18,6 @@ import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import type { TRPCOptionsProxy } from "@trpc/tanstack-react-query";
 import { useEffect } from "react";
 import { UpgradeDialogProvider } from "@/components/dashboard/upgrade-dialog";
-import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { getLanguageCookie } from "@/functions/get-language";
 import { authClient } from "@/lib/auth-client";
@@ -158,13 +157,11 @@ function RootDocument() {
 						debug: import.meta.env.DEV,
 					}}
 				>
-					<ThemeProvider>
-						<UpgradeDialogProvider>
-							<PostHogSessionIdentify />
-							<Outlet />
-							<Toaster />
-						</UpgradeDialogProvider>
-					</ThemeProvider>
+					<UpgradeDialogProvider>
+						<PostHogSessionIdentify />
+						<Outlet />
+						<Toaster />
+					</UpgradeDialogProvider>
 				</PostHogProvider>
 				<TanStackRouterDevtools position="bottom-left" />
 				<ReactQueryDevtools position="bottom" buttonPosition="bottom-right" />

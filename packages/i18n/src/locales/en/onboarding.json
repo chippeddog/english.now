@@ -1,75 +1,25 @@
 {
-	"steps": {
-		"welcome": "Welcome",
-		"nativeLanguage": "Native Language",
-		"level": "Your Level",
-		"goal": "Your Goal",
-		"time": "Daily Time",
-		"focus": "Focus Areas",
-		"interests": "Interests",
-		"plan": "Your Plan",
-		"paywall": "Get Started"
-	},
 	"header": {
 		"stepOf": "Step {{current}} of {{total}}",
 		"backToPlan": "Back to plan",
 		"signOut": "Sign out"
 	},
+	"saveError": "Couldn't save your answers. Check your connection and try again.",
 	"welcome": {
-		"greeting": "Welcome, {{name}}",
 		"title": "Learn English, the smart way",
-		"titleHighlight": "the smart way",
-		"subtitle": "Practice real conversations with AI tutors, refine pronunciation, and build lasting vocabulary — tailored to your goals.",
-		"estimate": "Takes about 1 minute to personalize",
+		"estimate": "Takes about 2 minutes",
 		"cta": "Personalize my plan",
-		"skip": "Skip intro",
 		"mascotLabel": "Say hi to your English companion",
 		"dialogue": {
-			"stepLabel": "Message {{current}} of {{total}}",
 			"greetWithName": "Hey {{name}}! Look who's here — huge congrats on kicking off your English adventure!",
 			"greetGeneric": "Hey there! Look who's here — huge congrats on kicking off your English adventure!",
-			"journey": "We'll chat out loud <talk />, tune up your accent <mic />, and collect useful words <book /> — zero boring drills!",
 			"encourage": "First, let's craft a plan that actually fits you. Do your best — I'll be cheering every step!"
-		},
-		"features": {
-			"conversations": "AI-powered conversations",
-			"personalizedPath": "Personalized learning path",
-			"trackProgress": "Track your progress"
 		}
 	},
 	"nativeLanguage": {
 		"title": "What's your native language?",
 		"subtitle": "We'll use this for instant translations, hints, and clearer explanations.",
-		"searchPlaceholder": "Search language...",
-		"clearSearch": "Clear search",
-		"suggested": "Suggested",
-		"noLanguagesFound": "No languages match \"{{query}}\""
-	},
-	"level": {
-		"title": "What's your English level?",
-		"subtitle": "Be honest — we'll start you right where learning feels challenging, not overwhelming.",
-		"options": {
-			"beginner": {
-				"name": "Beginner",
-				"description": "I know some basic words and phrases"
-			},
-			"elementary": {
-				"name": "Elementary",
-				"description": "I can have simple everyday conversations"
-			},
-			"intermediate": {
-				"name": "Intermediate",
-				"description": "I can discuss familiar topics with some effort"
-			},
-			"upper-intermediate": {
-				"name": "Upper Intermediate",
-				"description": "I'm comfortable in most real-life situations"
-			},
-			"advanced": {
-				"name": "Advanced",
-				"description": "I want to sound natural, fluent, and precise"
-			}
-		}
+		"suggested": "Suggested"
 	},
 	"goal": {
 		"title": "What's your main goal?",
@@ -101,11 +51,57 @@
 			}
 		}
 	},
+	"level": {
+		"title": "What's your English level?",
+		"subtitle": "Be honest — we'll start you right where learning feels challenging, not overwhelming.",
+		"options": {
+			"beginner": {
+				"name": "Beginner",
+				"description": "I know some basic words and phrases"
+			},
+			"elementary": {
+				"name": "Elementary",
+				"description": "I can have simple everyday conversations"
+			},
+			"intermediate": {
+				"name": "Intermediate",
+				"description": "I can discuss familiar topics with some effort"
+			},
+			"upper-intermediate": {
+				"name": "Upper Intermediate",
+				"description": "I'm comfortable in most real-life situations"
+			},
+			"advanced": {
+				"name": "Advanced",
+				"description": "I want to sound natural, fluent, and precise"
+			}
+		}
+	},
+	"talk": {
+		"title": "You'll be speaking from day one",
+		"subtitle": "Mistakes are welcome. Your tutor helps you say it better, and you keep talking.",
+		"better": "Say it like this"
+	},
+	"interests": {
+		"title": "What do you enjoy talking about?",
+		"subtitle": "Pick topics you like so your practice conversations never feel robotic.",
+		"options": {
+			"technology": "Technology",
+			"travel": "Travel",
+			"music": "Music",
+			"movies": "Movies & TV",
+			"food": "Food & Cooking",
+			"fitness": "Health & Fitness",
+			"business": "Business",
+			"art": "Art & Design",
+			"gaming": "Gaming",
+			"books": "Books & Literature"
+		}
+	},
 	"time": {
 		"title": "How much time can you practice daily?",
 		"subtitle": "Short, steady sessions beat marathon study days.",
 		"recommended": "Recommended",
-		"weeklyFormat": "{{minutes}} min / week",
 		"options": {
 			"5": {
 				"name": "5 minutes",
@@ -125,10 +121,20 @@
 			}
 		}
 	},
+	"day": {
+		"title": "Fits into your day",
+		"note": "Just {{time}}. Take it whenever you have a gap.",
+		"events": {
+			"meeting": "Team meeting",
+			"focus": "Focus time",
+			"lunch": "Lunch",
+			"errands": "Errands",
+			"gym": "Gym"
+		}
+	},
 	"focus": {
 		"title": "What do you want to focus on?",
 		"subtitle": "Select all that apply — you can adjust this anytime in settings.",
-		"selectedCount": "{{count}} selected",
 		"options": {
 			"speaking": "Speaking",
 			"vocabulary": "Vocabulary",
@@ -142,94 +148,24 @@
 			"pronunciation": "Phoneme-level clarity and natural intonation"
 		}
 	},
-	"interests": {
-		"title": "What do you enjoy talking about?",
-		"subtitle": "Pick topics you like so your practice conversations never feel robotic.",
-		"selectedCount": "{{count}} selected",
-		"hint": "Pick at least one topic",
-		"options": {
-			"technology": "Technology",
-			"travel": "Travel",
-			"music": "Music",
-			"movies": "Movies & TV",
-			"food": "Food & Cooking",
-			"fitness": "Health & Fitness",
-			"business": "Business",
-			"art": "Art & Design",
-			"gaming": "Gaming",
-			"books": "Books & Literature"
-		}
+	"growth": {
+		"title": "Small steps add up",
+		"total": "{{time}} of English",
+		"basis": "In {{weeks}}, at {{time}} a day"
 	},
-	"planSummary": {
-		"title": "Your personal plan is ready",
-		"subtitle": "Review your setup below — click any item to tweak it before we build your course.",
-		"profileTitle": "Your learning profile",
-		"nativeLanguage": "Native Language",
-		"currentLevel": "Current Level",
-		"mainGoal": "Main Goal",
-		"dailyPractice": "Daily Practice",
-		"focusAreas": "Focus Areas",
-		"interests": "Interests",
-		"edit": "Edit",
-		"all": "All",
-		"minutes": "minutes",
-		"minutesPerDay": "{{time}} min / day",
-		"projection": "At {{time}} min/day, you'll complete your first unit in about 2 weeks.",
-		"startLearning": "Continue to plan options",
-		"startNow": "Build my course"
+	"tutor": {
+		"title": "Who do you want to talk to first?",
+		"subtitle": "Listen to a few voices. You can switch tutors anytime."
+	},
+	"plan": {
+		"title": "Your plan is ready",
+		"pace": "{{time}} a day with {{name}}",
+		"unit": "First unit:",
+		"answers": "Built from your answers. Tap one to change it.",
+		"start": "Start learning"
 	},
 	"paywall": {
-		"title": "Choose how you want to start",
-		"subtitle": "Start with unlimited AI practice on Pro, or explore at your own pace for free.",
-		"learnersThisMonth": "learners practicing every week",
-		"mostPopular": "Most popular",
-		"bestValue": "Best value",
-		"savePercent": "Save {{percent}}%",
-		"startTrial": "Start 7-day free trial",
 		"getStarted": "Continue with Free",
-		"trialNote": "Cancel anytime with one click. No commitment required.",
-		"skipToLimited": "Continue with Free plan instead",
-		"securePayment": "Secure checkout via Paddle",
-		"moneyBack": "Cancel anytime",
-		"cancelAnytime": "Switch plans anytime",
-		"monthly": "Monthly",
-		"yearly": "Yearly",
-		"billedYearly": "Billed {{price}} yearly",
-		"billedMonthly": "Billed monthly",
-		"freeForever": "Free forever, no card needed",
-		"plans": {
-			"free": {
-				"name": "Free",
-				"description": "Try the core experience at a relaxed pace."
-			},
-			"pro": {
-				"name": "Pro",
-				"description": "Everything you need to build real fluency fast."
-			},
-			"weekly": {
-				"name": "Weekly",
-				"period": "week"
-			},
-			"yearly": {
-				"name": "Yearly",
-				"period": "year"
-			},
-			"lifetime": {
-				"name": "Lifetime",
-				"period": "once"
-			}
-		},
-		"features": {
-			"unlimitedConversations": "Unlimited AI conversations and pronunciation",
-			"fullLessons": "Full lesson access",
-			"personalizedPath": "Personalized learning path",
-			"progressTracking": "Progress tracking",
-			"save77": "Save 77%",
-			"prioritySupport": "Priority support",
-			"offlineAccess": "Offline access",
-			"payOnce": "Pay once, own forever",
-			"futureUpdates": "All future updates",
-			"premiumSupport": "Premium support"
-		}
+		"freeLimits": "First unit free, then 1 lesson a day and 3 AI sessions a week"
 	}
 }

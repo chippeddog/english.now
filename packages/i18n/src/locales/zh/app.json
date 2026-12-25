@@ -337,7 +337,7 @@
 	},
 	"upgrade": {
 		"pro": "专业版",
-		"title": "升级到专业版",
+		"title": "升级 Pro，无限练习英语",
 		"description": "加入 <highlight>{{count}}+</highlight> 学习者，今天就开始你的流利之旅。",
 		"features": {
 			"conversations": "无限次 AI 对话和角色扮演",
@@ -354,7 +354,42 @@
 		"perMonth": "/月",
 		"startTrial": "开始7天免费试用",
 		"legal": "继续即表示你同意我们的 <terms>服务条款</terms>、<privacy>隐私政策</privacy> 和 <refund>退款与取消政策</refund>。",
-		"subscriptionSuccess": "订阅成功"
+		"subscriptionSuccess": "订阅成功",
+		"cancelAnytime": "可随时取消。",
+		"trialCallout": "先免费试用 7 天，可随时取消。",
+		"unavailable": "暂时无法获取价格。",
+		"retry": "重试",
+		"checkout": "前往付款",
+		"threeMonths": "3 个月",
+		"billedMonthly": "按月付款",
+		"perMonthShort": "/月",
+		"secureCheckout": "通过 Paddle 安全付款",
+		"close": "关闭",
+		"billedYearly": "每年 {{price}}",
+		"billedYearlyDiscounted": "每年 <old>{{originalPrice}}</old> {{price}}",
+		"billedThreeMonths": "每 3 个月 {{price}}",
+		"billedThreeMonthsDiscounted": "每 3 个月 <old>{{originalPrice}}</old> {{price}}",
+		"billedMonthlyDiscounted": "每月 <old>{{originalPrice}}</old> {{price}}",
+		"trialBilling": {
+			"yearly": "今天支付 <bold>{{todayPrice}}</bold>，可使用 {{days}} 天，<bold>{{date}}</bold> 支付 <bold>{{price}}</bold>，之后每年续订。",
+			"three_months": "今天支付 <bold>{{todayPrice}}</bold>，可使用 {{days}} 天，<bold>{{date}}</bold> 支付 <bold>{{price}}</bold>，之后每 3 个月续订。",
+			"monthly": "今天支付 <bold>{{todayPrice}}</bold>，可使用 {{days}} 天，<bold>{{date}}</bold> 支付 <bold>{{price}}</bold>，之后每月续订。"
+		},
+		"trialBillingOnce": {
+			"yearly": "今天支付 <bold>{{todayPrice}}</bold>，可使用 {{days}} 天，<bold>{{date}}</bold> 支付 <bold>{{price}}</bold>（之后恢复原价每年 {{regularPrice}}）。",
+			"three_months": "今天支付 <bold>{{todayPrice}}</bold>，可使用 {{days}} 天，<bold>{{date}}</bold> 支付 <bold>{{price}}</bold>（之后恢复原价每 3 个月 {{regularPrice}}）。",
+			"monthly": "今天支付 <bold>{{todayPrice}}</bold>，可使用 {{days}} 天，<bold>{{date}}</bold> 支付 <bold>{{price}}</bold>（之后恢复原价每月 {{regularPrice}}）。"
+		},
+		"trialBillingLimited": {
+			"yearly": "今天支付 <bold>{{todayPrice}}</bold>，可使用 {{days}} 天，<bold>{{date}}</bold> 支付 <bold>{{price}}</bold>，此价格持续 {{cycles}} 个计费周期（之后恢复原价每年 {{regularPrice}}）。",
+			"three_months": "今天支付 <bold>{{todayPrice}}</bold>，可使用 {{days}} 天，<bold>{{date}}</bold> 支付 <bold>{{price}}</bold>，此价格持续 {{cycles}} 个计费周期（之后恢复原价每 3 个月 {{regularPrice}}）。",
+			"monthly": "今天支付 <bold>{{todayPrice}}</bold>，可使用 {{days}} 天，<bold>{{date}}</bold> 支付 <bold>{{price}}</bold>，此价格持续 {{cycles}} 个计费周期（之后恢复原价每月 {{regularPrice}}）。"
+		},
+		"discount": {
+			"percentOff": "-{{percent}}%",
+			"amountOff": "-{{amount}}",
+			"renewal_other": "{{count}} 个计费周期后，将以 {{price}} 续订。"
+		}
 	},
 	"pronunciation": {
 		"title": "发音练习",
@@ -577,7 +612,11 @@
 			"emma": "温暖，善于鼓励",
 			"jack": "轻松日常聊天",
 			"priya": "耐心，讲解清晰",
-			"leo": "职场与面试辅导"
+			"leo": "职场与面试辅导",
+			"maya": "旅行与文化向导",
+			"marcus": "活力口语教练",
+			"chloe": "日常表达与影视音乐",
+			"david": "清晰发音教练"
 		},
 		"chooseTutor": "选择您的导师",
 		"hearVoice": "收听{{name}}的声音",

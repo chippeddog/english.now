@@ -1,247 +1,171 @@
 {
-  "steps": {
-    "welcome": "ようこそ",
-    "nativeLanguage": "母国語",
-    "level": "あなたのレベル",
-    "goal": "あなたの目標",
-    "time": "毎日の時間",
-    "focus": "重点分野",
-    "plan": "あなたのプラン",
-    "paywall": "始める",
-    "interests": "興味"
-  },
-  "welcome": {
-    "title": "スマートな方法で英語を学ぶ",
-    "titleHighlight": "スマートな方法",
-    "subtitle": "AIで英語を練習し、語彙を増やし、文法をマスターしましょう - すべてあなたに合わせてパーソナライズされています。",
-    "features": {
-      "conversations": "AIによる会話",
-      "personalizedPath": "パーソナライズされた学習経路",
-      "trackProgress": "進捗を追跡"
-    },
-    "greeting": "ようこそ、{{name}}さん",
-    "estimate": "パーソナライズに約1分かかります",
-    "cta": "プランをパーソナライズする",
-    "skip": "イントロをスキップ",
-    "mascotLabel": "あなたの英語の仲間に挨拶しましょう",
-    "dialogue": {
-      "stepLabel": "{{total}}のうちのメッセージ{{current}}",
-      "greetWithName": "やあ、{{name}}さん！見てください、ここにいるのは誰でしょう — 英語の冒険を始めたことに大きな祝福を！",
-      "greetGeneric": "やあ！見てください、ここにいるのは誰でしょう — 英語の冒険を始めたことに大きな祝福を！",
-      "journey": "声に出して話し合い<talk />、アクセントを調整<mic />、役立つ単語を集める<book /> — 退屈な練習はゼロ！",
-      "encourage": "まず、あなたにぴったりのプランを作りましょう。最善を尽くしてください — 私が応援します！"
-    }
-  },
-  "nativeLanguage": {
-    "title": "あなたの母国語は何ですか？",
-    "subtitle": "翻訳や説明をパーソナライズするために使用します",
-    "searchPlaceholder": "言語を検索...",
-    "noLanguagesFound": "言語が見つかりません",
-    "clearSearch": "検索をクリア",
-    "suggested": "おすすめ"
-  },
-  "level": {
-    "title": "あなたの英語レベルは何ですか？",
-    "subtitle": "これにより、学習体験をパーソナライズできます",
-    "options": {
-      "beginner": {
-        "name": "初心者",
-        "description": "基本的な単語やフレーズを知っています"
-      },
-      "elementary": {
-        "name": "初級",
-        "description": "簡単な会話ができます"
-      },
-      "intermediate": {
-        "name": "中級",
-        "description": "さまざまなトピックについて話せます"
-      },
-      "upperIntermediate": {
-        "name": "中上級",
-        "description": "ほとんどの状況で快適に話せます"
-      },
-      "advanced": {
-        "name": "上級",
-        "description": "英語を完璧にしたい"
-      },
-      "upper-intermediate": {
-        "name": "中上級",
-        "description": "ほとんどの状況で快適です"
-      }
-    }
-  },
-  "goal": {
-    "title": "あなたの主な目標は何ですか？",
-    "subtitle": "あなたのニーズに合わせた学習経路を作成します",
-    "options": {
-      "career": {
-        "name": "キャリア成長",
-        "description": "より良い仕事の機会を得る"
-      },
-      "travel": {
-        "name": "旅行",
-        "description": "旅行中にコミュニケーションを取る"
-      },
-      "education": {
-        "name": "教育",
-        "description": "留学や試験に合格する"
-      },
-      "social": {
-        "name": "社交",
-        "description": "友達を作り、つながる"
-      },
-      "personal": {
-        "name": "自己成長",
-        "description": "自分を挑戦して学ぶ"
-      },
-      "content": {
-        "name": "エンターテインメント",
-        "description": "映画、本、音楽を楽しむ"
-      }
-    }
-  },
-  "time": {
-    "title": "毎日どのくらいの時間を練習できますか？",
-    "subtitle": "言語学習には継続性が重要です",
-    "options": {
-      "5": {
-        "name": "5分",
-        "description": "毎日の短時間練習"
-      },
-      "10": {
-        "name": "10分",
-        "description": "着実な進歩"
-      },
-      "15": {
-        "name": "15分",
-        "description": "着実な進歩"
-      },
-      "20": {
-        "name": "20分以上",
-        "description": "集中的な学習"
-      },
-      "30": {
-        "name": "30分",
-        "description": "本格的な学習"
-      },
-      "60": {
-        "name": "60分以上",
-        "description": "集中的な学習"
-      }
-    },
-    "recommended": "おすすめ",
-    "weeklyFormat": "週{{minutes}}分"
-  },
-  "focus": {
-    "title": "何に重点を置きたいですか？",
-    "subtitle": "該当するものをすべて選択してください — 後で変更できます",
-    "options": {
-      "speaking": "スピーキング",
-      "vocabulary": "語彙",
-      "grammar": "文法",
-      "pronunciation": "発音"
-    },
-    "selectedCount": "{{count}}選択済み",
-    "descriptions": {
-      "speaking": "リアルタイムAIロールプレイと日常会話",
-      "vocabulary": "役立つフレーズを保存し、間隔を空けて復習",
-      "grammar": "退屈な教科書の練習なしで文脈に沿った優しい修正",
-      "pronunciation": "音素レベルの明瞭さと自然なイントネーション"
-    }
-  },
-  "planSummary": {
-    "title": "あなたのパーソナルプランが準備できました！",
-    "subtitle": "あなたの好みに基づいて、カスタム学習経路を作成しました",
-    "profileTitle": "あなたの学習プロフィール",
-    "currentLevel": "現在のレベル",
-    "mainGoal": "主な目標",
-    "dailyPractice": "毎日の練習",
-    "focusAreas": "重点分野",
-    "all": "すべて",
-    "minutes": "分",
-    "projection": "{{time}}分/日で、約8週間で次のレベルに到達できます",
-    "startLearning": "学習を始める",
-    "nativeLanguage": "母国語",
-    "interests": "興味",
-    "edit": "編集",
-    "minutesPerDay": "1日{{time}}分",
-    "startNow": "コースを作成する"
-  },
-  "paywall": {
-    "title": "あなたの潜在能力を最大限に引き出す",
-    "subtitle": "毎日英語を上達させている何千人もの学習者に参加しましょう",
-    "learnersThisMonth": "今月の学習者",
-    "mostPopular": "最も人気",
-    "bestValue": "最高の価値",
-    "startTrial": "7日間の無料トライアルを開始",
-    "trialNote": "いつでもキャンセル可能。トライアルにはクレジットカードは不要です。",
-    "skipToLimited": "限定機能で続行",
-    "securePayment": "安全な支払い",
-    "moneyBack": "30日間の返金保証",
-    "cancelAnytime": "いつでもキャンセル可能",
-    "plans": {
-      "weekly": {
-        "name": "週ごと",
-        "period": "週"
-      },
-      "yearly": {
-        "name": "年ごと",
-        "period": "年"
-      },
-      "lifetime": {
-        "name": "生涯",
-        "period": "一度"
-      },
-      "free": {
-        "name": "無料",
-        "description": "リラックスしたペースでコア体験を試してください。"
-      },
-      "pro": {
-        "name": "プロ",
-        "description": "本物の流暢さを迅速に構築するために必要なすべて。"
-      }
-    },
-    "features": {
-      "unlimitedConversations": "無制限のAI会話",
-      "personalizedPath": "パーソナライズされた学習経路",
-      "progressTracking": "進捗追跡",
-      "save77": "77%節約",
-      "prioritySupport": "優先サポート",
-      "offlineAccess": "オフラインアクセス",
-      "payOnce": "一度支払えば永遠に所有",
-      "futureUpdates": "すべての将来の更新",
-      "premiumSupport": "プレミアムサポート",
-      "fullLessons": "レッスン全体へのアクセス"
-    },
-    "savePercent": "{{percent}}%節約",
-    "getStarted": "無料で続ける",
-    "monthly": "月額",
-    "yearly": "年額",
-    "billedYearly": "年額{{price}}で請求",
-    "billedMonthly": "月額で請求",
-    "freeForever": "永遠に無料、カードは不要"
-  },
-  "header": {
-    "stepOf": "{{total}}のうちのステップ{{current}}",
-    "backToPlan": "プランに戻る",
-    "signOut": "サインアウト"
-  },
-  "interests": {
-    "title": "話すのが好きなことは何ですか？",
-    "subtitle": "好きなトピックを選んで、練習会話がロボットのように感じないようにしましょう。",
-    "selectedCount": "{{count}}選択済み",
-    "hint": "少なくとも1つのトピックを選択してください",
-    "options": {
-      "technology": "テクノロジー",
-      "travel": "旅行",
-      "music": "音楽",
-      "movies": "映画 & テレビ",
-      "food": "食べ物 & 料理",
-      "fitness": "健康 & フィットネス",
-      "business": "ビジネス",
-      "art": "アート & デザイン",
-      "gaming": "ゲーム",
-      "books": "本 & 文学"
-    }
-  }
+	"header": {
+		"stepOf": "{{total}}のうちのステップ{{current}}",
+		"backToPlan": "プランに戻る",
+		"signOut": "サインアウト"
+	},
+	"saveError": "回答を保存できませんでした。接続を確認して、もう一度お試しください。",
+	"welcome": {
+		"title": "スマートな方法で英語を学ぶ",
+		"estimate": "約2分で終わります",
+		"cta": "プランをパーソナライズする",
+		"mascotLabel": "あなたの英語の仲間に挨拶しましょう",
+		"dialogue": {
+			"greetWithName": "やあ、{{name}}さん！見てください、ここにいるのは誰でしょう — 英語の冒険を始めたことに大きな祝福を！",
+			"greetGeneric": "やあ！見てください、ここにいるのは誰でしょう — 英語の冒険を始めたことに大きな祝福を！",
+			"encourage": "まず、あなたにぴったりのプランを作りましょう。最善を尽くしてください — 私が応援します！"
+		}
+	},
+	"nativeLanguage": {
+		"title": "あなたの母国語は何ですか？",
+		"subtitle": "翻訳や説明をパーソナライズするために使用します",
+		"suggested": "おすすめ"
+	},
+	"goal": {
+		"title": "あなたの主な目標は何ですか？",
+		"subtitle": "あなたのニーズに合わせた学習経路を作成します",
+		"options": {
+			"career": {
+				"name": "キャリア成長",
+				"description": "より良い仕事の機会を得る"
+			},
+			"travel": {
+				"name": "旅行",
+				"description": "旅行中にコミュニケーションを取る"
+			},
+			"education": {
+				"name": "教育",
+				"description": "留学や試験に合格する"
+			},
+			"social": {
+				"name": "社交",
+				"description": "友達を作り、つながる"
+			},
+			"personal": {
+				"name": "自己成長",
+				"description": "自分を挑戦して学ぶ"
+			},
+			"content": {
+				"name": "エンターテインメント",
+				"description": "映画、本、音楽を楽しむ"
+			}
+		}
+	},
+	"level": {
+		"title": "あなたの英語レベルは何ですか？",
+		"subtitle": "これにより、学習体験をパーソナライズできます",
+		"options": {
+			"beginner": {
+				"name": "初心者",
+				"description": "基本的な単語やフレーズを知っています"
+			},
+			"elementary": {
+				"name": "初級",
+				"description": "簡単な会話ができます"
+			},
+			"intermediate": {
+				"name": "中級",
+				"description": "さまざまなトピックについて話せます"
+			},
+			"advanced": {
+				"name": "上級",
+				"description": "英語を完璧にしたい"
+			},
+			"upper-intermediate": {
+				"name": "中上級",
+				"description": "ほとんどの状況で快適です"
+			}
+		}
+	},
+	"talk": {
+		"title": "初日から話せます",
+		"subtitle": "間違えても大丈夫。チューターがより良い言い方を教えてくれるので、そのまま話し続けられます。",
+		"better": "こう言ってみましょう"
+	},
+	"interests": {
+		"title": "話すのが好きなことは何ですか？",
+		"subtitle": "好きなトピックを選んで、練習会話がロボットのように感じないようにしましょう。",
+		"options": {
+			"technology": "テクノロジー",
+			"travel": "旅行",
+			"music": "音楽",
+			"movies": "映画 & テレビ",
+			"food": "食べ物 & 料理",
+			"fitness": "健康 & フィットネス",
+			"business": "ビジネス",
+			"art": "アート & デザイン",
+			"gaming": "ゲーム",
+			"books": "本 & 文学"
+		}
+	},
+	"time": {
+		"title": "毎日どのくらいの時間を練習できますか？",
+		"subtitle": "言語学習には継続性が重要です",
+		"recommended": "おすすめ",
+		"options": {
+			"5": {
+				"name": "5分",
+				"description": "毎日の短時間練習"
+			},
+			"10": {
+				"name": "10分",
+				"description": "着実な進歩"
+			},
+			"15": {
+				"name": "15分",
+				"description": "着実な進歩"
+			},
+			"20": {
+				"name": "20分以上",
+				"description": "集中的な学習"
+			}
+		}
+	},
+	"day": {
+		"title": "毎日の予定に無理なく入ります",
+		"note": "たったの{{time}}。空いた時間にどうぞ。",
+		"events": {
+			"meeting": "チーム会議",
+			"focus": "集中時間",
+			"lunch": "ランチ",
+			"errands": "用事",
+			"gym": "ジム"
+		}
+	},
+	"focus": {
+		"title": "何に重点を置きたいですか？",
+		"subtitle": "該当するものをすべて選択してください — 後で変更できます",
+		"options": {
+			"speaking": "スピーキング",
+			"vocabulary": "語彙",
+			"grammar": "文法",
+			"pronunciation": "発音"
+		},
+		"descriptions": {
+			"speaking": "リアルタイムAIロールプレイと日常会話",
+			"vocabulary": "役立つフレーズを保存し、間隔を空けて復習",
+			"grammar": "退屈な教科書の練習なしで文脈に沿った優しい修正",
+			"pronunciation": "音素レベルの明瞭さと自然なイントネーション"
+		}
+	},
+	"growth": {
+		"title": "小さな積み重ねが力になります",
+		"total": "英語{{time}}",
+		"basis": "{{weeks}}、1日{{time}}の場合"
+	},
+	"tutor": {
+		"title": "最初に誰と話しますか？",
+		"subtitle": "声を聞いてみましょう。チューターはいつでも変更できます。"
+	},
+	"plan": {
+		"title": "プランができました",
+		"pace": "{{name}}と1日{{time}}",
+		"unit": "最初のユニット：",
+		"answers": "あなたの回答から作成しました。タップすると変更できます。",
+		"start": "学習を始める"
+	},
+	"paywall": {
+		"getStarted": "無料で続ける",
+		"freeLimits": "最初のユニットは無料、その後は1日1レッスンとAI練習が週3回"
+	}
 }

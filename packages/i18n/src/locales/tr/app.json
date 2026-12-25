@@ -337,7 +337,7 @@
 	},
 	"upgrade": {
 		"pro": "PRO",
-		"title": "Pro'ya Yükselt",
+		"title": "Pro ile sınırsız İngilizce pratiği",
 		"description": "<highlight>{{count}}+</highlight> öğrenciye katılın ve akıcılık yolculuğunuza bugün başlayın.",
 		"features": {
 			"conversations": "Yapay zekâyla sınırsız sohbet ve rol yapma",
@@ -354,7 +354,43 @@
 		"perMonth": "/ay",
 		"startTrial": "7 Günlük Ücretsiz Deneme Başlat",
 		"legal": "Devam ederek, <terms>Hizmet Şartlarımızı</terms>, <privacy>Gizlilik</privacy> ve <refund>İade ve İptal Politikamızı</refund> kabul etmiş olursunuz.",
-		"subscriptionSuccess": "Abonelik başarılı"
+		"subscriptionSuccess": "Abonelik başarılı",
+		"cancelAnytime": "İstediğin zaman iptal et.",
+		"trialCallout": "7 gün ücretsiz başla. İstediğin zaman iptal et.",
+		"unavailable": "Fiyatlar geçici olarak kullanılamıyor.",
+		"retry": "Tekrar dene",
+		"checkout": "Ödemeye geç",
+		"threeMonths": "3 ay",
+		"billedMonthly": "Aylık ödeme",
+		"perMonthShort": "/ay",
+		"secureCheckout": "Paddle ile güvenli ödeme",
+		"close": "Kapat",
+		"billedYearly": "Yılda bir {{price}}",
+		"billedYearlyDiscounted": "Yılda bir <old>{{originalPrice}}</old> {{price}}",
+		"billedThreeMonths": "3 ayda bir {{price}}",
+		"billedThreeMonthsDiscounted": "3 ayda bir <old>{{originalPrice}}</old> {{price}}",
+		"billedMonthlyDiscounted": "Ayda bir <old>{{originalPrice}}</old> {{price}}",
+		"trialBilling": {
+			"yearly": "Bugün {{days}} gün için <bold>{{todayPrice}}</bold>, <bold>{{date}}</bold> tarihinde <bold>{{price}}</bold> ödersin ve sonra her yıl yenilenir.",
+			"three_months": "Bugün {{days}} gün için <bold>{{todayPrice}}</bold>, <bold>{{date}}</bold> tarihinde <bold>{{price}}</bold> ödersin ve sonra 3 ayda bir yenilenir.",
+			"monthly": "Bugün {{days}} gün için <bold>{{todayPrice}}</bold>, <bold>{{date}}</bold> tarihinde <bold>{{price}}</bold> ödersin ve sonra her ay yenilenir."
+		},
+		"trialBillingOnce": {
+			"yearly": "Bugün {{days}} gün için <bold>{{todayPrice}}</bold>, <bold>{{date}}</bold> tarihinde <bold>{{price}}</bold> ödersin (sonrasında normal fiyat yılda {{regularPrice}}).",
+			"three_months": "Bugün {{days}} gün için <bold>{{todayPrice}}</bold>, <bold>{{date}}</bold> tarihinde <bold>{{price}}</bold> ödersin (sonrasında normal fiyat 3 ayda {{regularPrice}}).",
+			"monthly": "Bugün {{days}} gün için <bold>{{todayPrice}}</bold>, <bold>{{date}}</bold> tarihinde <bold>{{price}}</bold> ödersin (sonrasında normal fiyat ayda {{regularPrice}})."
+		},
+		"trialBillingLimited": {
+			"yearly": "Bugün {{days}} gün için <bold>{{todayPrice}}</bold>, <bold>{{date}}</bold> tarihinde <bold>{{price}}</bold> ödersin, bu fiyat {{cycles}} dönem geçerlidir (sonrasında normal fiyat yılda {{regularPrice}}).",
+			"three_months": "Bugün {{days}} gün için <bold>{{todayPrice}}</bold>, <bold>{{date}}</bold> tarihinde <bold>{{price}}</bold> ödersin, bu fiyat {{cycles}} dönem geçerlidir (sonrasında normal fiyat 3 ayda {{regularPrice}}).",
+			"monthly": "Bugün {{days}} gün için <bold>{{todayPrice}}</bold>, <bold>{{date}}</bold> tarihinde <bold>{{price}}</bold> ödersin, bu fiyat {{cycles}} dönem geçerlidir (sonrasında normal fiyat ayda {{regularPrice}})."
+		},
+		"discount": {
+			"percentOff": "-{{percent}}%",
+			"amountOff": "-{{amount}}",
+			"renewal_one": "İlk faturalama döneminden sonra {{price}} ile yenilenir.",
+			"renewal_other": "{{count}} faturalama döneminden sonra {{price}} ile yenilenir."
+		}
 	},
 	"pronunciation": {
 		"title": "Telaffuz Pratiği",
@@ -577,7 +613,11 @@
 			"emma": "Samimi ve teşvik edici",
 			"jack": "Günlük sohbetler",
 			"priya": "Sabırlı ve anlaşılır",
-			"leo": "İş ve mülakat koçu"
+			"leo": "İş ve mülakat koçu",
+			"maya": "Seyahat ve kültür rehberi",
+			"marcus": "Enerjik konuşma koçu",
+			"chloe": "Günlük dil ve medya",
+			"david": "Net telaffuz koçu"
 		},
 		"chooseTutor": "Eğitmenini seç",
 		"hearVoice": "Sesi dinle: {{name}}",

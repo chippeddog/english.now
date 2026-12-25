@@ -337,7 +337,7 @@
 	},
 	"upgrade": {
 		"pro": "PRO",
-		"title": "Passer à Pro",
+		"title": "L'anglais sans limites avec Pro",
 		"description": "Rejoignez <highlight>{{count}}+</highlight> apprenants et commencez votre voyage vers la maîtrise aujourd'hui.",
 		"features": {
 			"conversations": "Conversations et jeux de rôle illimités avec l’IA",
@@ -354,7 +354,43 @@
 		"perMonth": "/mois",
 		"startTrial": "Commencez l'essai gratuit de 7 jours",
 		"legal": "En continuant, vous acceptez nos <terms>Conditions d'utilisation</terms>, <privacy>Confidentialité</privacy> et <refund>Politique de remboursement et d'annulation</refund>.",
-		"subscriptionSuccess": "Abonnement réussi"
+		"subscriptionSuccess": "Abonnement réussi",
+		"cancelAnytime": "Annulez à tout moment.",
+		"trialCallout": "Commencez par 7 jours gratuits. Annulez à tout moment.",
+		"unavailable": "Les prix sont momentanément indisponibles.",
+		"retry": "Réessayer",
+		"checkout": "Passer au paiement",
+		"threeMonths": "3 mois",
+		"billedMonthly": "Paiement mensuel",
+		"perMonthShort": "/mois",
+		"secureCheckout": "Paiement sécurisé via Paddle",
+		"close": "Fermer",
+		"billedYearly": "{{price}} par an",
+		"billedYearlyDiscounted": "<old>{{originalPrice}}</old> {{price}} par an",
+		"billedThreeMonths": "{{price}} tous les 3 mois",
+		"billedThreeMonthsDiscounted": "<old>{{originalPrice}}</old> {{price}} tous les 3 mois",
+		"billedMonthlyDiscounted": "<old>{{originalPrice}}</old> {{price}} par mois",
+		"trialBilling": {
+			"yearly": "Vous payez <bold>{{todayPrice}}</bold> aujourd'hui pour {{days}} jours, puis <bold>{{price}}</bold> le <bold>{{date}}</bold> et chaque année ensuite.",
+			"three_months": "Vous payez <bold>{{todayPrice}}</bold> aujourd'hui pour {{days}} jours, puis <bold>{{price}}</bold> le <bold>{{date}}</bold> et tous les 3 mois ensuite.",
+			"monthly": "Vous payez <bold>{{todayPrice}}</bold> aujourd'hui pour {{days}} jours, puis <bold>{{price}}</bold> le <bold>{{date}}</bold> et chaque mois ensuite."
+		},
+		"trialBillingOnce": {
+			"yearly": "Vous payez <bold>{{todayPrice}}</bold> aujourd'hui pour {{days}} jours, puis <bold>{{price}}</bold> le <bold>{{date}}</bold> (ensuite, tarif normal de {{regularPrice}} par an).",
+			"three_months": "Vous payez <bold>{{todayPrice}}</bold> aujourd'hui pour {{days}} jours, puis <bold>{{price}}</bold> le <bold>{{date}}</bold> (ensuite, tarif normal de {{regularPrice}} tous les 3 mois).",
+			"monthly": "Vous payez <bold>{{todayPrice}}</bold> aujourd'hui pour {{days}} jours, puis <bold>{{price}}</bold> le <bold>{{date}}</bold> (ensuite, tarif normal de {{regularPrice}} par mois)."
+		},
+		"trialBillingLimited": {
+			"yearly": "Vous payez <bold>{{todayPrice}}</bold> aujourd'hui pour {{days}} jours, puis <bold>{{price}}</bold> le <bold>{{date}}</bold> pendant {{cycles}} périodes (ensuite, tarif normal de {{regularPrice}} par an).",
+			"three_months": "Vous payez <bold>{{todayPrice}}</bold> aujourd'hui pour {{days}} jours, puis <bold>{{price}}</bold> le <bold>{{date}}</bold> pendant {{cycles}} périodes (ensuite, tarif normal de {{regularPrice}} tous les 3 mois).",
+			"monthly": "Vous payez <bold>{{todayPrice}}</bold> aujourd'hui pour {{days}} jours, puis <bold>{{price}}</bold> le <bold>{{date}}</bold> pendant {{cycles}} périodes (ensuite, tarif normal de {{regularPrice}} par mois)."
+		},
+		"discount": {
+			"percentOff": "-{{percent}}%",
+			"amountOff": "-{{amount}}",
+			"renewal_one": "Après la première période, renouvellement à {{price}}.",
+			"renewal_other": "Après {{count}} périodes, renouvellement à {{price}}."
+		}
 	},
 	"pronunciation": {
 		"title": "Pratique de la prononciation",
@@ -577,7 +613,11 @@
 			"emma": "Chaleureuse et encourageante",
 			"jack": "Discussions du quotidien",
 			"priya": "Patiente et claire",
-			"leo": "Travail et entretiens"
+			"leo": "Travail et entretiens",
+			"maya": "Voyages et culture",
+			"marcus": "Coach dynamique à l’oral",
+			"chloe": "Langage courant et médias",
+			"david": "Coach de prononciation"
 		},
 		"chooseTutor": "Choisissez votre tuteur",
 		"hearVoice": "Écouter la voix : {{name}}",

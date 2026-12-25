@@ -337,7 +337,7 @@
 	},
 	"upgrade": {
 		"pro": "PRO",
-		"title": "Atualize para Pro",
+		"title": "Inglês sem limites com o Pro",
 		"description": "Junte-se a <highlight>{{count}}+</highlight> aprendizes e comece sua jornada para a fluência hoje.",
 		"features": {
 			"conversations": "Conversas e simulações ilimitadas com IA",
@@ -354,7 +354,43 @@
 		"perMonth": "/mês",
 		"startTrial": "Iniciar Teste Gratuito de 7 Dias",
 		"legal": "Ao continuar, você concorda com nossos <terms>Termos de Serviço</terms>, <privacy>Privacidade</privacy> e <refund>Política de Reembolso e Cancelamento</refund>.",
-		"subscriptionSuccess": "Assinatura realizada com sucesso"
+		"subscriptionSuccess": "Assinatura realizada com sucesso",
+		"cancelAnytime": "Cancele quando quiser.",
+		"trialCallout": "Comece com 7 dias grátis. Cancele quando quiser.",
+		"unavailable": "Os preços estão temporariamente indisponíveis.",
+		"retry": "Tentar de novo",
+		"checkout": "Ir para o pagamento",
+		"threeMonths": "3 meses",
+		"billedMonthly": "Cobrança mensal",
+		"perMonthShort": "/mês",
+		"secureCheckout": "Pagamento seguro via Paddle",
+		"close": "Fechar",
+		"billedYearly": "{{price}} por ano",
+		"billedYearlyDiscounted": "<old>{{originalPrice}}</old> {{price}} por ano",
+		"billedThreeMonths": "{{price}} a cada 3 meses",
+		"billedThreeMonthsDiscounted": "<old>{{originalPrice}}</old> {{price}} a cada 3 meses",
+		"billedMonthlyDiscounted": "<old>{{originalPrice}}</old> {{price}} por mês",
+		"trialBilling": {
+			"yearly": "Você paga <bold>{{todayPrice}}</bold> hoje por {{days}} dias e depois <bold>{{price}}</bold> em <bold>{{date}}</bold> e a cada ano seguinte.",
+			"three_months": "Você paga <bold>{{todayPrice}}</bold> hoje por {{days}} dias e depois <bold>{{price}}</bold> em <bold>{{date}}</bold> e a cada 3 meses seguintes.",
+			"monthly": "Você paga <bold>{{todayPrice}}</bold> hoje por {{days}} dias e depois <bold>{{price}}</bold> em <bold>{{date}}</bold> e a cada mês seguinte."
+		},
+		"trialBillingOnce": {
+			"yearly": "Você paga <bold>{{todayPrice}}</bold> hoje por {{days}} dias e depois <bold>{{price}}</bold> em <bold>{{date}}</bold> (depois, preço normal de {{regularPrice}} por ano).",
+			"three_months": "Você paga <bold>{{todayPrice}}</bold> hoje por {{days}} dias e depois <bold>{{price}}</bold> em <bold>{{date}}</bold> (depois, preço normal de {{regularPrice}} a cada 3 meses).",
+			"monthly": "Você paga <bold>{{todayPrice}}</bold> hoje por {{days}} dias e depois <bold>{{price}}</bold> em <bold>{{date}}</bold> (depois, preço normal de {{regularPrice}} por mês)."
+		},
+		"trialBillingLimited": {
+			"yearly": "Você paga <bold>{{todayPrice}}</bold> hoje por {{days}} dias e depois <bold>{{price}}</bold> em <bold>{{date}}</bold> por {{cycles}} períodos (depois, preço normal de {{regularPrice}} por ano).",
+			"three_months": "Você paga <bold>{{todayPrice}}</bold> hoje por {{days}} dias e depois <bold>{{price}}</bold> em <bold>{{date}}</bold> por {{cycles}} períodos (depois, preço normal de {{regularPrice}} a cada 3 meses).",
+			"monthly": "Você paga <bold>{{todayPrice}}</bold> hoje por {{days}} dias e depois <bold>{{price}}</bold> em <bold>{{date}}</bold> por {{cycles}} períodos (depois, preço normal de {{regularPrice}} por mês)."
+		},
+		"discount": {
+			"percentOff": "-{{percent}}%",
+			"amountOff": "-{{amount}}",
+			"renewal_one": "Após o primeiro período, renova por {{price}}.",
+			"renewal_other": "Após {{count}} períodos, renova por {{price}}."
+		}
 	},
 	"pronunciation": {
 		"title": "Prática de Pronúncia",
@@ -577,7 +613,11 @@
 			"emma": "Acolhedora e motivadora",
 			"jack": "Bate-papo do dia a dia",
 			"priya": "Paciente e clara",
-			"leo": "Trabalho e entrevistas"
+			"leo": "Trabalho e entrevistas",
+			"maya": "Viagens e cultura",
+			"marcus": "Coach animado de conversação",
+			"chloe": "Gírias e cultura pop",
+			"david": "Coach de pronúncia clara"
 		},
 		"chooseTutor": "Escolha seu tutor",
 		"hearVoice": "Ouvir a voz de {{name}}",

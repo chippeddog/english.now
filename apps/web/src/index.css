@@ -7,6 +7,13 @@
 @import "@fontsource-variable/geist-mono";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* Small laptop windows and phones, where a step has to stay in one view. */
+@custom-variant short {
+	@media (max-height: 47.5rem) {
+		/* biome-ignore lint/suspicious/noUnknownAtRules: Tailwind variant syntax */
+		@slot;
+	}
+}
 
 :root {
 	--font-geist: "Geist Variable", sans-serif;
@@ -107,9 +114,7 @@
 html,
 body {
 	@apply bg-white dark:bg-neutral-900;
-	@media (prefers-color-scheme: light) {
-		color-scheme: light;
-	}
+	color-scheme: light;
 }
 
 :root {
