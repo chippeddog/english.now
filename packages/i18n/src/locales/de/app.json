@@ -200,7 +200,18 @@
 			}
 		},
 		"add": {
-			"alreadySaved": "Bereits in deinem Wortschatz"
+			"title": "Zum Wortschatz hinzufügen",
+			"description": "Schreib es auf Englisch oder in deiner Sprache. Wir ergänzen Bedeutung, Übersetzung und Aussprache.",
+			"label": "Wort oder Ausdruck",
+			"placeholder": "z. B. resilient oder break a leg",
+			"invalid": "Das haben wir auf Englisch nicht erkannt. Prüfe die Schreibweise und versuche es erneut.",
+			"didYouMean": "Meintest du „{{text}}“?",
+			"acceptSuggestion": "Ja, hinzufügen",
+			"cancel": "Abbrechen",
+			"submit": "Hinzufügen",
+			"added": "„{{text}}“ hinzugefügt",
+			"alreadySaved": "Bereits in deinem Wortschatz",
+			"error": "Speichern fehlgeschlagen. Bitte versuche es erneut."
 		},
 		"detail": {
 			"listen": "„{{text}}“ anhören",
@@ -216,6 +227,10 @@
 			"cancel": "Abbrechen",
 			"delete": "Löschen",
 			"edit": "Bearbeiten"
+		},
+		"empty": {
+			"add": "Wort oder Ausdruck hinzufügen",
+			"addQuery": "„{{query}}“ hinzufügen"
 		}
 	},
 	"settings": {

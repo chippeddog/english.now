@@ -8,7 +8,6 @@ import {
 	phraseTranslation,
 	sql,
 	userPhrase,
-	userProfile,
 	userWord,
 	vocabularyList,
 	word,
@@ -29,21 +28,33 @@ import {
 	isVocabularyItemDue,
 } from "../services/sm-2";
 import {
-	ensurePhraseTranslation,
-	ensureWordTranslation,
-	getOrCreatePhrase,
-	getOrCreateWord,
-	validateEnglishPhrase,
-	validateEnglishWord,
+	addVocabularyItem,
+	getUserLanguage,
+	getWordDetails,
+	vocabularyText,
 } from "../services/vocabulary-catalog";
 
-async function getUserLanguage(userId: string): Promise<string> {
-	const [profile] = await db
-		.select({ nativeLanguage: userProfile.nativeLanguage })
-		.from(userProfile)
-		.where(eq(userProfile.userId, userId))
-		.limit(1);
-	return profile?.nativeLanguage ?? "uk";
+const addSource = z
+	.enum(["manual", "lesson", "chat", "explore"])
+	.default("manual");
+
+// Every add can reach the dictionary, so all three endpoints are limited. An
+// Explore set sends ten at a time.
+const addProcedure = rateLimitedProcedure(60, 60_000);
+
+// Installed apps from before `add` send the kind themselves and expect an
+// error for text that is not English.
+async function addForOlderClient(
+	input: Parameters<typeof addVocabularyItem>[0],
+) {
+	const result = await addVocabularyItem(input);
+	if (result.status === "rejected") {
+		throw new TRPCError({
+			code: "BAD_REQUEST",
+			message: "Please enter a valid English word or phrase.",
+		});
+	}
+	return { id: result.id };
 }
 
 type VocabularyTable = typeof userWord | typeof userPhrase;
@@ -289,94 +300,32 @@ export const vocabularyRouter = router({
 			}),
 		)
 		.query(async ({ ctx, input }) => {
-			const userId = ctx.session.user.id;
-			const isEnglish = await validateEnglishWord(input.word);
-
-			if (!isEnglish) {
+			const language = await getUserLanguage(ctx.session.user.id);
+			const details = await getWordDetails(input.word, language);
+			if (!details) {
 				throw new TRPCError({
 					code: "BAD_REQUEST",
 					message: "Please choose a valid English word.",
 				});
 			}
-
-			const language = await getUserLanguage(userId);
-			const wordId = await getOrCreateWord(input.word);
-			await ensureWordTranslation(wordId, language);
-
-			const [details] = await db
-				.select({
-					id: word.id,
-					lemma: word.lemma,
-					ipa: word.ipa,
-					audioUrl: word.audioUrl,
-					partOfSpeech: word.partOfSpeech,
-					definition: word.definition,
-					exampleSentence: word.exampleSentence,
-					level: word.level,
-					translation: wordTranslation.translation,
-				})
-				.from(word)
-				.leftJoin(
-					wordTranslation,
-					and(
-						eq(wordTranslation.wordId, word.id),
-						eq(wordTranslation.language, language),
-					),
-				)
-				.where(eq(word.id, wordId))
-				.limit(1);
-
-			if (!details) {
-				throw new TRPCError({
-					code: "NOT_FOUND",
-					message: "Word details were not found.",
-				});
-			}
-
-			return {
-				...details,
-				language,
-			};
+			return { ...details, language };
 		}),
 
-	addWord: protectedProcedure
-		.input(
-			z.object({
-				word: z.string().min(1),
-				source: z
-					.enum(["manual", "lesson", "chat", "explore"])
-					.default("manual"),
+	add: addProcedure
+		.input(z.object({ text: vocabularyText, source: addSource }))
+		.mutation(({ ctx, input }) =>
+			addVocabularyItem({ userId: ctx.session.user.id, ...input }),
+		),
+
+	addWord: addProcedure
+		.input(z.object({ word: vocabularyText, source: addSource }))
+		.mutation(({ ctx, input }) =>
+			addForOlderClient({
+				userId: ctx.session.user.id,
+				text: input.word,
+				source: input.source,
 			}),
-		)
-		.mutation(async ({ ctx, input }) => {
-			const userId = ctx.session.user.id;
-			const isEnglish = await validateEnglishWord(input.word);
-			if (!isEnglish) {
-				throw new TRPCError({
-					code: "BAD_REQUEST",
-					message: "Please enter a valid English word.",
-				});
-			}
-
-			const language = await getUserLanguage(userId);
-
-			const wordId = await getOrCreateWord(input.word);
-			await ensureWordTranslation(wordId, language);
-
-			const id = crypto.randomUUID();
-			await db
-				.insert(userWord)
-				.values({
-					id,
-					userId,
-					wordId,
-					mastery: "new",
-					source: input.source,
-				})
-				.onConflictDoNothing();
-
-			return { id, wordId };
-		}),
+		),
 
 	removeWord: protectedProcedure
 		.input(z.object({ userWordId: z.string() }))
@@ -541,44 +490,15 @@ export const vocabularyRouter = router({
 			}));
 		}),
 
-	addPhrase: protectedProcedure
-		.input(
-			z.object({
-				phrase: z.string().min(1),
-				source: z
-					.enum(["manual", "lesson", "chat", "explore"])
-					.default("manual"),
+	addPhrase: addProcedure
+		.input(z.object({ phrase: vocabularyText, source: addSource }))
+		.mutation(({ ctx, input }) =>
+			addForOlderClient({
+				userId: ctx.session.user.id,
+				text: input.phrase,
+				source: input.source,
 			}),
-		)
-		.mutation(async ({ ctx, input }) => {
-			const userId = ctx.session.user.id;
-			const isEnglish = await validateEnglishPhrase(input.phrase);
-			if (!isEnglish) {
-				throw new TRPCError({
-					code: "BAD_REQUEST",
-					message: "Please enter a valid English phrase.",
-				});
-			}
-
-			const language = await getUserLanguage(userId);
-
-			const phraseId = await getOrCreatePhrase(input.phrase);
-			await ensurePhraseTranslation(phraseId, language);
-
-			const id = crypto.randomUUID();
-			await db
-				.insert(userPhrase)
-				.values({
-					id,
-					userId,
-					phraseId,
-					mastery: "new",
-					source: input.source,
-				})
-				.onConflictDoNothing();
-
-			return { id, phraseId };
-		}),
+		),
 
 	removePhrase: protectedProcedure
 		.input(z.object({ userPhraseId: z.string() }))

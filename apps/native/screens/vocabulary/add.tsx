@@ -1,75 +1,45 @@
-import { Ionicons } from "@expo/vector-icons";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Text, TextInput, View } from "react-native";
+import { Pressable, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "@/components/ui/button";
 import { useThemeColors } from "@/lib/theme";
 import { showMessage } from "@/lib/toast";
 import { trpc } from "@/lib/trpc";
-import {
-	invalidateVocabulary,
-	useVocabulary,
-} from "@/screens/vocabulary/use-vocabulary";
-
-function handleSaveError(error: { message: string }) {
-	showMessage(
-		"Couldn't save that",
-		error.message || "Check the spelling and try again.",
-	);
-}
+import { invalidateVocabulary } from "@/screens/vocabulary/use-vocabulary";
 
 export function AddVocabularySheet() {
 	const router = useRouter();
 	const insets = useSafeAreaInsets();
 	const colors = useThemeColors();
 	const [draft, setDraft] = useState("");
-	const vocabulary = useVocabulary();
 
-	const onSuccess = () => {
-		void invalidateVocabulary();
-		router.back();
-	};
-	const addWord = useMutation(
-		trpc.vocabulary.addWord.mutationOptions({
-			onSuccess,
-			onError: handleSaveError,
+	const add = useMutation(
+		trpc.vocabulary.add.mutationOptions({
+			onSuccess: (result) => {
+				if (result.status === "rejected") return;
+				if (result.status === "already_saved") {
+					showMessage(
+						"Already saved",
+						`“${result.text}” is already in your vocabulary.`,
+					);
+					return;
+				}
+				void invalidateVocabulary();
+				router.back();
+			},
+			onError: () => {
+				showMessage("Couldn't save that", "Please try again.");
+			},
 		}),
 	);
-	const addPhrase = useMutation(
-		trpc.vocabulary.addPhrase.mutationOptions({
-			onSuccess,
-			onError: handleSaveError,
-		}),
-	);
+	const rejected = add.data?.status === "rejected" ? add.data : null;
+	const suggestion = rejected?.suggestion;
 
-	const value = draft.trim().replace(/\s+/g, " ");
-	const isPhrase = value.includes(" ");
-	const noun = isPhrase ? "phrase" : "word";
-	const isSaving = addWord.isPending || addPhrase.isPending;
-
-	const handleAdd = () => {
-		if (!value || isSaving) return;
-
-		const existing = isPhrase ? vocabulary.phrases : vocabulary.words;
-		if (
-			existing.some(
-				(entry) => entry.title.toLowerCase() === value.toLowerCase(),
-			)
-		) {
-			showMessage(
-				"Already saved",
-				`That ${noun} is already in your vocabulary.`,
-			);
-			return;
-		}
-
-		if (isPhrase) {
-			addPhrase.mutate({ phrase: value, source: "manual" });
-			return;
-		}
-		addWord.mutate({ word: value, source: "manual" });
+	const handleAdd = (text: string) => {
+		if (!text.trim() || add.isPending) return;
+		add.mutate({ text, source: "manual" });
 	};
 
 	return (
@@ -84,45 +54,63 @@ export function AddVocabularySheet() {
 				Add to vocabulary
 			</Text>
 			<Text className="mt-1 mb-6 text-center text-ink-muted text-sm">
-				We'll fill in the translation and an example.
+				Type it in English or in your language. We'll add the meaning,
+				translation, and an example.
 			</Text>
 
 			<TextInput
 				value={draft}
-				onChangeText={setDraft}
-				onSubmitEditing={handleAdd}
-				placeholder="Type an English word or phrase"
+				onChangeText={(text) => {
+					if (!add.isIdle) add.reset();
+					setDraft(text);
+				}}
+				onSubmitEditing={() => handleAdd(draft)}
+				placeholder="Word or phrase"
 				placeholderTextColor={colors.inkFaint}
 				autoFocus
 				autoCapitalize="none"
 				autoCorrect={false}
+				maxLength={300}
 				returnKeyType="done"
 				submitBehavior="submit"
-				editable={!isSaving}
+				editable={!add.isPending}
 				className="h-14 rounded-2xl border border-line bg-subtle px-4 text-[17px] text-ink"
 				accessibilityLabel="Word or phrase"
 			/>
 
-			<View className="mt-2.5 mb-6 min-h-5 flex-row items-center px-1">
-				{value ? (
-					<View className="flex-row items-center gap-1.5">
-						<Ionicons
-							name={isPhrase ? "chatbubble-ellipses-outline" : "text-outline"}
-							size={14}
-							color={colors.inkMuted}
-						/>
-						<Text className="text-ink-muted text-xs">Saves as a {noun}</Text>
-					</View>
+			<View
+				className="mt-1 mb-4 min-h-11 justify-center px-1"
+				accessibilityLiveRegion="polite"
+			>
+				{suggestion ? (
+					<Pressable
+						onPress={() => {
+							setDraft(suggestion);
+							handleAdd(suggestion);
+						}}
+						accessibilityRole="button"
+						className="min-h-11 justify-center active:opacity-60"
+					>
+						<Text className="text-ink-muted text-sm">
+							Did you mean “{suggestion}”?{" "}
+							<Text className="font-semibold text-accent">Yes, add it</Text>
+						</Text>
+					</Pressable>
+				) : rejected ? (
+					<Text className="text-ink-muted text-sm">
+						We couldn't recognize this in English. Check the spelling and try
+						again.
+					</Text>
 				) : null}
 			</View>
 
 			<Button
-				label={value ? `Add ${noun}` : "Add"}
+				label="Add"
 				icon="add"
 				size="lg"
-				isLoading={isSaving}
-				disabled={!value}
-				onPress={handleAdd}
+				isLoading={add.isPending}
+				disabled={!draft.trim()}
+				onPress={() => handleAdd(draft)}
 			/>
 		</View>
 	);

@@ -37,7 +37,7 @@ export function CardLabel({ card }: { card: FlashcardItem }) {
 			<span className="truncate text-[#5B6478]">
 				{card.partOfSpeech ||
 					(card.type === "word"
-						? t("vocabulary.add.typeWord")
+						? t("vocabulary.detail.wordTag")
 						: t("vocabulary.detail.phraseTag"))}
 			</span>
 		</div>

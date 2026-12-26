@@ -200,7 +200,18 @@
 			}
 		},
 		"add": {
-			"alreadySaved": "已在你的词汇中"
+			"title": "添加到词汇",
+			"description": "可以用英语或你的母语输入。我们会补充释义、翻译和发音。",
+			"label": "单词或短语",
+			"placeholder": "例如：resilient 或 break a leg",
+			"invalid": "我们无法识别这个英语表达。请检查拼写后重试。",
+			"didYouMean": "你是想输入“{{text}}”吗？",
+			"acceptSuggestion": "是的，添加",
+			"cancel": "取消",
+			"submit": "添加",
+			"added": "已添加“{{text}}”",
+			"alreadySaved": "已在你的词汇中",
+			"error": "保存失败，请重试。"
 		},
 		"detail": {
 			"listen": "听“{{text}}”的发音",
@@ -216,6 +227,10 @@
 			"cancel": "取消",
 			"delete": "删除",
 			"edit": "编辑"
+		},
+		"empty": {
+			"add": "添加单词或短语",
+			"addQuery": "添加“{{query}}”"
 		}
 	},
 	"settings": {

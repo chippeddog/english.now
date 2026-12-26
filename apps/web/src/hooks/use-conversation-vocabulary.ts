@@ -3,14 +3,12 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useTRPC } from "@/utils/trpc";
 
-type VocabularyMode = "word" | "phrase";
-
 export function useConversationVocabulary(sessionId: string) {
 	const trpc = useTRPC();
 	const queryClient = useQueryClient();
 
 	const mutation = useMutation({
-		mutationFn: async (input: { text: string; mode: VocabularyMode }) => {
+		mutationFn: async (input: { text: string }) => {
 			const response = await fetch(
 				`${env.VITE_SERVER_URL}/api/conversation/vocabulary`,
 				{
@@ -20,7 +18,6 @@ export function useConversationVocabulary(sessionId: string) {
 					body: JSON.stringify({
 						sessionId,
 						text: input.text,
-						mode: input.mode,
 					}),
 				},
 			);
@@ -40,10 +37,7 @@ export function useConversationVocabulary(sessionId: string) {
 		onSuccess: (_data, variables) => {
 			const refreshQueries = () => {
 				queryClient.invalidateQueries({
-					queryKey:
-						variables.mode === "word"
-							? trpc.vocabulary.getWords.queryKey()
-							: trpc.vocabulary.getPhrases.queryKey(),
+					queryKey: trpc.vocabulary.pathKey(),
 				});
 			};
 
@@ -52,11 +46,8 @@ export function useConversationVocabulary(sessionId: string) {
 			window.setTimeout(refreshQueries, 8000);
 			toast.success(`"${variables.text}" is being added in the background`);
 		},
-		onError: (err, variables) => {
-			toast.error(
-				err.message ??
-					`Failed to queue ${variables.mode === "word" ? "word" : "phrase"}`,
-			);
+		onError: (err) => {
+			toast.error(err.message);
 		},
 	});
 

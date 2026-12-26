@@ -200,7 +200,18 @@
 			}
 		},
 		"add": {
-			"alreadySaved": "単語帳に追加済み"
+			"title": "単語帳に追加",
+			"description": "英語でも母語でも入力できます。意味、訳、発音は自動で追加されます。",
+			"label": "単語またはフレーズ",
+			"placeholder": "例：resilient、break a leg",
+			"invalid": "英語として認識できませんでした。つづりを確認して、もう一度お試しください。",
+			"didYouMean": "「{{text}}」のことですか？",
+			"acceptSuggestion": "はい、追加する",
+			"cancel": "キャンセル",
+			"submit": "追加",
+			"added": "「{{text}}」を追加しました",
+			"alreadySaved": "単語帳に追加済み",
+			"error": "保存できませんでした。もう一度お試しください。"
 		},
 		"detail": {
 			"listen": "「{{text}}」を聞く",
@@ -216,6 +227,10 @@
 			"cancel": "キャンセル",
 			"delete": "削除",
 			"edit": "編集"
+		},
+		"empty": {
+			"add": "単語やフレーズを追加",
+			"addQuery": "「{{query}}」を追加"
 		}
 	},
 	"settings": {

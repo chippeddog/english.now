@@ -200,7 +200,18 @@
 			}
 		},
 		"add": {
-			"alreadySaved": "이미 단어장에 있어요"
+			"title": "단어장에 추가",
+			"description": "영어나 모국어로 입력하세요. 뜻, 번역, 발음은 자동으로 추가돼요.",
+			"label": "단어 또는 표현",
+			"placeholder": "예: resilient, break a leg",
+			"invalid": "영어로 인식하지 못했어요. 철자를 확인하고 다시 시도해 주세요.",
+			"didYouMean": "혹시 ‘{{text}}’인가요?",
+			"acceptSuggestion": "네, 추가할게요",
+			"cancel": "취소",
+			"submit": "추가",
+			"added": "‘{{text}}’ 추가됨",
+			"alreadySaved": "이미 단어장에 있어요",
+			"error": "저장하지 못했어요. 다시 시도해 주세요."
 		},
 		"detail": {
 			"listen": "‘{{text}}’ 듣기",
@@ -216,6 +227,10 @@
 			"cancel": "취소",
 			"delete": "삭제",
 			"edit": "편집"
+		},
+		"empty": {
+			"add": "단어 또는 표현 추가",
+			"addQuery": "‘{{query}}’ 추가"
 		}
 	},
 	"settings": {

@@ -200,7 +200,18 @@
 			}
 		},
 		"add": {
-			"alreadySaved": "Zaten sözlüğünde"
+			"title": "Kelimelerime ekle",
+			"description": "İngilizce ya da kendi dilinde yaz. Anlamını, çevirisini ve telaffuzunu biz ekleriz.",
+			"label": "Kelime veya ifade",
+			"placeholder": "ör. resilient veya break a leg",
+			"invalid": "Bunu İngilizce olarak tanıyamadık. Yazımı kontrol edip tekrar dene.",
+			"didYouMean": "Bunu mu demek istedin: “{{text}}”?",
+			"acceptSuggestion": "Evet, ekle",
+			"cancel": "İptal",
+			"submit": "Ekle",
+			"added": "“{{text}}” eklendi",
+			"alreadySaved": "Zaten sözlüğünde",
+			"error": "Kaydedilemedi. Lütfen tekrar dene."
 		},
 		"detail": {
 			"listen": "“{{text}}” sesini dinle",
@@ -216,6 +227,10 @@
 			"cancel": "İptal",
 			"delete": "Sil",
 			"edit": "Düzenle"
+		},
+		"empty": {
+			"add": "Kelime veya ifade ekle",
+			"addQuery": "“{{query}}” ekle"
 		}
 	},
 	"settings": {

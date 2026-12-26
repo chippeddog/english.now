@@ -200,7 +200,18 @@
 			}
 		},
 		"add": {
-			"alreadySaved": "Ya está en tu vocabulario"
+			"title": "Añadir al vocabulario",
+			"description": "Escríbelo en inglés o en tu idioma. Añadiremos el significado, la traducción y la pronunciación.",
+			"label": "Palabra o frase",
+			"placeholder": "p. ej., resilient o break a leg",
+			"invalid": "No lo hemos reconocido en inglés. Revisa la ortografía e inténtalo de nuevo.",
+			"didYouMean": "¿Quisiste decir «{{text}}»?",
+			"acceptSuggestion": "Sí, añadir",
+			"cancel": "Cancelar",
+			"submit": "Añadir",
+			"added": "«{{text}}» añadido",
+			"alreadySaved": "Ya está en tu vocabulario",
+			"error": "No se pudo guardar. Inténtalo de nuevo."
 		},
 		"detail": {
 			"listen": "Escuchar «{{text}}»",
@@ -216,6 +227,10 @@
 			"cancel": "Cancelar",
 			"delete": "Eliminar",
 			"edit": "Editar"
+		},
+		"empty": {
+			"add": "Añadir una palabra o frase",
+			"addQuery": "Añadir «{{query}}»"
 		}
 	},
 	"settings": {

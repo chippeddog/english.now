@@ -9,6 +9,7 @@ import {
 import { tooShortReport } from "@english.now/api/services/conversation-report";
 import { withAdvisoryLock } from "@english.now/api/services/feature-usage";
 import { recordActivity } from "@english.now/api/services/record-activity";
+import { vocabularyText } from "@english.now/api/services/vocabulary-catalog";
 import { auth } from "@english.now/auth";
 import {
 	and,
@@ -48,8 +49,7 @@ const speakSchema = z.object({
 
 const enqueueConversationVocabularySchema = z.object({
 	sessionId: z.string(),
-	text: z.string().min(1).max(300),
-	mode: z.enum(["word", "phrase"]),
+	text: vocabularyText,
 });
 
 function normalizeAudioMimeType(mimeType?: string) {
@@ -283,7 +283,6 @@ conversation.post(
 		const jobId = await enqueueAddConversationVocabulary(boss, {
 			sessionId: input.sessionId,
 			userId: session.user.id,
-			mode: input.mode,
 			text: input.text,
 		});
 

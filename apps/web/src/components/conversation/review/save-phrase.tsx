@@ -25,10 +25,7 @@ export function SavePhrase({
 			title={text}
 			className="inline-flex min-h-10 max-w-full cursor-pointer items-center gap-1.5 rounded-full px-2 font-medium text-[#0062CC] text-sm outline-none hover:bg-[#EEF7FF] focus-visible:ring-[3px] focus-visible:ring-signal/40 disabled:cursor-default"
 			onClick={() =>
-				addVocabulary(
-					{ text, mode: /\s/.test(text.trim()) ? "phrase" : "word" },
-					{ onSuccess: () => setSaved(text) },
-				)
+				addVocabulary({ text }, { onSuccess: () => setSaved(text) })
 			}
 		>
 			{isPending ? (

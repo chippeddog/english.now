@@ -9,13 +9,7 @@ import {
 } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
-export function VocabularyOnboardingEmpty({
-	onAddWord,
-	onAddPhrase,
-}: {
-	onAddWord: () => void;
-	onAddPhrase: () => void;
-}) {
+export function VocabularyOnboardingEmpty({ onAdd }: { onAdd: () => void }) {
 	const { t } = useTranslation("app");
 
 	return (
@@ -71,26 +65,15 @@ export function VocabularyOnboardingEmpty({
 					{t("vocabulary.empty.description")}
 				</p>
 
-				<div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-					<Button
-						type="button"
-						variant="brand"
-						onClick={onAddWord}
-						className="h-10 cursor-pointer rounded-xl px-4 font-semibold text-sm active:scale-[0.98]"
-					>
-						<PlusIcon className="size-4" />
-						{t("vocabulary.empty.addWord")}
-					</Button>
-					<Button
-						type="button"
-						variant="outline"
-						onClick={onAddPhrase}
-						className="h-10 cursor-pointer rounded-xl border-[rgba(23,32,51,0.12)] bg-white px-4 font-medium text-[#172033] text-sm hover:bg-[#F5F7FA] active:scale-[0.98]"
-					>
-						<PlusIcon className="size-4 text-[#5B6478]" />
-						{t("vocabulary.empty.addPhrase")}
-					</Button>
-				</div>
+				<Button
+					type="button"
+					variant="brand"
+					onClick={onAdd}
+					className="mt-6 h-10 cursor-pointer rounded-xl px-4 font-semibold text-sm active:scale-[0.98]"
+				>
+					<PlusIcon className="size-4" />
+					{t("vocabulary.empty.add")}
+				</Button>
 			</div>
 		</Panel>
 	);
@@ -100,21 +83,19 @@ export function LexiconFilteredEmpty({
 	searchQuery,
 	hasFilters,
 	emptyTabKind,
-	onAddForTab,
-	onQuickAddQuery,
+	onAdd,
 	onResetFilters,
 }: {
 	searchQuery: string;
 	hasFilters: boolean;
 	emptyTabKind?: "word" | "phrase";
-	onAddForTab?: (kind: "word" | "phrase") => void;
-	onQuickAddQuery: (query: string, kind: "word" | "phrase") => void;
+	onAdd: (initialText?: string) => void;
 	onResetFilters: () => void;
 }) {
 	const { t } = useTranslation("app");
 	const trimmed = searchQuery.trim();
-	const looksLikePhrase = /\s+/.test(trimmed);
-	const canQuickAdd = trimmed.length >= 2 && /^[a-zA-Z\s'-]+$/.test(trimmed);
+	// Any language works: the dialog suggests the English term.
+	const canQuickAdd = /\p{L}/u.test(trimmed);
 
 	const title = trimmed
 		? t("vocabulary.empty.searchEmptyTitle", { query: trimmed })
@@ -145,31 +126,25 @@ export function LexiconFilteredEmpty({
 			</p>
 
 			<div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-				{emptyTabKind && onAddForTab ? (
+				{emptyTabKind ? (
 					<button
 						type="button"
-						onClick={() => onAddForTab(emptyTabKind)}
+						onClick={() => onAdd()}
 						className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl bg-[#EEF7FF] px-3.5 font-medium text-[#0062CC] text-xs outline-none transition-colors hover:bg-[#E1F1FF] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[2px]"
 					>
 						<PlusIcon className="size-3.5" />
-						{emptyTabKind === "word"
-							? t("vocabulary.empty.addWord")
-							: t("vocabulary.empty.addPhrase")}
+						{t("vocabulary.empty.add")}
 					</button>
 				) : null}
 
 				{canQuickAdd ? (
 					<button
 						type="button"
-						onClick={() =>
-							onQuickAddQuery(trimmed, looksLikePhrase ? "phrase" : "word")
-						}
+						onClick={() => onAdd(trimmed)}
 						className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl bg-[#EEF7FF] px-3.5 font-medium text-[#0062CC] text-xs outline-none transition-colors hover:bg-[#E1F1FF] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[2px]"
 					>
 						<PlusIcon className="size-3.5" />
-						{looksLikePhrase
-							? t("vocabulary.empty.addQueryAsPhrase", { query: trimmed })
-							: t("vocabulary.empty.addQueryAsWord", { query: trimmed })}
+						{t("vocabulary.empty.addQuery", { query: trimmed })}
 					</button>
 				) : null}
 

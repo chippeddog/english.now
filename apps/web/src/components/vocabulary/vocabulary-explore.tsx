@@ -87,17 +87,11 @@ function useSetSave() {
 		mutationFn: async (entries: Entry[]) => {
 			// Stop on the first failure and refresh even a partially saved set.
 			for (const [index, entry] of entries.entries()) {
-				if (entry.kind === "word") {
-					await client.vocabulary.addWord.mutate({
-						word: entry.text,
-						source: "explore",
-					});
-				} else {
-					await client.vocabulary.addPhrase.mutate({
-						phrase: entry.text,
-						source: "explore",
-					});
-				}
+				const { status } = await client.vocabulary.add.mutate({
+					text: entry.text,
+					source: "explore",
+				});
+				if (status === "rejected") throw new Error("Unknown vocabulary");
 				setCompleted(index + 1);
 			}
 		},

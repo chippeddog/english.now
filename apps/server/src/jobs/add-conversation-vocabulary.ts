@@ -1,8 +1,5 @@
+import { addVocabularyItem } from "@english.now/api/services/vocabulary-catalog";
 import type { PgBoss } from "pg-boss";
-import {
-	addConversationVocabularyItem,
-	type ConversationVocabularyMode,
-} from "../services/conversation-vocabulary";
 import {
 	processTracedJob,
 	sendTracedJob,
@@ -14,13 +11,12 @@ const QUEUE_NAME = "add-conversation-vocabulary";
 export interface AddConversationVocabularyJobData {
 	sessionId: string;
 	userId: string;
-	mode: ConversationVocabularyMode;
 	text: string;
 }
 
 function getSingletonKey(data: AddConversationVocabularyJobData) {
 	const normalizedText = data.text.toLowerCase().trim().replace(/\s+/g, " ");
-	return `${data.userId}:${data.mode}:${normalizedText}`;
+	return `${data.userId}:${normalizedText}`;
 }
 
 export async function registerAddConversationVocabularyWorker(boss: PgBoss) {
@@ -41,14 +37,14 @@ export async function registerAddConversationVocabularyWorker(boss: PgBoss) {
 						`[${QUEUE_NAME}] processing job ${job.id} for user ${job.data.userId}`,
 					);
 
-					const result = await addConversationVocabularyItem({
+					const result = await addVocabularyItem({
 						userId: job.data.userId,
-						mode: job.data.mode,
 						text: job.data.text,
+						source: "chat",
 					});
 
 					console.log(
-						`[${QUEUE_NAME}] ${result.status} ${job.data.mode} "${job.data.text}" for user ${job.data.userId}`,
+						`[${QUEUE_NAME}] ${result.status} "${job.data.text}" for user ${job.data.userId}`,
 					);
 				});
 			}
@@ -68,7 +64,7 @@ export async function enqueueAddConversationVocabulary(
 	});
 
 	console.log(
-		`[${QUEUE_NAME}] enqueued job ${jobId} for user ${data.userId} (${data.mode}: ${data.text})`,
+		`[${QUEUE_NAME}] enqueued job ${jobId} for user ${data.userId} (${data.text})`,
 	);
 
 	return jobId;

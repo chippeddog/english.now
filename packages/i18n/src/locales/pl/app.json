@@ -200,7 +200,18 @@
 			}
 		},
 		"add": {
-			"alreadySaved": "Już jest w Twoim słowniku"
+			"title": "Dodaj do słownika",
+			"description": "Wpisz po angielsku lub w swoim języku. Dodamy znaczenie, tłumaczenie i wymowę.",
+			"label": "Słowo lub zwrot",
+			"placeholder": "np. resilient lub break a leg",
+			"invalid": "Nie rozpoznaliśmy tego w języku angielskim. Sprawdź pisownię i spróbuj ponownie.",
+			"didYouMean": "Czy chodziło Ci o „{{text}}”?",
+			"acceptSuggestion": "Tak, dodaj",
+			"cancel": "Anuluj",
+			"submit": "Dodaj",
+			"added": "Dodano „{{text}}”",
+			"alreadySaved": "Już jest w Twoim słowniku",
+			"error": "Nie udało się zapisać. Spróbuj ponownie."
 		},
 		"detail": {
 			"listen": "Odsłuchaj „{{text}}”",
@@ -216,6 +227,10 @@
 			"cancel": "Anuluj",
 			"delete": "Usuń",
 			"edit": "Edytuj"
+		},
+		"empty": {
+			"add": "Dodaj słowo lub zwrot",
+			"addQuery": "Dodaj „{{query}}”"
 		}
 	},
 	"settings": {

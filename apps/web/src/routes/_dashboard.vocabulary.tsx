@@ -33,7 +33,7 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import AddVocabularyDialog, {
-	type AddVocabKind,
+	type SavedVocabulary,
 } from "@/components/vocabulary/add-vocabulary-dialog";
 import EditPhraseDialog, {
 	type EditPhraseTarget,
@@ -136,8 +136,7 @@ function VocabularyPage() {
 
 	// Add / Edit dialogs
 	const [addOpen, setAddOpen] = useState(false);
-	const [addKind, setAddKind] = useState<AddVocabKind>("word");
-	const [addValue, setAddValue] = useState("");
+	const [addText, setAddText] = useState("");
 	const [editWordTarget, setEditWordTarget] = useState<
 		(EditWordTarget & { userWordId: string }) | null
 	>(null);
@@ -390,70 +389,6 @@ function VocabularyPage() {
 	}, [practiceKinds, practiceScope, stats]);
 
 	// Mutations
-	const addWordMutation = useMutation(
-		trpc.vocabulary.addWord.mutationOptions({
-			onSuccess: () => {
-				queryClient.invalidateQueries({
-					queryKey: trpc.vocabulary.getWords.queryKey(),
-				});
-				setAddOpen(false);
-				setAddValue("");
-				setSearchQuery("");
-				if (
-					(addKind === "word" && activeTab === "phrases") ||
-					(addKind === "phrase" && activeTab === "words")
-				)
-					handleTabChange("all");
-				if (
-					statusFilter !== "all" &&
-					statusFilter !== "new" &&
-					statusFilter !== "due"
-				) {
-					setStatusFilter("all");
-				}
-				toast.success(t("vocabulary.add.wordAdded"));
-			},
-			onError: (error) => {
-				if (error.data?.code !== "BAD_REQUEST") toast.error(error.message);
-			},
-		}),
-	);
-
-	const addPhraseMutation = useMutation(
-		trpc.vocabulary.addPhrase.mutationOptions({
-			onSuccess: () => {
-				queryClient.invalidateQueries({
-					queryKey: trpc.vocabulary.getPhrases.queryKey(),
-				});
-				setAddOpen(false);
-				setAddValue("");
-				setSearchQuery("");
-				if (
-					(addKind === "word" && activeTab === "phrases") ||
-					(addKind === "phrase" && activeTab === "words")
-				)
-					handleTabChange("all");
-				if (
-					statusFilter !== "all" &&
-					statusFilter !== "new" &&
-					statusFilter !== "due"
-				) {
-					setStatusFilter("all");
-				}
-				toast.success(t("vocabulary.add.phraseAdded"));
-			},
-			onError: (error) => {
-				if (error.data?.code !== "BAD_REQUEST") toast.error(error.message);
-			},
-		}),
-	);
-
-	const addMutation = addKind === "word" ? addWordMutation : addPhraseMutation;
-	const resetAddError = () => {
-		if (addWordMutation.isError) addWordMutation.reset();
-		if (addPhraseMutation.isError) addPhraseMutation.reset();
-	};
-
 	const updateWordMutation = useMutation(
 		trpc.vocabulary.updateWord.mutationOptions({
 			onSuccess: () => {
@@ -522,41 +457,27 @@ function VocabularyPage() {
 		});
 	};
 
-	const openAddDialog = (kind?: AddVocabKind, initialValue = "") => {
-		const defaultKind: AddVocabKind =
-			kind ?? (activeTab === "phrases" ? "phrase" : "word");
-		resetAddError();
-		setAddKind(defaultKind);
-		setAddValue(initialValue);
+	const openAddDialog = (initialText = "") => {
+		setAddText(initialText);
 		setAddOpen(true);
 	};
 
-	const handleSubmitAdd = () => {
-		const trimmed = addValue.trim().replace(/\s+/g, " ");
-		if (!trimmed || addWordMutation.isPending || addPhraseMutation.isPending)
-			return;
-		const existing = allItems.find(
-			(item) =>
-				item.kind === addKind &&
-				item.primaryText.toLowerCase() === trimmed.toLowerCase(),
-		);
-		if (existing) {
-			setAddOpen(false);
+	const handleAddSaved = ({ status, kind, text }: SavedVocabulary) => {
+		setAddOpen(false);
+		if (status === "already_saved") {
 			handleTabChange("all");
 			setStatusFilter("all");
-			setSearchQuery(existing.primaryText);
-			toast.info(t("vocabulary.add.alreadySaved"));
+			setSearchQuery(text);
 			return;
 		}
-		if (addKind === "word") {
-			addWordMutation.mutate({ word: trimmed, source: "manual" });
-		} else {
-			addPhraseMutation.mutate({ phrase: trimmed, source: "manual" });
+		// Make sure the new card is visible in the list.
+		setSearchQuery("");
+		if (activeTab === (kind === "word" ? "phrases" : "words")) {
+			handleTabChange("all");
 		}
-	};
-
-	const handleQuickAddFromSearch = (query: string, kind: "word" | "phrase") => {
-		openAddDialog(kind, query);
+		if (statusFilter !== "new" && statusFilter !== "due") {
+			setStatusFilter("all");
+		}
 	};
 
 	const quickCount = Math.min(
@@ -652,6 +573,7 @@ function VocabularyPage() {
 						size="icon"
 						variant="outline"
 						className="@max-xs:size-10 @max-xs:p-0"
+						aria-label={t("vocabulary.addButton")}
 						onClick={() => openAddDialog()}
 					>
 						<PlusIcon className="size-4" />
@@ -754,10 +676,7 @@ function VocabularyPage() {
 						</Panel>
 					</div>
 				) : stats.totalCount === 0 ? (
-					<VocabularyOnboardingEmpty
-						onAddWord={() => openAddDialog("word")}
-						onAddPhrase={() => openAddDialog("phrase")}
-					/>
+					<VocabularyOnboardingEmpty onAdd={() => openAddDialog()} />
 				) : (
 					<div className="flex flex-col gap-5">
 						<ReviewDeckCard
@@ -981,8 +900,7 @@ function VocabularyPage() {
 												? "phrase"
 												: undefined
 									}
-									onAddForTab={(kind) => openAddDialog(kind)}
-									onQuickAddQuery={handleQuickAddFromSearch}
+									onAdd={openAddDialog}
 									onResetFilters={resetFilters}
 								/>
 							) : (
@@ -1062,23 +980,11 @@ function VocabularyPage() {
 				)}
 			</div>
 
-			{/* Unified Add Dialog */}
 			<AddVocabularyDialog
 				open={addOpen}
 				onOpenChange={setAddOpen}
-				kind={addKind}
-				onKindChange={(kind) => {
-					resetAddError();
-					setAddKind(kind);
-				}}
-				value={addValue}
-				onValueChange={(value) => {
-					resetAddError();
-					setAddValue(value);
-				}}
-				invalid={addMutation.error?.data?.code === "BAD_REQUEST"}
-				onSubmit={handleSubmitAdd}
-				isPending={addWordMutation.isPending || addPhraseMutation.isPending}
+				initialText={addText}
+				onSaved={handleAddSaved}
 			/>
 
 			{/* Edit Word Dialog */}

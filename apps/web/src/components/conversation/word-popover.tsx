@@ -61,10 +61,7 @@ export function WordPopover({
 								className="w-full justify-start gap-2 rounded-lg"
 								onClick={() =>
 									addVocabulary(
-										{
-											text: text.toLowerCase(),
-											mode: "word",
-										},
+										{ text: text.toLowerCase() },
 										{ onSuccess: () => onClose() },
 									)
 								}
@@ -87,13 +84,7 @@ export function WordPopover({
 								size="sm"
 								className="w-full justify-start gap-2 rounded-lg"
 								onClick={() =>
-									addVocabulary(
-										{
-											text,
-											mode: "phrase",
-										},
-										{ onSuccess: () => onClose() },
-									)
+									addVocabulary({ text }, { onSuccess: () => onClose() })
 								}
 								disabled={!canSavePhrase || isPending}
 							>
