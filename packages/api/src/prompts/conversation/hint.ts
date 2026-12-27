@@ -1,8 +1,9 @@
 import { z } from "zod";
+import { learnerGenderNote } from "../../services/learner";
 import type { ConversationSessionMeta } from "./types";
 
 export const conversationHintPromptKey = "conversation-hint";
-export const conversationHintPromptVersion = "1.0.0";
+export const conversationHintPromptVersion = "1.1.0";
 
 export const conversationHintSchema = z.object({
 	text: z.string(),
@@ -13,6 +14,7 @@ export function buildConversationHintSystemPrompt(input: {
 	meta: ConversationSessionMeta;
 	level: string;
 	nativeLanguage: string;
+	gender?: string | null;
 }) {
 	const modeGuidance =
 		input.meta.mode === "roleplay"
@@ -40,6 +42,9 @@ export function buildConversationHintSystemPrompt(input: {
 		modeGuidance,
 		"Keep the line appropriate for their level, natural in the conversation, and ready to speak out loud.",
 		`Also provide a natural translation in ${input.nativeLanguage}.`,
+		learnerGenderNote(input.gender),
 		"Do not add explanations, labels, or extra alternatives.",
-	].join("\n");
+	]
+		.filter(Boolean)
+		.join("\n");
 }

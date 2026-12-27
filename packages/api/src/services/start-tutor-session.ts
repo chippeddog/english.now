@@ -29,6 +29,7 @@ export async function startTutorSession(
 		.select({
 			level: userProfile.level,
 			preferredTutorId: userProfile.preferredTutorId,
+			ageRange: userProfile.ageRange,
 		})
 		.from(userProfile)
 		.where(eq(userProfile.userId, userId))
@@ -70,7 +71,7 @@ export async function startTutorSession(
 			mode: config.mode,
 			context: {
 				...config.context,
-				systemPrompt: `${tutorInstructions(tutor, level)}\n\n${config.context.systemPrompt}`,
+				systemPrompt: `${tutorInstructions(tutor, level, profile?.ageRange)}\n\n${config.context.systemPrompt}`,
 			},
 		});
 	} catch (error) {

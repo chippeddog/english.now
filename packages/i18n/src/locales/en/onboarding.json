@@ -16,6 +16,21 @@
 			"encourage": "First, let's craft a plan that actually fits you. Do your best — I'll be cheering every step!"
 		}
 	},
+	"gender": {
+		"title": "What's your gender?",
+		"subtitle": "Many languages change words for women and men. We'll get yours right in translations.",
+		"options": {
+			"female": "Woman",
+			"male": "Man",
+			"other": "Other"
+		}
+	},
+	"age": {
+		"title": "How old are you?",
+		"subtitle": "Your tutor will pick examples that fit you.",
+		"under18": "Under 18"
+	},
+	"preferNotToSay": "Prefer not to say",
 	"nativeLanguage": {
 		"title": "What's your native language?",
 		"subtitle": "We'll use this for instant translations, hints, and clearer explanations.",

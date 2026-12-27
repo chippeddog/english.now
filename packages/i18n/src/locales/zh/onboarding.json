@@ -16,6 +16,21 @@
 			"encourage": "先来定个适合你的学习计划吧。尽力就好，我会一路为你加油！"
 		}
 	},
+	"gender": {
+		"title": "你的性别是？",
+		"subtitle": "很多语言的用词会因性别而变化。这样翻译会更准确。",
+		"options": {
+			"female": "女性",
+			"male": "男性",
+			"other": "其他"
+		}
+	},
+	"age": {
+		"title": "你的年龄是？",
+		"subtitle": "导师会挑选适合你的例子。",
+		"under18": "18 岁以下"
+	},
+	"preferNotToSay": "不想透露",
 	"nativeLanguage": {
 		"title": "你的母语是什么？",
 		"subtitle": "我们会用你的母语提供即时翻译和提示，让讲解更好懂。",

@@ -16,6 +16,21 @@
 			"encourage": "Primero, armemos un plan a tu medida. Da lo mejor de ti: ¡te animaré en cada paso!"
 		}
 	},
+	"gender": {
+		"title": "¿Cuál es tu género?",
+		"subtitle": "Muchos idiomas cambian las palabras según el género. Así acertaremos en las traducciones.",
+		"options": {
+			"female": "Mujer",
+			"male": "Hombre",
+			"other": "Otro"
+		}
+	},
+	"age": {
+		"title": "¿Cuántos años tienes?",
+		"subtitle": "Tu tutor elegirá ejemplos adecuados para ti.",
+		"under18": "Menos de 18"
+	},
+	"preferNotToSay": "Prefiero no decirlo",
 	"nativeLanguage": {
 		"title": "¿Cuál es tu lengua materna?",
 		"subtitle": "La usaremos para darte traducciones al instante, pistas y explicaciones más claras.",

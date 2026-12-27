@@ -16,6 +16,21 @@
 			"encourage": "Önce size uygun bir plan hazırlayalım. Elinizden geleni yapın, ben her adımda yanınızdayım!"
 		}
 	},
+	"gender": {
+		"title": "Cinsiyetin nedir?",
+		"subtitle": "Birçok dilde kelimeler cinsiyete göre değişir. Böylece çevirilerin doğru olur.",
+		"options": {
+			"female": "Kadın",
+			"male": "Erkek",
+			"other": "Diğer"
+		}
+	},
+	"age": {
+		"title": "Kaç yaşındasın?",
+		"subtitle": "Eğitmenin sana uygun örnekler seçer.",
+		"under18": "18 yaş altı"
+	},
+	"preferNotToSay": "Belirtmek istemiyorum",
 	"nativeLanguage": {
 		"title": "Ana diliniz nedir?",
 		"subtitle": "Anında çeviri, ipuçları ve daha anlaşılır açıklamalar için ana dilinizi kullanacağız.",

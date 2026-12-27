@@ -16,6 +16,9 @@ export const userProfile = pgTable("user_profile", {
 		.unique()
 		.references(() => user.id, { onDelete: "cascade" }),
 	nativeLanguage: text("native_language"),
+	// Optional. Null when the learner would rather not say.
+	gender: text("gender").$type<"female" | "male" | "other">(),
+	ageRange: text("age_range"),
 	level: text("level"),
 	activeEnrollmentId: text("active_enrollment_id").references(
 		() => enrollment.id,

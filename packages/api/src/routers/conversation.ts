@@ -143,7 +143,10 @@ export const conversationRouter = router({
 			const { output } = await generateText({
 				...languageHelp,
 				output: Output.text(),
-				system: buildConversationTranslationSystemPrompt(nativeLanguage),
+				system: buildConversationTranslationSystemPrompt(
+					nativeLanguage,
+					profile[0]?.gender,
+				),
 				prompt: input.text,
 				experimental_telemetry: buildAiTelemetry({
 					functionId: conversationTranslationPromptKey,
@@ -270,6 +273,7 @@ export const conversationRouter = router({
 				meta: sessionMeta,
 				level,
 				nativeLanguage,
+				gender: profile[0]?.gender,
 			});
 
 			const { output } = await generateText({

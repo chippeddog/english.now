@@ -16,6 +16,21 @@
 			"encourage": "Commençons par créer un programme qui vous ressemble. Faites de votre mieux : je vous encouragerai à chaque étape !"
 		}
 	},
+	"gender": {
+		"title": "Quel est votre genre ?",
+		"subtitle": "Beaucoup de langues accordent les mots selon le genre. Vos traductions seront plus justes.",
+		"options": {
+			"female": "Femme",
+			"male": "Homme",
+			"other": "Autre"
+		}
+	},
+	"age": {
+		"title": "Quel âge avez-vous ?",
+		"subtitle": "Votre tuteur choisira des exemples qui vous correspondent.",
+		"under18": "Moins de 18 ans"
+	},
+	"preferNotToSay": "Je préfère ne pas répondre",
 	"nativeLanguage": {
 		"title": "Quelle est votre langue maternelle ?",
 		"subtitle": "Elle nous servira à vous proposer des traductions instantanées, des indices et des explications plus claires.",

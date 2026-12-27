@@ -60,48 +60,46 @@ function getParty(own: TutorId) {
 
 const poseSrc = (id: TutorId) => `/images/home/tutor-${id}-pose-small.webp`;
 
-const CONFETTI_COLORS = ["#28A4FE", "#62BDFF", "#FFB020", "#4ADE80", "#FFB4C0"];
+const CONFETTI_COLORS = [
+	"#28A4FE",
+	"#0062CC",
+	"#FFB020",
+	"#22C55E",
+	"#FF6B8A",
+	"#A78BFA",
+];
+const CONFETTI_MS = 2_400;
 
-/** Speech bubbles and stars, thrown inward from both corners of the stage. */
-function throwConfetti(stage: HTMLElement | null, amount = 1) {
-	if (!stage) return;
-	const { left, right, bottom } = stage.getBoundingClientRect();
-	const bubble = confetti.shapeFromPath({
-		path: "M4 0h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6l-5 4v-4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Z",
-	});
-	const star = confetti.shapeFromPath({
-		path: "M10 0c.7 6 3.9 9.3 10 10-6.1.7-9.3 4-10 10-.7-6-3.9-9.3-10-10 6.1-.7 9.3-4 10-10Z",
-	});
-	for (const side of [0, 1]) {
-		const options: confetti.Options = {
-			angle: side ? 112 : 68,
-			spread: 62,
-			startVelocity: 34,
-			gravity: 0.72,
-			decay: 0.925,
-			ticks: 200,
-			colors: CONFETTI_COLORS,
-			origin: {
-				x: (side ? right - 12 : left + 12) / window.innerWidth,
-				y: (bottom - 40) / window.innerHeight,
-			},
-			disableForReducedMotion: true,
-		};
-		void confetti({
-			...options,
-			particleCount: Math.round(16 * amount),
-			shapes: [bubble],
-			scalar: 2.1,
-			// Bubbles only sway. A full flip would hide what they are.
-			flat: true,
-		});
-		void confetti({
-			...options,
-			particleCount: Math.round(26 * amount),
-			shapes: [star, "circle"],
-			scalar: 1.15,
-		});
-	}
+/** Classic paper confetti, falling across the whole page behind the window. */
+function startConfetti() {
+	const endsAt = Date.now() + CONFETTI_MS;
+	const timer = window.setInterval(() => {
+		if (Date.now() > endsAt) return window.clearInterval(timer);
+		// The same density on a phone and on a wide screen.
+		const count = Math.max(5, Math.round(window.innerWidth / 110));
+		for (let i = 0; i < count; i++) {
+			void confetti({
+				particleCount: 1,
+				angle: 270,
+				spread: 50,
+				startVelocity: 8 + Math.random() * 30,
+				gravity: 0.8,
+				drift: Math.random() - 0.5,
+				scalar: 1 + Math.random() * 0.6,
+				ticks: 340,
+				origin: { x: Math.random(), y: -0.03 },
+				colors: [
+					CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+				],
+				// Over the page scrim, under the window at z-51.
+				zIndex: 50,
+			});
+		}
+	}, 50);
+	return () => {
+		window.clearInterval(timer);
+		confetti.reset();
+	};
 }
 
 /** Ask for the subscription until Paddle's webhook has switched Pro on. */
@@ -211,7 +209,7 @@ export default function UpgradeSuccessOverlay({
 				}}
 				// One stray click shouldn't end a moment that happens once.
 				onInteractOutside={(event) => event.preventDefault()}
-				className="flex max-h-[calc(100dvh-3.5rem)] flex-col gap-0 rounded-[28px] bg-white p-0 text-ink sm:max-w-[440px]"
+				className="z-51 flex max-h-[calc(100dvh-3.5rem)] flex-col gap-0 rounded-[28px] bg-white p-0 text-ink sm:max-w-[440px]"
 			>
 				<div
 					aria-hidden="true"
@@ -258,26 +256,18 @@ export default function UpgradeSuccessOverlay({
 }
 
 /**
- * The tutors spring up together, then the confetti flies. Clipped at the stage
- * floor only, so heads and hands rise past the card.
+ * The tutors spring up while confetti falls behind the window. Clipped at the
+ * stage floor only, so heads and hands rise past the card.
  */
 function Party({ own }: { own: TutorId }) {
 	const reduceMotion = useReducedMotion();
-	const stageRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
-		const timers = [
-			window.setTimeout(() => throwConfetti(stageRef.current), 380),
-			window.setTimeout(() => throwConfetti(stageRef.current, 0.5), 740),
-		];
-		return () => timers.forEach(window.clearTimeout);
-	}, []);
+		if (!reduceMotion) return startConfetti();
+	}, [reduceMotion]);
 
 	return (
-		<div
-			ref={stageRef}
-			className="pointer-events-none absolute inset-0 [clip-path:inset(-6rem_0_0_0_round_22px)]"
-		>
+		<div className="pointer-events-none absolute inset-0 [clip-path:inset(-6rem_0_0_0_round_22px)]">
 			{getParty(own).map(({ id, spot, tilt, delay }) => (
 				<motion.div
 					key={id}

@@ -16,6 +16,21 @@
 			"encourage": "Zuerst erstellen wir einen Lernplan, der zu Ihnen passt. Geben Sie Ihr Bestes – ich feuere Sie an!"
 		}
 	},
+	"gender": {
+		"title": "Was ist dein Geschlecht?",
+		"subtitle": "Viele Sprachen passen Wörter an das Geschlecht an. So stimmen deine Übersetzungen.",
+		"options": {
+			"female": "Frau",
+			"male": "Mann",
+			"other": "Divers"
+		}
+	},
+	"age": {
+		"title": "Wie alt bist du?",
+		"subtitle": "Dein Tutor wählt Beispiele, die zu dir passen.",
+		"under18": "Unter 18"
+	},
+	"preferNotToSay": "Keine Angabe",
 	"nativeLanguage": {
 		"title": "Was ist Ihre Muttersprache?",
 		"subtitle": "In dieser Sprache erhalten Sie sofort Übersetzungen, Tipps und verständliche Erklärungen.",

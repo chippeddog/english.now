@@ -1,3 +1,9 @@
+import {
+	LEARNER_AGES,
+	LEARNER_GENDERS,
+	type LearnerAge,
+	type LearnerGender,
+} from "@english.now/api/services/learner";
 import type { PaddlePlan } from "@english.now/api/services/paddle-pricing";
 import { env } from "@english.now/env/client";
 import { useTranslation } from "@english.now/i18n";
@@ -14,9 +20,12 @@ import GrowthStep from "@/components/onboarding/growth-step";
 import InterestsStep from "@/components/onboarding/interests-step";
 import NativeLanguageStep from "@/components/onboarding/nativelanguage-step";
 import {
+	AGE_LABELS,
 	clearSavedProgress,
 	defaultOnboardingData,
 	GOALS,
+	getAgePortrait,
+	getGenderPortrait,
 	getMinutes,
 	getTutorId,
 	isAnswered,
@@ -24,6 +33,7 @@ import {
 	loadSavedProgress,
 	type OnboardingData,
 	type OnboardingStepId,
+	SKIPPED,
 	STEPS,
 	saveProgress,
 	TIME_OPTIONS,
@@ -33,6 +43,7 @@ import PaywallStep, {
 	type SelectedPaywallPlan,
 } from "@/components/onboarding/paywall-step";
 import PlanStep from "@/components/onboarding/plan-step";
+import PortraitStep from "@/components/onboarding/portrait-step";
 import SelectionStep, {
 	HourDial,
 	LevelBars,
@@ -62,6 +73,8 @@ export const Route = createFileRoute("/onboarding")({
 });
 
 type SaveInput = {
+	gender: LearnerGender | null;
+	ageRange: LearnerAge | null;
 	nativeLanguage: string;
 	proficiencyLevel: string;
 	dailyGoal: number;
@@ -164,7 +177,7 @@ function OnboardingPage() {
 	);
 
 	const answerAndMove = (
-		key: "nativeLanguage" | "level" | "goal" | "time",
+		key: "gender" | "age" | "nativeLanguage" | "level" | "goal" | "time",
 		value: string,
 	) => {
 		clearTimeout(advanceTimer.current);
@@ -202,6 +215,8 @@ function OnboardingPage() {
 		if (submittingPlan !== null) return;
 		const planKey = plan === "free" ? "free" : plan.key;
 		const answers: SaveInput = {
+			gender: data.gender === SKIPPED ? null : data.gender || null,
+			ageRange: data.age === SKIPPED ? null : data.age || null,
 			nativeLanguage: data.nativeLanguage || "en",
 			proficiencyLevel: data.level || "beginner",
 			dailyGoal: getMinutes(data.time),
@@ -281,6 +296,45 @@ function OnboardingPage() {
 
 	const renderStep = () => {
 		switch (step.id) {
+			case "gender":
+				return (
+					<PortraitStep
+						title={t("gender.title")}
+						subtitle={t("gender.subtitle")}
+						options={[
+							...LEARNER_GENDERS.map((id) => ({
+								id,
+								label: t(`gender.options.${id}`),
+								portrait: getGenderPortrait(id),
+							})),
+							{ id: SKIPPED, label: t("preferNotToSay") },
+						]}
+						selected={data.gender}
+						onSelect={(id) => answerAndMove("gender", id)}
+					/>
+				);
+			case "age":
+				return (
+					<PortraitStep
+						title={t("age.title")}
+						subtitle={t("age.subtitle")}
+						options={[
+							...LEARNER_AGES.map((id) => ({
+								id,
+								label:
+									id === "under-18" ? (
+										t("age.under18")
+									) : (
+										<bdi dir="ltr">{AGE_LABELS[id]}</bdi>
+									),
+								portrait: getAgePortrait(id, data.gender),
+							})),
+							{ id: SKIPPED, label: t("preferNotToSay") },
+						]}
+						selected={data.age}
+						onSelect={(id) => answerAndMove("age", id)}
+					/>
+				);
 			case "native-language":
 				return (
 					<NativeLanguageStep

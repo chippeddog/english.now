@@ -16,6 +16,21 @@
 			"encourage": "Per cominciare, creiamo un piano su misura per te. Fai del tuo meglio: farò il tifo per te a ogni passo!"
 		}
 	},
+	"gender": {
+		"title": "Qual è il tuo genere?",
+		"subtitle": "Molte lingue cambiano le parole in base al genere. Così le traduzioni saranno corrette.",
+		"options": {
+			"female": "Donna",
+			"male": "Uomo",
+			"other": "Altro"
+		}
+	},
+	"age": {
+		"title": "Quanti anni hai?",
+		"subtitle": "Il tutor sceglierà esempi adatti a te.",
+		"under18": "Meno di 18"
+	},
+	"preferNotToSay": "Preferisco non dirlo",
 	"nativeLanguage": {
 		"title": "Qual è la tua lingua madre?",
 		"subtitle": "La useremo per darti traduzioni al volo, suggerimenti e spiegazioni più chiare.",

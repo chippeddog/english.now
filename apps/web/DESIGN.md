@@ -257,9 +257,10 @@ Never ship a bare feature-matrix checkmark table. Pair the table (with a subtle 
 
 A whisper-faint monochrome SVG line backdrop (`5–7%` Ink opacity, radial edge mask) sits behind a centered Liquid Glass speech bubble with downward glass tail and the interactive full-body `Mascot`. Subsequent steps use clean Geist Serif titles (`StepHeading`) over white `rounded-2xl` cards (`OptionCard`) that shift to `bg-ice` with a 2px Sky ring when chosen.
 
-Order: welcome, native language, goal, level, **talk**, interests, time, **day**, focus, **growth**, tutor, plan, paywall. The list lives in `STEPS` (`onboarding-data.ts`).
+Order: welcome, gender, age, native language, goal, **talk**, level, interests, time, **day**, focus, **growth**, tutor, plan, paywall. The list lives in `STEPS` (`onboarding-data.ts`).
 
 - **Questions** ask only what changes the plan. One answer moves on by itself. Several answers wait for Continue.
+- **Gender and age** (`PortraitStep`) are answered by picking a face. They are asked only here, and each has a way to pass, saved as nothing. The faces in `/images/onboarding` share the tutors' 3D style but never a tutor's exact look, so nobody meets "themselves" as a tutor later. The age faces follow the chosen gender and mix when it was passed.
 - **Interstitials** (bold above) ask nothing. Each one pays off the answer before it: a first exchange in the learner's chosen setting, their minutes placed in a busy day, their hours after 12 weeks. Keep them to one visual and a line or two of copy. Never put two in a row, and only show numbers worked out from the learner's answers.
 - **Plan** shows the real first unit from `journey.preview`. Every answer is a chip that opens its question and comes back.
 - **Paywall** is built from the same `ProOffer` pieces as the upgrade dialog (`components/pricing/pro-offer.tsx`), with "Continue with Free" always visible.
@@ -268,7 +269,7 @@ Order: welcome, native language, goal, level, **talk**, interests, time, **day**
 
 What the learner sees coming back from Paddle (`components/dashboard/upgrade-success-overlay.tsx`). It opens straight into the celebration once Pro is on, with no confirming step and no mascot. It is the one place where confetti fills the screen.
 
-- **The party:** the learner's own tutor springs up past the card's top edge, a friend follows on each side, and speech-bubble confetti flies from the stage corners.
+- **The party:** the learner's own tutor springs up past the card's top edge, a friend follows on each side, and classic paper confetti falls across the whole page behind the window.
 - **Late payment:** if Pro isn't on after 25 seconds, a toast says so. The window still opens when it is.
 
 It stays open until the learner chooses. With reduced motion it goes straight to the finished scene.

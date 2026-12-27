@@ -1,5 +1,11 @@
 import { CALL_TUTORS } from "@english.now/api/services/call-tutors";
 import {
+	LEARNER_AGES,
+	LEARNER_GENDERS,
+	type LearnerAge,
+	type LearnerGender,
+} from "@english.now/api/services/learner";
+import {
 	AudioWaveform,
 	BookOpen,
 	Briefcase,
@@ -20,7 +26,12 @@ import {
 } from "lucide-react";
 import type { TutorId } from "@/components/tutor/tutor-picker";
 
+/** Stands for "prefer not to say". It is never sent to the server. */
+export const SKIPPED = "skip";
+
 export type OnboardingData = {
+	gender: LearnerGender | typeof SKIPPED | "";
+	age: LearnerAge | typeof SKIPPED | "";
 	nativeLanguage: string;
 	level: string;
 	goal: string;
@@ -32,6 +43,8 @@ export type OnboardingData = {
 };
 
 export const defaultOnboardingData: OnboardingData = {
+	gender: "",
+	age: "",
 	nativeLanguage: "",
 	level: "",
 	goal: "",
@@ -48,10 +61,12 @@ export const defaultOnboardingData: OnboardingData = {
  */
 export const STEPS = [
 	{ id: "welcome", kind: "stage" },
+	{ id: "gender", kind: "instant" },
+	{ id: "age", kind: "instant" },
 	{ id: "native-language", kind: "instant" },
 	{ id: "goal", kind: "instant" },
-	{ id: "level", kind: "instant" },
 	{ id: "talk", kind: "story" },
+	{ id: "level", kind: "instant" },
 	{ id: "interests", kind: "confirm" },
 	{ id: "time", kind: "instant" },
 	{ id: "day", kind: "story" },
@@ -69,6 +84,8 @@ export function isAnswered(stepId: OnboardingStepId, data: OnboardingData) {
 	switch (stepId) {
 		case "native-language":
 			return Boolean(data.nativeLanguage);
+		case "gender":
+		case "age":
 		case "level":
 		case "goal":
 		case "time":
@@ -79,6 +96,41 @@ export function isAnswered(stepId: OnboardingStepId, data: OnboardingData) {
 		default:
 			return true;
 	}
+}
+
+/**
+ * Faces for the two questions about the learner. They share the tutors' style
+ * but not their looks, so nobody picks a face that turns up later as a tutor.
+ */
+const PORTRAIT_AGES = {
+	"18-24": "18",
+	"25-34": "25",
+	"35-44": "35",
+	"45-plus": "45",
+} as const;
+
+export const AGE_LABELS: Record<Exclude<LearnerAge, "under-18">, string> = {
+	"18-24": "18–24",
+	"25-34": "25–34",
+	"35-44": "35–44",
+	"45-plus": "45+",
+};
+
+export function getGenderPortrait(gender: LearnerGender) {
+	if (gender === "other") return undefined;
+	return gender === "female" ? "woman-25" : "man-25";
+}
+
+/** Matches the gender picked before. Without one, the ages take turns. */
+export function getAgePortrait(
+	age: LearnerAge,
+	gender: OnboardingData["gender"],
+) {
+	if (age === "under-18") return undefined;
+	const mixed = age === "18-24" || age === "45-plus" ? "man" : "woman";
+	const person =
+		gender === "female" ? "woman" : gender === "male" ? "man" : mixed;
+	return `${person}-${PORTRAIT_AGES[age]}`;
 }
 
 export type NativeLanguageOption = {
@@ -419,7 +471,13 @@ export function loadSavedProgress(): {
 				? value.filter((item): item is string => typeof item === "string")
 				: [];
 		};
+		const pick = <T extends string>(
+			key: keyof OnboardingData,
+			allowed: readonly T[],
+		) => allowed.find((item) => item === text(key)) ?? "";
 		const data: OnboardingData = {
+			gender: pick("gender", [...LEARNER_GENDERS, SKIPPED]),
+			age: pick("age", [...LEARNER_AGES, SKIPPED]),
 			nativeLanguage: text("nativeLanguage"),
 			level: text("level"),
 			goal: text("goal"),

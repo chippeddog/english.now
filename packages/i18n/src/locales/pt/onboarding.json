@@ -16,6 +16,21 @@
 			"encourage": "Primeiro, vamos montar um plano que combine com você. Dê o seu melhor que eu vou torcer por você em cada etapa!"
 		}
 	},
+	"gender": {
+		"title": "Qual é o seu gênero?",
+		"subtitle": "Muitos idiomas mudam as palavras conforme o gênero. Assim acertamos nas traduções.",
+		"options": {
+			"female": "Mulher",
+			"male": "Homem",
+			"other": "Outro"
+		}
+	},
+	"age": {
+		"title": "Quantos anos você tem?",
+		"subtitle": "Seu tutor vai escolher exemplos que combinam com você.",
+		"under18": "Menos de 18"
+	},
+	"preferNotToSay": "Prefiro não dizer",
 	"nativeLanguage": {
 		"title": "Qual é o seu idioma nativo?",
 		"subtitle": "Vamos usar esse idioma para dar traduções na hora, dicas e explicações mais claras.",

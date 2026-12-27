@@ -16,6 +16,21 @@
 			"encourage": "Na początek ułożymy plan, który naprawdę do ciebie pasuje. Daj z siebie wszystko — będę ci kibicować na każdym kroku!"
 		}
 	},
+	"gender": {
+		"title": "Jaka jest twoja płeć?",
+		"subtitle": "W wielu językach słowa zmieniają się zależnie od płci. Dzięki temu tłumaczenia będą trafne.",
+		"options": {
+			"female": "Kobieta",
+			"male": "Mężczyzna",
+			"other": "Inna"
+		}
+	},
+	"age": {
+		"title": "Ile masz lat?",
+		"subtitle": "Tutor dobierze przykłady, które do ciebie pasują.",
+		"under18": "Poniżej 18"
+	},
+	"preferNotToSay": "Wolę nie podawać",
 	"nativeLanguage": {
 		"title": "Jaki jest twój język ojczysty?",
 		"subtitle": "W tym języku dostaniesz tłumaczenia na bieżąco, podpowiedzi i jasne wyjaśnienia.",
