@@ -3,6 +3,7 @@ import { CheckIcon, GraduationCap, Mic, MinusIcon } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 import { LogoMark } from "@/components/logo";
+import { Section, SectionHeader } from "@/components/section";
 import { cn } from "@/lib/utils";
 
 const lifted =
@@ -188,20 +189,16 @@ export function Compare() {
 	}
 
 	return (
-		<section className="mx-auto mt-20 md:mt-32">
-			<div className="mb-10 grid gap-5 md:mb-14 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-12">
-				<h2 className="max-w-[20ch] text-balance font-geist-serif font-normal text-[#172033] text-[clamp(2.25rem,4.6vw,3.5rem)] leading-[1.05] tracking-[-0.035em] dark:text-white">
-					{t("compare.title")}
-				</h2>
-				<p className="max-w-[44ch] text-[#5B6478] text-lg leading-[1.55] md:pb-1.5">
-					{t("compare.subtitle")}
-				</p>
-			</div>
+		<Section>
+			<SectionHeader
+				title={t("compare.title")}
+				description={t("compare.subtitle")}
+			/>
 
 			<div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
 				<article className="flex flex-col overflow-hidden rounded-3xl bg-[#F5F7FA] ring-1 ring-[rgba(23,32,51,0.06)]">
 					<div className="px-5 pt-6 pb-7 md:px-7 md:pt-7">
-						<h3 className="font-semibold text-[#172033] text-[1.25rem] leading-[1.3] tracking-[-0.012em]">
+						<h3 className="title-block text-ink">
 							{t("compare.comparisons.costPerMonth")}
 						</h3>
 						<div className="mt-6 flex flex-col gap-5">
@@ -310,6 +307,6 @@ export function Compare() {
 					</table>
 				</div>
 			</div>
-		</section>
+		</Section>
 	);
 }

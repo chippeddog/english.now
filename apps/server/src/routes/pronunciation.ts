@@ -1,3 +1,4 @@
+import { transcribeAudio } from "@english.now/api/lib/speech";
 import { storage } from "@english.now/api/lib/storage";
 import { recordActivity } from "@english.now/api/services/record-activity";
 import { auth } from "@english.now/auth";
@@ -12,7 +13,7 @@ import { capabilities } from "@english.now/env/server";
 import type { Context, Next } from "hono";
 import { Hono } from "hono";
 import { z } from "zod";
-import { audioBodyLimit } from "@/middleware/body-limit";
+import { audioBodyLimit, spokenAnswerBodyLimit } from "@/middleware/body-limit";
 import { rateLimit } from "@/middleware/rate-limit";
 import {
 	enqueueGeneratePronunciationFeedback,
@@ -209,6 +210,38 @@ pronunciation.post(
 		});
 
 		return c.json({ ok: true, sessionId });
+	},
+);
+
+// Short spoken vocabulary answers are transcribed for confirmation. They
+// don't create a pronunciation session or store a recording.
+pronunciation.post(
+	"/spoken-answer",
+	spokenAnswerBodyLimit,
+	requireAuth,
+	rateLimit({ max: 20, windowMs: 60_000 }),
+	async (c) => {
+		const format = z
+			.enum(["audio/webm", "audio/mp4", "audio/ogg"])
+			.safeParse(
+				c.req.header("content-type")?.split(";")[0]?.trim().toLowerCase(),
+			);
+		if (!format.success) return c.json({ error: "Unsupported audio" }, 415);
+		const audio = Buffer.from(await c.req.arrayBuffer());
+		if (!audio.length) return c.json({ error: "Empty recording" }, 400);
+		try {
+			const text = await transcribeAudio(audio, format.data, {
+				model: "gpt-4o-mini-transcribe",
+				language: "en",
+				signal: AbortSignal.any([
+					c.req.raw.signal,
+					AbortSignal.timeout(15_000),
+				]),
+			});
+			return c.json({ transcript: text.trim() });
+		} catch {
+			return c.json({ error: "Could not transcribe the answer" }, 502);
+		}
 	},
 );
 

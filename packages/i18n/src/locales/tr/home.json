@@ -1,35 +1,32 @@
 {
 	"hero": {
-		"title": "İhtiyacınız olan son İngilizce öğrenme uygulaması.",
-		"subtitle": "Kişiselleştirilmiş dersler, gerçek konuşmalar ve anında geri bildirim ile daha hızlı ve kolay öğrenmenize yardımcı olan yapay zeka destekli İngilizce öğrenme uygulaması.",
+		"title": "İngilizce öğrenmek için<br/> ihtiyacınız olan tek uygulama",
+		"subtitle": "Yapay zekâ destekli uygulamamızla İngilizceyi daha hızlı ve kolay öğrenin: size özel dersler, gerçek sohbetler ve anında geri bildirim.",
 		"getStarted": "Başlayın",
-		"watchDemo": "Demoyu İzle",
-		"learners": "10k+ öğrenci",
 		"noCard": "Kart gerekmez"
 	},
 	"features": {
-		"title": "İngilizce öğrenimi bozulmuş durumda.",
-		"titleLine2": "Bunu sizin için düzeltmeye geldik",
-		"learnMore": "Özelliklerimiz hakkında daha fazla bilgi mi istiyorsunuz?",
-		"learnMoreLink": "Daha fazla bilgi edinin",
+		"title": "İngilizce öğrenme yöntemleri işe yaramıyor.",
+		"titleLine2": "Bunu sizin için değiştiriyoruz.",
+		"subtitle": "Dersler, sohbetler, geri bildirim ve tekrar bir arada. Öğrendiklerinizi konuşurken kullanın.",
+		"learnMoreLink": "Daha fazla bilgi",
 		"items": {
-			"speaking": "Konuşma pratiği yapın ve geri bildirim alın",
-			"mistakes": "Hataları gözden geçirin",
+			"speaking": "Konuşma pratiği",
+			"mistakes": "Hataları gözden geçirme",
 			"vocabulary": "Kelime bilgisi",
-			"lessons": "Kişiselleştirilmiş dersler"
+			"lessons": "Size özel dersler"
 		},
-		"subtitle": "Dersler, konuşmalar, geri bildirim ve inceleme bir günlük planda. Öğrendikleriniz söylediklerinize dönüşür.",
 		"cards": {
-			"freely": "Özgürce pratik yapın.\nAsla yargılama yok.",
+			"freely": "Rahatça pratik yapın.\nBurada kimse sizi yargılamaz.",
 			"pronunciation": {
-				"title": "Farkı duyun. Telaffuzunuzu düzeltin.",
-				"description": "Bir cümleyi yüksek sesle okuyun ve her kelime için bir puan alın, kaçırdığınız her ses için bir ipucu ile."
+				"title": "Farkı duyun, telaffuzunuzu düzeltin.",
+				"description": "Bir cümleyi sesli okuyun. Her kelime için puan, doğru çıkaramadığınız her ses için ipucu alın."
 			},
 			"skills": {
-				"title": "Konuşma, dinleme, dil bilgisi, kelime bilgisi. Doğru şekilde öğretilir.",
-				"description": "Yapay zekâ eğitmeniyle rol yaparak, derslerle ve günlük sohbetlerle pratik yap.",
+				"title": "Konuşma, dinleme, dil bilgisi ve kelime bilgisi. Hepsini hakkıyla öğrenin.",
+				"description": "Canlandırmalar, dersler ve günlük sohbetlerle yapay zekâ öğretmeninizle konuşma pratiği yapın.",
 				"chips": {
-					"roleplays": "Rol yapma",
+					"roleplays": "Canlandırmalar",
 					"calls": "Yapay zekâyla konuşma pratiği",
 					"pronunciation": "Telaffuz",
 					"grammar": "Dil bilgisi",
@@ -38,273 +35,235 @@
 				}
 			},
 			"tutors": {
-				"title": "Ruh halinize uygun bir eğitmen seçin.",
-				"description": "Dört ses ve kişilik. Her zaman değiştirin."
+				"title": "O anki modunuza uygun bir öğretmen seçin.",
+				"description": "Her birinin sesi ve kişiliği farklı dört öğretmen. Dilediğiniz zaman geçiş yapın."
 			},
 			"mistakes": "Hatalarınızdan öğrenin.",
-			"path": "Hedefinize ve seviyenize uygun yapılandırılmış yollar.",
+			"path": "Hedefinize ve seviyenize uygun adım adım öğrenme planları.",
 			"scenarios": {
-				"eyebrow": "Rol yapma ve konular",
-				"title": "Her durumu pratik yapın.\nİşiniz, hayatınız."
-			}
-		}
-	},
-	"footer": {
-		"description": "English.now - İngilizce öğrenme platformu.",
-		"descriptionNote": "Henüz hazır değil, ancak sizin için daha iyi hale getirmek için çok çalışıyorum. Desteğiniz için teşekkür ederim!",
-		"product": "Ürün",
-		"company": "Şirket",
-		"legal": "Yasal",
-		"social": "Sosyal",
-		"contact": "İletişim",
-		"copyright": "Tüm hakları saklıdır.",
-		"privacy": "Gizlilik Politikası",
-		"terms": "Hizmet Şartları",
-		"cancellation": "İptal Politikası",
-		"askAbout": "English Now hakkında bilgi alın",
-		"askProvider": "{{provider}}'e sorun",
-		"askProviderLabel": "{{provider}}'e English Now hakkında sorun"
-	},
-	"start": {
-		"title": "Bir hafta sonu sürmesi gerekiyordu, bir ömür değil.",
-		"subtitle": "7 günlük ücretsiz deneme, kredi kartı gerektirmez"
-	},
-	"compare": {
-		"title": "Gerçek bir özel öğretmenden 50 kat daha ucuz cebinizde özel öğretmen",
-		"subtitle": "Yüksek kaliteli öğrenme pahalı olmak zorunda değil. Ders beklemeye son.",
-		"subtitleLine2": "Ders beklemeye son.",
-		"realTutors": "Gerçek Öğretmenler",
-		"comparisons": {
-			"costPerMonth": "Aylık maliyet (USD)",
-			"availability": "7/24 erişilebilirlik — her zaman, her yerde öğrenin",
-			"personalizedFeedback": "Kişiselleştirilmiş geri bildirim, anında",
-			"selfPaced": "Kendi hızınıza göre ilerlemeyi destekler",
-			"tracksProgress": "İlerlemenizi takip eder ve günlük olarak uyum sağlar",
-			"noScheduling": "Planlama stresi veya iptaller yok",
-			"builtInAI": "Gelişmiş yapay zeka dil modelleri ile entegre"
-		},
-		"usPrice": "~$12",
-		"themPrice": "~$400+",
-		"featureColumn": "Özellikler",
-		"included": "Dahil",
-		"notIncluded": "Dahil değil"
-	},
-	"letter": {
-		"title": "English.now'un arkasındaki hikaye",
-		"subtitle": "Ben de her gün English Now'a güveniyorum ve onu en iyi İngilizce öğrenme uygulaması yapmak için takıntılıyım.",
-		"readMore": "Daha fazla oku",
-		"greeting": "Merhaba, ben Dmytro.",
-		"paragraph1": "İngilizce öğrenmenin aşılması imkansız bir dağ gibi hissettirdiği Ukrayna'da büyüdüm. Geleneksel dersler sıkıcıydı, ders kitapları günceldi ve uygulamalar gerçek öğrenme araçlarından çok oyun gibiydi.",
-		"highlight1": "bir dili öğrenmenin en iyi yolu onu gerçekten kullanmaktır.",
-		"paragraph2": "Kelime listelerini ezberleyerek veya size puan veren ama gerçek dünya konuşmalarına hazırlamayan oyunlaştırılmış dersleri tamamlayarak değil.",
-		"paragraph3": "English.now, dil öğrenme konusunda beni rahatsız eden her şeye cevabım. Basit bir inanç üzerine kurulu:",
-		"highlight2": "Yapay zeka sabırlı bir arkadaş olabilir.",
-		"paragraph4": "Hatalarınızı asla yargılamaz, 7/24 erişilebilir ve öğrenme yolculuğunuzda tam olarak nerede olduğunuzu anlamaya uyum sağlar.",
-		"freeToStart": "başlamak ücretsiz",
-		"freeNote": ", ve bunu böyle tutmaya kararlıyım.",
-		"signOff": "English Now'u kullandığınız için teşekkür ederim.",
-		"founder": "Dmytro Tihunov",
-		"founderTitle": "Kurucu, English Now",
-		"thatsWhenItHitMe": "İşte o zaman dank etti:",
-		"isItCompletely": "Tamamen"
-	},
-	"pricing": {
-		"title": "Fiyatlandırma",
-		"subtitle": "Size uygun planı seçin.",
-		"save20": "%20 Tasarruf edin",
-		"mostPopular": "En Popüler",
-		"whatsIncluded": "Neler dahil",
-		"startTrial": "7 günlük denemeye başlayın",
-		"getStarted": "Başlayın",
-		"duration": {
-			"forever": "sonsuz",
-			"month": "ay",
-			"year": "yıl"
-		},
-		"plans": {
-			"free": {
-				"name": "Ücretsiz",
-				"description": "Yeni başlayanlar için harika.",
-				"features": [
-					"Günde 1 yapay zeka konuşması",
-					"Temel dil bilgisi dersleri",
-					"Sınırlı kelime egzersizleri",
-					"İlerleme takibi"
-				]
-			},
-			"monthly": {
-				"name": "Aylık",
-				"description": "Orta düzey öğrenenler için harika.",
-				"features": [
-					"Sınırsız yapay zeka konuşmaları",
-					"Gelişmiş yapay zeka geri bildirimi",
-					"Tam kelime kütüphanesi",
-					"Kişiselleştirilmiş öğrenme yolu",
-					"İlerleme takibi ve analiz"
-				]
-			},
-			"yearly": {
-				"name": "Yıllık",
-				"description": "İleri düzey öğrenenler için harika.",
-				"features": [
-					"Sınırsız yapay zeka konuşmaları",
-					"Gelişmiş yapay zeka geri bildirimi",
-					"Tam kelime kütüphanesi",
-					"Kişiselleştirilmiş öğrenme yolu",
-					"İlerleme takibi ve analiz"
-				]
-			},
-			"pro": {
-				"name": "Pro",
-				"description": "Hızlı ilerlemek isteyen öğrenenler için.",
-				"includedLabel": "Ücretsiz plandaki her şey, artı",
-				"features": [
-					"Sınırsız AI pratik",
-					"Tüm dersler, A1'den C2'ye",
-					"Tam AI geri bildirim ve düzeltmeler",
-					"Sınırsız kelime bilgisi pratiği",
-					"Kişiselleştirilmiş öğrenme yolu",
-					"Yapay zekâyla sınırsız sohbet ve rol yapma"
-				]
-			},
-			"business": {
-				"name": "İş",
-				"description": "İş yerinde İngilizceye ihtiyaç duyan ekipler için.",
-				"includedLabel": "Pro plandaki her şey, artı",
-				"features": [
-					"Yönetici paneli ve koltuk yönetimi",
-					"Ekip ilerleme raporları",
-					"Role özgü öğrenme yolları",
-					"Merkezi faturalandırma ve faturalar",
-					"Özel başarı yöneticisi"
-				]
-			}
-		},
-		"pageTitle": "Hangi plan sizin için uygun?",
-		"pageSubtitle": "Tüm planlar, yapay zeka destekli öğrenme araçlarımıza erişimi içerir.",
-		"faqSection": {
-			"title": "SSS",
-			"subtitle": "Fiyatlandırmamız ve planlarımız hakkında bilmeniz gereken her şey.",
-			"items": {
-				"switchPlans": {
-					"question": "Planlar arasında geçiş yapabilir miyim?",
-					"answer": "Evet! Planınızı istediğiniz zaman yükseltebilir veya düşürebilirsiniz. Yükseltme yaparken, fark ücretlendirilir. Düşürme yaparken, yeni oran bir sonraki fatura döneminizde geçerli olur."
-				},
-				"freeTrial": {
-					"question": "Pro için ücretsiz deneme var mı?",
-					"answer": "Kesinlikle! Pro planımız için 7 günlük ücretsiz deneme sunuyoruz. Başlamak için kredi kartı gerekmez. Tüm Pro özelliklerini keşfedebilir ve sizin için uygun olup olmadığına karar verebilirsiniz."
-				},
-				"paymentMethods": {
-					"question": "Hangi ödeme yöntemlerini kabul ediyorsunuz?",
-					"answer": "Tüm büyük kredi kartlarını (Visa, MasterCard, American Express), PayPal ve Apple Pay'i kabul ediyoruz. Takım planları için ayrıca fatura bazlı ödeme de sunuyoruz."
-				},
-				"studentDiscounts": {
-					"question": "Öğrenci indirimi sunuyor musunuz?",
-					"answer": "Hayır, şu anda öğrenci indirimi sunmuyoruz. Ancak üzerinde çalışıyoruz. Takipte kalın!"
-				},
-				"cancelAnytime": {
-					"question": "Aboneliğimi istediğim zaman iptal edebilir miyim?",
-					"answer": "Evet, aboneliğinizi istediğiniz zaman iptal edebilirsiniz. Erişiminiz mevcut fatura dönemi sonuna kadar devam eder. Sorulacak soru yok, gizli ücret yok."
-				},
-				"progressSaved": {
-					"question": "İptal edersem öğrenme ilerlemem kaydedilir mi?",
-					"answer": "İlerlemeniz her zaman kaydedilir, iptal etseniz veya ücretsiz plana geçseniz bile. Geri dönmeye karar verdiğinizde kaldığınız yerden devam edebilirsiniz."
-				}
-			}
-		},
-		"contactSales": "Satışla iletişime geçin",
-		"learnMoreBusiness": "İş hakkında daha fazla bilgi edinin",
-		"billing": {
-			"label": "Fatura dönemi",
-			"monthly": "Aylık",
-			"yearly": "Yıllık",
-			"save": "{{percent}}% tasarruf edin"
-		},
-		"customPrice": "Özel",
-		"priceSuffix": {
-			"forever": "/sonsuz",
-			"month": "/ay"
-		},
-		"billedNote": {
-			"free": "Kredi kartı gerekmez",
-			"monthly": "Aylık faturalandırılır",
-			"yearly": "{{price}} yıllık faturalandırılır",
-			"custom": "Ekibinizin boyutuna ve ihtiyaçlarına göre uyarlanır"
-		}
-	},
-	"faq": {
-		"title": "SSS",
-		"subtitle": "Aradığınız cevabı bulamıyor musunuz?",
-		"contact": "support@english.now",
-		"items": {
-			"0": {
-				"question": "English Now İngilizce öğrenmeme nasıl yardımcı olur?",
-				"answer": "English Now, konuşma pratiği, kelime bilgisi geliştirme, dil bilgisi dersleri ve kişiselleştirilmiş geri bildirimleri birleştiren hepsi bir arada bir İngilizce öğrenme uygulamasıdır. Yapay zeka destekli sistemimiz, öğrenme tarzınıza uyum sağlar ve daha hızlı gelişmenize yardımcı olmak için gerçek zamanlı düzeltmeler ve öneriler sunar."
-			},
-			"1": {
-				"question": "English Now'u kullanmak için ödeme yapmam gerekiyor mu?",
-				"answer": "Hem ücretsiz hem de premium planlar sunuyoruz. Ücretsiz plan, sınırlı konuşma pratiği ve kelime egzersizleri gibi temel özellikleri içerir. Premium planımız, sınırsız pratik oturumları, gelişmiş yapay zeka geri bildirimi, kişiselleştirilmiş öğrenme yolları ve öncelikli destek sunar."
-			},
-			"2": {
-				"question": "Uygulama ile İngilizce konuşma pratiği yapabilir miyim?",
-				"answer": "Evet! English Now, yapay zeka öğretmenimizle gerçek zamanlı konuşmalar yapabileceğiniz konuşma pratiği özelliklerini içerir. Yapay zeka, telaffuzunuzu pratiğe dökmenize, hatalarınızı düzeltmenize ve çeşitli konularda doğal konuşmalar yapmanıza rehberlik eder."
-			},
-			"3": {
-				"question": "İlerlemem cihazlar arasında kaydediliyor mu?",
-				"answer": "Kesinlikle! İlerlemeniz, kelime bilginiz ve öğrenme geçmişiniz, hesabınızla oturum açtığınızda tüm cihazlarınız arasında otomatik olarak senkronize edilir. Telefonunuzda, tabletinizde veya bilgisayarınızda kesintisiz öğrenmeye devam edebilirsiniz."
-			},
-			"4": {
-				"question": "Bu diğer İngilizce öğrenme uygulamalarından nasıl farklı?",
-				"answer": "English Now, tek bir uygulamada birden fazla öğrenme yöntemini birleştirir - konuşma pratiği, kelime bilgisi, dil bilgisi ve kişiselleştirilmiş geri bildirim - hepsi gelişmiş yapay zeka ile desteklenir. Farklı uygulamalar arasında geçiş yapmak yerine, ihtiyaçlarınıza uyum sağlayan bir öğrenme deneyimi ile ihtiyacınız olan her şeyi tek bir yerde alırsınız."
-			},
-			"5": {
-				"question": "English Now'u çevrimdışı kullanabilir miyim?",
-				"answer": "Kaydedilen kelime bilginizi ve tamamlanan derslerinizi gözden geçirmek gibi bazı özellikler çevrimdışı olarak kullanılabilir. Ancak, konuşma pratiği ve yapay zeka geri bildirimi internet bağlantısı gerektirir. Gelecek güncellemelerde çevrimdışı yetenekleri genişletmek için çalışıyoruz."
-			},
-			"howDoesItHelp": {
-				"question": "English Now İngilizce öğrenmeme nasıl yardımcı olur?",
-				"answer": "English Now, konuşma pratiği, kelime dağarcığı geliştirme, dilbilgisi dersleri ve kişiselleştirilmiş geri bildirimleri bir araya getiren hepsi bir arada bir İngilizce öğrenme uygulamasıdır. Yapay zeka destekli sistemimiz, öğrenme tarzınıza uyum sağlar ve daha hızlı gelişmenize yardımcı olmak için gerçek zamanlı düzeltmeler ve öneriler sunar."
-			},
-			"doINeedToPay": {
-				"question": "English Now'u kullanmak için ödeme yapmam gerekiyor mu?",
-				"answer": "Hem ücretsiz hem de premium planlar sunuyoruz. Ücretsiz plan, sınırlı konuşma pratiği ve kelime dağarcığı alıştırmaları gibi temel özellikleri içerir. Premium planımız, sınırsız pratik oturumları, gelişmiş yapay zeka geri bildirimi, kişiselleştirilmiş öğrenme yolları ve öncelikli destek sunar."
-			},
-			"canIPracticeSpeaking": {
-				"question": "Uygulama ile İngilizce konuşma pratiği yapabilir miyim?",
-				"answer": "Evet! English Now, yapay zeka eğitmenimizle gerçek zamanlı konuşmalar yapabileceğiniz konuşma pratiği özellikleri içerir. Yapay zeka, telaffuz pratiği yapmanıza, hatalarınızı düzeltmenize ve çeşitli konularda doğal konuşmalar yapmanıza rehberlik eder."
-			},
-			"isProgressSaved": {
-				"question": "İlerlemen tüm cihazlarda kaydediliyor mu?",
-				"answer": "Kesinlikle! İlerlemeniz, kelime dağarcığınız ve öğrenme geçmişiniz, hesabınıza giriş yaptığınızda tüm cihazlarınızda otomatik olarak senkronize edilir. Telefonunuzda, tabletinizde veya bilgisayarınızda öğrenmeye sorunsuz bir şekilde devam edebilirsiniz."
-			},
-			"howIsDifferent": {
-				"question": "Bu, diğer İngilizce öğrenme uygulamalarından nasıl farklı?",
-				"answer": "English Now, konuşma pratiği, kelime dağarcığı, dilbilgisi ve kişiselleştirilmiş geri bildirim gibi birden fazla öğrenme yöntemini tek bir uygulamada birleştirir - hepsi gelişmiş yapay zeka ile desteklenir. Farklı uygulamalar arasında geçiş yapmak yerine, ihtiyacınız olan her şeyi tek bir yerde, ihtiyaçlarınıza uyum sağlayan bir öğrenme deneyimi ile elde edersiniz."
-			},
-			"canIUseOffline": {
-				"question": "English Now'u çevrimdışı kullanabilir miyim?",
-				"answer": "Bazı özellikler çevrimdışı olarak kullanılabilir, örneğin kaydedilmiş kelime dağarcığınızı ve tamamlanmış derslerinizi gözden geçirme. Ancak, konuşma pratiği ve yapay zeka geri bildirimi internet bağlantısı gerektirir. Gelecek güncellemelerde çevrimdışı yetenekleri genişletmek için çalışıyoruz."
+				"eyebrow": "Canlandırmalar ve konular",
+				"title": "Her duruma hazırlıklı olun.\nİşte de günlük hayatta da pratik yapın."
 			}
 		}
 	},
 	"howItWorks": {
-		"eyebrow": "Nasıl çalışır",
-		"title": "İhtiyacınız olan her şey, bir dokunuş uzağınızda.",
-		"subtitle": "Her oturumda kullanacağınız araçları kaydırarak inceleyin.",
+		"eyebrow": "Nasıl çalışır?",
+		"title": "İhtiyacınız olan her şey bir dokunuş uzağınızda.",
+		"subtitle": "Her oturumda kullanacağınız araçları görmek için kaydırın.",
 		"previous": "Önceki",
 		"next": "Sonraki",
 		"steps": {
-			"mic": "Mikrofonu tıklayın ve konuşun",
-			"translate": "Kelime çevirin ve kaydedin",
-			"check": "Her cevabı kontrol ettirin",
+			"mic": "Mikrofona dokunun ve konuşun",
+			"translate": "Kelimeleri çevirin ve kaydedin",
+			"check": "Her yanıtınızı kontrol ettirin",
 			"hint": "Takıldınız mı? İpucu isteyin",
-			"review": "Her oturumdan sonra gözden geçirin",
-			"call": "Her zaman bir eğitmeni arayın",
-			"remember": "Kelimeler zamanında geri gelir"
+			"review": "Her oturumun ardından tekrar yapın",
+			"call": "Öğretmeninizi dilediğiniz zaman arayın",
+			"remember": "Kelimeler tam zamanında karşınıza çıkar"
 		}
 	},
 	"socialProof": {
-		"title": "{{countries}} ülkede öğrenenler tarafından seviliyor.",
-		"subtitle": "{{reviews}} öğrenenden ortalama puan"
+		"title": "{{countries}} ülkede İngilizce öğrenenlerin beğenisini kazandı."
+	},
+	"compare": {
+		"title": "Özel ders ücretinin 50’de birine öğretmeniniz cebinizde",
+		"subtitle": "İyi bir eğitim pahalı olmak zorunda değil. Üstelik ders saatini beklemenize gerek yok.",
+		"realTutors": "Gerçek öğretmenler",
+		"comparisons": {
+			"costPerMonth": "Aylık ücret (USD)",
+			"availability": "7/24 erişim: istediğiniz zaman, istediğiniz yerde öğrenin",
+			"personalizedFeedback": "Anında, size özel geri bildirim",
+			"selfPaced": "Kendi hızınızda ilerleme",
+			"tracksProgress": "İlerlemenizi izler ve her gün size uyum sağlar",
+			"noScheduling": "Randevu ayarlama derdi ve ders iptali yok",
+			"builtInAI": "Dahili gelişmiş yapay zekâ dil modelleri"
+		},
+		"usPrice": "Yaklaşık 12 $",
+		"themPrice": "Yaklaşık 400 $ ve üzeri",
+		"featureColumn": "Özellikler",
+		"included": "Var",
+		"notIncluded": "Yok"
+	},
+	"letter": {
+		"title": "Hakkımızda",
+		"readMore": "Devamını okuyun",
+		"greeting": "Merhaba, ben Dmytro.",
+		"intro": "Ukrayna’da büyüdüm. İngilizce öğrenirken anladıklarım, söyleyebildiklerimden çok daha fazlaydı.",
+		"experience": "Kafanızda anlatacak koca bir hikâye varken ağzınızdan iki kelimelik bir cevap çıkması tuhaf bir his.",
+		"motivation": "İngilizce konuşurken de kendim gibi olmak istiyordum.",
+		"practice": "English Now’u bu yüzden geliştirdim. Yapay zekâ öğretmeninize o hikâyeyi acele etmeden anlatabilirsiniz. Anlattıklarınızla ilgili sorular sorar, takıldığınızda da kendi dilinizde yardım isteyebilirsiniz.",
+		"review": "Sonra zorlandığınız cümleye geri dönebilir, onu daha doğal bir şekilde nasıl söyleyeceğinizi dinleyebilir ve yeniden deneyebilirsiniz.",
+		"closing": "Umarım bir gün İngilizce konuştuğunuzu ancak hikâyenin yarısına geldiğinizde fark edersiniz.",
+		"signOff": "Sevgiler,",
+		"founder": "Dmytro Tihunov",
+		"postscript": "Not: <start>English Now’u ücretsiz deneyebilirsiniz</start>."
+	},
+	"pricing": {
+		"title": "Fiyatlar",
+		"subtitle": "Size uygun planı seçin.",
+		"pageTitle": "Fiyatlar",
+		"pageSubtitle": "Tüm planlara yapay zekâ destekli öğrenme araçlarımız dahil.",
+		"whatsIncluded": "Neler dahil?",
+		"startTrial": "7 günlük denemeye başlayın",
+		"getStarted": "Başlayın",
+		"contactSales": "Satış ekibine ulaşın",
+		"billing": {
+			"label": "Fatura dönemi",
+			"monthly": "Aylık",
+			"yearly": "Yıllık",
+			"save": "%{{percent}} tasarruf"
+		},
+		"customPrice": "Özel fiyat",
+		"priceSuffix": {
+			"forever": "/süresiz",
+			"month": "/ay"
+		},
+		"billedNote": {
+			"free": "Kredi kartı gerekmez",
+			"monthly": "Ödeme aylık alınır",
+			"yearly": "Yıllık ödeme: {{price}}",
+			"custom": "Ekibinizin büyüklüğüne ve ihtiyaçlarına göre"
+		},
+		"faqSection": {
+			"title": "Sıkça sorulan sorular",
+			"subtitle": "Fiyatlarımız ve planlarımız hakkında bilmeniz gerekenler.",
+			"items": {
+				"switchPlans": {
+					"question": "Planımı değiştirebilir miyim?",
+					"answer": "Evet, dilediğiniz zaman daha üst veya daha alt bir plana geçebilirsiniz. Üst plana geçerseniz kalan süreye göre hesaplanan fiyat farkı alınır. Alt plana geçerseniz yeni ücret bir sonraki fatura döneminde geçerli olur."
+				},
+				"freeTrial": {
+					"question": "Pro’yu ücretsiz deneyebilir miyim?",
+					"answer": "Elbette! Pro’yu 7 gün ücretsiz deneyebilirsiniz. Başlamak için kredi kartı gerekmez. Tüm Pro özelliklerini keşfedip planın size uygun olup olmadığına karar verebilirsiniz."
+				},
+				"paymentMethods": {
+					"question": "Hangi ödeme yöntemlerini kabul ediyorsunuz?",
+					"answer": "Visa, MasterCard ve American Express gibi yaygın kredi kartlarının yanı sıra PayPal ve Apple Pay’i de kabul ediyoruz. Ekip planları için faturayla ödeme seçeneği de sunuyoruz."
+				},
+				"studentDiscounts": {
+					"question": "Öğrenci indirimi var mı?",
+					"answer": "Şu anda öğrenci indirimi sunmuyoruz, ancak bunun üzerinde çalışıyoruz. Yenilikler için bizi takip edin!"
+				},
+				"cancelAnytime": {
+					"question": "Aboneliğimi istediğim zaman iptal edebilir miyim?",
+					"answer": "Evet, aboneliğinizi dilediğiniz zaman iptal edebilirsiniz. Mevcut fatura döneminizin sonuna kadar erişiminiz devam eder. Neden belirtmeniz gerekmez, gizli ücret yoktur."
+				},
+				"progressSaved": {
+					"question": "Aboneliğimi iptal edersem ilerlemem kaybolur mu?",
+					"answer": "Aboneliğinizi iptal etseniz veya ücretsiz plana geçseniz bile ilerlemeniz saklanır. Dilediğiniz zaman kaldığınız yerden devam edebilirsiniz."
+				}
+			}
+		},
+		"plans": {
+			"free": {
+				"name": "Ücretsiz",
+				"description": "Yeni başlayanlar için ideal.",
+				"features": [
+					"İlk ünite ücretsiz, ayrıca günde 1 ders",
+					"Haftada 3 yapay zekâ destekli pratik oturumu",
+					"Konuşma, telaffuz veya dil bilgisi pratiği",
+					"Sınırsız kelime kaydetme ve tekrar kartı",
+					"Temel geri bildirim ön izlemesi"
+				]
+			},
+			"monthly": {
+				"name": "Aylık",
+				"description": "Orta seviyedekiler için ideal.",
+				"features": [
+					"Yapay zekâyla sınırsız pratik",
+					"Tüm derslere erişim",
+					"Yapay zekâdan ayrıntılı geri bildirim ve düzeltmeler",
+					"Sınırsız kelime pratiği ve kelime kaydetme",
+					"Size özel öğrenme planı"
+				]
+			},
+			"yearly": {
+				"name": "Yıllık",
+				"description": "İleri seviyedekiler için ideal.",
+				"features": [
+					"Yapay zekâyla sınırsız pratik",
+					"Tüm derslere erişim",
+					"Yapay zekâdan ayrıntılı geri bildirim ve düzeltmeler",
+					"Sınırsız kelime pratiği ve kelime kaydetme",
+					"Size özel öğrenme planı"
+				]
+			},
+			"pro": {
+				"name": "Pro",
+				"description": "İngilizcesini hızla geliştirmek isteyenler için.",
+				"includedLabel": "Ücretsiz plandaki tüm özelliklere ek olarak",
+				"features": [
+					"Yapay zekâyla sınırsız pratik",
+					"A1’den C2’ye tüm dersler",
+					"Yapay zekâdan ayrıntılı geri bildirim ve düzeltmeler",
+					"Sınırsız kelime pratiği",
+					"Size özel öğrenme planı",
+					"Yapay zekâyla sınırsız sohbet ve rol yapma alıştırması"
+				]
+			},
+			"business": {
+				"name": "Kurumsal",
+				"description": "İş yerinde İngilizceye ihtiyaç duyan ekipler için.",
+				"includedLabel": "Pro’daki tüm özelliklere ek olarak",
+				"features": [
+					"Yönetici paneli ve kullanıcı lisanslarının yönetimi",
+					"Ekip ilerleme raporları",
+					"Göreve özel öğrenme planları",
+					"Tek merkezden ödeme ve fatura yönetimi",
+					"Ekibinize özel müşteri başarı yöneticisi"
+				]
+			}
+		}
+	},
+	"faq": {
+		"title": "Sıkça sorulan sorular",
+		"subtitle": "Aradığınız yanıtı bulamadınız mı?",
+		"contact": "support@english.now",
+		"items": {
+			"howDoesItHelp": {
+				"question": "English.now İngilizce öğrenmeme nasıl yardımcı olur?",
+				"answer": "English.now; konuşma pratiğini, kelime çalışmalarını, dil bilgisi derslerini ve size özel geri bildirimi tek uygulamada bir araya getirir. Yapay zekâ, öğrenme tarzınıza uyum sağlar ve daha hızlı ilerlemeniz için hatalarınızı anında düzeltip öneriler sunar."
+			},
+			"doINeedToPay": {
+				"question": "English.now’u kullanmak için ödeme yapmam gerekiyor mu?",
+				"answer": "Hem ücretsiz hem de ücretli planlarımız var. Ücretsiz planda ilk üniteye, günde bir yeni derse, haftada üç yapay zekâ destekli pratik oturumuna ve sınırsız kelime pratiğine erişebilirsiniz. Ücretli planla sınırsız pratik yapabilir, tüm derslere erişebilir, yapay zekâdan ayrıntılı geri bildirim alabilir ve size özel öğrenme planıyla ilerleyebilirsiniz."
+			},
+			"canIPracticeSpeaking": {
+				"question": "Uygulamayla İngilizce konuşma pratiği yapabilir miyim?",
+				"answer": "Evet! English.now’da yapay zekâ öğretmeninizle canlı sohbet edebilirsiniz. Öğretmeniniz telaffuz çalışmanıza yardımcı olur, hatalarınızı düzeltir ve farklı konularda doğal sohbetler yapmanız için size rehberlik eder."
+			},
+			"isProgressSaved": {
+				"question": "İlerlemem tüm cihazlarımda kaydediliyor mu?",
+				"answer": "Evet! Hesabınıza giriş yaptığınızda ilerlemeniz, kaydettiğiniz kelimeler ve öğrenme geçmişiniz tüm cihazlarınızda otomatik olarak eşitlenir. Telefonunuzda, tabletinizde veya bilgisayarınızda kaldığınız yerden devam edebilirsiniz."
+			},
+			"howIsDifferent": {
+				"question": "English.now’un diğer İngilizce öğrenme uygulamalarından farkı nedir?",
+				"answer": "English.now; ileri yapay zekâ desteğiyle konuşma pratiğini, kelime çalışmalarını, dil bilgisini ve size özel geri bildirimi tek uygulamada bir araya getirir. Uygulamalar arasında geçiş yapmadan, ihtiyacınız olan her şeye bir yerden ulaşabilir ve ihtiyaçlarınıza uygun şekilde öğrenebilirsiniz."
+			},
+			"canIUseOffline": {
+				"question": "English.now’u çevrimdışı kullanabilir miyim?",
+				"answer": "Kaydettiğiniz kelimeleri ve tamamladığınız dersleri çevrimdışı tekrar edebilirsiniz. Konuşma pratiği ve yapay zekâdan geri bildirim almak için internet bağlantısı gerekir. Gelecek güncellemelerde çevrimdışı kullanabileceğiniz özellikleri artırmak için çalışıyoruz."
+			}
+		}
+	},
+	"start": {
+		"title": "Bir ömür değil, <br/> birkaç hafta sonu sürecekti.",
+		"subtitle": "7 gün ücretsiz deneyin, kredi kartı gerekmez"
+	},
+	"footer": {
+		"description": "English.now — İngilizce öğrenme platformu.",
+		"descriptionNote": "English.now’u sizin için daha iyi hâle getirmek için çalışıyoruz. Bizi tercih ettiğiniz için teşekkürler!",
+		"product": "Ürün",
+		"company": "Şirket",
+		"legal": "Yasal bilgiler",
+		"social": "Sosyal medya",
+		"contact": "İletişim",
+		"copyright": "Tüm hakları saklıdır.",
+		"privacy": "Gizlilik politikası",
+		"terms": "Kullanım koşulları",
+		"cancellation": "İade politikası",
+		"askAbout": "English.now hakkında soru sorun",
+		"askProvider": "{{provider}} üzerinden sorun",
+		"askProviderLabel": "{{provider}} üzerinden English.now hakkında soru sorun"
 	}
 }

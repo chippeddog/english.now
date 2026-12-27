@@ -1,6 +1,5 @@
 import type { AppRouter } from "@english.now/api/routers/index";
 import {
-	initI18n,
 	isRTL,
 	type SupportedLanguage,
 	useTranslation,
@@ -19,7 +18,6 @@ import type { TRPCOptionsProxy } from "@trpc/tanstack-react-query";
 import { useEffect } from "react";
 import { UpgradeDialogProvider } from "@/components/dashboard/upgrade-dialog";
 import { Toaster } from "@/components/ui/sonner";
-import { getLanguageCookie } from "@/functions/get-language";
 import { authClient } from "@/lib/auth-client";
 import {
 	absoluteUrl,
@@ -40,12 +38,6 @@ export interface RouterAppContext {
 }
 
 export const Route = createRootRouteWithContext<RouterAppContext>()({
-	beforeLoad: async () => {
-		if (typeof window === "undefined") {
-			const language = await getLanguageCookie();
-			await initI18n(language);
-		}
-	},
 	head: () => ({
 		meta: [
 			{

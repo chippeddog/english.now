@@ -1,15 +1,8 @@
-import {
-	maskTargetInSentence,
-	matchesVocabularyAnswer,
-} from "@english.now/api/services/vocabulary-practice";
+import { matchesVocabularyAnswer } from "@english.now/api/services/vocabulary-practice";
 import { useTranslation } from "@english.now/i18n";
-import type { ElementType } from "react";
+import type { ElementType, ReactNode } from "react";
 import { CefrBadge } from "@/components/dashboard/home/shared";
-import {
-	CheckCircleIcon,
-	KeyboardIcon,
-	LightbulbIcon,
-} from "@/components/ui/icons";
+import { CheckCircleIcon, RotateCcwIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import { CardExample, type ClipControls, ListenButton } from "./card-example";
 import { VocabularyStatusIcon } from "./mastery-indicator";
@@ -52,12 +45,25 @@ export function getCardClip(card: FlashcardItem) {
 	};
 }
 
-function CardPronunciation({ card, audio }: CardProps) {
+function CardPronunciation({
+	card,
+	audio,
+	showTerm,
+}: CardProps & { showTerm: boolean }) {
+	const { t } = useTranslation("app");
 	return (
 		<div
-			className="flex max-w-full items-center justify-center gap-2.5"
+			className="flex max-w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1"
 			dir="ltr"
 		>
+			{showTerm && (
+				<span className="text-slate-ink text-sm [overflow-wrap:anywhere]">
+					{t("vocabulary.session.savedAs")}{" "}
+					<bdi lang="en" className="font-medium text-ink">
+						{card.headword}
+					</bdi>
+				</span>
+			)}
 			{card.ipa ? (
 				<span
 					lang="en"
@@ -74,47 +80,67 @@ function CardPronunciation({ card, audio }: CardProps) {
 export function CardAnswer({
 	card,
 	audio,
-	answer = "",
+	feedback,
 	title: Title = "h2",
 }: CardProps & {
-	answer?: string;
+	feedback?: {
+		answer: string | null;
+		correct: boolean;
+		expected: string;
+		usedHint: boolean;
+	};
 	title?: ElementType;
 }) {
 	const { t } = useTranslation("app");
 	const meaning = card.translation?.trim() || card.definition;
-	const correct = matchesVocabularyAnswer(answer, card.headword);
+	const inflected =
+		!!feedback && !matchesVocabularyAnswer(feedback.expected, card.headword);
+	const title = inflected ? feedback.expected : card.headword;
+
 	return (
 		<div
 			className="flex flex-1 flex-col items-center justify-center gap-4"
 			aria-live="polite"
 		>
-			{answer.trim() ? (
-				correct ? (
-					<p className="inline-flex items-center gap-1.5 font-medium text-emerald-700 text-sm">
-						<CheckCircleIcon className="size-4" />
-						{t("vocabulary.session.matched")}
-					</p>
-				) : (
-					<p className="max-w-full text-[#5B6478] text-sm [overflow-wrap:anywhere]">
-						{t("vocabulary.session.yourAnswer")}{" "}
-						<bdi
-							lang="en"
-							className="font-medium text-[#172033] underline decoration-rose-500 decoration-wavy underline-offset-4"
-						>
-							{answer.trim()}
-						</bdi>
-					</p>
-				)
-			) : null}
+			{feedback && (
+				<div className="max-w-full space-y-1.5 text-sm [overflow-wrap:anywhere]">
+					{feedback.correct ? (
+						<p className="flex items-center justify-center gap-1.5 font-medium text-emerald-700">
+							<CheckCircleIcon className="size-4" />
+							{t(
+								feedback.usedHint
+									? "vocabulary.session.withHint"
+									: "vocabulary.session.matched",
+							)}
+						</p>
+					) : (
+						<>
+							<p className="font-medium text-[#9A4506]">
+								<RotateCcwIcon className="me-1.5 inline size-4" />
+								{feedback.answer
+									? t("vocabulary.session.notQuite")
+									: t("vocabulary.session.answer")}
+							</p>
+							{feedback.answer && (
+								<p className="text-slate-ink">
+									{t("vocabulary.session.yourAnswer")}{" "}
+									<bdi
+										lang="en"
+										className="text-ink underline decoration-rose-500 decoration-wavy underline-offset-4"
+									>
+										{feedback.answer}
+									</bdi>
+								</p>
+							)}
+						</>
+					)}
+				</div>
+			)}
 			<div className="flex w-full flex-col items-center gap-2">
-				<Title
-					dir="ltr"
-					lang="en"
-					className={cn(focusText, titleSize(card.headword))}
-				>
-					{card.headword}
+				<Title dir="ltr" lang="en" className={cn(focusText, titleSize(title))}>
+					{title}
 				</Title>
-				<CardPronunciation card={card} audio={audio} />
+				<CardPronunciation card={card} audio={audio} showTerm={inflected} />
 			</div>
 			<div className="max-w-full space-y-1.5 [overflow-wrap:anywhere]">
 				{card.translation?.trim() ? (
@@ -155,32 +181,14 @@ export function CardAnswer({
 
 export default function LearningCard({
 	card,
-	recallPrompt,
 	hasNext,
-	revealed,
-	answer,
-	onAnswerChange,
-	hintOpen,
-	onToggleHint,
-	onReveal,
-	audio,
-}: CardProps & {
-	recallPrompt: string | null;
+	children,
+}: {
+	card: FlashcardItem;
 	hasNext: boolean;
-	revealed: boolean;
-	answer: string;
-	onAnswerChange: (value: string) => void;
-	hintOpen: boolean;
-	onToggleHint: () => void;
-	onReveal: () => void;
+	children: ReactNode;
 }) {
 	const { t } = useTranslation("app");
-	const recall = !!recallPrompt;
-	const hint =
-		recall && card.example
-			? maskTargetInSentence(card.example, card.headword)
-			: null;
-	const front = recallPrompt ?? card.headword;
 	const isNew = card.currentMastery === "new";
 	const status = isNew
 		? t("vocabulary.mastery.new")
@@ -206,91 +214,7 @@ export default function LearningCard({
 						{status}
 					</span>
 				</div>
-				{revealed ? (
-					<CardAnswer card={card} audio={audio} answer={answer} />
-				) : (
-					<div className="flex flex-1 flex-col items-center justify-center gap-5 py-3">
-						<button
-							type="button"
-							onClick={onReveal}
-							className="flex w-full cursor-pointer flex-col items-center gap-3 rounded-xl py-2 outline-none focus-visible:ring-2 focus-visible:ring-[#0062CC]"
-						>
-							<span className="font-medium text-[#5B6478] text-sm">
-								{recall
-									? t("vocabulary.session.promptRecall")
-									: t("vocabulary.session.promptRecognize")}
-							</span>
-							<span
-								className={cn(focusText, titleSize(front))}
-								lang={recall ? undefined : "en"}
-								dir={recall ? "auto" : "ltr"}
-							>
-								{front}
-							</span>
-						</button>
-						{recall ? (
-							<div className="flex w-full max-w-sm flex-col items-center gap-2">
-								<div className="relative w-full" dir="ltr">
-									<KeyboardIcon
-										aria-hidden
-										className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3.5 size-[18px] text-[#5B6478]"
-									/>
-									<input
-										lang="en"
-										type="text"
-										placeholder={t("vocabulary.session.typeAnswer")}
-										aria-label={t("vocabulary.session.typeAnswer")}
-										value={answer}
-										onChange={(e) => onAnswerChange(e.target.value)}
-										onKeyDown={(e) => {
-											if (
-												e.key === "Enter" &&
-												!e.nativeEvent.isComposing &&
-												!e.repeat
-											) {
-												e.preventDefault();
-												onReveal();
-											}
-										}}
-										autoCorrect="off"
-										autoComplete="off"
-										spellCheck={false}
-										autoCapitalize="off"
-										enterKeyHint="done"
-										className="h-12 w-full rounded-xl border border-[rgba(23,32,51,0.14)] bg-[#FAFBFD] pr-3 pl-11 text-[#172033] text-base outline-none placeholder:text-[#5B6478] focus:border-[#0062CC] focus:bg-white focus:ring-2 focus:ring-[#28A4FE]/20"
-									/>
-								</div>
-								{hint ? (
-									<>
-										<button
-											type="button"
-											aria-expanded={hintOpen}
-											aria-keyshortcuts="H"
-											onClick={onToggleHint}
-											className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg px-3 font-medium text-[#0062CC] text-sm outline-none hover:bg-[#EEF7FF] focus-visible:ring-2 focus-visible:ring-[#0062CC]"
-										>
-											<LightbulbIcon className="size-4" />
-											{hintOpen
-												? t("vocabulary.session.hideHint")
-												: t("vocabulary.session.showHint")}
-										</button>
-										{hintOpen ? (
-											<p
-												dir="ltr"
-												lang="en"
-												className="max-w-full text-pretty text-[#5B6478] text-[15px] leading-relaxed [overflow-wrap:anywhere]"
-											>
-												{hint}
-											</p>
-										) : null}
-									</>
-								) : null}
-							</div>
-						) : (
-							<CardPronunciation card={card} audio={audio} />
-						)}
-					</div>
-				)}
+				{children}
 			</div>
 		</div>
 	);

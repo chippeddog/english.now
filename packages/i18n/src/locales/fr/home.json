@@ -1,33 +1,30 @@
 {
 	"hero": {
-		"title": "La dernière application d'apprentissage de l'anglais dont vous aurez besoin.",
-		"subtitle": "Application d'apprentissage de l'anglais alimentée par l'IA qui vous aide à apprendre plus rapidement et plus facilement grâce à des leçons personnalisées, de vraies conversations et des retours instantanés.",
+		"title": "La seule appli dont vous aurez besoin<br/> pour apprendre l’anglais.",
+		"subtitle": "Apprenez l’anglais plus vite et plus facilement avec l’IA : des leçons personnalisées, de vraies conversations et des retours immédiats.",
 		"getStarted": "Commencer",
-		"watchDemo": "Regarder la démo",
-		"learners": "Plus de 10k apprenants",
-		"noCard": "Aucune carte requise"
+		"noCard": "Sans carte bancaire"
 	},
 	"features": {
-		"title": "L'apprentissage de l'anglais est défaillant.",
-		"titleLine2": "Nous sommes là pour le corriger pour vous",
-		"learnMore": "Vous voulez en savoir plus sur nos fonctionnalités ?",
+		"title": "On apprend l’anglais sans vraiment le parler.",
+		"titleLine2": "Il est temps que ça change",
+		"subtitle": "Leçons, conversations, retours et révisions au même endroit. Ce que vous apprenez, vous l’utilisez à l’oral.",
 		"learnMoreLink": "En savoir plus",
 		"items": {
-			"speaking": "Pratiquez la parole et recevez des retours",
-			"mistakes": "Réviser les erreurs",
+			"speaking": "S’entraîner à converser",
+			"mistakes": "Revoir ses erreurs",
 			"vocabulary": "Vocabulaire",
 			"lessons": "Leçons personnalisées"
 		},
-		"subtitle": "Leçons, conversations, retours et révisions dans un plan quotidien. Ce que vous apprenez devient quelque chose que vous dites.",
 		"cards": {
-			"freely": "Pratiquez librement.\nPas de jugement, jamais.",
+			"freely": "Parlez librement.\nIci, personne ne vous juge.",
 			"pronunciation": {
-				"title": "Entendez la différence. Corrigez votre prononciation.",
-				"description": "Lisez une phrase à haute voix et obtenez une note pour chaque mot, avec un conseil pour chaque son manqué."
+				"title": "Écoutez la différence. Améliorez votre prononciation.",
+				"description": "Lisez une phrase à voix haute : vous obtenez une note pour chaque mot et un conseil pour chaque son à corriger."
 			},
 			"skills": {
-				"title": "Parler, écouter, grammaire, vocabulaire. Enseigné correctement.",
-				"description": "Pratiquez avec un tuteur IA grâce à des jeux de rôle, des leçons et des conversations du quotidien.",
+				"title": "Expression orale, écoute, grammaire, vocabulaire : travaillez chaque compétence.",
+				"description": "Entraînez-vous à parler avec un tuteur IA grâce à des jeux de rôle, des leçons et des conversations du quotidien.",
 				"chips": {
 					"roleplays": "Jeux de rôle",
 					"calls": "Pratique orale avec l’IA",
@@ -38,273 +35,235 @@
 				}
 			},
 			"tutors": {
-				"title": "Choisissez un tuteur qui correspond à votre humeur.",
-				"description": "Quatre voix et personnalités. Changez à tout moment."
+				"title": "Choisissez votre tuteur selon votre humeur.",
+				"description": "Quatre voix, quatre personnalités. Changez de tuteur à tout moment."
 			},
 			"mistakes": "Apprenez de vos erreurs.",
-			"path": "Parcours structurés pour votre objectif et votre niveau.",
+			"path": "Des parcours structurés, adaptés à votre niveau et à votre objectif.",
 			"scenarios": {
-				"eyebrow": "Jeux de rôle et sujets",
-				"title": "Pratiquez n'importe quelle situation.\nVotre travail, votre vie."
+				"eyebrow": "Jeux de rôle et sujets de conversation",
+				"title": "Entraînez-vous dans toutes les situations.\nAu travail comme dans la vie de tous les jours."
 			}
 		}
 	},
-	"footer": {
-		"description": "English.now - Plateforme d'apprentissage de l'anglais.",
-		"descriptionNote": "Ce n'est pas encore prêt, mais je travaille dur pour l'améliorer pour vous. Merci pour votre soutien !",
-		"product": "Produit",
-		"company": "Entreprise",
-		"legal": "Légal",
-		"social": "Social",
-		"contact": "Contact",
-		"copyright": "Tous droits réservés.",
-		"privacy": "Politique de confidentialité",
-		"terms": "Conditions d'utilisation",
-		"cancellation": "Politique d'annulation",
-		"askAbout": "Renseignez-vous sur English Now",
-		"askProvider": "Demandez à {{provider}}",
-		"askProviderLabel": "Demandez à {{provider}} à propos de English Now"
+	"howItWorks": {
+		"eyebrow": "Mode d’emploi",
+		"title": "Tout ce qu’il vous faut, à portée de main.",
+		"subtitle": "Faites défiler les outils que vous utiliserez à chaque séance.",
+		"previous": "Précédent",
+		"next": "Suivant",
+		"steps": {
+			"mic": "Touchez le micro et parlez",
+			"translate": "Traduisez et enregistrez des mots",
+			"check": "Faites vérifier chaque réponse",
+			"hint": "Vous bloquez ? Demandez un indice",
+			"review": "Révisez après chaque séance",
+			"call": "Appelez un tuteur à tout moment",
+			"remember": "Les mots reviennent au bon moment"
+		}
 	},
-	"start": {
-		"title": "C'était censé prendre <br/> un week-end, pas une vie.",
-		"subtitle": "Essai gratuit de 7 jours, aucune carte de crédit requise"
+	"socialProof": {
+		"title": "Une appli appréciée dans {{countries}} pays."
 	},
 	"compare": {
-		"title": "Professeur particulier dans votre poche pour 50x moins cher qu'un vrai",
-		"subtitle": "Un apprentissage de haute qualité n'a pas besoin d'être coûteux. Plus besoin d'attendre une leçon.",
-		"subtitleLine2": "Plus besoin d'attendre une leçon.",
-		"realTutors": "Vrais Professeurs",
+		"title": "Un tuteur dans votre poche, pour 50 fois moins cher qu’un cours particulier",
+		"subtitle": "Bien apprendre ne devrait pas coûter cher. Et plus besoin d’attendre votre prochain cours.",
+		"realTutors": "Tuteurs humains",
 		"comparisons": {
-			"costPerMonth": "Coût par mois (USD)",
-			"availability": "Disponibilité 24/7 — apprenez à tout moment, n'importe où",
-			"personalizedFeedback": "Retour d'information personnalisé, instantanément",
-			"selfPaced": "Soutient la progression à votre rythme",
-			"tracksProgress": "Suit votre progression et s'adapte quotidiennement",
-			"noScheduling": "Pas de stress de planification ou d'annulations",
-			"builtInAI": "Modèles de langage avancés intégrés à l'IA"
+			"costPerMonth": "Prix mensuel (USD)",
+			"availability": "Disponible 24 h/24, 7 j/7, où que vous soyez",
+			"personalizedFeedback": "Retours personnalisés et immédiats",
+			"selfPaced": "Progression à votre rythme",
+			"tracksProgress": "Suivi de vos progrès et ajustements au quotidien",
+			"noScheduling": "Ni rendez-vous à fixer ni cours annulés",
+			"builtInAI": "Modèles de langage avancés intégrés"
 		},
-		"usPrice": "~12 $",
-		"themPrice": "~400 $+",
+		"usPrice": "Environ 12 $",
+		"themPrice": "Autour de 400 $ ou plus",
 		"featureColumn": "Fonctionnalités",
 		"included": "Inclus",
 		"notIncluded": "Non inclus"
 	},
 	"letter": {
-		"title": "L'histoire derrière English.now",
-		"subtitle": "Je dépends de English Now chaque jour aussi, et je suis obsédé par l'idée d'en faire la meilleure application d'apprentissage de l'anglais.",
-		"readMore": "En savoir plus",
-		"greeting": "Bonjour, je suis Dmytro.",
-		"paragraph1": "J'ai grandi en Ukraine où apprendre l'anglais semblait être une montagne impossible à gravir. Les cours traditionnels étaient ennuyeux, les manuels étaient dépassés, et les applications ressemblaient plus à des jeux qu'à de véritables outils d'apprentissage.",
-		"highlight1": "la meilleure façon d'apprendre une langue est de l'utiliser réellement.",
-		"paragraph2": "Pas en mémorisant des listes de vocabulaire ou en complétant des leçons gamifiées qui vous donnent des points mais ne vous préparent pas aux conversations du monde réel.",
-		"paragraph3": "English.now est ma réponse à tout ce qui m'a frustré dans l'apprentissage des langues. Il est basé sur une croyance simple :",
-		"highlight2": "L'IA peut être cet ami patient.",
-		"paragraph4": "Elle ne juge jamais vos erreurs, elle est disponible 24/7, et elle s'adapte exactement à votre niveau dans votre parcours d'apprentissage.",
-		"freeToStart": "gratuit pour commencer",
-		"freeNote": ", et je m'engage à le garder ainsi.",
-		"signOff": "Merci d'utiliser English Now.",
+		"title": "À propos",
+		"readMore": "Lire la suite",
+		"greeting": "Bonjour, je m’appelle Dmytro.",
+		"intro": "J’ai grandi en Ukraine. Quand j’apprenais l’anglais, je comprenais bien plus de choses que je ne pouvais en dire.",
+		"experience": "Ça fait drôle d’avoir toute une histoire en tête et de s’entendre répondre en deux mots.",
+		"motivation": "Je voulais pouvoir parler anglais sans cesser d’être moi-même.",
+		"practice": "C’est pour ça que j’ai créé English Now. Vous pouvez prendre le temps de raconter votre histoire à un tuteur IA. Il vous pose des questions sur ce que vous venez de dire et, si vous bloquez, vous pouvez demander de l’aide dans votre langue.",
+		"review": "Ensuite, vous pouvez revenir sur la phrase qui vous a posé problème, écouter une façon plus naturelle de la dire, puis réessayer.",
+		"closing": "J’espère qu’un jour, vous serez au beau milieu d’une histoire quand vous réaliserez que vous êtes en train de la raconter en anglais.",
+		"signOff": "Bien à vous,",
 		"founder": "Dmytro Tihunov",
-		"founderTitle": "Fondateur, English Now",
-		"thatsWhenItHitMe": "C'est là que ça m'a frappé :",
-		"isItCompletely": "C'est complètement"
+		"postscript": "P.-S. : vous pouvez <start>essayer English Now gratuitement</start>."
 	},
 	"pricing": {
-		"title": "Tarification",
-		"subtitle": "Choisissez le plan qui vous convient.",
-		"save20": "Économisez 20%",
-		"mostPopular": "Le plus populaire",
+		"title": "Tarifs",
+		"subtitle": "Choisissez la formule qui vous convient.",
+		"pageTitle": "Tarifs",
+		"pageSubtitle": "Toutes les formules donnent accès à nos outils d’apprentissage avec l’IA.",
 		"whatsIncluded": "Ce qui est inclus",
-		"startTrial": "Commencez l'essai de 7 jours",
+		"startTrial": "Démarrer l’essai de 7 jours",
 		"getStarted": "Commencer",
-		"duration": {
-			"forever": "pour toujours",
-			"month": "mois",
-			"year": "an"
+		"contactSales": "Contacter l’équipe commerciale",
+		"billing": {
+			"label": "Fréquence de facturation",
+			"monthly": "Mensuelle",
+			"yearly": "Annuelle",
+			"save": "Économisez {{percent}} %"
+		},
+		"customPrice": "Sur mesure",
+		"priceSuffix": {
+			"forever": " à vie",
+			"month": "/mois"
+		},
+		"billedNote": {
+			"free": "Sans carte bancaire",
+			"monthly": "Facturation mensuelle",
+			"yearly": "{{price}} facturés chaque année",
+			"custom": "Adapté à la taille et aux besoins de votre équipe"
+		},
+		"faqSection": {
+			"title": "Questions fréquentes",
+			"subtitle": "Tout savoir sur nos offres et nos tarifs.",
+			"items": {
+				"switchPlans": {
+					"question": "Puis-je changer d’offre ?",
+					"answer": "Oui, vous pouvez changer d’offre à tout moment. Si vous passez à une offre supérieure, vous ne payez que la différence au prorata du temps restant. Si vous passez à une offre inférieure, le nouveau tarif s’applique à la prochaine période de facturation."
+				},
+				"freeTrial": {
+					"question": "Puis-je essayer l’offre Pro gratuitement ?",
+					"answer": "Oui ! Vous avez 7 jours d’essai gratuit, sans carte bancaire. Vous pouvez tester toutes les fonctionnalités de l’offre Pro et voir si elle vous convient."
+				},
+				"paymentMethods": {
+					"question": "Quels moyens de paiement acceptez-vous ?",
+					"answer": "Nous acceptons les principales cartes bancaires (Visa, MasterCard et American Express), ainsi que PayPal et Apple Pay. Le paiement sur facture est aussi possible pour les offres destinées aux équipes."
+				},
+				"studentDiscounts": {
+					"question": "Proposez-vous un tarif étudiant ?",
+					"answer": "Pas pour le moment, mais nous y travaillons. Restez à l’affût !"
+				},
+				"cancelAnytime": {
+					"question": "Puis-je résilier mon abonnement à tout moment ?",
+					"answer": "Oui, vous pouvez résilier votre abonnement à tout moment, sans avoir à vous justifier et sans frais cachés. Vous gardez votre accès jusqu’à la fin de la période de facturation en cours."
+				},
+				"progressSaved": {
+					"question": "Ma progression est-elle conservée si je résilie mon abonnement ?",
+					"answer": "Votre progression est toujours conservée, même si vous résiliez votre abonnement ou passez à l’offre gratuite. Vous pouvez reprendre là où vous en étiez quand vous le souhaitez."
+				}
+			}
 		},
 		"plans": {
 			"free": {
 				"name": "Gratuit",
-				"description": "Idéal pour les débutants.",
+				"description": "Idéal pour débuter.",
 				"features": [
-					"1 conversation IA par jour",
-					"Leçons de grammaire de base",
-					"Exercices de vocabulaire limités",
-					"Suivi de progression"
+					"Première unité gratuite + 1 leçon par jour",
+					"3 séances de pratique avec l’IA par semaine",
+					"Conversation, prononciation ou grammaire",
+					"Ajout de mots et fiches de révision sans limite",
+					"Aperçu des commentaires de l’IA"
 				]
 			},
 			"monthly": {
 				"name": "Mensuel",
-				"description": "Idéal pour les apprenants intermédiaires.",
+				"description": "Idéal pour les niveaux intermédiaires.",
 				"features": [
-					"Conversations IA illimitées",
-					"Retour d'information avancé de l'IA",
-					"Bibliothèque de vocabulaire complète",
-					"Parcours d'apprentissage personnalisé",
-					"Suivi de progression et analyses"
+					"Pratique illimitée avec l’IA",
+					"Accès à toutes les leçons",
+					"Corrections et commentaires détaillés de l’IA",
+					"Révision et ajout de mots sans limite",
+					"Parcours d’apprentissage personnalisé"
 				]
 			},
 			"yearly": {
 				"name": "Annuel",
-				"description": "Idéal pour les apprenants avancés.",
+				"description": "Idéal pour les niveaux avancés.",
 				"features": [
-					"Conversations IA illimitées",
-					"Retour d'information avancé de l'IA",
-					"Bibliothèque de vocabulaire complète",
-					"Parcours d'apprentissage personnalisé",
-					"Suivi de progression et analyses"
+					"Pratique illimitée avec l’IA",
+					"Accès à toutes les leçons",
+					"Corrections et commentaires détaillés de l’IA",
+					"Révision et ajout de mots sans limite",
+					"Parcours d’apprentissage personnalisé"
 				]
 			},
 			"pro": {
 				"name": "Pro",
-				"description": "Pour les apprenants qui veulent progresser rapidement.",
-				"includedLabel": "Tout dans Gratuit, plus",
+				"description": "Pour progresser rapidement.",
+				"includedLabel": "Tout ce qui est inclus dans l’offre gratuite, plus :",
 				"features": [
-					"Pratique IA illimitée",
-					"Toutes les leçons, A1 à C2",
-					"Retours et corrections IA complets",
-					"Pratique du vocabulaire illimitée",
-					"Parcours d'apprentissage personnalisé",
+					"Pratique illimitée avec l’IA",
+					"Toutes les leçons, du niveau A1 au niveau C2",
+					"Corrections et commentaires détaillés de l’IA",
+					"Révision du vocabulaire sans limite",
+					"Parcours d’apprentissage personnalisé",
 					"Conversations et jeux de rôle illimités avec l’IA"
 				]
 			},
 			"business": {
-				"name": "Business",
-				"description": "Pour les équipes qui ont besoin de l'anglais au travail.",
-				"includedLabel": "Tout dans Pro, plus",
+				"name": "Entreprise",
+				"description": "Pour les équipes qui utilisent l’anglais au travail.",
+				"includedLabel": "Tout ce qui est inclus dans l’offre Pro, plus :",
 				"features": [
-					"Tableau de bord administratif et gestion des sièges",
-					"Rapports de progrès de l'équipe",
-					"Parcours d'apprentissage spécifiques aux rôles",
-					"Facturation centralisée et factures",
-					"Gestionnaire de succès dédié"
+					"Tableau de bord d’administration et gestion des accès",
+					"Rapports de progression de l’équipe",
+					"Parcours d’apprentissage adaptés à chaque poste",
+					"Facturation et factures centralisées",
+					"Une personne dédiée pour vous accompagner"
 				]
 			}
-		},
-		"pageTitle": "Quel plan est fait pour vous ?",
-		"pageSubtitle": "Tous les plans incluent l'accès à nos outils d'apprentissage alimentés par l'IA.",
-		"faqSection": {
-			"title": "FAQs",
-			"subtitle": "Tout ce que vous devez savoir sur nos tarifs et plans.",
-			"items": {
-				"switchPlans": {
-					"question": "Puis-je changer de plan ?",
-					"answer": "Oui ! Vous pouvez passer à un plan supérieur ou inférieur à tout moment. Lors de la mise à niveau, vous serez facturé pour la différence au prorata. Lors de la rétrogradation, le nouveau tarif s'applique à votre prochain cycle de facturation."
-				},
-				"freeTrial": {
-					"question": "Y a-t-il un essai gratuit pour Pro ?",
-					"answer": "Absolument ! Nous offrons un essai gratuit de 7 jours pour notre plan Pro. Aucune carte de crédit n'est requise pour commencer. Vous pouvez explorer toutes les fonctionnalités Pro et décider si cela vous convient."
-				},
-				"paymentMethods": {
-					"question": "Quels modes de paiement acceptez-vous ?",
-					"answer": "Nous acceptons toutes les principales cartes de crédit (Visa, MasterCard, American Express), PayPal et Apple Pay. Pour les plans Équipe, nous proposons également la facturation par facture."
-				},
-				"studentDiscounts": {
-					"question": "Offrez-vous des réductions pour les étudiants ?",
-					"answer": "Non, actuellement nous n'offrons pas de réductions pour les étudiants. Mais nous y travaillons. Restez à l'écoute !"
-				},
-				"cancelAnytime": {
-					"question": "Puis-je annuler mon abonnement à tout moment ?",
-					"answer": "Oui, vous pouvez annuler votre abonnement à tout moment. Votre accès se poursuivra jusqu'à la fin de votre période de facturation en cours. Pas de questions posées, pas de frais cachés."
-				},
-				"progressSaved": {
-					"question": "Mon progrès d'apprentissage est-il sauvegardé si j'annule ?",
-					"answer": "Votre progression est toujours sauvegardée, même si vous annulez ou passez au plan gratuit. Vous pouvez reprendre là où vous vous êtes arrêté dès que vous décidez de revenir."
-				}
-			}
-		},
-		"contactSales": "Contactez les ventes",
-		"learnMoreBusiness": "En savoir plus sur Business",
-		"billing": {
-			"label": "Période de facturation",
-			"monthly": "Mensuel",
-			"yearly": "Annuel",
-			"save": "Économisez {{percent}}%"
-		},
-		"customPrice": "Personnalisé",
-		"priceSuffix": {
-			"forever": "/pour toujours",
-			"month": "/mois"
-		},
-		"billedNote": {
-			"free": "Aucune carte de crédit requise",
-			"monthly": "Facturé mensuellement",
-			"yearly": "{{price}} facturé annuellement",
-			"custom": "Adapté à la taille et aux besoins de votre équipe"
 		}
 	},
 	"faq": {
-		"title": "FAQs",
-		"subtitle": "Vous ne trouvez pas la réponse que vous cherchez ?",
+		"title": "Questions fréquentes",
+		"subtitle": "Vous ne trouvez pas la réponse à votre question ?",
 		"contact": "support@english.now",
 		"items": {
-			"0": {
-				"question": "Comment English Now m'aide-t-il à apprendre l'anglais ?",
-				"answer": "English Now est une application d'apprentissage de l'anglais tout-en-un qui combine la pratique de la conversation, l'enrichissement du vocabulaire, les leçons de grammaire et le retour d'information personnalisé. Notre système alimenté par l'IA s'adapte à votre style d'apprentissage et fournit des corrections et des suggestions en temps réel pour vous aider à progresser plus rapidement."
-			},
-			"1": {
-				"question": "Dois-je payer pour utiliser English Now ?",
-				"answer": "Nous proposons des plans gratuits et premium. Le plan gratuit inclut des fonctionnalités de base telles que la pratique limitée de la conversation et les exercices de vocabulaire. Notre plan premium débloque des sessions de pratique illimitées, des retours d'information avancés de l'IA, des parcours d'apprentissage personnalisés et un support prioritaire."
-			},
-			"2": {
-				"question": "Puis-je pratiquer l'anglais oral avec l'application ?",
-				"answer": "Oui ! English Now inclut des fonctionnalités de pratique de la conversation où vous pouvez avoir des conversations en temps réel avec notre tuteur IA. L'IA vous aidera à pratiquer la prononciation, à corriger vos erreurs, et à vous guider à travers des conversations naturelles sur divers sujets."
-			},
-			"3": {
-				"question": "Mon progrès est-il sauvegardé sur tous les appareils ?",
-				"answer": "Absolument ! Votre progression, votre vocabulaire et votre historique d'apprentissage sont automatiquement synchronisés sur tous vos appareils lorsque vous vous connectez avec votre compte. Vous pouvez continuer à apprendre sans interruption sur votre téléphone, tablette ou ordinateur."
-			},
-			"4": {
-				"question": "En quoi cela diffère-t-il des autres applications d'apprentissage de l'anglais ?",
-				"answer": "English Now combine plusieurs méthodes d'apprentissage en une seule application - pratique de la conversation, vocabulaire, grammaire et retour d'information personnalisé - le tout alimenté par une IA avancée. Au lieu de passer d'une application à l'autre, vous obtenez tout ce dont vous avez besoin en un seul endroit, avec une expérience d'apprentissage qui s'adapte à vos besoins."
-			},
-			"5": {
-				"question": "Puis-je utiliser English Now hors ligne ?",
-				"answer": "Certaines fonctionnalités sont disponibles hors ligne, comme la révision de votre vocabulaire enregistré et des leçons complétées. Cependant, la pratique de la conversation et le retour d'information de l'IA nécessitent une connexion Internet. Nous travaillons à étendre les capacités hors ligne dans les futures mises à jour."
-			},
 			"howDoesItHelp": {
-				"question": "Comment English Now m'aide-t-il à apprendre l'anglais ?",
-				"answer": "English Now est une application d'apprentissage de l'anglais tout-en-un qui combine la pratique de la conversation, l'enrichissement du vocabulaire, les leçons de grammaire et des retours personnalisés. Notre système alimenté par l'IA s'adapte à votre style d'apprentissage et fournit des corrections et suggestions en temps réel pour vous aider à progresser plus rapidement."
+				"question": "Comment English.now m’aide-t-il à apprendre l’anglais ?",
+				"answer": "English.now réunit dans une seule application des exercices de conversation, du vocabulaire, des leçons de grammaire et des commentaires personnalisés. L’IA s’adapte à votre façon d’apprendre et vous propose des corrections et des suggestions en temps réel pour vous aider à progresser plus vite."
 			},
 			"doINeedToPay": {
-				"question": "Dois-je payer pour utiliser English Now ?",
-				"answer": "Nous proposons des plans gratuits et premium. Le plan gratuit inclut des fonctionnalités de base telles que la pratique de conversation limitée et des exercices de vocabulaire. Notre plan premium débloque des sessions de pratique illimitées, des retours avancés de l'IA, des parcours d'apprentissage personnalisés et un support prioritaire."
+				"question": "Dois-je payer pour utiliser English.now ?",
+				"answer": "Nous proposons une offre gratuite et une offre payante. L’offre gratuite comprend la première unité, une nouvelle leçon par jour, trois séances de pratique avec l’IA par semaine et la révision du vocabulaire sans limite. L’offre payante donne accès à la pratique illimitée, à toutes les leçons, aux commentaires détaillés de l’IA et à des parcours d’apprentissage personnalisés."
 			},
 			"canIPracticeSpeaking": {
-				"question": "Puis-je pratiquer l'anglais oral avec l'application ?",
-				"answer": "Oui ! English Now inclut des fonctionnalités de pratique de conversation où vous pouvez avoir des conversations en temps réel avec notre tuteur IA. L'IA vous aidera à pratiquer la prononciation, à corriger vos erreurs et à vous guider à travers des conversations naturelles sur divers sujets."
+				"question": "Puis-je m’entraîner à parler anglais avec l’application ?",
+				"answer": "Oui ! Avec English.now, vous pouvez discuter en temps réel avec votre tuteur IA. Il vous aide à travailler votre prononciation, corrige vos erreurs et vous guide dans des conversations naturelles sur des sujets variés."
 			},
 			"isProgressSaved": {
-				"question": "Mon progrès est-il sauvegardé sur tous les appareils ?",
-				"answer": "Absolument ! Votre progression, votre vocabulaire et votre historique d'apprentissage sont automatiquement synchronisés sur tous vos appareils lorsque vous vous connectez avec votre compte. Vous pouvez continuer à apprendre sans interruption sur votre téléphone, tablette ou ordinateur."
+				"question": "Est-ce que je retrouve ma progression sur tous mes appareils ?",
+				"answer": "Oui ! Votre progression, votre vocabulaire et votre historique d’apprentissage se synchronisent automatiquement sur tous les appareils où vous vous connectez à votre compte. Vous pouvez reprendre là où vous en étiez sur votre téléphone, votre tablette ou votre ordinateur."
 			},
 			"howIsDifferent": {
-				"question": "En quoi cela diffère-t-il des autres applications d'apprentissage de l'anglais ?",
-				"answer": "English Now combine plusieurs méthodes d'apprentissage en une seule application - pratique de conversation, vocabulaire, grammaire et retours personnalisés - le tout alimenté par une IA avancée. Au lieu de passer d'une application à l'autre, vous avez tout ce dont vous avez besoin en un seul endroit, avec une expérience d'apprentissage qui s'adapte à vos besoins."
+				"question": "Qu’est-ce qui distingue English.now des autres applications pour apprendre l’anglais ?",
+				"answer": "English.now associe la conversation, le vocabulaire, la grammaire et les commentaires personnalisés dans une seule application, grâce à l’IA. Vous n’avez plus besoin de jongler entre plusieurs applications : tout est au même endroit et s’adapte à vos besoins."
 			},
 			"canIUseOffline": {
-				"question": "Puis-je utiliser English Now hors ligne ?",
-				"answer": "Certaines fonctionnalités sont disponibles hors ligne, comme la révision de votre vocabulaire enregistré et des leçons terminées. Cependant, la pratique de conversation et les retours de l'IA nécessitent une connexion Internet. Nous travaillons à l'expansion des capacités hors ligne dans les futures mises à jour."
+				"question": "Puis-je utiliser English.now hors connexion ?",
+				"answer": "Hors connexion, vous pouvez par exemple revoir les mots que vous avez enregistrés et les leçons que vous avez terminées. Les conversations et les commentaires de l’IA nécessitent toutefois une connexion Internet. Nous travaillons à rendre d’autres fonctionnalités disponibles hors connexion dans les prochaines mises à jour."
 			}
 		}
 	},
-	"howItWorks": {
-		"eyebrow": "Comment ça fonctionne",
-		"title": "Tout ce dont vous avez besoin, à portée de main.",
-		"subtitle": "Parcourez les outils que vous utiliserez à chaque session.",
-		"previous": "Précédent",
-		"next": "Suivant",
-		"steps": {
-			"mic": "Appuyez sur le micro et parlez",
-			"translate": "Traduisez et enregistrez des mots",
-			"check": "Faites vérifier chaque réponse",
-			"hint": "Bloqué ? Demandez un indice",
-			"review": "Révisez après chaque session",
-			"call": "Appelez un tuteur à tout moment",
-			"remember": "Les mots reviennent à temps"
-		}
+	"start": {
+		"title": "Ça devait prendre quelques week-ends, <br/> pas toute une vie.",
+		"subtitle": "7 jours d’essai gratuit, sans carte bancaire"
 	},
-	"socialProof": {
-		"title": "Apprécié par les apprenants dans {{countries}} pays.",
-		"subtitle": "Note moyenne de {{reviews}} apprenants"
+	"footer": {
+		"description": "English.now, la plateforme pour apprendre l’anglais.",
+		"descriptionNote": "Nous travaillons à améliorer English.now pour vous. Merci de l’utiliser !",
+		"product": "Produit",
+		"company": "À propos",
+		"legal": "Informations légales",
+		"social": "Réseaux sociaux",
+		"contact": "Contact",
+		"copyright": "Tous droits réservés.",
+		"privacy": "Politique de confidentialité",
+		"terms": "Conditions d’utilisation",
+		"cancellation": "Politique de remboursement",
+		"askAbout": "Poser une question sur English.now",
+		"askProvider": "Demander à {{provider}}",
+		"askProviderLabel": "Poser une question à {{provider}} sur English.now"
 	}
 }

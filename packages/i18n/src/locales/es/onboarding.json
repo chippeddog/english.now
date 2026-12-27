@@ -4,152 +4,152 @@
 		"backToPlan": "Volver al plan",
 		"signOut": "Cerrar sesión"
 	},
-	"saveError": "No se pudieron guardar tus respuestas. Revisa tu conexión e inténtalo de nuevo.",
+	"saveError": "No pudimos guardar tus respuestas. Revisa tu conexión y vuelve a intentarlo.",
 	"welcome": {
-		"title": "Aprende Inglés, De Manera Inteligente",
-		"estimate": "Tardarás unos 2 minutos",
+		"title": "Una forma más inteligente de aprender inglés",
+		"estimate": "Te tomará unos 2 minutos",
 		"cta": "Personalizar mi plan",
-		"mascotLabel": "Saluda a tu compañero de inglés",
+		"mascotLabel": "Conoce a quien te acompañará a aprender inglés",
 		"dialogue": {
-			"greetWithName": "¡Hola {{name}}! Mira quién está aquí — ¡enhorabuena por comenzar tu aventura en inglés!",
-			"greetGeneric": "¡Hola! Mira quién está aquí — ¡enhorabuena por comenzar tu aventura en inglés!",
-			"encourage": "Primero, vamos a crear un plan que realmente se adapte a ti. Haz tu mejor esfuerzo — ¡te animaré en cada paso!"
+			"greetWithName": "¡Hola, {{name}}! ¡Qué gusto verte! Felicidades por dar el primer paso para aprender inglés.",
+			"greetGeneric": "¡Hola! ¡Qué gusto verte! Felicidades por dar el primer paso para aprender inglés.",
+			"encourage": "Primero, armemos un plan a tu medida. Da lo mejor de ti: ¡te animaré en cada paso!"
 		}
 	},
 	"nativeLanguage": {
-		"title": "¿Cuál es tu idioma nativo?",
-		"subtitle": "Usaremos esto para personalizar traducciones y explicaciones",
+		"title": "¿Cuál es tu lengua materna?",
+		"subtitle": "La usaremos para darte traducciones al instante, pistas y explicaciones más claras.",
 		"suggested": "Sugerido"
 	},
 	"goal": {
 		"title": "¿Cuál es tu objetivo principal?",
-		"subtitle": "Crearemos una ruta de aprendizaje adaptada a tus necesidades",
+		"subtitle": "Daremos prioridad a las situaciones y al vocabulario que más te interesan.",
 		"options": {
 			"career": {
-				"name": "Crecimiento Profesional",
-				"description": "Obtener mejores oportunidades laborales"
+				"name": "Crecimiento profesional",
+				"description": "Gana confianza en entrevistas, reuniones y en el trabajo"
 			},
 			"travel": {
-				"name": "Viajar",
-				"description": "Comunicarme mientras viajo"
+				"name": "Viajes",
+				"description": "Desenvuélvete en aeropuertos, cafeterías y conversaciones en el extranjero"
 			},
 			"education": {
-				"name": "Educación",
-				"description": "Estudiar en el extranjero o aprobar exámenes"
+				"name": "Estudios",
+				"description": "Estudia en el extranjero, participa en seminarios y prepárate para exámenes"
 			},
 			"social": {
-				"name": "Social",
-				"description": "Hacer amigos y conectar"
+				"name": "Vida social",
+				"description": "Haz amistades y habla con naturalidad en conversaciones informales"
 			},
 			"personal": {
-				"name": "Crecimiento Personal",
-				"description": "Desafiarme a aprender"
+				"name": "Crecimiento personal",
+				"description": "Crea un hábito de estudio y ponte nuevos retos"
 			},
 			"content": {
 				"name": "Entretenimiento",
-				"description": "Disfrutar de películas, libros y música"
+				"description": "Disfruta de películas, libros, pódcasts y música en inglés"
 			}
 		}
 	},
 	"level": {
 		"title": "¿Cuál es tu nivel de inglés?",
-		"subtitle": "Esto nos ayuda a personalizar tu experiencia de aprendizaje",
+		"subtitle": "Elige el nivel que tienes hoy. Así podrás avanzar con el reto justo, sin agobiarte.",
 		"options": {
 			"beginner": {
 				"name": "Principiante",
 				"description": "Conozco algunas palabras y frases básicas"
 			},
 			"elementary": {
-				"name": "Elemental",
-				"description": "Puedo tener conversaciones simples"
+				"name": "Básico",
+				"description": "Puedo tener conversaciones sencillas del día a día"
 			},
 			"intermediate": {
 				"name": "Intermedio",
-				"description": "Puedo discutir varios temas"
+				"description": "Puedo hablar de temas conocidos, aunque me cuesta un poco"
+			},
+			"upper-intermediate": {
+				"name": "Intermedio alto",
+				"description": "Me desenvuelvo bien en la mayoría de las situaciones reales"
 			},
 			"advanced": {
 				"name": "Avanzado",
-				"description": "Quiero perfeccionar mi inglés"
-			},
-			"upper-intermediate": {
-				"name": "Intermedio Superior",
-				"description": "Me siento cómodo en la mayoría de las situaciones"
+				"description": "Quiero hablar con naturalidad, fluidez y precisión"
 			}
 		}
 	},
 	"talk": {
-		"title": "Hablarás desde el primer día",
-		"subtitle": "Equivocarse está bien. Tu tutor te ayuda a decirlo mejor y tú sigues hablando.",
+		"title": "Hablarás inglés desde el primer día",
+		"subtitle": "No pasa nada si te equivocas. Tu tutor te ayuda a expresarte mejor y tú sigues hablando.",
 		"better": "Dilo así"
 	},
 	"interests": {
-		"title": "¿De qué disfrutas hablar?",
-		"subtitle": "Elige temas que te gusten para que tus conversaciones de práctica nunca se sientan robóticas.",
+		"title": "¿De qué te gusta hablar?",
+		"subtitle": "Elige temas que te interesen para que las conversaciones de práctica suenen naturales.",
 		"options": {
 			"technology": "Tecnología",
 			"travel": "Viajes",
 			"music": "Música",
-			"movies": "Películas y TV",
-			"food": "Comida y Cocina",
-			"fitness": "Salud y Fitness",
+			"movies": "Cine y TV",
+			"food": "Comida y cocina",
+			"fitness": "Salud y ejercicio",
 			"business": "Negocios",
-			"art": "Arte y Diseño",
+			"art": "Arte y diseño",
 			"gaming": "Videojuegos",
-			"books": "Libros y Literatura"
+			"books": "Libros y literatura"
 		}
 	},
 	"time": {
-		"title": "¿Cuánto tiempo puedes practicar diariamente?",
-		"subtitle": "La consistencia es clave para aprender un idioma",
+		"title": "¿Cuánto tiempo puedes practicar al día?",
+		"subtitle": "Un poco de práctica cada día rinde más que un maratón de estudio.",
 		"recommended": "Recomendado",
 		"options": {
 			"5": {
 				"name": "5 minutos",
-				"description": "Práctica rápida diaria"
+				"description": "Práctica diaria rápida"
 			},
 			"10": {
 				"name": "10 minutos",
-				"description": "Progreso constante"
+				"description": "Avanza un poco cada día"
 			},
 			"15": {
 				"name": "15 minutos",
-				"description": "Progreso constante"
+				"description": "Práctica centrada en ganar fluidez"
 			},
 			"20": {
-				"name": "20+ minutos",
-				"description": "Estudio intensivo"
+				"name": "20 minutos o más",
+				"description": "Inmersión intensiva"
 			}
 		}
 	},
 	"day": {
-		"title": "Cabe en tu día",
-		"note": "Solo {{time}}. Cuando tengas un hueco.",
+		"title": "La práctica cabe en tu día",
+		"note": "Solo {{time}}. Practica cuando tengas un rato libre.",
 		"events": {
 			"meeting": "Reunión de equipo",
-			"focus": "Concentración",
+			"focus": "Tiempo de concentración",
 			"lunch": "Almuerzo",
-			"errands": "Recados",
+			"errands": "Pendientes",
 			"gym": "Gimnasio"
 		}
 	},
 	"focus": {
 		"title": "¿En qué quieres enfocarte?",
-		"subtitle": "Selecciona todo lo que aplique — puedes cambiar esto más tarde",
+		"subtitle": "Elige todas las opciones que quieras. Puedes cambiarlas en cualquier momento en la configuración.",
 		"options": {
-			"speaking": "Hablar",
+			"speaking": "Conversación",
 			"vocabulary": "Vocabulario",
 			"grammar": "Gramática",
 			"pronunciation": "Pronunciación"
 		},
 		"descriptions": {
-			"speaking": "Representaciones de roles en tiempo real con IA y diálogos cotidianos",
-			"vocabulary": "Frases útiles guardadas y revisadas con repetición espaciada",
-			"grammar": "Correcciones suaves en contexto sin ejercicios de libro seco",
-			"pronunciation": "Claridad a nivel de fonema y entonación natural"
+			"speaking": "Simula situaciones y practica diálogos cotidianos con IA en tiempo real",
+			"vocabulary": "Guarda frases útiles y repásalas con repetición espaciada",
+			"grammar": "Correcciones en contexto, sin presión ni ejercicios de libro",
+			"pronunciation": "Sonidos claros y entonación natural"
 		}
 	},
 	"growth": {
-		"title": "Los pequeños pasos suman",
+		"title": "Cada paso cuenta",
 		"total": "{{time}} de inglés",
 		"basis": "En {{weeks}}, con {{time}} al día"
 	},
@@ -161,11 +161,11 @@
 		"title": "Tu plan está listo",
 		"pace": "{{time}} al día con {{name}}",
 		"unit": "Primera unidad:",
-		"answers": "Creado con tus respuestas. Toca una para cambiarla.",
+		"answers": "Creamos tu plan con tus respuestas. Toca cualquiera para cambiarla.",
 		"start": "Empezar a aprender"
 	},
 	"paywall": {
-		"getStarted": "Continuar con Gratis",
-		"freeLimits": "Primera unidad gratis, luego 1 lección al día y 3 sesiones de IA por semana"
+		"getStarted": "Continuar con el plan gratis",
+		"freeLimits": "Primera unidad gratis. Después, 1 lección al día y 3 sesiones con IA por semana."
 	}
 }

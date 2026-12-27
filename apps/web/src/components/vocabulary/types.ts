@@ -1,7 +1,4 @@
-import {
-	compareReviewOrder,
-	selectPracticeCards,
-} from "@english.now/api/services/vocabulary-practice";
+import { compareReviewOrder } from "@english.now/api/services/vocabulary-practice";
 export type VocabMastery = "new" | "learning" | "reviewing" | "mastered";
 
 export type VocabTab = "all" | "words" | "phrases" | "explore";
@@ -9,10 +6,6 @@ export type VocabTab = "all" | "words" | "phrases" | "explore";
 export type VocabFilter = "all" | "due" | VocabMastery;
 
 export type VocabSort = "due" | "recent" | "alpha" | "weakest";
-
-export type PracticeDirection = "recall" | "recognize";
-
-export type PracticeScope = "due" | "all";
 
 export type VocabSource = "manual" | "lesson" | "chat" | "explore" | string;
 
@@ -172,22 +165,6 @@ export function itemToFlashcard(item: VocabItem): FlashcardItem {
 		nextReviewAt: item.nextReviewAt,
 		isDue,
 	};
-}
-
-export function buildPracticeDeck({
-	items,
-	includeKinds,
-	scope,
-	maxCards,
-}: {
-	items: VocabItem[];
-	includeKinds: ReadonlyArray<"word" | "phrase">;
-	scope: PracticeScope;
-	maxCards: number;
-}): FlashcardItem[] {
-	const kindSet = new Set(includeKinds);
-	const eligible = items.filter((item) => kindSet.has(item.kind));
-	return selectPracticeCards(eligible, scope, maxCards).map(itemToFlashcard);
 }
 
 export function sortVocabItems(

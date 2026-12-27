@@ -1,4 +1,4 @@
-export const VOCABULARY_SESSION_SIZE = 20;
+export const VOCABULARY_SESSION_SIZE = 10;
 
 export const VOCABULARY_GRADES = [
 	{ id: "again", quality: 1 },
@@ -33,24 +33,20 @@ export function compareReviewOrder(a: ScheduledCard, b: ScheduledCard) {
 
 export function selectPracticeCards<T extends ScheduledCard>(
 	cards: readonly T[],
-	scope: "due" | "all",
-	limit: number,
 ) {
-	if (limit <= 0) return [];
-	if (scope === "due") {
-		return cards
-			.filter((card) => card.isDue)
-			.sort(compareReviewOrder)
-			.slice(0, limit);
+	const due = cards.filter((card) => card.isDue);
+	if (due.length) {
+		return due.sort(compareReviewOrder).slice(0, VOCABULARY_SESSION_SIZE);
 	}
 
-	// Sample the whole library. Shuffling only after slicing repeats the same cards.
+	// Only sample future cards for extra practice once this selection is caught up.
 	const pool = [...cards];
-	for (let i = 0; i < Math.min(limit, pool.length); i++) {
+	const count = Math.min(VOCABULARY_SESSION_SIZE, pool.length);
+	for (let i = 0; i < count; i++) {
 		const j = i + Math.floor(Math.random() * (pool.length - i));
 		[pool[i], pool[j]] = [pool[j] as T, pool[i] as T];
 	}
-	return pool.slice(0, limit);
+	return pool.slice(0, count);
 }
 
 // Local search and sorting need every page of saved items.
@@ -66,20 +62,22 @@ export async function loadVocabularyPages<T extends object>(
 	}
 }
 
-function normalizeAnswer(text: string) {
+export function normalizeVocabularyAnswer(text: string) {
 	return text
 		.normalize("NFKC")
 		.trim()
 		.toLowerCase()
-		.replace(/[‘’]/g, "'")
+		.replace(/[‘’ʼ]/g, "'")
 		.replace(/\s+/g, " ")
 		.replace(/[.!?]+$/, "")
 		.trim();
 }
 
 export function matchesVocabularyAnswer(answer: string, target: string) {
-	const normalized = normalizeAnswer(answer);
-	return normalized.length > 0 && normalized === normalizeAnswer(target);
+	const normalized = normalizeVocabularyAnswer(answer);
+	return (
+		normalized.length > 0 && normalized === normalizeVocabularyAnswer(target)
+	);
 }
 
 // Match complete words, including common inflections of the first word in a
@@ -117,7 +115,7 @@ export function maskTargetInSentence(sentence: string, target: string) {
 }
 
 // An untranslated entry may repeat the English term as its own translation.
-// Prefer a useful definition, then switch to English-first if neither is usable.
+// Prefer a useful definition, then let the caller choose a different drill.
 export function getRecallPrompt(
 	target: string,
 	translation: string | null,

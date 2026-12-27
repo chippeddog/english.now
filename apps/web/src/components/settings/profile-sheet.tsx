@@ -1,7 +1,7 @@
 import { env } from "@english.now/env/client";
 import { useTranslation } from "@english.now/i18n";
 import { useNavigate } from "@tanstack/react-router";
-import { Camera, Loader2, Trash2 } from "lucide-react";
+import { Camera, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { ProfileAvatar } from "@/components/profile/identity";
@@ -14,6 +14,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import { LoaderIcon } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
@@ -176,7 +177,7 @@ export function ProfileSheet({
 						/>
 						<div className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 transition-opacity group-hover:opacity-100 group-disabled:opacity-100">
 							{isUploadingAvatar ? (
-								<Loader2 className="size-5 animate-spin text-white" />
+								<LoaderIcon className="size-5 text-white" />
 							) : (
 								<Camera className="size-5 text-white" />
 							)}

@@ -230,7 +230,7 @@ export function PlanCards({
 					)}
 					style={{ boxShadow: CARD_SHADOW }}
 				>
-					<div className="font-bold font-geist-serif text-2xl">
+					<div className="font-geist-serif font-normal text-2xl">
 						{t(`pricing.plans.${tier.key}.name`)}
 					</div>
 					<p className="mt-1.5 text-muted-foreground text-sm">

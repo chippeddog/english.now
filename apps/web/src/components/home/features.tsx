@@ -20,13 +20,13 @@ import {
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
+import { Section, SectionHeader } from "@/components/section";
 import { cn } from "@/lib/utils";
 
 const lifted =
 	"shadow-[0_0_0_1px_rgba(23,32,51,0.06),0_10px_10px_-5px_rgba(23,32,51,0.04),0_20px_25px_-5px_rgba(23,32,51,0.05),0_20px_32px_-12px_rgba(23,32,51,0.06)]";
 
-const cardTitle =
-	"whitespace-pre-line text-balance font-semibold text-[1.75rem] leading-[1.08] tracking-[-0.03em] md:text-[2rem]";
+const cardTitle = "title-card whitespace-pre-line";
 
 const TUTORS = [
 	{
@@ -422,14 +422,7 @@ function SkillsCard({
 				className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_80%_100%,rgba(40,164,254,0.14)_0%,rgba(40,164,254,0)_100%)]"
 			/>
 			<div className="relative z-10 flex flex-col p-7 md:p-10 lg:h-full lg:max-w-[400px] xl:max-w-[440px]">
-				<h3
-					className={cn(
-						cardTitle,
-						"text-[#172033] md:text-[2.25rem] lg:text-[2.5rem]",
-					)}
-				>
-					{title}
-				</h3>
+				<h3 className={cn(cardTitle, "text-[#172033]")}>{title}</h3>
 				<div className="lg:mt-auto">
 					<p className="mt-4 text-[#5B6478] text-[15px] leading-[1.6] md:text-base">
 						{description}
@@ -831,25 +824,22 @@ export function Features() {
 	];
 
 	return (
-		<section className="relative mx-auto md:mt-24">
-			<div className="mb-10 grid md:mb-14 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end">
-				<h2 className="max-w-[20ch] text-balance font-geist-serif font-normal text-[#172033] text-[clamp(2.25rem,4.6vw,3.5rem)] leading-[1.05] tracking-[-0.035em] dark:text-white">
-					{t("features.title")}{" "}
-					<span className="text-[#5B6478]">{t("features.titleLine2")}</span>
-				</h2>
-				<div className="md:pb-1.5">
-					<p className="max-w-[44ch] text-[#5B6478] text-lg leading-[1.55]">
-						{t("features.subtitle")}
-					</p>
+		// The divider above already sets the gap.
+		<Section className="mt-0 md:mt-0">
+			<SectionHeader
+				title={t("features.title")}
+				mutedTitle={t("features.titleLine2")}
+				description={t("features.subtitle")}
+				action={
 					<Link
 						to="/product"
-						className="mt-4 inline-flex items-center gap-1 rounded-sm font-medium text-[#007AFF] underline-offset-4 transition-colors hover:text-[#007AFF]/80 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/40"
+						className="inline-flex items-center gap-1 rounded-sm font-medium text-[#007AFF] underline-offset-4 transition-colors hover:text-[#007AFF]/80 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]/40"
 					>
 						{t("features.learnMoreLink")}
 						<ArrowUpRightIcon className="size-4" />
 					</Link>
-				</div>
-			</div>
+				}
+			/>
 
 			<div className="grid gap-4 lg:grid-cols-12">
 				<PracticeFreelyCard title={t("features.cards.freely")} />
@@ -873,6 +863,6 @@ export function Features() {
 					title={t("features.cards.scenarios.title")}
 				/> */}
 			</div>
-		</section>
+		</Section>
 	);
 }

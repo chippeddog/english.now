@@ -1,140 +1,140 @@
 {
 	"header": {
 		"stepOf": "Schritt {{current}} von {{total}}",
-		"backToPlan": "Zurück zum Plan",
+		"backToPlan": "Zurück zum Lernplan",
 		"signOut": "Abmelden"
 	},
-	"saveError": "Deine Antworten konnten nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.",
+	"saveError": "Ihre Antworten konnten nicht gespeichert werden. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
 	"welcome": {
-		"title": "Lerne Englisch, Der Smarte Weg",
+		"title": "Englisch lernen mit Plan",
 		"estimate": "Dauert etwa 2 Minuten",
-		"cta": "Meinen Plan personalisieren",
-		"mascotLabel": "Sag Hallo zu deinem Englisch-Begleiter",
+		"cta": "Meinen Lernplan erstellen",
+		"mascotLabel": "Lernen Sie Ihren Englisch-Lernbegleiter kennen",
 		"dialogue": {
-			"greetWithName": "Hey {{name}}! Schau mal, wer da ist – herzlichen Glückwunsch zum Start deines Englisch-Abenteuers!",
-			"greetGeneric": "Hey du! Schau mal, wer da ist – herzlichen Glückwunsch zum Start deines Englisch-Abenteuers!",
-			"encourage": "Zuerst erstellen wir einen Plan, der wirklich zu dir passt. Gib dein Bestes – ich feuere dich bei jedem Schritt an!"
+			"greetWithName": "Hallo, {{name}}! Schön, dass Sie da sind. Toll, dass Sie mit Englisch loslegen!",
+			"greetGeneric": "Hallo! Schön, dass Sie da sind. Toll, dass Sie mit Englisch loslegen!",
+			"encourage": "Zuerst erstellen wir einen Lernplan, der zu Ihnen passt. Geben Sie Ihr Bestes – ich feuere Sie an!"
 		}
 	},
 	"nativeLanguage": {
-		"title": "Was ist deine Muttersprache?",
-		"subtitle": "Wir verwenden dies, um Übersetzungen und Erklärungen zu personalisieren",
-		"suggested": "Vorgeschlagen"
+		"title": "Was ist Ihre Muttersprache?",
+		"subtitle": "In dieser Sprache erhalten Sie sofort Übersetzungen, Tipps und verständliche Erklärungen.",
+		"suggested": "Vorschlag"
 	},
 	"goal": {
-		"title": "Was ist dein Hauptziel?",
-		"subtitle": "Wir erstellen einen Lernpfad, der auf deine Bedürfnisse zugeschnitten ist",
+		"title": "Was ist Ihr wichtigstes Lernziel?",
+		"subtitle": "Wir konzentrieren uns auf Situationen und Wörter, die für Sie besonders wichtig sind.",
 		"options": {
 			"career": {
-				"name": "Karrierewachstum",
-				"description": "Bessere Jobmöglichkeiten erhalten"
+				"name": "Beruf und Karriere",
+				"description": "Sicher auftreten: im Vorstellungsgespräch, in Meetings und im Job"
 			},
 			"travel": {
 				"name": "Reisen",
-				"description": "Kommunizieren beim Reisen"
+				"description": "Sich im Ausland verständigen: am Flughafen, im Café und unterwegs"
 			},
 			"education": {
 				"name": "Bildung",
-				"description": "Im Ausland studieren oder Prüfungen bestehen"
+				"description": "Auslandsstudium, Seminare und Prüfungsvorbereitung"
 			},
 			"social": {
-				"name": "Soziales",
-				"description": "Freunde finden und Kontakte knüpfen"
+				"name": "Freunde und Kontakte",
+				"description": "Freunde finden und sich ungezwungen unterhalten"
 			},
 			"personal": {
-				"name": "Persönliches Wachstum",
-				"description": "Mich selbst herausfordern zu lernen"
+				"name": "Persönliche Entwicklung",
+				"description": "Regelmäßig lernen und sich selbst herausfordern"
 			},
 			"content": {
 				"name": "Unterhaltung",
-				"description": "Filme, Bücher & Musik genießen"
+				"description": "Filme, Bücher, Podcasts und Musik im Original genießen"
 			}
 		}
 	},
 	"level": {
-		"title": "Wie ist dein Englisch-Niveau?",
-		"subtitle": "Das hilft uns, deine Lernerfahrung zu personalisieren",
+		"title": "Wie gut ist Ihr Englisch?",
+		"subtitle": "Schätzen Sie sich ehrlich ein. Wir starten auf einem Niveau, das Sie fordert, aber nicht überfordert.",
 		"options": {
 			"beginner": {
-				"name": "Anfänger",
-				"description": "Ich kenne einige grundlegende Wörter und Sätze"
+				"name": "Erste Kenntnisse",
+				"description": "Ich kenne ein paar einfache Wörter und Ausdrücke"
 			},
 			"elementary": {
-				"name": "Grundstufe",
-				"description": "Ich kann einfache Gespräche führen"
+				"name": "Grundkenntnisse",
+				"description": "Ich kann einfache Alltagsgespräche führen"
 			},
 			"intermediate": {
 				"name": "Mittelstufe",
-				"description": "Ich kann über verschiedene Themen diskutieren"
+				"description": "Ich kann über vertraute Themen sprechen, auch wenn es mir noch nicht leichtfällt"
+			},
+			"upper-intermediate": {
+				"name": "Obere Mittelstufe",
+				"description": "Ich komme in den meisten Alltagssituationen gut zurecht"
 			},
 			"advanced": {
 				"name": "Fortgeschritten",
-				"description": "Ich möchte mein Englisch perfektionieren"
-			},
-			"upper-intermediate": {
-				"name": "Fortgeschrittene Mittelstufe",
-				"description": "Ich fühle mich in den meisten Situationen wohl"
+				"description": "Ich möchte natürlich, flüssig und präzise sprechen"
 			}
 		}
 	},
 	"talk": {
-		"title": "Du sprichst vom ersten Tag an",
-		"subtitle": "Fehler sind willkommen. Dein Tutor hilft dir, es besser zu sagen, und du sprichst weiter.",
-		"better": "Sag es so"
+		"title": "Sie sprechen ab dem ersten Tag Englisch",
+		"subtitle": "Fehler gehören dazu. Ihr Tutor zeigt Ihnen, wie Sie es besser sagen können, und Sie sprechen einfach weiter.",
+		"better": "So können Sie es sagen"
 	},
 	"interests": {
-		"title": "Worüber sprichst du gerne?",
-		"subtitle": "Wähle Themen, die du magst, damit sich deine Übungsgespräche nie mechanisch anfühlen.",
+		"title": "Worüber sprechen Sie gern?",
+		"subtitle": "Wählen Sie Themen, die Sie interessieren. So fühlen sich Ihre Übungsgespräche natürlich an.",
 		"options": {
-			"technology": "Technologie",
+			"technology": "Technik",
 			"travel": "Reisen",
 			"music": "Musik",
-			"movies": "Filme & TV",
-			"food": "Essen & Kochen",
-			"fitness": "Gesundheit & Fitness",
-			"business": "Geschäft",
-			"art": "Kunst & Design",
-			"gaming": "Gaming",
-			"books": "Bücher & Literatur"
+			"movies": "Film und Fernsehen",
+			"food": "Essen und Kochen",
+			"fitness": "Gesundheit und Fitness",
+			"business": "Wirtschaft",
+			"art": "Kunst und Design",
+			"gaming": "Videospiele",
+			"books": "Bücher und Literatur"
 		}
 	},
 	"time": {
-		"title": "Wie viel Zeit kannst du täglich üben?",
-		"subtitle": "Konsistenz ist der Schlüssel zum Sprachenlernen",
+		"title": "Wie viel Zeit haben Sie täglich zum Üben?",
+		"subtitle": "Lieber regelmäßig kurz üben als stundenlang am Stück.",
 		"recommended": "Empfohlen",
 		"options": {
 			"5": {
 				"name": "5 Minuten",
-				"description": "Schnelles tägliches Üben"
+				"description": "Jeden Tag kurz üben"
 			},
 			"10": {
 				"name": "10 Minuten",
-				"description": "Stetiger Fortschritt"
+				"description": "Dranbleiben und stetig dazulernen"
 			},
 			"15": {
 				"name": "15 Minuten",
-				"description": "Stetiger Fortschritt"
+				"description": "Gezielt flüssiger sprechen"
 			},
 			"20": {
 				"name": "20+ Minuten",
-				"description": "Intensives Studium"
+				"description": "Tief ins Englische eintauchen"
 			}
 		}
 	},
 	"day": {
-		"title": "Passt in deinen Tag",
-		"note": "Nur {{time}}. Wann immer du eine Lücke hast.",
+		"title": "Passt in Ihren Alltag",
+		"note": "Nur {{time}}. Üben Sie, wenn Sie gerade Zeit haben.",
 		"events": {
 			"meeting": "Teammeeting",
-			"focus": "Fokuszeit",
-			"lunch": "Mittagessen",
+			"focus": "Konzentriertes Arbeiten",
+			"lunch": "Mittagspause",
 			"errands": "Erledigungen",
 			"gym": "Fitnessstudio"
 		}
 	},
 	"focus": {
-		"title": "Worauf möchtest du dich konzentrieren?",
-		"subtitle": "Wähle alles aus, was zutrifft — du kannst dies später ändern",
+		"title": "Was möchten Sie besonders üben?",
+		"subtitle": "Wählen Sie alles aus, was auf Sie zutrifft. In den Einstellungen können Sie Ihre Auswahl jederzeit ändern.",
 		"options": {
 			"speaking": "Sprechen",
 			"vocabulary": "Wortschatz",
@@ -142,30 +142,30 @@
 			"pronunciation": "Aussprache"
 		},
 		"descriptions": {
-			"speaking": "Echtzeit-AI-Rollenspiele und alltägliche Dialoge",
-			"vocabulary": "Nützliche Phrasen gespeichert und mit verteiltem Wiederholen überprüft",
-			"grammar": "Sanfte Korrekturen im Kontext ohne trockene Lehrbuchübungen",
-			"pronunciation": "Klarheit auf Phonem-Ebene und natürliche Intonation"
+			"speaking": "Rollenspiele und Alltagsgespräche mit KI in Echtzeit",
+			"vocabulary": "Nützliche Wendungen speichern und in wachsenden Abständen wiederholen",
+			"grammar": "Behutsame Korrekturen im Kontext statt trockener Lehrbuchübungen",
+			"pronunciation": "Einzelne Laute klar aussprechen und natürlich betonen"
 		}
 	},
 	"growth": {
 		"title": "Kleine Schritte summieren sich",
 		"total": "{{time}} Englisch",
-		"basis": "In {{weeks}}, bei {{time}} am Tag"
+		"basis": "In {{weeks}} bei täglich {{time}}"
 	},
 	"tutor": {
-		"title": "Mit wem möchtest du zuerst sprechen?",
-		"subtitle": "Hör dir ein paar Stimmen an. Du kannst jederzeit wechseln."
+		"title": "Mit wem möchten Sie zuerst sprechen?",
+		"subtitle": "Hören Sie sich ein paar Stimmen an. Sie können später jederzeit wechseln."
 	},
 	"plan": {
-		"title": "Dein Plan ist fertig",
-		"pace": "{{time}} am Tag mit {{name}}",
+		"title": "Ihr Lernplan steht",
+		"pace": "Täglich {{time}} mit {{name}}",
 		"unit": "Erste Einheit:",
-		"answers": "Aus deinen Antworten erstellt. Tippe eine an, um sie zu ändern.",
+		"answers": "Ihr Plan basiert auf Ihren Antworten. Tippen Sie auf eine Antwort, um sie zu ändern.",
 		"start": "Jetzt lernen"
 	},
 	"paywall": {
 		"getStarted": "Kostenlos fortfahren",
-		"freeLimits": "Erste Einheit gratis, dann 1 Lektion am Tag und 3 KI-Übungen pro Woche"
+		"freeLimits": "Die erste Einheit ist kostenlos, danach 1 Lektion pro Tag und 3 KI-Sitzungen pro Woche"
 	}
 }

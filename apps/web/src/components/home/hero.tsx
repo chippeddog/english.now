@@ -842,7 +842,7 @@ export default function Hero() {
 					animate={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
 				>
-					<h1 className="pb-2 font-geist-serif text-[#16152a] text-[clamp(2.55rem,10.5vw,3.5rem)] leading-[1.08] tracking-[-0.055em] sm:text-[clamp(2.9rem,7vw,3.75rem)] md:text-[clamp(2.75rem,5.4vw,3.6rem)] md:leading-[1.15] lg:text-[clamp(2.5rem,min(4.7vw,8svh),4.25rem)] lg:leading-[1.20] dark:text-white">
+					<h1 className="title-hero pb-2 text-[#16152a] dark:text-white">
 						<Trans components={{ br: <br className="hidden sm:inline" /> }}>
 							{t("hero.title")}
 						</Trans>

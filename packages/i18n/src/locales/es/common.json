@@ -1,40 +1,28 @@
 {
-	"app": {
-		"name": "English.now"
-	},
 	"actions": {
 		"continue": "Continuar",
-		"back": "Atrás",
-		"skip": "Omitir",
-		"save": "Guardar",
-		"cancel": "Cancelar",
-		"confirm": "Confirmar",
-		"delete": "Eliminar",
+		"back": "Volver",
 		"edit": "Editar",
 		"close": "Cerrar",
-		"getStarted": "Comenzar"
+		"getStarted": "Empezar"
 	},
 	"errors": {
-		"required": "Este campo es obligatorio",
 		"generic": "Algo salió mal",
-		"networkError": "Error de red. Por favor, inténtelo de nuevo."
+		"networkError": "Error de conexión. Inténtalo de nuevo."
 	},
 	"auth": {
 		"signIn": "Iniciar sesión",
-		"signUp": "Registrarse",
+		"signUp": "Crear cuenta",
 		"signOut": "Cerrar sesión",
-		"forgotPassword": "¿Olvidó su contraseña?",
-		"resetPassword": "Restablecer contraseña",
-		"alreadyHaveAccount": "Ya tengo una cuenta",
+		"forgotPassword": "¿Olvidaste tu contraseña?",
 		"createAccountTitle": "Crea tu cuenta",
 		"alreadyHaveAccountPrompt": "¿Ya tienes una cuenta?",
 		"showPassword": "Mostrar contraseña",
 		"hidePassword": "Ocultar contraseña",
-		"welcomeBack": "Bienvenido de nuevo",
+		"welcomeBack": "¡Qué bueno verte de nuevo!",
 		"dontHaveAccount": "¿No tienes una cuenta?",
 		"continueWithEmail": "Continuar con correo electrónico",
 		"continueWithGoogle": "Continuar con Google",
-		"signInWithGoogle": "Iniciar sesión con Google",
 		"continueWithApple": "Continuar con Apple",
 		"or": "O",
 		"fields": {
@@ -43,19 +31,19 @@
 			"password": "Contraseña",
 			"confirmPassword": "Confirmar contraseña"
 		},
-		"submitSignUp": "Regístrate",
+		"submitSignUp": "Crear cuenta",
 		"submitSignIn": "Iniciar sesión",
-		"legal": "Al crear o ingresar a una cuenta, aceptas los <br /><terms>Términos de servicio</terms> y la <privacy>Política de privacidad</privacy>.",
+		"legal": "Al crear una cuenta o iniciar sesión, aceptas <br />los <terms>términos del servicio</terms> y la <privacy>política de privacidad</privacy>.",
 		"toast": {
-			"signUpSuccess": "Registro exitoso",
-			"signInSuccess": "Inicio de sesión exitoso",
-			"verificationSent": "Correo de verificación enviado",
-			"passwordResetSent": "Correo de restablecimiento de contraseña enviado",
-			"passwordUpdated": "Contraseña actualizada con éxito"
+			"signUpSuccess": "Tu cuenta se ha creado",
+			"signInSuccess": "Sesión iniciada",
+			"verificationSent": "Enviamos el correo de verificación",
+			"passwordResetSent": "Enviamos el correo para restablecer tu contraseña",
+			"passwordUpdated": "Contraseña actualizada"
 		},
 		"validation": {
 			"nameMin": "El nombre debe tener al menos 2 caracteres",
-			"invalidEmail": "Dirección de correo electrónico no válida",
+			"invalidEmail": "La dirección de correo no es válida",
 			"mismatch": "Las contraseñas no coinciden",
 			"passwordMin": "La contraseña debe tener al menos 8 caracteres"
 		},
@@ -63,41 +51,36 @@
 			"title": "Confirma tu correo electrónico",
 			"sentTo": "Enviamos un enlace de verificación a",
 			"resend": "Reenviar correo de verificación",
-			"sending": "Enviando...",
+			"sending": "Enviando…",
 			"changeEmail": "Cambiar correo electrónico",
-			"spamHint": "¿No encuentras el correo? Revisa tu carpeta de spam o reenvía un nuevo enlace.",
-			"logoAlt": "Logo de English Now"
+			"spamHint": "¿No encuentras el correo? Revisa la carpeta de correo no deseado o solicita un enlace nuevo."
 		},
 		"reset": {
-			"title": "Restablecer contraseña",
-			"description": "Ingresa tu nueva contraseña y confírmala para actualizar tu contraseña.",
-			"submitting": "Enviando...",
+			"title": "Restablece tu contraseña",
+			"description": "Escribe tu nueva contraseña y confírmala.",
 			"updatePassword": "Actualizar contraseña"
 		},
 		"forgot": {
-			"title": "Olvidé mi contraseña",
-			"description": "Introduce tu correo electrónico para recibir un enlace para restablecer tu contraseña.",
-			"rememberPassword": "¿Recuerdas tu contraseña?",
+			"title": "¿Olvidaste tu contraseña?",
+			"description": "Ingresa tu correo electrónico para recibir un enlace para restablecer tu contraseña.",
 			"backToLogin": "Volver al inicio de sesión",
-			"submitting": "Enviando...",
-			"sendResetLink": "Restablecer contraseña"
+			"sendResetLink": "Enviar enlace"
 		}
 	},
 	"nav": {
 		"home": "Inicio",
-		"practice": "Práctica",
 		"vocabulary": "Vocabulario",
 		"lessons": "Lecciones",
+		"b2b": "Para empresas",
 		"settings": "Configuración",
 		"pricing": "Precios",
 		"about": "Acerca de",
-		"product": "Producto",
 		"blog": "Blog",
-		"b2b": "Para Empresas"
+		"product": "Producto"
 	},
 	"notFound": {
 		"title": "Página no encontrada",
-		"description": "No se pudo encontrar la página que buscas. Si esto sigue ocurriendo, por favor <contact>contáctanos</contact>.",
+		"description": "No encontramos la página que buscas. Si el problema persiste, <contact>contáctanos</contact>.",
 		"goBack": "Volver"
 	}
 }

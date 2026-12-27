@@ -87,7 +87,7 @@ Each practice area keeps one soft pastel tint for its 36px (`size-9 rounded-[10p
 
 ### CEFR badges
 
-A1 emerald, A2 teal, B1 blue, B2 indigo, C1 purple, C2 rose — using the Tailwind `-50` fill and `-700` text of each hue, `rounded-md` (6px), weight 500–600, sentence case (`"B1"`, never `"LEVEL B1"`).
+Use emerald for A1, teal for A2, blue for B1, indigo for B2, purple for C1 and rose for C2. The level styles in `components/ui/badge.tsx` use the active sidebar item's soft gradient, white top highlight and tinted shadow. Keep the label short (`B1`) and semibold. In Explore, a stronger ring marks the selected level and a separate outline shows keyboard focus.
 
 ---
 
@@ -96,7 +96,7 @@ A1 emerald, A2 teal, B1 blue, B2 indigo, C1 purple, C2 rose — using the Tailwi
 The brand uses two distinct visual presences with non-overlapping jobs:
 
 - **The Mascot (`LogoMark` & `Mascot`):** A glossy midnight-indigo figure (`#424262` → `#1E1C3A` → `#181633` → `#3479D7`) with luminous pearl eyes (`#FFFFFF` → `#C4D6F0`). Inside `LogoMark`, it sits in a Sky Blue (`#28A4FE` → `#1D92FB`) squircle and performs a quick double-blink on hover/focus. In onboarding (`WelcomeStep`), the full-body mascot breathes, tracks pointer gaze, and reacts to dialogue beats. Never flatten it into a solid silhouette or pair it with lime.
-- **Tutors (`Emma`, `Jack`, `Priya`, `Leo`, `Maya`, `Marcus`, `Chloe`, `David`):** Warm 3D studio portraits available in four variants — neutral with pastel studio background (`/images/home/tutor-*.jpg`), neutral transparent cutout (`/images/home/tutor-*-transparent.png`), expressive pose with pastel background (`/images/home/tutor-*-pose.jpg`), and expressive pose transparent cutout (`/images/home/tutor-*-pose-transparent.png`), always cropped with `object-cover object-[50%_18%]` or `object-top` so faces stay centered and unobstructed. Tutors carry the human presence in conversations, calls, and pronunciation coaching — replacing abstract illustrations or painted landscapes.
+- **Tutors (`Emma`, `Jack`, `Priya`, `Leo`, `Maya`, `Marcus`, `Chloe`, `David`):** Warm 3D studio portraits available in five variants — neutral with pastel studio background (`/images/home/tutor-*.jpg`), neutral transparent cutout (`/images/home/tutor-*-transparent.png`), expressive pose with pastel background (`/images/home/tutor-*-pose.jpg`), expressive pose transparent cutout (`/images/home/tutor-*-pose-transparent.png`), and a light WebP of that cutout for groups (`/images/home/tutor-*-pose-small.webp`), always cropped with `object-cover object-[50%_18%]` or `object-top` so faces stay centered and unobstructed. Tutors carry the human presence in conversations, calls, and pronunciation coaching — replacing abstract illustrations or painted landscapes.
 
 ---
 
@@ -112,29 +112,42 @@ Two clearly distinct families:
 
 | Role | Size / line-height | Family & weight | Tracking | Use |
 | --- | --- | --- | --- | --- |
-| `hero` | `40 → 68px` / `1.08–1.20` | Geist Serif 400 | `-0.055em` | Marketing hero `h1` |
-| `section` | `36 → 56px` / `1.05` | Geist Serif 400 | `-0.035em` | Marketing section `h2`, closing CTA |
-| `app-title` | `30 → 36px` / `1.10` | Geist Serif 400 | `-0.03em` | Dashboard greeting, profile header, onboarding question |
-| `card-title` | `24 → 32px` / `1.08–1.18` | Geist Sans 600 | `-0.024em` to `-0.03em` | Bento tile `h3`, dashboard hero card |
-| `panel-title` | `15 → 16px` / `1.3` | Geist Sans 600 | `-0.012em` | In-app panel headers, practice cards |
+| `title-hero` | `40 → 68px` / `1.08–1.20` | Geist Serif 400 | `-0.055em` | The first title on every public page |
+| `title-section` | `32 → 48px` / `1.08` | Geist Serif 400 | `-0.03em` | Marketing section `h2`, closing CTA |
+| `title-page` | `32 → 36px` / `1.10` | Geist Serif 400 | `-0.03em` | Dashboard greeting, app page titles, onboarding question |
+| `title-card` | `28 → 32px` / `1.08` | Geist Sans 600 | `-0.03em` | Bento tile `h3` |
+| `title-block` | `20 → 24px` / `1.25` | Geist Sans 600 | `-0.015em` | Smaller titles inside a section: product rows, blog cards, forms |
+| `title-panel` | `16px` / `1.3` | Geist Sans 600 | `-0.012em` | In-app panel headers, practice cards |
 | `lead` | `16 → 18px` / `1.55` | Geist Sans 400 | `0` | Hero and section subtitles |
 | `body` | `15 → 16px` / `1.6` | Geist Sans 400 | `0` | Paragraphs, quotes, explanations |
 | `ui` | `14px` / `1.4` | Geist Sans 500 | `0` | Buttons, nav items, inputs, list rows |
 | `caption` | `11 → 13px` / `1.35` | Geist Sans 400–500 | `0` | Dates, timestamps, phonetics, counts |
 
-Tailwind recipes:
+The six `title-*` roles are utility classes in `src/index.css`. One class sets the font, size, line height, and tracking. Add only color and width beside it:
 
-```txt
-hero       font-geist-serif font-normal text-[#16152a] text-[clamp(2.5rem,min(4.7vw,8svh),4.25rem)] leading-[1.08] tracking-[-0.055em]
-section    font-geist-serif font-normal text-[#172033] text-[clamp(2.25rem,4.6vw,3.5rem)] leading-[1.05] tracking-[-0.035em]
-app-title  font-geist-serif font-normal text-[#172033] text-4xl leading-[1.1] tracking-[-0.03em]
-card-title font-semibold text-[#172033] text-[1.75rem] leading-[1.08] tracking-[-0.03em] md:text-[2rem]
-lead       text-[#5B6478] text-lg leading-[1.55]
+```tsx
+<h3 className="title-card max-w-[14ch] text-ink">{title}</h3>
 ```
+
+- Don't write `font-geist-serif text-[clamp(…)]` on a heading. If a size is missing, change the scale here and in `index.css`.
+- Don't turn these into `--text-*` theme tokens. `cn()` reads `text-section text-ink` as two colors and drops the first.
+- Keep section titles clearly smaller than the hero. The step is what makes the hero lead.
+
+### Section header
+
+Build every section on a public page with `Section` and `SectionHeader` from `components/section.tsx`. The first title on a page is `SectionHeader as="h1"`, which switches to `title-hero`, with `pt-14 md:pt-20` above it. Every title below it is `title-section`. Only the home hero writes its own `h1`. `Section` sets the gap above (`mt-20 md:mt-32`). `SectionHeader` sets the title, the 18px slate subtitle, and the gap below.
+
+| `align` | Use |
+| --- | --- |
+| `split` (default) | Title left, subtitle and link right |
+| `center` | Social proof, pricing |
+| `stacked` | Title above its copy, such as the FAQ column, product steps, and blog posts |
+
+Use `eyebrow` for a short sentence-case line above the title, such as a step or a date.
 
 ### Headline & measure rules
 
-- **Two-tone headlines:** When a section heading has two clauses, set the first in Ink (`#172033`) and the second in Slate (`#5B6478`), same family, size, and weight (`font-normal` in Geist Serif). Split strictly at a sentence or clause boundary — never accent a single word.
+- **Two-tone headlines:** When a section heading has two clauses, pass the second as `mutedTitle` to `SectionHeader`. It sets the first in Ink (`#172033`) and the second in Slate (`#5B6478`), same family, size, and weight (`font-normal` in Geist Serif). Split strictly at a sentence or clause boundary — never accent a single word.
 - **Line lengths:** Display and section headings `18ch–20ch`, bento card titles `14ch–18ch`, subtitles `40ch–44ch`, body paragraphs max `68ch`. Use `text-balance` on headlines.
 - **Numeric alignment:** Always add `tabular-nums` on timers, scores, streaks, prices, and lesson progress (`3/8`, `02:14`, `5 of 12`).
 
@@ -250,6 +263,15 @@ Order: welcome, native language, goal, level, **talk**, interests, time, **day**
 - **Interstitials** (bold above) ask nothing. Each one pays off the answer before it: a first exchange in the learner's chosen setting, their minutes placed in a busy day, their hours after 12 weeks. Keep them to one visual and a line or two of copy. Never put two in a row, and only show numbers worked out from the learner's answers.
 - **Plan** shows the real first unit from `journey.preview`. Every answer is a chip that opens its question and comes back.
 - **Paywall** is built from the same `ProOffer` pieces as the upgrade dialog (`components/pricing/pro-offer.tsx`), with "Continue with Free" always visible.
+
+### Pro celebration
+
+What the learner sees coming back from Paddle (`components/dashboard/upgrade-success-overlay.tsx`). It opens straight into the celebration once Pro is on, with no confirming step and no mascot. It is the one place where confetti fills the screen.
+
+- **The party:** the learner's own tutor springs up past the card's top edge, a friend follows on each side, and speech-bubble confetti flies from the stage corners.
+- **Late payment:** if Pro isn't on after 25 seconds, a toast says so. The window still opens when it is.
+
+It stays open until the learner chooses. With reduced motion it goes straight to the finished scene.
 
 ---
 
@@ -399,7 +421,7 @@ When editing older screens, migrate away from these holdovers instead of repeati
 | --- | --- | --- |
 | Lime brand accent (`#D8FF76`, `bg-now-gradient`, `variant="progress"`) | Old sidebar SVGs, some practice modals & badges | Sky Blue (`variant="brand"`, `#28A4FE` → `#1D92FB`) and Ice/Cobalt (`#EEF7FF` / `#0062CC`) |
 | `font-lyon` + italic tabs/buttons | `vocabulary.tsx`, practice dialogs (`conversation.tsx`, `pronunciation.tsx`) | `font-geist-serif font-normal` for headings; upright `font-sans` for tabs and buttons |
-| `font-bold font-geist-serif` | `home/pricing.tsx`, `home/faq.tsx`, `pricing/plan-cards.tsx` | `font-geist-serif font-normal` (avoids faux-bolding) |
+| Hand-written title sizes (`font-geist-serif text-…`) | App pages, unused files in `components/home` | The `title-*` classes. Never add `font-bold` to Geist Serif: it has no bold, so the browser fakes one |
 | `gradientblack` dark charcoal buttons | Practice dialogs, legacy forms | `default` (Ink) or `brand` (Sky Blue) |
 | Uppercase tracked eyebrows (`COURSE`, `SCENARIOS`) | Optional card chrome in `home/features.tsx` | Sentence-case labels or omit the eyebrow |
 | Old `components/sidebar.tsx` | Deprecated legacy sidebar | `components/app/sidebar.tsx` (`AppSidebar` + `AppMobileNav`) |

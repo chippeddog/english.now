@@ -1,103 +1,86 @@
 {
-	"app": {
-		"name": "English.now"
-	},
 	"actions": {
 		"continue": "Continuer",
 		"back": "Retour",
-		"skip": "Passer",
-		"save": "Enregistrer",
-		"cancel": "Annuler",
-		"confirm": "Confirmer",
-		"delete": "Supprimer",
 		"edit": "Modifier",
 		"close": "Fermer",
 		"getStarted": "Commencer"
 	},
 	"errors": {
-		"required": "Ce champ est requis",
-		"generic": "Quelque chose s'est mal passé",
-		"networkError": "Erreur réseau. Veuillez réessayer."
+		"generic": "Une erreur est survenue",
+		"networkError": "Erreur de connexion. Veuillez réessayer."
 	},
 	"auth": {
 		"signIn": "Se connecter",
-		"signUp": "S'inscrire",
+		"signUp": "S’inscrire",
 		"signOut": "Se déconnecter",
 		"forgotPassword": "Mot de passe oublié ?",
-		"resetPassword": "Réinitialiser le mot de passe",
-		"alreadyHaveAccount": "J'ai déjà un compte",
 		"createAccountTitle": "Créez votre compte",
 		"alreadyHaveAccountPrompt": "Vous avez déjà un compte ?",
 		"showPassword": "Afficher le mot de passe",
 		"hidePassword": "Masquer le mot de passe",
-		"welcomeBack": "Bon retour",
-		"dontHaveAccount": "Vous n'avez pas de compte ?",
+		"welcomeBack": "Ravis de vous retrouver",
+		"dontHaveAccount": "Vous n’avez pas de compte ?",
 		"continueWithEmail": "Continuer par e-mail",
 		"continueWithGoogle": "Continuer avec Google",
-		"signInWithGoogle": "Se connecter avec Google",
 		"continueWithApple": "Continuer avec Apple",
-		"or": "Ou",
+		"or": "ou",
 		"fields": {
 			"name": "Nom",
-			"email": "Email",
+			"email": "Adresse e-mail",
 			"password": "Mot de passe",
 			"confirmPassword": "Confirmer le mot de passe"
 		},
-		"submitSignUp": "S'inscrire",
+		"submitSignUp": "S’inscrire",
 		"submitSignIn": "Se connecter",
-		"legal": "En créant ou en entrant dans un compte, vous acceptez les <br /><terms>Conditions d'utilisation</terms> et la <privacy>Politique de confidentialité</privacy>.",
+		"legal": "En créant un compte ou en vous connectant, vous acceptez les <br /><terms>conditions d’utilisation</terms> et la <privacy>politique de confidentialité</privacy>.",
 		"toast": {
-			"signUpSuccess": "Inscription réussie",
+			"signUpSuccess": "Compte créé",
 			"signInSuccess": "Connexion réussie",
-			"verificationSent": "Email de vérification envoyé",
-			"passwordResetSent": "Email de réinitialisation du mot de passe envoyé",
-			"passwordUpdated": "Mot de passe mis à jour avec succès"
+			"verificationSent": "E-mail de confirmation envoyé",
+			"passwordResetSent": "E-mail de réinitialisation envoyé",
+			"passwordUpdated": "Mot de passe mis à jour"
 		},
 		"validation": {
 			"nameMin": "Le nom doit comporter au moins 2 caractères",
-			"invalidEmail": "Adresse email invalide",
+			"invalidEmail": "Adresse e-mail non valide",
 			"mismatch": "Les mots de passe ne correspondent pas",
 			"passwordMin": "Le mot de passe doit comporter au moins 8 caractères"
 		},
 		"verify": {
-			"title": "Confirmez votre email",
-			"sentTo": "Nous avons envoyé un lien de vérification à",
-			"resend": "Renvoyer l'email de vérification",
-			"sending": "Envoi en cours...",
-			"changeEmail": "Changer d'email",
-			"spamHint": "Vous ne trouvez pas l'email ? Vérifiez votre dossier spam ou renvoyez un nouveau lien.",
-			"logoAlt": "Logo English Now"
+			"title": "Confirmez votre adresse e-mail",
+			"sentTo": "Nous avons envoyé un lien de confirmation à",
+			"resend": "Renvoyer l’e-mail de confirmation",
+			"sending": "Envoi en cours…",
+			"changeEmail": "Modifier l’adresse e-mail",
+			"spamHint": "Vous ne trouvez pas l’e-mail ? Vérifiez vos courriers indésirables ou demandez un nouveau lien."
 		},
 		"reset": {
 			"title": "Réinitialiser le mot de passe",
-			"description": "Entrez votre nouveau mot de passe et confirmez-le pour mettre à jour votre mot de passe.",
-			"submitting": "Soumission en cours...",
+			"description": "Saisissez votre nouveau mot de passe, puis confirmez-le.",
 			"updatePassword": "Mettre à jour le mot de passe"
 		},
 		"forgot": {
 			"title": "Mot de passe oublié",
-			"description": "Saisissez votre adresse e-mail pour recevoir un lien de réinitialisation.",
-			"rememberPassword": "Vous vous souvenez de votre mot de passe ?",
-			"backToLogin": "Retour à la connexion",
-			"submitting": "Soumission en cours...",
-			"sendResetLink": "Réinitialiser le mot de passe"
+			"description": "Saisissez votre adresse e-mail pour recevoir un lien de réinitialisation du mot de passe.",
+			"backToLogin": "Revenir à la connexion",
+			"sendResetLink": "Envoyer le lien de réinitialisation"
 		}
 	},
 	"nav": {
 		"home": "Accueil",
-		"practice": "Pratique",
 		"vocabulary": "Vocabulaire",
 		"lessons": "Leçons",
+		"b2b": "Entreprises",
 		"settings": "Paramètres",
-		"pricing": "Tarification",
+		"pricing": "Tarifs",
 		"about": "À propos",
-		"product": "Produit",
 		"blog": "Blog",
-		"b2b": "Pour les entreprises"
+		"product": "Produit"
 	},
 	"notFound": {
 		"title": "Page introuvable",
-		"description": "La page que vous recherchez est introuvable. Si le problème persiste, veuillez <contact>nous contacter</contact>.",
+		"description": "Nous n’avons pas trouvé la page que vous cherchez. Si le problème persiste, <contact>contactez-nous</contact>.",
 		"goBack": "Retour"
 	}
 }

@@ -17,7 +17,7 @@ export const dashboardHead = () => ({
 export const createTitle = (
 	pageTitle: string,
 	baseTitle: string = BASE_TITLE,
-): string => `${pageTitle} | ${baseTitle}`;
+): string => `${pageTitle} - ${baseTitle}`;
 
 /**
  * Common page titles

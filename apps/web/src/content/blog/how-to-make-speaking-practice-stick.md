@@ -4,8 +4,6 @@ summary: "A simple framework for turning short AI conversations into steady Engl
 published: "2026-03-18"
 ---
 
-# How to make speaking practice actually stick
-
 One of the hardest parts of learning English is not starting. It is staying consistent long enough to notice real progress.
 
 Many learners do one intense week of practice, miss a few days, and then feel like they have to restart from zero. A better approach is to make practice lighter, more specific, and easier to repeat.

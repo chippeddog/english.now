@@ -6,7 +6,6 @@ import { transcribeRecording } from "@/lib/transcribe-recording";
 const WEBM_AUDIO_MIME_TYPES = ["audio/webm;codecs=opus", "audio/webm"];
 
 const MP4_AUDIO_MIME_TYPES = ["audio/mp4;codecs=mp4a.40.2", "audio/mp4"];
-const MAX_RECORDING_DURATION_MS = 60_000;
 
 function isAppleMobileDevice() {
 	if (typeof navigator === "undefined") return false;
@@ -52,6 +51,30 @@ export default function useQuestionRecorder(
 	onTranscript: (content: string) => void,
 	selectedDevice?: string,
 ) {
+	return useTranscriptionRecorder({
+		transcribe: (blob, signal) => transcribeRecording(sessionId, blob, signal),
+		onTranscript,
+		selectedDevice,
+		maxRecordingDurationMs: 60_000,
+	});
+}
+
+export function useTranscriptionRecorder({
+	transcribe,
+	onTranscript,
+	onError = toast.error,
+	selectedDevice,
+	maxRecordingDurationMs,
+}: {
+	transcribe: (
+		blob: Blob,
+		signal: AbortSignal,
+	) => Promise<{ transcript: string }>;
+	onTranscript: (content: string) => void;
+	onError?: (message: string) => void;
+	selectedDevice?: string;
+	maxRecordingDurationMs: number;
+}) {
 	const { t } = useTranslation("app");
 	const mounted = useRef(true);
 	const transcription = useRef<AbortController | null>(null);
@@ -83,7 +106,7 @@ export default function useQuestionRecorder(
 		setRecordingDurationMs(
 			Math.min(
 				Date.now() - recordingStartedAtRef.current,
-				MAX_RECORDING_DURATION_MS,
+				maxRecordingDurationMs,
 			),
 		);
 	};
@@ -110,13 +133,13 @@ export default function useQuestionRecorder(
 		}, 250);
 
 		autoStopTimeoutRef.current = window.setTimeout(() => {
-			setRecordingDurationMs(MAX_RECORDING_DURATION_MS);
+			setRecordingDurationMs(maxRecordingDurationMs);
 			clearRecordingTimers();
 
 			if (mediaRecorderRef.current?.state === "recording") {
 				mediaRecorderRef.current.stop();
 			}
-		}, MAX_RECORDING_DURATION_MS);
+		}, maxRecordingDurationMs);
 	};
 
 	const resetRecordingTiming = () => {
@@ -196,12 +219,12 @@ export default function useQuestionRecorder(
 
 			setRecordingState("idle");
 			console.error("Error accessing microphone:", err);
-			toast.error(t("tutor.recordError"));
+			onError(t("tutor.recordError"));
 		}
 	};
 
 	const stopRecording = () => {
-		if (mediaRecorderRef.current && recordingState === "recording") {
+		if (mediaRecorderRef.current?.state === "recording") {
 			syncRecordingDuration();
 			clearRecordingTimers();
 			recordingStartedAtRef.current = null;
@@ -213,7 +236,8 @@ export default function useQuestionRecorder(
 		if (mediaRecorderRef.current && recordingState === "recording") {
 			mediaRecorderRef.current.ondataavailable = null;
 			mediaRecorderRef.current.onstop = null;
-			mediaRecorderRef.current.stop();
+			if (mediaRecorderRef.current.state === "recording")
+				mediaRecorderRef.current.stop();
 		}
 		audioChunksRef.current = [];
 		mimeTypeRef.current = "audio/webm";
@@ -226,8 +250,7 @@ export default function useQuestionRecorder(
 	const transcribeQuestion = async (blob: Blob) => {
 		transcription.current = new AbortController();
 		try {
-			const { transcript } = await transcribeRecording(
-				sessionId,
+			const { transcript } = await transcribe(
 				blob,
 				transcription.current.signal,
 			);
@@ -236,12 +259,12 @@ export default function useQuestionRecorder(
 			if (transcript?.trim()) {
 				onTranscript(transcript);
 			} else {
-				toast.error(t("tutor.transcribeError"));
+				onError(t("tutor.transcribeError"));
 			}
 		} catch (error) {
 			if (!mounted.current) return;
 			console.error("Transcription error:", error);
-			toast.error(t("tutor.transcribeError"));
+			onError(t("tutor.transcribeError"));
 		} finally {
 			transcription.current = null;
 			resetRecordingTiming();
@@ -252,7 +275,7 @@ export default function useQuestionRecorder(
 	return {
 		recordingState,
 		recordingDurationMs,
-		maxRecordingDurationMs: MAX_RECORDING_DURATION_MS,
+		maxRecordingDurationMs,
 		startRecording,
 		stopRecording,
 		cancelRecording,

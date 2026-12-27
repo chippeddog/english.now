@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
+import { cefrBadgeClass } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 export const RULE = "border-[rgba(23,32,51,0.08)]";
@@ -10,15 +11,6 @@ export const SKILL_TINT = {
 	grammar: "bg-[#E3D4FF]",
 	review: "bg-[#C8F5C4]",
 } as const;
-
-const CEFR_BADGE: Record<string, string> = {
-	A1: "bg-emerald-50 text-emerald-700",
-	A2: "bg-teal-50 text-teal-700",
-	B1: "bg-blue-50 text-blue-700",
-	B2: "bg-indigo-50 text-indigo-700",
-	C1: "bg-purple-50 text-purple-700",
-	C2: "bg-rose-50 text-rose-700",
-};
 
 export function Panel({ className, ...props }: ComponentProps<"section">) {
 	return (
@@ -94,7 +86,7 @@ export function CefrBadge({
 		<span
 			className={cn(
 				"inline-flex h-6 items-center rounded-md px-2 font-medium text-xs",
-				CEFR_BADGE[level] ?? "bg-neutral-100 text-neutral-700",
+				cefrBadgeClass(level),
 				className,
 			)}
 		>

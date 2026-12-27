@@ -7,6 +7,7 @@ export interface PlayVocabularyClipInput {
 	id: string;
 	text: string;
 	audioUrl?: string | null;
+	onError?: () => void;
 }
 
 export function useVocabularyAudio() {
@@ -44,7 +45,7 @@ export function useVocabularyAudio() {
 	}, []);
 
 	const play = useCallback(
-		async ({ id, text, audioUrl }: PlayVocabularyClipInput) => {
+		async ({ id, text, audioUrl, onError }: PlayVocabularyClipInput) => {
 			if (activeId === id) {
 				stop();
 				return;
@@ -62,7 +63,8 @@ export function useVocabularyAudio() {
 			const fail = () => {
 				if (controller.signal.aborted) return;
 				stop();
-				toast.error(t("tutor.audioError"));
+				if (onError) onError();
+				else toast.error(t("tutor.audioError"));
 			};
 
 			try {
@@ -101,6 +103,7 @@ export function useVocabularyAudio() {
 				await player.play();
 				if (!controller.signal.aborted) {
 					setLoadingId(null);
+					return true;
 				}
 			} catch {
 				fail();

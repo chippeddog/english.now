@@ -1,9 +1,9 @@
-import { Loader } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import SessionRow, {
 	type PracticeSessionItem,
 } from "@/components/practice/session-row";
 import SessionSkeleton from "@/components/practice/session-skeleton";
+import { LoaderIcon } from "@/components/ui/icons";
 import {
 	Select,
 	SelectContent,
@@ -138,7 +138,7 @@ export default function RecentSessionsSection({
 							onClick={onLoadMore}
 						>
 							{isFetchingNextPage && (
-								<Loader className="size-4 animate-spin text-lime-700" />
+								<LoaderIcon className="size-4 text-lime-700" />
 							)}
 							{t("practice.loadMore")}
 						</button>

@@ -1,103 +1,86 @@
 {
-	"app": {
-		"name": "English.now"
-	},
 	"actions": {
-		"continue": "Devam Et",
+		"continue": "Devam et",
 		"back": "Geri",
-		"skip": "Atla",
-		"save": "Kaydet",
-		"cancel": "İptal",
-		"confirm": "Onayla",
-		"delete": "Sil",
 		"edit": "Düzenle",
 		"close": "Kapat",
-		"getStarted": "Başlayın"
+		"getStarted": "Başla"
 	},
 	"errors": {
-		"required": "Bu alan gereklidir",
-		"generic": "Bir şeyler ters gitti",
-		"networkError": "Ağ hatası. Lütfen tekrar deneyin."
+		"generic": "Bir sorun oluştu",
+		"networkError": "Bağlantı hatası. Lütfen tekrar deneyin."
 	},
 	"auth": {
 		"signIn": "Giriş yap",
-		"signUp": "Kayıt ol",
+		"signUp": "Kaydol",
 		"signOut": "Çıkış yap",
 		"forgotPassword": "Şifrenizi mi unuttunuz?",
-		"resetPassword": "Şifreyi sıfırla",
-		"alreadyHaveAccount": "Zaten bir hesabım var",
-		"createAccountTitle": "Hesabınızı oluşturun",
-		"alreadyHaveAccountPrompt": "Zaten bir hesabınız var mı?",
+		"createAccountTitle": "Hesap oluşturun",
+		"alreadyHaveAccountPrompt": "Zaten hesabınız var mı?",
 		"showPassword": "Şifreyi göster",
 		"hidePassword": "Şifreyi gizle",
-		"welcomeBack": "Tekrar Hoş Geldiniz",
+		"welcomeBack": "Tekrar hoş geldiniz",
 		"dontHaveAccount": "Hesabınız yok mu?",
-		"continueWithEmail": "E-posta ile devam et",
+		"continueWithEmail": "E-postayla devam et",
 		"continueWithGoogle": "Google ile devam et",
-		"signInWithGoogle": "Google ile giriş yap",
 		"continueWithApple": "Apple ile devam et",
-		"or": "Veya",
+		"or": "veya",
 		"fields": {
-			"name": "İsim",
-			"email": "E-posta",
+			"name": "Ad",
+			"email": "E-posta adresi",
 			"password": "Şifre",
-			"confirmPassword": "Şifreyi Onayla"
+			"confirmPassword": "Şifre (tekrar)"
 		},
 		"submitSignUp": "Kaydol",
-		"submitSignIn": "Giriş Yap",
-		"legal": "Bir hesap oluşturarak veya giriş yaparak <br /><terms>Hizmet Şartları</terms> ve <privacy>Gizlilik Politikası</privacy>'nı kabul etmiş olursunuz.",
+		"submitSignIn": "Giriş yap",
+		"legal": "Hesap oluşturarak veya giriş yaparak <br /><terms>Kullanım Koşulları</terms> ve <privacy>Gizlilik Politikası</privacy> hükümlerini kabul etmiş olursunuz.",
 		"toast": {
-			"signUpSuccess": "Kayıt başarılı",
-			"signInSuccess": "Giriş başarılı",
+			"signUpSuccess": "Hesabınız oluşturuldu",
+			"signInSuccess": "Giriş yapıldı",
 			"verificationSent": "Doğrulama e-postası gönderildi",
 			"passwordResetSent": "Şifre sıfırlama e-postası gönderildi",
-			"passwordUpdated": "Şifre başarıyla güncellendi"
+			"passwordUpdated": "Şifreniz güncellendi"
 		},
 		"validation": {
-			"nameMin": "İsim en az 2 karakter olmalıdır",
+			"nameMin": "Adınız en az 2 karakter olmalı",
 			"invalidEmail": "Geçersiz e-posta adresi",
 			"mismatch": "Şifreler eşleşmiyor",
-			"passwordMin": "Şifre en az 8 karakter olmalıdır"
+			"passwordMin": "Şifreniz en az 8 karakter olmalı"
 		},
 		"verify": {
-			"title": "E-postanızı doğrulayın",
-			"sentTo": "Doğrulama bağlantısını şu adrese gönderdik",
+			"title": "E-posta adresinizi doğrulayın",
+			"sentTo": "Doğrulama bağlantısını şu adrese gönderdik:",
 			"resend": "Doğrulama e-postasını tekrar gönder",
-			"sending": "Gönderiliyor...",
-			"changeEmail": "E-postayı Değiştir",
-			"spamHint": "E-postayı bulamıyor musunuz? Spam klasörünüzü kontrol edin veya yeni bir bağlantı gönderin.",
-			"logoAlt": "English Now Logosu"
+			"sending": "Gönderiliyor…",
+			"changeEmail": "E-posta adresini değiştir",
+			"spamHint": "E-postayı bulamıyor musunuz? Spam klasörünü kontrol edin veya yeni bir bağlantı isteyin."
 		},
 		"reset": {
-			"title": "Şifreyi Sıfırla",
-			"description": "Yeni şifrenizi girin ve güncellemek için onaylayın.",
-			"submitting": "Gönderiliyor...",
-			"updatePassword": "Şifreyi Güncelle"
+			"title": "Şifre sıfırlama",
+			"description": "Şifrenizi güncellemek için yeni şifrenizi iki kez girin.",
+			"updatePassword": "Şifreyi güncelle"
 		},
 		"forgot": {
-			"title": "Şifremi Unuttum",
+			"title": "Şifrenizi mi unuttunuz?",
 			"description": "Şifre sıfırlama bağlantısı almak için e-posta adresinizi girin.",
-			"rememberPassword": "Şifrenizi hatırlıyor musunuz?",
-			"backToLogin": "Girişe Dön",
-			"submitting": "Gönderiliyor...",
-			"sendResetLink": "Şifreyi Sıfırla"
+			"backToLogin": "Giriş ekranına dön",
+			"sendResetLink": "Sıfırlama bağlantısını gönder"
 		}
 	},
 	"nav": {
-		"home": "Ana Sayfa",
-		"practice": "Alıştırma",
-		"vocabulary": "Kelime Bilgisi",
+		"home": "Ana sayfa",
+		"vocabulary": "Kelimeler",
 		"lessons": "Dersler",
+		"b2b": "Şirketler için",
 		"settings": "Ayarlar",
-		"pricing": "Fiyatlandırma",
-		"about": "Hakkında",
-		"product": "Ürün",
+		"pricing": "Fiyatlar",
+		"about": "Hakkımızda",
 		"blog": "Blog",
-		"b2b": "İşletmeler İçin"
+		"product": "Ürün"
 	},
 	"notFound": {
-		"title": "Sayfa Bulunamadı",
-		"description": "Aradığınız sayfa bulunamadı. Bu sorun devam ederse lütfen <contact>bizimle iletişime geçin</contact>.",
+		"title": "Sayfa bulunamadı",
+		"description": "Aradığınız sayfayı bulamadık. Bu sorun devam ederse lütfen <contact>bizimle iletişime geçin</contact>.",
 		"goBack": "Geri dön"
 	}
 }

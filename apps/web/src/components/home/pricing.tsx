@@ -6,6 +6,7 @@ import {
 	usePlanCheckout,
 	usePlanPricing,
 } from "@/components/pricing/plan-cards";
+import { Section, SectionHeader } from "@/components/section";
 import type { BillingPeriod } from "@/lib/plans";
 
 export function Pricing() {
@@ -15,27 +16,24 @@ export function Pricing() {
 	const { checkoutTier, selectPlan } = usePlanCheckout(pricing);
 
 	return (
-		<div className="mx-auto mt-16 md:mt-24">
-			<div className="mb-10 text-center md:mb-14">
-				<h2 className="mb-4 text-center font-bold font-geist-serif text-4xl tracking-tight md:text-5xl">
-					{t("pricing.title")}
-				</h2>
-				<p className="text-balance text-center text-muted-foreground text-sm md:mx-auto md:max-w-boundary-sm md:text-lg">
-					{t("pricing.subtitle")}
-				</p>
-				<div className="mt-8">
+		<Section>
+			<SectionHeader
+				align="center"
+				title={t("pricing.title")}
+				description={t("pricing.subtitle")}
+				action={
 					<BillingToggle
 						pricing={pricing}
 						value={billingPeriod}
 						onChange={setBillingPeriod}
 					/>
-				</div>
-			</div>
+				}
+			/>
 			<PlanCards
 				pricing={pricing}
 				checkoutTier={checkoutTier}
 				onSelect={selectPlan}
 			/>
-		</div>
+		</Section>
 	);
 }

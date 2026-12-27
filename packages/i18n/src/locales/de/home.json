@@ -1,310 +1,269 @@
 {
 	"hero": {
-		"title": "Die letzte Englisch-Lern-App, die Sie jemals brauchen werden.",
-		"subtitle": "KI-gestützte Englisch-Lern-App, die Ihnen hilft, schneller und einfacher durch personalisierte Lektionen, echte Gespräche und sofortiges Feedback zu lernen.",
-		"getStarted": "Loslegen",
-		"watchDemo": "Demo ansehen",
-		"learners": "10k+ Lernende",
-		"noCard": "Keine Karte erforderlich"
+		"title": "Die einzige App,<br/> die Sie zum Englischlernen brauchen.",
+		"subtitle": "Mit KI lernen Sie schneller und leichter Englisch: mit personalisierten Lektionen, echten Gesprächen und sofortigem Feedback.",
+		"getStarted": "Jetzt loslegen",
+		"noCard": "Keine Kreditkarte nötig"
 	},
 	"features": {
-		"title": "Englischlernen ist kaputt.",
-		"titleLine2": "Wir sind hier, um es für Sie zu reparieren",
-		"learnMore": "Möchten Sie mehr über unsere Funktionen erfahren?",
+		"title": "So, wie wir Englisch lernen, funktioniert es nicht.",
+		"titleLine2": "Das ändern wir.",
+		"subtitle": "Lektionen, Gespräche, Feedback und Wiederholung an einem Ort. Was Sie lernen, wenden Sie direkt im Gespräch an.",
 		"learnMoreLink": "Mehr erfahren",
 		"items": {
-			"speaking": "Sprechen üben & Feedback erhalten",
-			"mistakes": "Fehler überprüfen",
+			"speaking": "Gespräche üben",
+			"mistakes": "Fehler durchgehen",
 			"vocabulary": "Wortschatz",
 			"lessons": "Personalisierte Lektionen"
 		},
-		"subtitle": "Lektionen, Gespräche, Feedback und Überprüfung in einem täglichen Plan. Was Sie lernen, wird zu etwas, das Sie sagen.",
 		"cards": {
-			"freely": "Üben Sie frei.\nKeine Bewertung, niemals.",
+			"freely": "Üben Sie ganz ungezwungen.\nHier urteilt niemand.",
 			"pronunciation": {
 				"title": "Hören Sie den Unterschied. Verbessern Sie Ihre Aussprache.",
-				"description": "Lesen Sie einen Satz laut vor und erhalten Sie eine Bewertung für jedes Wort, mit einem Tipp für jeden Klang, den Sie verpassen."
+				"description": "Lesen Sie einen Satz laut vor. Sie erhalten eine Bewertung für jedes Wort und einen Tipp zu jedem Laut, der noch nicht ganz stimmt."
 			},
 			"skills": {
-				"title": "Sprechen, Hören, Grammatik, Wortschatz. Richtig gelehrt.",
-				"description": "Übe mit einem KI-Tutor in Rollenspielen, Lektionen und Alltagsgesprächen.",
+				"title": "Sprechen, Hörverstehen, Grammatik und Wortschatz. Richtig vermittelt.",
+				"description": "Üben Sie mit einem KI-Tutor das Sprechen – in Rollenspielen, Lektionen und Alltagsgesprächen.",
 				"chips": {
 					"roleplays": "Rollenspiele",
-					"calls": "Sprechübungen mit KI",
+					"calls": "Sprechtraining mit KI",
 					"pronunciation": "Aussprache",
 					"grammar": "Grammatik",
 					"vocabulary": "Wortschatz",
-					"miniClasses": "Mini-Kurse"
+					"miniClasses": "Mini-Lektionen"
 				}
 			},
 			"tutors": {
-				"title": "Wählen Sie einen Tutor, der zu Ihrer Stimmung passt.",
-				"description": "Vier Stimmen und Persönlichkeiten. Wechseln Sie jederzeit."
+				"title": "Wählen Sie den KI-Tutor, der gerade zu Ihnen passt.",
+				"description": "Vier Stimmen, vier Persönlichkeiten. Wechseln Sie jederzeit."
 			},
 			"mistakes": "Lernen Sie aus Ihren Fehlern.",
-			"path": "Strukturierte Wege für Ihr Ziel und Niveau.",
+			"path": "Klare Lernpfade für Ihr Ziel und Ihr Niveau.",
 			"scenarios": {
 				"eyebrow": "Rollenspiele und Themen",
-				"title": "Üben Sie jede Situation.\nIhr Job, Ihr Leben."
+				"title": "Üben Sie jede Situation.\nFür Ihren Beruf und Ihren Alltag."
 			}
 		}
 	},
-	"footer": {
-		"description": "English.now - Englisch-Lernplattform.",
-		"descriptionNote": "Es ist noch nicht fertig, aber ich arbeite hart daran, es für Sie besser zu machen. Vielen Dank für Ihre Unterstützung!",
-		"product": "Produkt",
-		"company": "Unternehmen",
-		"legal": "Rechtliches",
-		"social": "Sozial",
-		"contact": "Kontakt",
-		"copyright": "Alle Rechte vorbehalten.",
-		"privacy": "Datenschutzrichtlinie",
-		"terms": "Nutzungsbedingungen",
-		"cancellation": "Stornierungsbedingungen",
-		"askAbout": "Fragen Sie nach English Now",
-		"askProvider": "Fragen Sie {{provider}}",
-		"askProviderLabel": "Fragen Sie {{provider}} nach English Now"
+	"howItWorks": {
+		"eyebrow": "So funktioniert’s",
+		"title": "Alles, was Sie brauchen, ist nur einen Tipp entfernt.",
+		"subtitle": "Wischen Sie, um die Funktionen für Ihre Übungseinheiten zu entdecken.",
+		"previous": "Zurück",
+		"next": "Weiter",
+		"steps": {
+			"mic": "Aufs Mikrofon tippen und sprechen",
+			"translate": "Wörter übersetzen und speichern",
+			"check": "Jede Antwort prüfen lassen",
+			"hint": "Sie kommen nicht weiter? Fragen Sie nach einem Tipp.",
+			"review": "Nach jeder Einheit wiederholen",
+			"call": "Jederzeit einen KI-Tutor anrufen",
+			"remember": "Vokabeln zum richtigen Zeitpunkt wiederholen"
+		}
 	},
-	"start": {
-		"title": "Es sollte ein Wochenende dauern, nicht ein Leben.",
-		"subtitle": "7-tägige kostenlose Testversion, keine Kreditkarte erforderlich"
+	"socialProof": {
+		"title": "Beliebt bei Lernenden in {{countries}} Ländern."
 	},
 	"compare": {
-		"title": "Privatlehrer in Ihrer Tasche für 50x günstiger als ein echter",
-		"subtitle": "Hochwertiges Lernen muss nicht teuer sein. Kein Warten mehr auf eine Lektion.",
-		"subtitleLine2": "Kein Warten mehr auf eine Lektion.",
-		"realTutors": "Echte Lehrer",
+		"title": "Privatunterricht fürs Handy – für ein Fünfzigstel des Preises herkömmlicher Privatstunden",
+		"subtitle": "Guter Unterricht muss nicht teuer sein. Und Sie müssen nicht auf die nächste Stunde warten.",
+		"realTutors": "Privatlehrkräfte",
 		"comparisons": {
 			"costPerMonth": "Kosten pro Monat (USD)",
-			"availability": "24/7 Verfügbarkeit — lernen Sie jederzeit, überall",
-			"personalizedFeedback": "Personalisierte Rückmeldungen, sofort",
-			"selfPaced": "Unterstützt selbstbestimmtes Lernen",
-			"tracksProgress": "Verfolgt Ihren Fortschritt und passt sich täglich an",
-			"noScheduling": "Kein Planungsstress oder Stornierungen",
-			"builtInAI": "Integrierte fortschrittliche KI-Sprachmodelle"
+			"availability": "Rund um die Uhr verfügbar – jederzeit und überall lernen",
+			"personalizedFeedback": "Sofortiges, persönliches Feedback",
+			"selfPaced": "Lernen im eigenen Tempo",
+			"tracksProgress": "Erfasst Ihren Fortschritt und passt sich täglich an",
+			"noScheduling": "Keine Terminabsprachen oder Absagen",
+			"builtInAI": "Integrierte moderne KI-Sprachmodelle"
 		},
-		"usPrice": "~$12",
-		"themPrice": "~$400+",
-		"featureColumn": "Funktionen",
-		"included": "Inklusive",
+		"usPrice": "ca. 12 $",
+		"themPrice": "ab ca. 400 $",
+		"featureColumn": "Leistungen",
+		"included": "Enthalten",
 		"notIncluded": "Nicht enthalten"
 	},
 	"letter": {
-		"title": "Die Geschichte hinter English.now",
-		"subtitle": "Ich verlasse mich auch jeden Tag auf English Now und bin besessen davon, es zur besten Englisch-Lern-App zu machen.",
-		"readMore": "Mehr lesen",
+		"title": "Über English.now",
+		"readMore": "Weiterlesen",
 		"greeting": "Hallo, ich bin Dmytro.",
-		"paragraph1": "Ich bin in der Ukraine aufgewachsen, wo Englischlernen wie ein unüberwindbarer Berg erschien. Traditionelle Klassen waren langweilig, Lehrbücher veraltet, und Apps fühlten sich mehr wie Spiele als echte Lernwerkzeuge an.",
-		"highlight1": "der beste Weg, eine Sprache zu lernen, ist, sie tatsächlich zu benutzen.",
-		"paragraph2": "Nicht durch das Auswendiglernen von Vokabellisten oder das Abschließen von gamifizierten Lektionen, die Ihnen Punkte geben, aber Sie nicht auf reale Gespräche vorbereiten.",
-		"paragraph3": "English.now ist meine Antwort auf alles, was mich am Sprachenlernen frustrierte. Es basiert auf einem einfachen Glauben:",
-		"highlight2": "KI kann dieser geduldige Freund sein.",
-		"paragraph4": "Es beurteilt Ihre Fehler nie, es ist 24/7 verfügbar und passt sich genau dort an, wo Sie sich auf Ihrer Lernreise befinden.",
-		"freeToStart": "kostenlos zu starten",
-		"freeNote": ", und ich bin entschlossen, es so zu halten.",
-		"signOff": "Danke, dass Sie English Now nutzen.",
+		"intro": "Ich bin in der Ukraine aufgewachsen. Als ich Englisch lernte, verstand ich viel mehr, als ich selbst sagen konnte.",
+		"experience": "Es ist ein seltsames Gefühl, eine ganze Geschichte im Kopf zu haben und sich dann mit zwei Worten antworten zu hören.",
+		"motivation": "Ich wollte auch auf Englisch so klingen wie ich selbst.",
+		"practice": "Deshalb habe ich English.now entwickelt. Einem KI-Tutor können Sie Ihre Geschichte ganz in Ruhe erzählen. Er fragt nach, und wenn Sie mal nicht weiterwissen, können Sie in Ihrer eigenen Sprache um Hilfe bitten.",
+		"review": "Danach können Sie sich den Satz, der Ihnen schwergefallen ist, noch einmal ansehen, sich eine natürlichere Formulierung anhören und es erneut versuchen.",
+		"closing": "Ich hoffe, dass Sie eines Tages schon mitten in einer Geschichte sind, bevor Ihnen auffällt, dass Sie sie auf Englisch erzählen.",
+		"signOff": "Herzliche Grüße",
 		"founder": "Dmytro Tihunov",
-		"founderTitle": "Gründer, English Now",
-		"thatsWhenItHitMe": "Da traf es mich:",
-		"isItCompletely": "Es ist völlig"
+		"postscript": "PS: Sie können <start>English.now kostenlos ausprobieren</start>."
 	},
 	"pricing": {
 		"title": "Preise",
-		"subtitle": "Wählen Sie den Plan, der zu Ihnen passt.",
-		"save20": "20% sparen",
-		"mostPopular": "Am beliebtesten",
-		"whatsIncluded": "Was enthalten ist",
-		"startTrial": "7-tägige Testversion starten",
-		"getStarted": "Loslegen",
-		"duration": {
-			"forever": "für immer",
-			"month": "Monat",
-			"year": "Jahr"
+		"subtitle": "Wählen Sie das Abo, das zu Ihnen passt.",
+		"pageTitle": "Preise",
+		"pageSubtitle": "Mit jedem Abo haben Sie Zugriff auf unsere KI-Lernfunktionen.",
+		"whatsIncluded": "Das ist enthalten",
+		"startTrial": "7 Tage testen",
+		"getStarted": "Jetzt loslegen",
+		"contactSales": "Vertrieb kontaktieren",
+		"billing": {
+			"label": "Abrechnungszeitraum",
+			"monthly": "Monatlich",
+			"yearly": "Jährlich",
+			"save": "{{percent}} % sparen"
+		},
+		"customPrice": "Auf Anfrage",
+		"priceSuffix": {
+			"forever": " dauerhaft",
+			"month": "/Monat"
+		},
+		"billedNote": {
+			"free": "Keine Kreditkarte nötig",
+			"monthly": "Monatliche Abrechnung",
+			"yearly": "{{price}} bei jährlicher Abrechnung",
+			"custom": "Passend zur Größe und zum Bedarf Ihres Teams"
+		},
+		"faqSection": {
+			"title": "Häufige Fragen",
+			"subtitle": "Alles Wichtige zu unseren Preisen und Tarifen.",
+			"items": {
+				"switchPlans": {
+					"question": "Kann ich meinen Tarif wechseln?",
+					"answer": "Ja, Sie können jederzeit in einen höheren oder niedrigeren Tarif wechseln. Beim Wechsel in einen höheren Tarif zahlen Sie die Differenz anteilig. Beim Wechsel in einen niedrigeren Tarif gilt der neue Preis ab dem nächsten Abrechnungszeitraum."
+				},
+				"freeTrial": {
+					"question": "Kann ich Pro kostenlos testen?",
+					"answer": "Ja, Sie können Pro 7 Tage lang kostenlos testen – ganz ohne Kreditkarte. Probieren Sie alle Pro-Funktionen aus und entscheiden Sie, ob der Tarif zu Ihnen passt."
+				},
+				"paymentMethods": {
+					"question": "Welche Zahlungsmethoden akzeptieren Sie?",
+					"answer": "Wir akzeptieren alle gängigen Kreditkarten (Visa, MasterCard, American Express) sowie PayPal und Apple Pay. Bei Teamtarifen können Sie auch auf Rechnung zahlen."
+				},
+				"studentDiscounts": {
+					"question": "Gibt es einen Rabatt für Studierende?",
+					"answer": "Derzeit bieten wir keinen Rabatt für Studierende an, arbeiten aber daran."
+				},
+				"cancelAnytime": {
+					"question": "Kann ich mein Abo jederzeit kündigen?",
+					"answer": "Ja, Sie können Ihr Abo jederzeit kündigen. Ihr Zugang bleibt bis zum Ende des laufenden Abrechnungszeitraums bestehen. Sie müssen keinen Grund angeben und es fallen keine versteckten Gebühren an."
+				},
+				"progressSaved": {
+					"question": "Bleibt mein Lernfortschritt nach der Kündigung gespeichert?",
+					"answer": "Ihr Lernfortschritt bleibt gespeichert, auch wenn Sie kündigen oder zum kostenlosen Tarif wechseln. Wenn Sie zurückkommen, können Sie dort weitermachen, wo Sie aufgehört haben."
+				}
+			}
 		},
 		"plans": {
 			"free": {
 				"name": "Kostenlos",
-				"description": "Ideal für Anfänger.",
+				"description": "Ideal für den Einstieg.",
 				"features": [
-					"1 KI-Gespräch pro Tag",
-					"Grundlegende Grammatiklektionen",
-					"Begrenzte Vokabelübungen",
-					"Fortschrittsverfolgung"
+					"Erste Lerneinheit kostenlos, dazu 1 Lektion pro Tag",
+					"3 KI-Übungseinheiten pro Woche",
+					"Übungen für Konversation, Aussprache oder Grammatik",
+					"Unbegrenzt Vokabeln speichern und mit Lernkarten wiederholen",
+					"Einblick ins KI-Feedback"
 				]
 			},
 			"monthly": {
-				"name": "Monatlich",
-				"description": "Ideal für fortgeschrittene Anfänger.",
+				"name": "Monatsabo",
+				"description": "Ideal, wenn Sie schon Grundkenntnisse haben.",
 				"features": [
-					"Unbegrenzte KI-Gespräche",
-					"Erweiterte KI-Rückmeldungen",
-					"Vollständige Vokabularbibliothek",
-					"Personalisierter Lernpfad",
-					"Fortschrittsverfolgung und Analysen"
+					"Unbegrenzt mit KI üben",
+					"Zugang zu allen Lektionen",
+					"Umfassendes KI-Feedback und Korrekturen",
+					"Unbegrenzt Vokabeln speichern und üben",
+					"Persönlicher Lernpfad"
 				]
 			},
 			"yearly": {
-				"name": "Jährlich",
-				"description": "Ideal für fortgeschrittene Lernende.",
+				"name": "Jahresabo",
+				"description": "Ideal für Fortgeschrittene.",
 				"features": [
-					"Unbegrenzte KI-Gespräche",
-					"Erweiterte KI-Rückmeldungen",
-					"Vollständige Vokabularbibliothek",
-					"Personalisierter Lernpfad",
-					"Fortschrittsverfolgung und Analysen"
+					"Unbegrenzt mit KI üben",
+					"Zugang zu allen Lektionen",
+					"Umfassendes KI-Feedback und Korrekturen",
+					"Unbegrenzt Vokabeln speichern und üben",
+					"Persönlicher Lernpfad"
 				]
 			},
 			"pro": {
 				"name": "Pro",
-				"description": "Für Lernende, die schnell Fortschritte machen wollen.",
-				"includedLabel": "Alles in Free, plus",
+				"description": "Wenn Sie schnell Fortschritte machen möchten.",
+				"includedLabel": "Alles aus dem kostenlosen Tarif, plus:",
 				"features": [
-					"Unbegrenzte KI-Übung",
-					"Alle Lektionen, A1 bis C2",
-					"Vollständiges KI-Feedback und Korrekturen",
-					"Unbegrenzte Wortschatzübungen",
-					"Personalisierter Lernweg",
+					"Unbegrenzt mit KI üben",
+					"Alle Lektionen von A1 bis C2",
+					"Umfassendes KI-Feedback und Korrekturen",
+					"Unbegrenzt Vokabeln üben",
+					"Persönlicher Lernpfad",
 					"Unbegrenzte Gespräche und Rollenspiele mit KI"
 				]
 			},
 			"business": {
 				"name": "Business",
-				"description": "Für Teams, die Englisch bei der Arbeit benötigen.",
-				"includedLabel": "Alles in Pro, plus",
+				"description": "Für Teams, die Englisch im Job brauchen.",
+				"includedLabel": "Alles aus Pro, plus:",
 				"features": [
-					"Admin-Dashboard und Sitzplatzverwaltung",
-					"Team-Fortschrittsberichte",
-					"Rollen-spezifische Lernwege",
-					"Zentralisierte Abrechnung und Rechnungen",
-					"Zugewiesener Erfolg-Manager"
+					"Admin-Dashboard und Lizenzverwaltung",
+					"Berichte zum Lernfortschritt im Team",
+					"Lernpfade passend zur jeweiligen Rolle",
+					"Zentrale Abrechnung und Rechnungsstellung",
+					"Feste Ansprechperson für Ihr Team"
 				]
 			}
-		},
-		"pageTitle": "Welcher Plan ist der richtige für Sie?",
-		"pageSubtitle": "Alle Pläne beinhalten den Zugang zu unseren KI-gestützten Lernwerkzeugen.",
-		"faqSection": {
-			"title": "FAQs",
-			"subtitle": "Alles, was Sie über unsere Preise und Pläne wissen müssen.",
-			"items": {
-				"switchPlans": {
-					"question": "Kann ich zwischen den Plänen wechseln?",
-					"answer": "Ja! Sie können Ihren Plan jederzeit upgraden oder downgraden. Beim Upgrade wird Ihnen die anteilige Differenz berechnet. Beim Downgrade gilt der neue Tarif ab Ihrem nächsten Abrechnungszyklus."
-				},
-				"freeTrial": {
-					"question": "Gibt es eine kostenlose Testversion für Pro?",
-					"answer": "Absolut! Wir bieten eine 7-tägige kostenlose Testversion für unseren Pro-Plan an. Keine Kreditkarte erforderlich, um zu starten. Sie können alle Pro-Funktionen erkunden und entscheiden, ob es das Richtige für Sie ist."
-				},
-				"paymentMethods": {
-					"question": "Welche Zahlungsmethoden akzeptieren Sie?",
-					"answer": "Wir akzeptieren alle gängigen Kreditkarten (Visa, MasterCard, American Express), PayPal und Apple Pay. Für Team-Pläne bieten wir auch eine rechnungsbasierte Abrechnung an."
-				},
-				"studentDiscounts": {
-					"question": "Bieten Sie Studentenrabatte an?",
-					"answer": "Nein, derzeit bieten wir keine Studentenrabatte an. Aber wir arbeiten daran. Bleiben Sie dran!"
-				},
-				"cancelAnytime": {
-					"question": "Kann ich mein Abonnement jederzeit kündigen?",
-					"answer": "Ja, Sie können Ihr Abonnement jederzeit kündigen. Ihr Zugang bleibt bis zum Ende Ihres aktuellen Abrechnungszeitraums bestehen. Keine Fragen, keine versteckten Gebühren."
-				},
-				"progressSaved": {
-					"question": "Wird mein Lernfortschritt gespeichert, wenn ich kündige?",
-					"answer": "Ihr Fortschritt wird immer gespeichert, auch wenn Sie kündigen oder zum kostenlosen Plan wechseln. Sie können dort weitermachen, wo Sie aufgehört haben, wann immer Sie sich entscheiden zurückzukommen."
-				}
-			}
-		},
-		"contactSales": "Vertrieb kontaktieren",
-		"learnMoreBusiness": "Erfahren Sie mehr über Business",
-		"billing": {
-			"label": "Abrechnungszeitraum",
-			"monthly": "Monatlich",
-			"yearly": "Jährlich",
-			"save": "Sparen Sie {{percent}}%"
-		},
-		"customPrice": "Individuell",
-		"priceSuffix": {
-			"forever": "/für immer",
-			"month": "/Monat"
-		},
-		"billedNote": {
-			"free": "Keine Kreditkarte erforderlich",
-			"monthly": "Monatlich abgerechnet",
-			"yearly": "{{price}} jährlich abgerechnet",
-			"custom": "An die Größe und Bedürfnisse Ihres Teams angepasst"
 		}
 	},
 	"faq": {
-		"title": "FAQs",
-		"subtitle": "Können Sie die gesuchte Antwort nicht finden?",
+		"title": "Häufige Fragen",
+		"subtitle": "Ist Ihre Frage nicht dabei?",
 		"contact": "support@english.now",
 		"items": {
-			"0": {
-				"question": "Wie hilft mir English Now beim Englischlernen?",
-				"answer": "English Now ist eine All-in-One Englisch-Lern-App, die Konversationspraxis, Vokabelaufbau, Grammatiklektionen und personalisierte Rückmeldungen kombiniert. Unser KI-gestütztes System passt sich Ihrem Lernstil an und bietet Echtzeitkorrekturen und Vorschläge, um Ihnen zu helfen, schneller zu verbessern."
-			},
-			"1": {
-				"question": "Muss ich bezahlen, um English Now zu nutzen?",
-				"answer": "Wir bieten sowohl kostenlose als auch Premium-Pläne an. Der kostenlose Plan umfasst grundlegende Funktionen wie begrenzte Konversationspraxis und Vokabelübungen. Unser Premium-Plan schaltet unbegrenzte Übungssitzungen, erweiterte KI-Rückmeldungen, personalisierte Lernpfade und Prioritätsunterstützung frei."
-			},
-			"2": {
-				"question": "Kann ich mit der App Englisch sprechen üben?",
-				"answer": "Ja! English Now beinhaltet Konversationsübungsfunktionen, bei denen Sie Echtzeitgespräche mit unserem KI-Tutor führen können. Die KI hilft Ihnen, die Aussprache zu üben, Ihre Fehler zu korrigieren und Sie durch natürliche Gespräche zu verschiedenen Themen zu führen."
-			},
-			"3": {
-				"question": "Wird mein Fortschritt geräteübergreifend gespeichert?",
-				"answer": "Absolut! Ihr Fortschritt, Vokabular und Lernverlauf werden automatisch auf all Ihren Geräten synchronisiert, wenn Sie sich mit Ihrem Konto anmelden. Sie können nahtlos auf Ihrem Telefon, Tablet oder Computer weiterlernen."
-			},
-			"4": {
-				"question": "Wie unterscheidet sich dies von anderen Englisch-Lern-Apps?",
-				"answer": "English Now kombiniert mehrere Lernmethoden in einer App - Konversationspraxis, Vokabular, Grammatik und personalisierte Rückmeldungen - alles unterstützt durch fortschrittliche KI. Anstatt zwischen verschiedenen Apps zu wechseln, erhalten Sie alles, was Sie brauchen, an einem Ort, mit einem Lernerlebnis, das sich an Ihre Bedürfnisse anpasst."
-			},
-			"5": {
-				"question": "Kann ich English Now offline nutzen?",
-				"answer": "Einige Funktionen sind offline verfügbar, wie das Überprüfen Ihres gespeicherten Vokabulars und abgeschlossener Lektionen. Allerdings erfordern Konversationspraxis und KI-Rückmeldungen eine Internetverbindung. Wir arbeiten daran, die Offline-Funktionen in zukünftigen Updates zu erweitern."
-			},
 			"howDoesItHelp": {
-				"question": "Wie hilft mir English Now, Englisch zu lernen?",
-				"answer": "English Now ist eine All-in-One Englisch-Lern-App, die Gesprächsübungen, Wortschatzaufbau, Grammatiklektionen und personalisiertes Feedback kombiniert. Unser KI-gestütztes System passt sich Ihrem Lernstil an und bietet Echtzeitkorrekturen und Vorschläge, um Ihnen zu helfen, schneller Fortschritte zu machen."
+				"question": "Wie hilft mir English.now beim Englischlernen?",
+				"answer": "Mit English.now üben Sie Gespräche, erweitern Ihren Wortschatz und lernen Grammatik – alles in einer App mit persönlichem Feedback. Die KI passt sich daran an, wie Sie lernen, und gibt Ihnen in Echtzeit Korrekturen und Tipps, damit Sie schneller Fortschritte machen."
 			},
 			"doINeedToPay": {
-				"question": "Muss ich bezahlen, um English Now zu nutzen?",
-				"answer": "Wir bieten sowohl kostenlose als auch Premium-Pläne an. Der kostenlose Plan umfasst grundlegende Funktionen wie begrenzte Gesprächsübungen und Wortschatzübungen. Unser Premium-Plan schaltet unbegrenzte Übungssitzungen, fortgeschrittenes KI-Feedback, personalisierte Lernpfade und Prioritätssupport frei."
+				"question": "Muss ich für English.now bezahlen?",
+				"answer": "Es gibt einen kostenlosen und einen kostenpflichtigen Tarif. Kostenlos erhalten Sie die erste Lerneinheit, täglich eine neue Lektion, drei KI-Übungseinheiten pro Woche und unbegrenztes Vokabeltraining. Im kostenpflichtigen Tarif können Sie unbegrenzt üben, auf alle Lektionen zugreifen und erhalten ausführliches KI-Feedback sowie persönliche Lernpfade."
 			},
 			"canIPracticeSpeaking": {
 				"question": "Kann ich mit der App Englisch sprechen üben?",
-				"answer": "Ja! English Now beinhaltet Gesprächsübungen, bei denen Sie Echtzeitgespräche mit unserem KI-Tutor führen können. Die KI hilft Ihnen, die Aussprache zu üben, Ihre Fehler zu korrigieren und Sie durch natürliche Gespräche zu verschiedenen Themen zu führen."
+				"answer": "Ja! Mit English.now können Sie in Echtzeit mit unserem KI-Tutor sprechen. Er hilft Ihnen bei der Aussprache, korrigiert Fehler und führt mit Ihnen natürliche Gespräche über verschiedene Themen."
 			},
 			"isProgressSaved": {
-				"question": "Wird mein Fortschritt geräteübergreifend gespeichert?",
-				"answer": "Absolut! Ihr Fortschritt, Ihr Wortschatz und Ihre Lernhistorie werden automatisch auf all Ihren Geräten synchronisiert, wenn Sie sich mit Ihrem Konto anmelden. Sie können nahtlos auf Ihrem Telefon, Tablet oder Computer weiterlernen."
+				"question": "Wird mein Lernfortschritt auf allen Geräten synchronisiert?",
+				"answer": "Ja. Wenn Sie sich mit Ihrem Konto anmelden, werden Ihr Lernfortschritt, Ihre Vokabeln und Ihr Lernverlauf automatisch auf allen Geräten synchronisiert. So können Sie auf dem Smartphone, Tablet oder Computer direkt weiterlernen."
 			},
 			"howIsDifferent": {
-				"question": "Wie unterscheidet sich diese App von anderen Englisch-Lern-Apps?",
-				"answer": "English Now kombiniert mehrere Lernmethoden in einer App - Gesprächsübungen, Wortschatz, Grammatik und personalisiertes Feedback - alles unterstützt durch fortschrittliche KI. Anstatt zwischen verschiedenen Apps zu wechseln, erhalten Sie alles, was Sie brauchen, an einem Ort, mit einem Lernerlebnis, das sich Ihren Bedürfnissen anpasst."
+				"question": "Was unterscheidet English.now von anderen Apps zum Englischlernen?",
+				"answer": "English.now verbindet Gesprächsübungen, Vokabeltraining, Grammatik und persönliches Feedback in einer App. Die KI unterstützt Sie dabei und passt die Übungen an Ihre Bedürfnisse an. So müssen Sie nicht zwischen verschiedenen Apps wechseln."
 			},
 			"canIUseOffline": {
-				"question": "Kann ich English Now offline nutzen?",
-				"answer": "Einige Funktionen sind offline verfügbar, wie das Überprüfen Ihres gespeicherten Wortschatzes und abgeschlossener Lektionen. Allerdings erfordern Gesprächsübungen und KI-Feedback eine Internetverbindung. Wir arbeiten daran, die Offline-Fähigkeiten in zukünftigen Updates zu erweitern."
+				"question": "Kann ich English.now offline nutzen?",
+				"answer": "Einige Funktionen sind offline verfügbar: Sie können zum Beispiel gespeicherte Vokabeln und abgeschlossene Lektionen wiederholen. Für Gesprächsübungen und KI-Feedback brauchen Sie eine Internetverbindung. Wir arbeiten daran, mit künftigen Updates mehr Funktionen offline anzubieten."
 			}
 		}
 	},
-	"howItWorks": {
-		"eyebrow": "Wie es funktioniert",
-		"title": "Alles, was Sie brauchen, nur einen Fingertipp entfernt.",
-		"subtitle": "Wischen Sie durch die Werkzeuge, die Sie in jeder Sitzung verwenden werden.",
-		"previous": "Vorherige",
-		"next": "Nächste",
-		"steps": {
-			"mic": "Tippen Sie auf das Mikrofon und sprechen Sie",
-			"translate": "Übersetzen und speichern Sie Wörter",
-			"check": "Lassen Sie jede Antwort überprüfen",
-			"hint": "Festgefahren? Fragen Sie nach einem Hinweis",
-			"review": "Überprüfen Sie nach jeder Sitzung",
-			"call": "Rufen Sie jederzeit einen Tutor an",
-			"remember": "Wörter kommen rechtzeitig zurück"
-		}
+	"start": {
+		"title": "Ein paar Wochenenden sollten reichen. <br/> Kein ganzes Leben.",
+		"subtitle": "7 Tage kostenlos testen – ohne Kreditkarte"
 	},
-	"socialProof": {
-		"title": "Geliebt von Lernenden in {{countries}} Ländern.",
-		"subtitle": "Durchschnittliche Bewertung von {{reviews}} Lernenden"
+	"footer": {
+		"description": "English.now – Ihre Plattform zum Englischlernen.",
+		"descriptionNote": "Wir arbeiten daran, English.now für Sie noch besser zu machen. Danke, dass Sie dabei sind!",
+		"product": "Produkt",
+		"company": "Unternehmen",
+		"legal": "Rechtliches",
+		"social": "Soziale Medien",
+		"contact": "Kontakt",
+		"copyright": "Alle Rechte vorbehalten.",
+		"privacy": "Datenschutzerklärung",
+		"terms": "Nutzungsbedingungen",
+		"cancellation": "Erstattungsrichtlinie",
+		"askAbout": "Fragen zu English.now stellen",
+		"askProvider": "{{provider}} fragen",
+		"askProviderLabel": "{{provider}} zu English.now befragen"
 	}
 }

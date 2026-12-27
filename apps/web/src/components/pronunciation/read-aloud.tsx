@@ -1,6 +1,6 @@
 import { env } from "@english.now/env/client";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { Loader2, Volume2 } from "lucide-react";
+import { Volume2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -9,6 +9,7 @@ import AttemptsList, {
 	type SavedAttempt,
 } from "@/components/pronunciation/real-aloud/attempts-list";
 import PronunciationSettingsDrawer from "@/components/pronunciation/settings-drawer";
+import { LoaderIcon } from "@/components/ui/icons";
 import useAudioDevices from "@/hooks/use-audio-devices";
 import usePronunciationRecorder from "@/hooks/use-pronunciation-recorder";
 import useTextToSpeech from "@/hooks/use-text-to-speech";
@@ -719,7 +720,7 @@ export default function ReadAloudMode({
 													aria-label={`Play ${token.lookupWord}`}
 												>
 													{isPlaying ? (
-														<Loader2 className="size-4 animate-spin" />
+														<LoaderIcon className="size-4" />
 													) : (
 														<Volume2 className="size-4" />
 													)}

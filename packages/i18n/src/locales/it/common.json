@@ -1,103 +1,86 @@
 {
-	"app": {
-		"name": "English.now"
-	},
 	"actions": {
 		"continue": "Continua",
 		"back": "Indietro",
-		"skip": "Salta",
-		"save": "Salva",
-		"cancel": "Annulla",
-		"confirm": "Conferma",
-		"delete": "Elimina",
 		"edit": "Modifica",
 		"close": "Chiudi",
 		"getStarted": "Inizia"
 	},
 	"errors": {
-		"required": "Questo campo è obbligatorio",
 		"generic": "Qualcosa è andato storto",
-		"networkError": "Errore di rete. Per favore riprova."
+		"networkError": "Errore di connessione. Riprova."
 	},
 	"auth": {
 		"signIn": "Accedi",
 		"signUp": "Registrati",
 		"signOut": "Esci",
-		"forgotPassword": "Password dimenticata?",
-		"resetPassword": "Reimposta password",
-		"alreadyHaveAccount": "Ho già un account",
+		"forgotPassword": "Hai dimenticato la password?",
 		"createAccountTitle": "Crea il tuo account",
 		"alreadyHaveAccountPrompt": "Hai già un account?",
 		"showPassword": "Mostra password",
 		"hidePassword": "Nascondi password",
-		"welcomeBack": "Bentornato",
+		"welcomeBack": "Che bello rivederti!",
 		"dontHaveAccount": "Non hai un account?",
-		"continueWithEmail": "Continua con email",
+		"continueWithEmail": "Continua con l’email",
 		"continueWithGoogle": "Continua con Google",
-		"signInWithGoogle": "Accedi con Google",
 		"continueWithApple": "Continua con Apple",
-		"or": "O",
+		"or": "Oppure",
 		"fields": {
 			"name": "Nome",
 			"email": "Email",
 			"password": "Password",
-			"confirmPassword": "Conferma Password"
+			"confirmPassword": "Conferma password"
 		},
 		"submitSignUp": "Registrati",
 		"submitSignIn": "Accedi",
-		"legal": "Creando o accedendo a un account, accetti i <br /><terms>Termini di Servizio</terms> e la <privacy>Politica sulla Privacy</privacy>.",
+		"legal": "Creando un account o accedendo, accetti i <br /><terms>Termini di servizio</terms> e l’<privacy>Informativa sulla privacy</privacy>.",
 		"toast": {
-			"signUpSuccess": "Registrazione avvenuta con successo",
-			"signInSuccess": "Accesso avvenuto con successo",
+			"signUpSuccess": "Registrazione completata",
+			"signInSuccess": "Accesso riuscito",
 			"verificationSent": "Email di verifica inviata",
-			"passwordResetSent": "Email per il reset della password inviata",
-			"passwordUpdated": "Password aggiornata con successo"
+			"passwordResetSent": "Email per reimpostare la password inviata",
+			"passwordUpdated": "Password aggiornata"
 		},
 		"validation": {
-			"nameMin": "Il nome deve essere di almeno 2 caratteri",
+			"nameMin": "Il nome deve contenere almeno 2 caratteri",
 			"invalidEmail": "Indirizzo email non valido",
 			"mismatch": "Le password non coincidono",
-			"passwordMin": "La password deve essere di almeno 8 caratteri"
+			"passwordMin": "La password deve contenere almeno 8 caratteri"
 		},
 		"verify": {
-			"title": "Conferma la tua email",
+			"title": "Conferma il tuo indirizzo email",
 			"sentTo": "Abbiamo inviato un link di verifica a",
-			"resend": "Reinvia email di verifica",
-			"sending": "Invio in corso...",
-			"changeEmail": "Cambia Email",
-			"spamHint": "Non trovi l'email? Controlla la cartella spam o reinvia un nuovo link.",
-			"logoAlt": "Logo English Now"
+			"resend": "Invia di nuovo l’email di verifica",
+			"sending": "Invio in corso…",
+			"changeEmail": "Cambia indirizzo email",
+			"spamHint": "Non trovi l’email? Controlla la cartella spam o richiedi un nuovo link."
 		},
 		"reset": {
-			"title": "Reimposta Password",
-			"description": "Inserisci la tua nuova password e confermala per aggiornare la tua password.",
-			"submitting": "Invio in corso...",
-			"updatePassword": "Aggiorna Password"
+			"title": "Reimposta la password",
+			"description": "Inserisci la nuova password e confermala.",
+			"updatePassword": "Aggiorna password"
 		},
 		"forgot": {
-			"title": "Password Dimenticata",
+			"title": "Password dimenticata",
 			"description": "Inserisci il tuo indirizzo email per ricevere un link per reimpostare la password.",
-			"rememberPassword": "Ricordi la tua password?",
-			"backToLogin": "Torna al Login",
-			"submitting": "Invio in corso...",
-			"sendResetLink": "Reimposta Password"
+			"backToLogin": "Torna alla pagina di accesso",
+			"sendResetLink": "Invia il link"
 		}
 	},
 	"nav": {
 		"home": "Home",
-		"practice": "Pratica",
 		"vocabulary": "Vocabolario",
 		"lessons": "Lezioni",
+		"b2b": "Per le aziende",
 		"settings": "Impostazioni",
 		"pricing": "Prezzi",
-		"about": "Informazioni",
-		"product": "Prodotto",
+		"about": "Chi siamo",
 		"blog": "Blog",
-		"b2b": "Per le aziende"
+		"product": "Prodotto"
 	},
 	"notFound": {
 		"title": "Pagina non trovata",
-		"description": "La pagina che stai cercando non è stata trovata. Se il problema persiste, <contact>contattaci</contact>.",
-		"goBack": "Indietro"
+		"description": "Non abbiamo trovato la pagina che cerchi. Se il problema persiste, <contact>contattaci</contact>.",
+		"goBack": "Torna indietro"
 	}
 }

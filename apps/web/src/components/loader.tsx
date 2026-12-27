@@ -1,3 +1,4 @@
+import { LoaderIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 interface RouteLoaderProps {
@@ -13,27 +14,10 @@ export function RouteLoader({ className }: RouteLoaderProps) {
 			)}
 			aria-live="polite"
 		>
-			<svg
-				className="size-6 animate-spin text-neutral-900 motion-reduce:animate-none dark:text-neutral-100"
-				viewBox="0 0 24 24"
-				fill="none"
+			<LoaderIcon
 				aria-hidden="true"
-			>
-				<circle
-					className="opacity-20"
-					cx="12"
-					cy="12"
-					r="10"
-					stroke="currentColor"
-					strokeWidth="2.5"
-				/>
-				<path
-					d="M12 2a10 10 0 0 1 10 10"
-					stroke="currentColor"
-					strokeWidth="2.5"
-					strokeLinecap="round"
-				/>
-			</svg>
+				className="size-6 text-neutral-900 dark:text-neutral-100"
+			/>
 			<span className="sr-only">Loading page</span>
 		</div>
 	);

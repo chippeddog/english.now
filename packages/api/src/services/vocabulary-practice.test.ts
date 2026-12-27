@@ -75,21 +75,23 @@ describe("practice selection", () => {
 	const future = { ...late, isDue: false, nextReviewAt: "2026-04-01" };
 	it("prioritizes overdue reviews before new cards, and never fills from the future", () => {
 		const items = [newCard, later, future, late];
-		expect(selectPracticeCards(items, "due", 2)).toEqual([late, later]);
-		expect(selectPracticeCards(items, "due", 10)).toEqual([
-			late,
-			later,
-			newCard,
-		]);
-		expect(selectPracticeCards(items, "due", 0)).toEqual([]);
-		expect(selectPracticeCards([future], "due", 1)).toEqual([]);
+		expect(selectPracticeCards(items)).toEqual([late, later, newCard]);
+		expect(selectPracticeCards([])).toEqual([]);
 	});
-	it("can draw from the end of the collection for all-saved practice", () => {
+	it("takes ten due cards before adding anything new", () => {
+		const reviews = Array.from({ length: 10 }, (_, id) => ({ ...late, id }));
+		expect(selectPracticeCards([newCard, ...reviews, future])).toEqual(reviews);
+	});
+	it("samples up to ten different cards across a caught-up selection", () => {
 		const random = vi.spyOn(Math, "random").mockReturnValue(0.99);
 		try {
-			expect(selectPracticeCards([late, later, future], "all", 1)).toEqual([
-				future,
-			]);
+			const items = Array.from({ length: 15 }, (_, id) => ({ ...future, id }));
+			const practice = selectPracticeCards(items);
+			expect(practice[0]).toEqual(items[14]);
+			expect(practice).toHaveLength(10);
+			expect(new Set(practice).size).toBe(10);
+			expect(items[0]?.id).toBe(0);
+			expect(selectPracticeCards([future])).toEqual([future]);
 		} finally {
 			random.mockRestore();
 		}

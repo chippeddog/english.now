@@ -4,8 +4,6 @@ summary: "A new place to practice real English with AI conversations, pronunciat
 published: "2026-03-07"
 ---
 
-# Introducing english.now
-
 english.now is built around a simple idea: learning English should feel useful from the first session.
 
 Too many language tools stop at flashcards, isolated grammar drills, or scripted exercises that never sound like real life. english.now is designed for learners who want to practice the kind of English they actually need in conversations, work, study, and everyday situations.

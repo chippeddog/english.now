@@ -1,6 +1,7 @@
 import { Trans, useTranslation } from "@english.now/i18n";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "motion/react";
+import { Section } from "../section";
 import { Button } from "../ui/button";
 
 export function Start() {
@@ -9,7 +10,7 @@ export function Start() {
 	const reduceMotion = useReducedMotion();
 
 	return (
-		<section className="mt-16 mb-10 md:mt-32 md:mb-16">
+		<Section className="mb-10 md:mb-16">
 			<div className="relative isolate overflow-hidden rounded-3xl bg-[#0B111D]">
 				<div
 					aria-hidden="true"
@@ -35,7 +36,7 @@ export function Start() {
 				/>
 
 				<div className="relative flex flex-col items-center justify-center px-6 py-16 text-center md:px-10 md:py-24">
-					<h2 className="mt-6 max-w-[18ch] text-balance font-geist-serif font-normal text-[clamp(2.25rem,4.8vw,3.75rem)] text-white leading-[1.05] tracking-[-0.035em]">
+					<h2 className="title-section mt-6 max-w-[18ch] text-white">
 						<Trans components={{ br: <br className="hidden sm:inline" /> }}>
 							{t("start.title")}
 						</Trans>
@@ -65,6 +66,6 @@ export function Start() {
 					</p>
 				</div>
 			</div>
-		</section>
+		</Section>
 	);
 }

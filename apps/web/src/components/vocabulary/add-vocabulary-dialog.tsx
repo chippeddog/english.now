@@ -104,10 +104,7 @@ function AddForm({ initialText, onSaved }: AddFormProps) {
 			className="space-y-4"
 		>
 			<div className="space-y-2">
-				<Label
-					htmlFor="add-vocab-input"
-					className="font-medium text-[#172033] text-sm"
-				>
+				<Label htmlFor="add-vocab-input" className="font-medium text-sm">
 					{t("vocabulary.add.label")}
 				</Label>
 				<Input

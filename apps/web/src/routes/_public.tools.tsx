@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SectionHeader } from "@/components/section";
 import { PUBLIC_PAGES, seo } from "@/utils/seo";
 
 export const Route = createFileRoute("/_public/tools")({
@@ -8,16 +9,13 @@ export const Route = createFileRoute("/_public/tools")({
 
 function RouteComponent() {
 	return (
-		<div className="container relative z-10 mx-auto max-w-6xl px-4 py-2 pt-10 pb-18 md:pt-18">
-			<div className="mx-auto mb-12 flex max-w-2xl flex-col items-center gap-4 text-center">
-				<h1 className="font-bold font-geist-serif text-4xl tracking-tight md:text-5xl dark:text-white">
-					Free English Tools
-				</h1>
-				<p className="mx-auto max-w-2xl text-balance text-muted-foreground">
-					Simple, free tools to help you practice and improve your English every
-					day.
-				</p>
-			</div>
+		<div className="container relative z-10 mx-auto max-w-6xl px-4 pt-14 pb-18 md:pt-20">
+			<SectionHeader
+				as="h1"
+				align="center"
+				title="Free English Tools"
+				description="Simple, free tools to help you practice and improve your English every day."
+			/>
 
 			<div className="flex flex-col items-center gap-4 rounded-2xl border px-6 py-16 text-center">
 				<span className="text-xl">🚧</span>

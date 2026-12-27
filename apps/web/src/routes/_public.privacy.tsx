@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SectionHeader } from "@/components/section";
 import { PUBLIC_PAGES, seo } from "@/utils/seo";
 
 export const Route = createFileRoute("/_public/privacy")({
@@ -8,16 +9,19 @@ export const Route = createFileRoute("/_public/privacy")({
 
 function RouteComponent() {
 	return (
-		<div className="container relative mx-auto max-w-4xl px-4 py-16 pb-24">
+		<div className="container relative mx-auto max-w-4xl px-4 pt-14 pb-24 md:pt-20">
 			<article className="typeset typeset-docs mx-auto max-w-[40em]">
-				<header className="text-center">
-					<h1 className="mb-2 font-bold font-geist-serif text-4xl tracking-tight md:text-5xl">
-						Privacy Policy
-					</h1>
-					<p className="text-muted-foreground">
-						Last updated: <time dateTime="2026-01-01">January 1, 2026</time>
-					</p>
-				</header>
+				<SectionHeader
+					as="h1"
+					align="center"
+					title="Privacy Policy"
+					description={
+						<>
+							Last updated: <time dateTime="2026-01-01">January 1, 2026</time>
+						</>
+					}
+					className="not-typeset"
+				/>
 
 				<section>
 					<h2>Introduction</h2>

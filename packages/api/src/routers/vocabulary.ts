@@ -33,6 +33,11 @@ import {
 	getWordDetails,
 	vocabularyText,
 } from "../services/vocabulary-catalog";
+import {
+	drillKinds,
+	gradeVocabularyAnswer,
+	MAX_VOCABULARY_ANSWER_LENGTH,
+} from "../services/vocabulary-drills";
 
 const addSource = z
 	.enum(["manual", "lesson", "chat", "explore"])
@@ -70,6 +75,24 @@ const ratingInput = z.object({
 	expectedLastReviewedAt: z.iso.datetime().nullish(),
 });
 
+const answerInput = z.strictObject({
+	kind: z.enum(["word", "phrase"]),
+	id: z.string().min(1).max(128),
+	expectedLastReviewedAt: z.iso.datetime().nullable(),
+	expectedExample: z.string().max(5000).optional(),
+	drill: z.enum(drillKinds),
+	// Only an explicit "I don't know" submits null. Empty input is invalid.
+	answer: z.string().trim().min(1).max(MAX_VOCABULARY_ANSWER_LENGTH).nullable(),
+	usedHint: z.boolean(),
+});
+
+const wordExample = sql<
+	string | null
+>`coalesce(${userWord.customExampleSentence}, ${word.exampleSentence})`;
+const phraseExample = sql<
+	string | null
+>`coalesce(${userPhrase.customExampleUsage}, ${phrase.exampleUsage})`;
+
 function reviewConflict() {
 	return new TRPCError({
 		code: "CONFLICT",
@@ -77,27 +100,38 @@ function reviewConflict() {
 	});
 }
 
-async function saveReview(
+async function loadReview(
 	userId: string,
 	kind: "word" | "phrase",
 	id: string,
-	input: z.infer<typeof ratingInput>,
+	expectedLastReviewedAt?: string | null,
 ) {
 	const table = kind === "word" ? userWord : userPhrase;
 	const owned = and(eq(table.id, id), eq(table.userId, userId));
-	const [current] = await db
-		.select({
-			repetition: table.repetition,
-			intervalDays: table.intervalDays,
-			easeFactor: table.easeFactor,
-			lapses: table.lapses,
-			lastReviewedAt: table.lastReviewedAt,
-			// Keep the original microseconds for the concurrent update check.
-			version: sql<string | null>`${table.lastReviewedAt}::text`,
-		})
-		.from(table)
-		.where(owned)
-		.limit(1);
+	const state = {
+		repetition: table.repetition,
+		intervalDays: table.intervalDays,
+		easeFactor: table.easeFactor,
+		lapses: table.lapses,
+		lastReviewedAt: table.lastReviewedAt,
+		nextReviewAt: table.nextReviewAt,
+		// Keep the original microseconds for the concurrent update check.
+		version: sql<string | null>`${table.lastReviewedAt}::text`,
+	};
+	const [current] =
+		kind === "word"
+			? await db
+					.select({ ...state, headword: word.lemma, example: wordExample })
+					.from(userWord)
+					.innerJoin(word, eq(userWord.wordId, word.id))
+					.where(owned)
+					.limit(1)
+			: await db
+					.select({ ...state, headword: phrase.text, example: phraseExample })
+					.from(userPhrase)
+					.innerJoin(phrase, eq(userPhrase.phraseId, phrase.id))
+					.where(owned)
+					.limit(1);
 	if (!current) {
 		throw new TRPCError({
 			code: "NOT_FOUND",
@@ -107,13 +141,19 @@ async function saveReview(
 
 	// Retrying after a lost response must not schedule the same card twice.
 	if (
-		input.expectedLastReviewedAt !== undefined &&
-		input.expectedLastReviewedAt !==
-			(current.lastReviewedAt?.toISOString() ?? null)
+		expectedLastReviewedAt !== undefined &&
+		expectedLastReviewedAt !== (current.lastReviewedAt?.toISOString() ?? null)
 	) {
 		throw reviewConflict();
 	}
-	const review = applyVocabularyReview({ ...current, quality: input.quality });
+	return { table, owned, current };
+}
+
+async function saveReview(
+	{ table, owned, current }: Awaited<ReturnType<typeof loadReview>>,
+	quality: number,
+) {
+	const review = applyVocabularyReview({ ...current, quality });
 	const mastery = deriveVocabularyMastery(review);
 	const [saved] = await db
 		.update(table)
@@ -247,11 +287,7 @@ export const vocabularyRouter = router({
 						sql<string>`coalesce(${userWord.customDefinition}, ${word.definition})`.as(
 							"definition",
 						),
-					exampleSentence: sql<
-						string | null
-					>`coalesce(${userWord.customExampleSentence}, ${word.exampleSentence})`.as(
-						"example_sentence",
-					),
+					exampleSentence: wordExample.as("example_sentence"),
 					level: word.level,
 					frequencyRank: word.frequencyRank,
 					translation: sql<
@@ -402,10 +438,49 @@ export const vocabularyRouter = router({
 			return { success: true };
 		}),
 
+	submitAnswer: protectedProcedure
+		.input(answerInput)
+		.mutation(async ({ ctx, input }) => {
+			const entry = await loadReview(
+				ctx.session.user.id,
+				input.kind,
+				input.id,
+				input.expectedLastReviewedAt,
+			);
+			// Early practice is graded locally. A stale client must not move a
+			// future review forward or cancel a scheduled retry.
+			if (
+				entry.current.lastReviewedAt &&
+				!isVocabularyItemDue(entry.current.nextReviewAt)
+			) {
+				throw reviewConflict();
+			}
+			// Don't grade a gap against a different form after an edit in another tab.
+			if (
+				input.drill === "cloze" &&
+				input.expectedExample !== entry.current.example
+			) {
+				throw reviewConflict();
+			}
+			const feedback = gradeVocabularyAnswer(entry.current, input);
+			if (!feedback) throw reviewConflict();
+			const review = await saveReview(entry, feedback.quality);
+			return { ...review, ...feedback };
+		}),
+
+	// Installed native clients still send ratings.
 	reviewWord: protectedProcedure
 		.input(ratingInput.extend({ userWordId: z.string() }))
-		.mutation(({ ctx, input }) =>
-			saveReview(ctx.session.user.id, "word", input.userWordId, input),
+		.mutation(async ({ ctx, input }) =>
+			saveReview(
+				await loadReview(
+					ctx.session.user.id,
+					"word",
+					input.userWordId,
+					input.expectedLastReviewedAt,
+				),
+				input.quality,
+			),
 		),
 
 	getPhrases: protectedProcedure
@@ -444,11 +519,7 @@ export const vocabularyRouter = router({
 						sql<string>`coalesce(${userPhrase.customMeaning}, ${phrase.meaning})`.as(
 							"meaning",
 						),
-					exampleUsage: sql<
-						string | null
-					>`coalesce(${userPhrase.customExampleUsage}, ${phrase.exampleUsage})`.as(
-						"example_usage",
-					),
+					exampleUsage: phraseExample.as("example_usage"),
 					translation: sql<
 						string | null
 					>`coalesce(${userPhrase.customTranslation}, ${phraseTranslation.translation})`.as(
@@ -577,8 +648,16 @@ export const vocabularyRouter = router({
 
 	reviewPhrase: protectedProcedure
 		.input(ratingInput.extend({ userPhraseId: z.string() }))
-		.mutation(({ ctx, input }) =>
-			saveReview(ctx.session.user.id, "phrase", input.userPhraseId, input),
+		.mutation(async ({ ctx, input }) =>
+			saveReview(
+				await loadReview(
+					ctx.session.user.id,
+					"phrase",
+					input.userPhraseId,
+					input.expectedLastReviewedAt,
+				),
+				input.quality,
+			),
 		),
 });
 

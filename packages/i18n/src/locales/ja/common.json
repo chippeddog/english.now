@@ -1,103 +1,86 @@
 {
-	"app": {
-		"name": "English.now"
-	},
 	"actions": {
 		"continue": "続ける",
 		"back": "戻る",
-		"skip": "スキップ",
-		"save": "保存",
-		"cancel": "キャンセル",
-		"confirm": "確認",
-		"delete": "削除",
 		"edit": "編集",
 		"close": "閉じる",
-		"getStarted": "始める"
+		"getStarted": "はじめる"
 	},
 	"errors": {
-		"required": "このフィールドは必須です",
-		"generic": "何かがうまくいきませんでした",
-		"networkError": "ネットワークエラーです。もう一度お試しください。"
+		"generic": "エラーが発生しました。",
+		"networkError": "通信エラーが発生しました。もう一度お試しください。"
 	},
 	"auth": {
-		"signIn": "サインイン",
-		"signUp": "サインアップ",
-		"signOut": "サインアウト",
+		"signIn": "ログイン",
+		"signUp": "新規登録",
+		"signOut": "ログアウト",
 		"forgotPassword": "パスワードをお忘れですか？",
-		"resetPassword": "パスワードをリセット",
-		"alreadyHaveAccount": "すでにアカウントをお持ちです",
 		"createAccountTitle": "アカウントを作成",
 		"alreadyHaveAccountPrompt": "すでにアカウントをお持ちですか？",
 		"showPassword": "パスワードを表示",
-		"hidePassword": "パスワードを隠す",
-		"welcomeBack": "お帰りなさい",
+		"hidePassword": "パスワードを非表示",
+		"welcomeBack": "おかえりなさい",
 		"dontHaveAccount": "アカウントをお持ちでないですか？",
-		"continueWithEmail": "メールアドレスで続行",
-		"continueWithGoogle": "Googleで続行",
-		"signInWithGoogle": "Googleでサインイン",
-		"continueWithApple": "Appleで続行",
+		"continueWithEmail": "メールアドレスで続ける",
+		"continueWithGoogle": "Googleで続ける",
+		"continueWithApple": "Appleで続ける",
 		"or": "または",
 		"fields": {
 			"name": "名前",
 			"email": "メールアドレス",
 			"password": "パスワード",
-			"confirmPassword": "パスワード確認"
+			"confirmPassword": "パスワード（確認用）"
 		},
-		"submitSignUp": "サインアップ",
-		"submitSignIn": "サインイン",
-		"legal": "アカウントを作成またはログインすることで、<br /><terms>利用規約</terms>および<privacy>プライバシーポリシー</privacy>に同意したものとみなされます。",
+		"submitSignUp": "新規登録",
+		"submitSignIn": "ログイン",
+		"legal": "アカウントを作成またはログインすると、<br /><terms>利用規約</terms>と<privacy>プライバシーポリシー</privacy>に同意したものとみなされます。",
 		"toast": {
-			"signUpSuccess": "サインアップに成功しました",
-			"signInSuccess": "サインインに成功しました",
-			"verificationSent": "確認メールを送信しました",
-			"passwordResetSent": "パスワードリセットメールを送信しました",
-			"passwordUpdated": "パスワードが正常に更新されました"
+			"signUpSuccess": "新規登録が完了しました。",
+			"signInSuccess": "ログインしました。",
+			"verificationSent": "確認メールを送信しました。",
+			"passwordResetSent": "パスワード再設定メールを送信しました。",
+			"passwordUpdated": "パスワードを更新しました。"
 		},
 		"validation": {
-			"nameMin": "名前は2文字以上である必要があります",
-			"invalidEmail": "無効なメールアドレスです",
-			"mismatch": "パスワードが一致しません",
-			"passwordMin": "パスワードは8文字以上である必要があります"
+			"nameMin": "名前は2文字以上で入力してください。",
+			"invalidEmail": "有効なメールアドレスを入力してください。",
+			"mismatch": "パスワードが一致しません。",
+			"passwordMin": "パスワードは8文字以上で入力してください。"
 		},
 		"verify": {
-			"title": "メールを確認",
-			"sentTo": "確認リンクを送信しました",
-			"resend": "確認メールを再送信",
-			"sending": "送信中...",
+			"title": "メールアドレスの確認",
+			"sentTo": "確認リンクを送信しました。送信先：",
+			"resend": "確認メールを再送する",
+			"sending": "送信中…",
 			"changeEmail": "メールアドレスを変更",
-			"spamHint": "メールが見つかりませんか？スパムフォルダを確認するか、新しいリンクを再送信してください。",
-			"logoAlt": "English Now ロゴ"
+			"spamHint": "メールが見つからない場合は、迷惑メールフォルダーを確認するか、確認メールを再送してください。"
 		},
 		"reset": {
-			"title": "パスワードをリセット",
-			"description": "新しいパスワードを入力し、確認してパスワードを更新してください。",
-			"submitting": "送信中...",
+			"title": "パスワードの再設定",
+			"description": "新しいパスワードを入力し、確認用の欄にも同じパスワードを入力してください。",
 			"updatePassword": "パスワードを更新"
 		},
 		"forgot": {
-			"title": "パスワードを忘れた",
-			"description": "パスワード再設定用のリンクを受け取るメールアドレスを入力してください。",
-			"rememberPassword": "パスワードを覚えていますか？",
+			"title": "パスワードをお忘れの方",
+			"description": "パスワード再設定用のリンクを送信します。メールアドレスを入力してください。",
 			"backToLogin": "ログインに戻る",
-			"submitting": "送信中...",
-			"sendResetLink": "パスワードをリセット"
+			"sendResetLink": "再設定リンクを送信"
 		}
 	},
 	"nav": {
 		"home": "ホーム",
-		"practice": "練習",
-		"vocabulary": "語彙",
+		"vocabulary": "単語",
 		"lessons": "レッスン",
+		"b2b": "法人向け",
 		"settings": "設定",
-		"pricing": "価格",
-		"about": "概要",
-		"product": "製品",
+		"pricing": "料金",
+		"about": "English.nowについて",
 		"blog": "ブログ",
-		"b2b": "法人向け"
+		"product": "機能"
 	},
 	"notFound": {
 		"title": "ページが見つかりません",
-		"description": "お探しのページが見つかりませんでした。問題が続く場合は、<contact>お問い合わせ</contact>ください。",
+		"description": "お探しのページが見つかりません。繰り返し表示される場合は、<contact>お問い合わせ</contact>ください。",
 		"goBack": "戻る"
 	}
 }

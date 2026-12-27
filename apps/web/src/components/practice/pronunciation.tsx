@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { ChevronRight, Loader, MicIcon, RefreshCwIcon } from "lucide-react";
+import { ChevronRight, MicIcon, RefreshCwIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -12,6 +12,7 @@ import {
 	DialogContent,
 	DialogFooter,
 } from "@/components/ui/dialog";
+import { LoaderIcon } from "@/components/ui/icons";
 import {
 	getPracticeTypeGateState,
 	isFreePracticeLimitError,
@@ -218,9 +219,7 @@ function DialogTopicsPronunciation({
 						disabled={!preview || isGenerating || startSession.isPending}
 						className="relative flex shrink-0 cursor-pointer items-center justify-center gap-1.5 overflow-hidden whitespace-nowrap rounded-xl bg-linear-to-t from-[#202020] to-[#2F2F2F] font-base text-white italic shadow-[inset_0_1px_4px_0_rgba(255,255,255,0.4)] outline-none backdrop-blur transition-all hover:opacity-90 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:from-[rgb(192,192,192)] dark:to-[rgb(255,255,255)] dark:shadow-[inset_0_1px_4px_0_rgba(128,128,128,0.2)] dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none"
 					>
-						{startSession.isPending && (
-							<Loader className="size-4 animate-spin" />
-						)}
+						{startSession.isPending && <LoaderIcon className="size-4" />}
 						{gateState === "resume" && resumeSessionId
 							? "Resume Practice"
 							: "Start Practice"}

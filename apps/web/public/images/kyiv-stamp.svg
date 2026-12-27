@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 136" fill="none">
+  <defs>
+    <mask id="paper">
+      <rect width="96" height="112" fill="white"/>
+      <rect width="96" height="112" stroke="black" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 8" stroke-dashoffset="-4"/>
+    </mask>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#6CBEFA"/>
+      <stop offset="1" stop-color="#EEF7FF"/>
+    </linearGradient>
+    <g id="dome">
+      <path d="M0 0v12M-3 4h6" stroke="#164A84" stroke-width="1.5"/>
+      <circle cy="11" r="2.5" fill="#FFCB53"/>
+      <path d="M-11 31C-15 21-3 18 0 12c3 6 15 9 11 19Z" fill="#104987"/>
+      <path d="M-10 29Q-12 23 0 14q-6 6-5 15Z" fill="#28A4FE"/>
+      <path d="M0 15q4 7 3 14H0Z" fill="#1475C0"/>
+      <path d="M-12 31h24" stroke="#FFCB53" stroke-width="2"/>
+      <path d="M-10 32h20v19h-20Z" fill="#F8FBFF"/>
+      <path d="M4 32h6v19H4Z" fill="#8BC6F3"/>
+      <path d="M-6 45v-8m6 8v-8m6 8v-8" stroke="#164A84" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <path id="wave" d="M0 0c19-14 36 9 55-4s36 10 55-4"/>
+  </defs>
+  <g transform="rotate(9 130 68) translate(82 12)">
+    <g mask="url(#paper)">
+      <rect width="96" height="112" fill="#FFF"/>
+      <path d="M7 7h82v98H7Z" fill="url(#sky)"/>
+      <circle cx="27" cy="31" r="11" fill="#FFE190"/>
+      <path d="M7 41h27q-2-4-8-3-7-9-19-4zm82 4H60q3-6 10-5 7-10 19-5z" fill="#FFF" opacity=".85"/>
+      <path d="M65 22q3-2 6 1 1-4 5-4m-2 10q3-2 5 0 1-3 4-3" stroke="#164A84" stroke-linecap="round" stroke-width="1.4"/>
+      <path d="M7 61Q22 50 48 63q19 7 41-9v51H7Z" fill="#78B9EA"/>
+      <use href="#dome" transform="translate(31 35) scale(.6)"/>
+      <use href="#dome" transform="translate(65 35) scale(.6)"/>
+      <use href="#dome" x="48" y="13"/>
+      <path d="M23 69l25-12 25 12v23H23Z" fill="white"/>
+      <path d="M20 69l28-15 28 15H65L48 60 31 69Z" fill="#0062CC"/>
+      <path d="M38 87V70m20 17V70" stroke="#8BC6F3" stroke-width="3"/>
+      <path d="M44 88V76a4 4 0 0 1 8 0v12Zm-16-8v-8h4v8Zm36 0v-8h4v8Z" fill="#164A84"/>
+      <circle cx="48" cy="66" r="2.5" fill="#FFCB53"/>
+      <path d="M7 86q10-16 24-3 5-3 9 3h16q5-8 12-5 6-10 12-9 0-7 9-9v42H7Z" fill="#177DC7"/>
+      <path d="M7 77q12-1 15 11 15 0 20 9 18-11 27-7 10-11 20-8v23H7Z" fill="#104987"/>
+      <path d="M51 105q23-9 0-13-9-2 0-6h-6q-9 5 1 8 14 3-11 11Z" fill="#A1D8FF"/>
+    </g>
+  </g>
+  <g stroke="#5B6478" stroke-width="2.3" stroke-linecap="round" opacity=".55">
+    <use href="#wave" x="5" y="64"/>
+    <use href="#wave" x="5" y="74"/>
+    <use href="#wave" x="5" y="84"/>
+    <use href="#wave" x="5" y="94"/>
+  </g>
+</svg>

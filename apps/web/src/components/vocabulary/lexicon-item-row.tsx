@@ -49,7 +49,6 @@ export function formatReviewTimeLabel(
 
 export interface LexiconItemRowProps {
 	item: VocabItem;
-	showKindTag: boolean;
 	audio: ReturnType<typeof useVocabularyAudio>;
 	onPracticeSingle: () => void;
 	onEdit: () => void;
@@ -58,7 +57,6 @@ export interface LexiconItemRowProps {
 
 export default function LexiconItemRow({
 	item,
-	showKindTag,
 	audio,
 	onPracticeSingle,
 	onEdit,
@@ -96,28 +94,12 @@ export default function LexiconItemRow({
 							className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-xl py-3.5 text-start outline-none focus-visible:ring-2 focus-visible:ring-[#0062CC]"
 						>
 							<span className="min-w-0 flex-1">
-								<span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-									<span
-										lang="en"
-										dir="ltr"
-										className="font-semibold text-[#172033] text-[15px] leading-snug tracking-[-0.01em] [overflow-wrap:anywhere]"
-									>
-										{item.primaryText}
-									</span>
-									{item.ipa ? (
-										<span
-											dir="ltr"
-											lang="en"
-											className="hidden text-[#5B6478] text-xs [overflow-wrap:anywhere] sm:inline"
-										>
-											{item.ipa}
-										</span>
-									) : null}
-									{showKindTag && item.kind === "phrase" ? (
-										<span className="rounded-md bg-[#F5F7FA] px-1.5 py-0.5 font-medium text-[#5B6478] text-[11px]">
-											{t("vocabulary.detail.phraseTag")}
-										</span>
-									) : null}
+								<span
+									lang="en"
+									dir="ltr"
+									className="block font-semibold text-[#172033] text-[15px] leading-snug tracking-[-0.01em] [overflow-wrap:anywhere]"
+								>
+									{item.primaryText}
 								</span>
 								<span className="mt-0.5 line-clamp-1 text-[#5B6478] text-sm leading-snug [overflow-wrap:anywhere]">
 									<bdi>{item.translation || definition}</bdi>
@@ -219,10 +201,7 @@ export function LexiconListSkeleton({ count = 6 }: { count?: number }) {
 					<div className="flex min-w-0 flex-1 items-center gap-3">
 						<Skeleton className="size-9 shrink-0 rounded-[10px]" />
 						<div className="min-w-0 flex-1 space-y-1.5">
-							<div className="flex items-center gap-2">
-								<Skeleton className="h-4 w-28 rounded" />
-								<Skeleton className="h-3.5 w-14 rounded" />
-							</div>
+							<Skeleton className="h-4 w-28 rounded" />
 							<Skeleton className="h-3.5 w-44 rounded" />
 						</div>
 					</div>

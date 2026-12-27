@@ -1,21 +1,12 @@
 {
-	"app": {
-		"name": "English.now"
-	},
 	"actions": {
 		"continue": "Continue",
 		"back": "Back",
-		"skip": "Skip",
-		"save": "Save",
-		"cancel": "Cancel",
-		"confirm": "Confirm",
-		"delete": "Delete",
 		"edit": "Edit",
 		"close": "Close",
 		"getStarted": "Get Started"
 	},
 	"errors": {
-		"required": "This field is required",
 		"generic": "Something went wrong",
 		"networkError": "Network error. Please try again."
 	},
@@ -24,8 +15,6 @@
 		"signUp": "Sign up",
 		"signOut": "Sign out",
 		"forgotPassword": "Forgot password?",
-		"resetPassword": "Reset password",
-		"alreadyHaveAccount": "I already have an account",
 		"createAccountTitle": "Create your account",
 		"alreadyHaveAccountPrompt": "Already have an account?",
 		"showPassword": "Show password",
@@ -34,7 +23,6 @@
 		"dontHaveAccount": "Don't have an account?",
 		"continueWithEmail": "Continue with email",
 		"continueWithGoogle": "Continue with Google",
-		"signInWithGoogle": "Sign in with Google",
 		"continueWithApple": "Continue with Apple",
 		"or": "Or",
 		"fields": {
@@ -65,27 +53,22 @@
 			"resend": "Resend verification email",
 			"sending": "Sending...",
 			"changeEmail": "Change Email",
-			"spamHint": "Can't find the email? Check your spam folder or resend a new link.",
-			"logoAlt": "English Now Logo"
+			"spamHint": "Can't find the email? Check your spam folder or resend a new link."
 		},
 		"reset": {
 			"title": "Reset Password",
 			"description": "Enter your new password and confirm it to update your password.",
-			"submitting": "Submitting...",
 			"updatePassword": "Update Password"
 		},
 		"forgot": {
 			"title": "Forgot Password",
 			"description": "Enter your email address to get a password reset link.",
-			"rememberPassword": "Remember your password?",
 			"backToLogin": "Back to Login",
-			"submitting": "Submitting...",
 			"sendResetLink": "Send reset link"
 		}
 	},
 	"nav": {
 		"home": "Home",
-		"practice": "Practice",
 		"vocabulary": "Vocabulary",
 		"lessons": "Lessons",
 		"b2b": "For Business",

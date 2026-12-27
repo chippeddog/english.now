@@ -1,8 +1,9 @@
 import { useTranslation } from "@english.now/i18n";
-import { CornerDownLeft, Lightbulb, Loader2 } from "lucide-react";
+import { CornerDownLeft, Lightbulb } from "lucide-react";
 import { type ChangeEvent, useEffect, useRef, useState } from "react";
 import { Listen } from "@/components/conversation/review/report-audio";
 import { Button } from "@/components/ui/button";
+import { LoaderIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import { type Exercise, type Item, wordHint } from "./lesson";
 import { Slip } from "./slip";
@@ -196,7 +197,7 @@ export function Writing({
 					disabled={!canSubmit}
 					className={cn(primary, "ms-auto")}
 				>
-					{pending && <Loader2 className="motion-safe:animate-spin" />}
+					{pending && <LoaderIcon />}
 					{t(recall || task === "retry" ? "bank.reveal" : "bank.check")}
 					<CornerDownLeft className="hidden size-4 sm:block" aria-hidden />
 				</Button>
@@ -256,9 +257,7 @@ export function Rating({
 							rate(remembered);
 						}}
 					>
-						{pending && rated === remembered && (
-							<Loader2 className="motion-safe:animate-spin" />
-						)}
+						{pending && rated === remembered && <LoaderIcon />}
 						{t(remembered ? "bank.remembered" : "bank.again")}
 					</Button>
 				))}

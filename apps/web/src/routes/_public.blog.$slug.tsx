@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { allPosts } from "content-collections";
 import { Markdown } from "@/components/Markdown";
+import { SectionHeader } from "@/components/section";
 import { formatCalendarDate } from "@/utils/date";
 import {
 	absoluteUrl,
@@ -74,25 +75,26 @@ function RouteComponent() {
 			</div>
 
 			<article className="mx-auto max-w-3xl">
-				<header className="mb-10 border-border border-b pb-8">
-					<div className="mb-4 flex flex-wrap items-center gap-3 text-muted-foreground text-sm">
-						<time dateTime={post.published}>
-							{formatCalendarDate(post.published, {
-								month: "long",
-								day: "numeric",
-								year: "numeric",
-							})}
-						</time>
-						<span>•</span>
-						<span>{post.readingTime} min read</span>
-					</div>
-					<h1 className="mb-4 font-geist-serif font-normal text-4xl tracking-tight md:text-5xl">
-						{post.title}
-					</h1>
-					<p className="max-w-2xl text-balance text-lg text-muted-foreground">
-						{post.summary}
-					</p>
-				</header>
+				<SectionHeader
+					as="h1"
+					align="stacked"
+					eyebrow={
+						<>
+							<time dateTime={post.published}>
+								{formatCalendarDate(post.published, {
+									month: "long",
+									day: "numeric",
+									year: "numeric",
+								})}
+							</time>
+							<span>•</span>
+							<span>{post.readingTime} min read</span>
+						</>
+					}
+					title={post.title}
+					description={post.summary}
+					className="border-border border-b pb-8"
+				/>
 
 				{post.headings.length > 1 ? (
 					<nav className="mb-10 rounded-2xl border border-border bg-muted/40 p-5">

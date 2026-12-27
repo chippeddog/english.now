@@ -1,103 +1,86 @@
 {
-	"app": {
-		"name": "English.now"
-	},
 	"actions": {
-		"continue": "जारी रखें",
+		"continue": "आगे बढ़ें",
 		"back": "वापस",
-		"skip": "छोड़ें",
-		"save": "सहेजें",
-		"cancel": "रद्द करें",
-		"confirm": "पुष्टि करें",
-		"delete": "हटाएं",
-		"edit": "संपादित करें",
+		"edit": "बदलें",
 		"close": "बंद करें",
 		"getStarted": "शुरू करें"
 	},
 	"errors": {
-		"required": "यह फ़ील्ड आवश्यक है",
-		"generic": "कुछ गलत हो गया",
-		"networkError": "नेटवर्क त्रुटि। कृपया पुनः प्रयास करें।"
+		"generic": "कुछ गड़बड़ हो गई।",
+		"networkError": "नेटवर्क में दिक्कत है। कृपया फिर से कोशिश करें।"
 	},
 	"auth": {
 		"signIn": "साइन इन करें",
-		"signUp": "साइन अप करें",
+		"signUp": "खाता बनाएँ",
 		"signOut": "साइन आउट करें",
 		"forgotPassword": "पासवर्ड भूल गए?",
-		"resetPassword": "पासवर्ड रीसेट करें",
-		"alreadyHaveAccount": "मेरे पास पहले से एक खाता है",
 		"createAccountTitle": "अपना खाता बनाएँ",
-		"alreadyHaveAccountPrompt": "पहले से खाता है?",
+		"alreadyHaveAccountPrompt": "क्या आपका पहले से खाता है?",
 		"showPassword": "पासवर्ड दिखाएँ",
 		"hidePassword": "पासवर्ड छिपाएँ",
-		"welcomeBack": "वापसी पर स्वागत है",
-		"dontHaveAccount": "खाता नहीं है?",
-		"continueWithEmail": "ईमेल से जारी रखें",
-		"continueWithGoogle": "Google के साथ जारी रखें",
-		"signInWithGoogle": "Google के साथ साइन इन करें",
-		"continueWithApple": "Apple के साथ जारी रखें",
+		"welcomeBack": "फिर से आपका स्वागत है",
+		"dontHaveAccount": "क्या आपका खाता नहीं है?",
+		"continueWithEmail": "ईमेल से आगे बढ़ें",
+		"continueWithGoogle": "Google से आगे बढ़ें",
+		"continueWithApple": "Apple से आगे बढ़ें",
 		"or": "या",
 		"fields": {
 			"name": "नाम",
 			"email": "ईमेल",
 			"password": "पासवर्ड",
-			"confirmPassword": "पासवर्ड की पुष्टि करें"
+			"confirmPassword": "पासवर्ड दोबारा डालें"
 		},
-		"submitSignUp": "साइन अप करें",
+		"submitSignUp": "खाता बनाएँ",
 		"submitSignIn": "साइन इन करें",
-		"legal": "खाता बनाने या प्रवेश करने पर, आप <br /><terms>सेवा की शर्तों</terms> और <privacy>गोपनीयता नीति</privacy> से सहमत होते हैं।",
+		"legal": "खाता बनाकर या साइन इन करके आप हमारी <br /><terms>सेवा की शर्तों</terms> और <privacy>गोपनीयता नीति</privacy> से सहमत होते हैं।",
 		"toast": {
-			"signUpSuccess": "साइन अप सफल",
-			"signInSuccess": "साइन इन सफल",
-			"verificationSent": "सत्यापन ईमेल भेजा गया",
-			"passwordResetSent": "पासवर्ड रीसेट ईमेल भेजा गया",
-			"passwordUpdated": "पासवर्ड सफलतापूर्वक अपडेट किया गया"
+			"signUpSuccess": "आपका खाता बन गया",
+			"signInSuccess": "आपने साइन इन कर लिया",
+			"verificationSent": "पुष्टि के लिए ईमेल भेज दिया गया",
+			"passwordResetSent": "पासवर्ड रीसेट करने का ईमेल भेज दिया गया",
+			"passwordUpdated": "आपका पासवर्ड बदल गया"
 		},
 		"validation": {
-			"nameMin": "नाम कम से कम 2 अक्षरों का होना चाहिए",
-			"invalidEmail": "अमान्य ईमेल पता",
-			"mismatch": "पासवर्ड मेल नहीं खाते",
-			"passwordMin": "पासवर्ड कम से कम 8 अक्षरों का होना चाहिए"
+			"nameMin": "नाम में कम से कम 2 अक्षर होने चाहिए।",
+			"invalidEmail": "सही ईमेल पता डालें।",
+			"mismatch": "दोनों पासवर्ड एक जैसे नहीं हैं।",
+			"passwordMin": "पासवर्ड में कम से कम 8 कैरेक्टर होने चाहिए।"
 		},
 		"verify": {
-			"title": "अपना ईमेल पुष्टि करें",
-			"sentTo": "हमने सत्यापन लिंक भेजा है",
-			"resend": "सत्यापन ईमेल पुनः भेजें",
-			"sending": "भेजा जा रहा है...",
-			"changeEmail": "ईमेल बदलें",
-			"spamHint": "ईमेल नहीं मिल रहा है? अपने स्पैम फ़ोल्डर की जाँच करें या नया लिंक पुनः भेजें।",
-			"logoAlt": "इंग्लिश नाउ लोगो"
+			"title": "अपने ईमेल पते की पुष्टि करें",
+			"sentTo": "हमने पुष्टि का लिंक इस ईमेल पते पर भेजा है:",
+			"resend": "पुष्टि वाला ईमेल दोबारा भेजें",
+			"sending": "भेज रहे हैं…",
+			"changeEmail": "ईमेल पता बदलें",
+			"spamHint": "ईमेल नहीं मिला? स्पैम फ़ोल्डर देखें या नया लिंक मँगाएँ।"
 		},
 		"reset": {
 			"title": "पासवर्ड रीसेट करें",
-			"description": "अपना नया पासवर्ड दर्ज करें और उसे अपडेट करने के लिए पुष्टि करें।",
-			"submitting": "प्रस्तुत कर रहे हैं...",
-			"updatePassword": "पासवर्ड अपडेट करें"
+			"description": "नया पासवर्ड डालें और पुष्टि के लिए उसे दोबारा डालें।",
+			"updatePassword": "पासवर्ड बदलें"
 		},
 		"forgot": {
-			"title": "पासवर्ड भूल गए",
-			"description": "पासवर्ड रीसेट लिंक पाने के लिए अपना ईमेल पता दर्ज करें।",
-			"rememberPassword": "क्या आपको अपना पासवर्ड याद है?",
-			"backToLogin": "लॉगिन पर वापस जाएँ",
-			"submitting": "प्रस्तुत कर रहे हैं...",
-			"sendResetLink": "पासवर्ड रीसेट करें"
+			"title": "पासवर्ड भूल गए?",
+			"description": "पासवर्ड रीसेट करने का लिंक पाने के लिए अपना ईमेल पता डालें।",
+			"backToLogin": "साइन इन पर लौटें",
+			"sendResetLink": "रीसेट लिंक भेजें"
 		}
 	},
 	"nav": {
-		"home": "मुख्य पृष्ठ",
-		"practice": "अभ्यास",
+		"home": "होम",
 		"vocabulary": "शब्दावली",
 		"lessons": "पाठ",
+		"b2b": "व्यवसायों के लिए",
 		"settings": "सेटिंग्स",
-		"pricing": "मूल्य निर्धारण",
-		"about": "के बारे में",
-		"product": "उत्पाद",
+		"pricing": "कीमतें",
+		"about": "हमारे बारे में",
 		"blog": "ब्लॉग",
-		"b2b": "व्यवसाय के लिए"
+		"product": "प्रोडक्ट"
 	},
 	"notFound": {
 		"title": "पेज नहीं मिला",
-		"description": "आप जिस पेज को खोज रहे हैं वह नहीं मिल सका। यदि यह समस्या बनी रहती है, तो कृपया <contact>हमसे संपर्क करें</contact>।",
+		"description": "आप जिस पेज को ढूँढ रहे हैं, वह नहीं मिला। अगर यह दिक्कत बार-बार आए, तो कृपया <contact>हमसे संपर्क करें</contact>।",
 		"goBack": "वापस जाएँ"
 	}
 }

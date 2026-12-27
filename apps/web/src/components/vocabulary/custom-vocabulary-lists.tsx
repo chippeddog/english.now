@@ -72,9 +72,13 @@ export function CreateListDialog({ level, renderList }: ListProps) {
 			}}
 		>
 			<DialogTrigger asChild>
-				<Button variant="cobalt" className="min-h-10 rounded-[10px]">
+				<Button
+					variant="cobalt"
+					size="lg"
+					className="rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]"
+				>
 					<SparklesIcon aria-hidden />
-					{t("vocabulary.explore.create")}
+					{t("vocabulary.explore.createButton")}
 				</Button>
 			</DialogTrigger>
 			{create.data ? (

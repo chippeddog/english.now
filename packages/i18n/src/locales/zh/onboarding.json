@@ -1,140 +1,140 @@
 {
 	"header": {
-		"stepOf": "步骤 {{current}} 共 {{total}}",
-		"backToPlan": "返回计划",
-		"signOut": "退出"
+		"stepOf": "第 {{current}} 步，共 {{total}} 步",
+		"backToPlan": "返回学习计划",
+		"signOut": "退出登录"
 	},
-	"saveError": "无法保存你的回答。请检查网络后重试。",
+	"saveError": "未能保存你的回答，请检查网络连接后重试。",
 	"welcome": {
-		"title": "智能学习英语",
-		"estimate": "大约需要 2 分钟",
-		"cta": "个性化我的计划",
-		"mascotLabel": "向你的英语伙伴打招呼",
+		"title": "用更聪明的方式学英语",
+		"estimate": "约需 2 分钟",
+		"cta": "定制我的学习计划",
+		"mascotLabel": "和你的英语学习搭子打个招呼",
 		"dialogue": {
-			"greetWithName": "嘿 {{name}}！看看是谁来了——祝贺你开启英语冒险之旅！",
-			"greetGeneric": "嘿！看看是谁来了——祝贺你开启英语冒险之旅！",
-			"encourage": "首先，让我们制定一个真正适合你的计划。尽力而为——我会为你每一步加油！"
+			"greetWithName": "{{name}}，你好呀！恭喜你迈出英语学习的第一步！",
+			"greetGeneric": "你好呀！恭喜你迈出英语学习的第一步！",
+			"encourage": "先来定个适合你的学习计划吧。尽力就好，我会一路为你加油！"
 		}
 	},
 	"nativeLanguage": {
 		"title": "你的母语是什么？",
-		"subtitle": "我们将使用此信息来个性化翻译和解释",
-		"suggested": "推荐"
+		"subtitle": "我们会用你的母语提供即时翻译和提示，让讲解更好懂。",
+		"suggested": "建议选项"
 	},
 	"goal": {
-		"title": "你的主要目标是什么？",
-		"subtitle": "我们将根据你的需求创建一个学习路径",
+		"title": "你学英语的主要目标是什么？",
+		"subtitle": "我们会优先安排对你最有用的场景和词汇。",
 		"options": {
 			"career": {
 				"name": "职业发展",
-				"description": "获得更好的工作机会"
+				"description": "练习面试和会议用语，职场沟通更自信"
 			},
 			"travel": {
 				"name": "旅行",
-				"description": "旅行时沟通"
+				"description": "出国旅行时，从机场问路到咖啡馆点单，都能自如交流"
 			},
 			"education": {
-				"name": "教育",
-				"description": "出国留学或通过考试"
+				"name": "学习深造",
+				"description": "留学、研讨课和备考"
 			},
 			"social": {
 				"name": "社交",
-				"description": "交朋友和建立联系"
+				"description": "结交朋友，用英语自然地聊聊日常"
 			},
 			"personal": {
-				"name": "个人成长",
-				"description": "挑战自己学习"
+				"name": "自我提升",
+				"description": "养成学习习惯，不断挑战自己"
 			},
 			"content": {
-				"name": "娱乐",
-				"description": "享受电影、书籍和音乐"
+				"name": "影音与阅读",
+				"description": "看英语原声电影，读英文原著，听英语播客和歌曲"
 			}
 		}
 	},
 	"level": {
-		"title": "你的英语水平是什么？",
-		"subtitle": "这有助于我们个性化你的学习体验",
+		"title": "你的英语水平怎么样？",
+		"subtitle": "按实际水平选就好。我们会从有点挑战、但不会太吃力的地方开始。",
 		"options": {
 			"beginner": {
-				"name": "初学者",
-				"description": "我知道一些基本的单词和短语"
+				"name": "入门",
+				"description": "我会一些基础单词和短语"
 			},
 			"elementary": {
 				"name": "初级",
-				"description": "我可以进行简单的对话"
+				"description": "我能进行简单的日常对话"
 			},
 			"intermediate": {
 				"name": "中级",
-				"description": "我可以讨论各种话题"
-			},
-			"advanced": {
-				"name": "高级",
-				"description": "我想完善我的英语"
+				"description": "聊熟悉的话题没问题，但得想一想怎么说"
 			},
 			"upper-intermediate": {
 				"name": "中高级",
-				"description": "我在大多数情况下都感到舒适"
+				"description": "在大多数生活场景中，我都能自如交流"
+			},
+			"advanced": {
+				"name": "高级",
+				"description": "我想说得更自然、更流利，也更准确"
 			}
 		}
 	},
 	"talk": {
-		"title": "从第一天就开口说",
-		"subtitle": "不怕出错。导师会告诉你更好的说法，你继续说就好。",
+		"title": "第一天就开口说英语",
+		"subtitle": "说错也没关系。AI 导师会告诉你怎么说更自然，你接着聊就好。",
 		"better": "可以这样说"
 	},
 	"interests": {
-		"title": "你喜欢谈论什么？",
-		"subtitle": "选择你喜欢的话题，这样你的练习对话永远不会感觉机械。",
+		"title": "你喜欢聊什么？",
+		"subtitle": "选几个你感兴趣的话题，练口语就像平时聊天一样自然。",
 		"options": {
 			"technology": "科技",
 			"travel": "旅行",
 			"music": "音乐",
-			"movies": "电影 & 电视",
-			"food": "美食 & 烹饪",
-			"fitness": "健康 & 健身",
+			"movies": "影视",
+			"food": "美食与烹饪",
+			"fitness": "健康与健身",
 			"business": "商业",
-			"art": "艺术 & 设计",
-			"gaming": "游戏",
-			"books": "书籍 & 文学"
+			"art": "艺术与设计",
+			"gaming": "电子游戏",
+			"books": "阅读与文学"
 		}
 	},
 	"time": {
-		"title": "你每天能练习多长时间？",
-		"subtitle": "一致性是语言学习的关键",
+		"title": "你每天能练多久？",
+		"subtitle": "每天练一小会儿，比偶尔猛学一整天更有效。",
 		"recommended": "推荐",
 		"options": {
 			"5": {
-				"name": "5分钟",
-				"description": "快速的日常练习"
+				"name": "5 分钟",
+				"description": "每天轻松练一会儿"
 			},
 			"10": {
-				"name": "10分钟",
-				"description": "稳步进展"
+				"name": "10 分钟",
+				"description": "每天练一点，稳步进步"
 			},
 			"15": {
-				"name": "15分钟",
-				"description": "稳步进步"
+				"name": "15 分钟",
+				"description": "专注练口语，说得更流利"
 			},
 			"20": {
-				"name": "20+分钟",
-				"description": "深入学习"
+				"name": "20 分钟以上",
+				"description": "高强度沉浸练习"
 			}
 		}
 	},
 	"day": {
-		"title": "轻松融入你的一天",
-		"note": "只需{{time}}，有空就练。",
+		"title": "再忙也能抽空练",
+		"note": "只要 {{time}}，有空就能练。",
 		"events": {
 			"meeting": "团队会议",
-			"focus": "专注时间",
+			"focus": "专注时段",
 			"lunch": "午餐",
-			"errands": "办事",
+			"errands": "外出办事",
 			"gym": "健身"
 		}
 	},
 	"focus": {
-		"title": "你想专注于什么？",
-		"subtitle": "选择所有适用的选项——你可以稍后更改",
+		"title": "你想重点练什么？",
+		"subtitle": "可多选，之后随时可以在设置中调整。",
 		"options": {
 			"speaking": "口语",
 			"vocabulary": "词汇",
@@ -142,30 +142,30 @@
 			"pronunciation": "发音"
 		},
 		"descriptions": {
-			"speaking": "实时AI角色扮演和日常对话",
-			"vocabulary": "有用的短语通过间隔重复保存和复习",
-			"grammar": "在上下文中轻松修正，无枯燥的书本练习",
-			"pronunciation": "音素级别的清晰度和自然语调"
+			"speaking": "和 AI 实时进行角色扮演，练习日常对话",
+			"vocabulary": "收藏实用短语，按间隔重复法复习",
+			"grammar": "结合语境帮你纠正语法，不用做枯燥的课本练习",
+			"pronunciation": "练清楚每个音素，让语调更自然"
 		}
 	},
 	"growth": {
-		"title": "点滴积累，自有收获",
-		"total": "{{time}}英语",
-		"basis": "{{weeks}}，每天{{time}}"
+		"title": "每天一小步，进步看得见",
+		"total": "累计学英语 {{time}}",
+		"basis": "坚持 {{weeks}}，每天学 {{time}}"
 	},
 	"tutor": {
-		"title": "你想先和谁聊？",
-		"subtitle": "听听他们的声音。你可以随时更换导师。"
+		"title": "你想先和哪位导师聊聊？",
+		"subtitle": "先听听几位导师的声音，之后随时可以换。"
 	},
 	"plan": {
-		"title": "你的计划已准备好",
-		"pace": "每天{{time}}，导师 {{name}}",
+		"title": "你的学习计划已准备好",
+		"pace": "每天跟 {{name}} 学 {{time}}",
 		"unit": "第一单元：",
-		"answers": "根据你的回答制定。点击任意一项即可修改。",
+		"answers": "计划根据你的回答生成。点任意一项即可修改。",
 		"start": "开始学习"
 	},
 	"paywall": {
-		"getStarted": "继续免费",
-		"freeLimits": "第一单元免费，之后每天 1 课，每周 3 次 AI 练习"
+		"getStarted": "继续免费使用",
+		"freeLimits": "第一单元免费，之后每天可学 1 节课，每周可与 AI 导师对话 3 次"
 	}
 }

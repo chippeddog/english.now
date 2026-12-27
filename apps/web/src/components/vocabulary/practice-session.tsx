@@ -1,21 +1,21 @@
-import { previewVocabularyInterval } from "@english.now/api/services/sm-2";
 import {
-	getRecallPrompt,
-	VOCABULARY_GRADES,
-	type VocabularyGrade,
-} from "@english.now/api/services/vocabulary-practice";
+	buildVocabularyDrill,
+	gradeVocabularyAnswer,
+	type PracticeMode,
+	type VocabularyAttempt,
+	writtenDrill,
+} from "@english.now/api/services/vocabulary-drills";
 import { useTranslation } from "@english.now/i18n";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { isTRPCClientError } from "@trpc/client";
 import { motion, useReducedMotion } from "motion/react";
-import { type KeyboardEvent, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Panel } from "@/components/dashboard/home/shared";
 import { Button } from "@/components/ui/button";
 import {
 	CheckIcon,
-	EyeIcon,
-	LoaderIcon,
 	RotateCcwIcon,
 	VolumeIcon,
 	VolumeOffIcon,
@@ -25,141 +25,57 @@ import { usePracticeTimer } from "@/hooks/use-practice-timer";
 import { cn } from "@/lib/utils";
 import { useTRPC } from "@/utils/trpc";
 import { type ClipControls, ListenButton } from "./card-example";
-import LearningCard, { getCardClip } from "./learning-card";
-import {
-	type FlashcardItem,
-	type PracticeDirection,
-	toIsoString,
-} from "./types";
+import DrillQuestion from "./drill-question";
+import LearningCard, { CardAnswer, getCardClip } from "./learning-card";
+import { type FlashcardItem, itemToFlashcard, type VocabItem } from "./types";
 import { useVocabularyAudio } from "./use-vocabulary-audio";
 
 const AUTO_PLAY_KEY = "vocab.autoPlayAudio";
 
-const grades = {
-	again: {
-		key: "gradeAgain",
-		tone: "text-[#9A4506]",
-		hover: "hover:bg-[#FFF7E6] hover:border-amber-400",
-	},
-	hard: {
-		key: "gradeHard",
-		tone: "text-[#5B6478]",
-		hover: "hover:bg-[#F5F7FA] hover:border-[#8892A4]",
-	},
-	good: {
-		key: "gradeGood",
-		tone: "text-[#0062CC]",
-		hover: "hover:bg-[#EEF7FF] hover:border-[#28A4FE]",
-	},
-	easy: {
-		key: "gradeEasy",
-		tone: "text-emerald-700",
-		hover: "hover:bg-emerald-50 hover:border-emerald-400",
-	},
-} as const;
-
-type ReviewedEntry = { card: FlashcardItem; grade: VocabularyGrade };
-type Restart = (cards: FlashcardItem[]) => void;
-
-function RatingActions({
-	card,
-	pending,
-	failed,
-	onRate,
-}: {
+type ReviewedEntry = VocabularyAttempt & {
+	index: number;
 	card: FlashcardItem;
-	pending: VocabularyGrade | null;
-	failed: VocabularyGrade | null;
-	onRate: (grade: VocabularyGrade) => void;
-}) {
+	correct: boolean;
+	expected: string;
+};
+// Keep the exercise the learner actually answered, including a switch from
+// listening or speaking to typing. A retry should test that same skill.
+export type PracticeCard = FlashcardItem & { repeatMode?: PracticeMode };
+type Restart = (cards: PracticeCard[]) => void;
+
+function NextReview({ card }: { card: FlashcardItem }) {
 	const { t } = useTranslation("app");
+	const { lastReviewedAt, nextReviewAt } = card;
+	if (!lastReviewedAt || !nextReviewAt) return null;
+	const hours = Math.round(
+		(Date.parse(nextReviewAt) - Date.parse(lastReviewedAt)) / 3_600_000,
+	);
 	return (
-		<>
-			{failed ? (
-				<div
-					role="alert"
-					className="flex flex-wrap items-center justify-center gap-x-2 text-center text-sm"
-				>
-					{t("vocabulary.session.saveError")}
-					<button
-						type="button"
-						onClick={() => onRate(failed)}
-						className="min-h-10 cursor-pointer font-medium text-[#0062CC] underline underline-offset-2"
-					>
-						{t("vocabulary.retry")}
-					</button>
-				</div>
-			) : (
-				<p aria-live="polite" className="text-center text-[#5B6478] text-sm">
-					{pending
-						? t("vocabulary.edit.saving")
-						: t("vocabulary.session.ratePrompt")}
-				</p>
-			)}
-			<div className="grid w-full grid-cols-4 gap-1.5 sm:gap-2.5">
-				{VOCABULARY_GRADES.map((grade, i) => {
-					const { key, tone, hover } = grades[grade.id];
-					const label = t(`vocabulary.session.${key}`);
-					const { unit, count } = previewVocabularyInterval(
-						card,
-						grade.quality,
-					);
-					const interval =
-						unit === "hours"
-							? t("vocabulary.session.intervalHours", { count })
-							: t("vocabulary.session.intervalDays", { count });
-					return (
-						<button
-							key={grade.id}
-							type="button"
-							aria-label={`${label} ${interval}`}
-							aria-keyshortcuts={String(i + 1)}
-							onClick={() => onRate(grade)}
-							disabled={!!pending}
-							className={cn(
-								"flex min-h-16 min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-[rgba(23,32,51,0.14)] bg-white px-1 py-2 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#0062CC] disabled:cursor-wait",
-								hover,
-							)}
-						>
-							<span
-								className={cn(
-									"flex items-center justify-center gap-2 font-semibold",
-									tone,
-								)}
-							>
-								{label}
-								{pending?.id === grade.id ? (
-									<LoaderIcon className="size-3.5 motion-safe:animate-spin" />
-								) : (
-									<kbd className="hidden size-4.5 items-center justify-center rounded border border-[rgba(23,32,51,0.14)] font-medium font-sans text-[#5B6478] text-[11px] sm:inline-flex">
-										{i + 1}
-									</kbd>
-								)}
-							</span>
-							<span className="text-[#5B6478] text-xs tabular-nums">
-								{interval}
-							</span>
-						</button>
-					);
-				})}
-			</div>
-		</>
+		<p className="text-center text-slate-ink text-sm">
+			{hours < 24
+				? t("vocabulary.session.nextHours", { count: hours })
+				: t("vocabulary.session.nextDays", { count: hours / 24 })}
+		</p>
 	);
 }
 
 function Results({
 	reviewed,
+	practiceOnly,
+	skipped,
 	audio,
 	onClose,
 	onRestart,
 }: {
 	reviewed: ReviewedEntry[];
+	practiceOnly: boolean;
+	skipped: number;
 	audio: ClipControls;
 	onClose: () => void;
 	onRestart: Restart;
 }) {
 	const { t } = useTranslation("app");
-	const missed = reviewed.filter(({ grade }) => grade.id === "again");
+	const missed = reviewed.filter(({ correct }) => !correct);
 	const replay = missed.length ? missed : reviewed;
 	return (
 		<div className="mx-auto my-auto w-full max-w-lg px-4 pt-6 pb-12">
@@ -172,9 +88,16 @@ function Results({
 				</h2>
 				<p className="mt-2 text-[#5B6478] text-sm">
 					{t("vocabulary.session.completeSubtitle", { count: reviewed.length })}{" "}
-					{missed.length
-						? t("vocabulary.session.missedNote")
-						: t("vocabulary.session.perfectNote")}
+					{practiceOnly
+						? t("vocabulary.session.practiceOnly")
+						: missed.length
+							? t("vocabulary.session.missedNote")
+							: skipped === 0
+								? t("vocabulary.session.perfectNote")
+								: null}
+					{skipped > 0 && (
+						<> {t("vocabulary.session.skipped", { count: skipped })}</>
+					)}
 				</p>
 			</div>
 			<Panel className="mt-6 overflow-hidden">
@@ -184,7 +107,7 @@ function Results({
 							{reviewed.length - missed.length}
 						</p>
 						<p className="text-[#5B6478] text-sm">
-							{t("vocabulary.session.remembered")}
+							{t("vocabulary.session.correct")}
 						</p>
 					</div>
 					<div className="p-4">
@@ -200,8 +123,7 @@ function Results({
 					aria-label={t("vocabulary.session.reviewedList")}
 					className="max-h-[36dvh] divide-y divide-[rgba(23,32,51,0.06)] overflow-y-auto border-[rgba(23,32,51,0.08)] border-t sm:max-h-[40dvh]"
 				>
-					{reviewed.map(({ card, grade }) => {
-						const { key, tone } = grades[grade.id];
+					{reviewed.map(({ card, correct, usedHint }) => {
 						return (
 							<li key={card.id} className="flex items-start gap-3 px-4 py-2.5">
 								<ListenButton
@@ -226,9 +148,18 @@ function Results({
 									</p>
 								</div>
 								<span
-									className={cn("shrink-0 py-2.5 font-medium text-sm", tone)}
+									className={cn(
+										"max-w-[35%] py-2.5 text-end font-medium text-sm",
+										correct ? "text-emerald-700" : "text-[#9A4506]",
+									)}
 								>
-									{t(`vocabulary.session.${key}`)}
+									{t(
+										correct
+											? usedHint
+												? "vocabulary.session.hinted"
+												: "vocabulary.session.correct"
+											: "vocabulary.session.missed",
+									)}
 								</span>
 							</li>
 						);
@@ -248,7 +179,14 @@ function Results({
 					<Button
 						type="button"
 						variant="cobalt"
-						onClick={() => onRestart(replay.map(({ card }) => card))}
+						onClick={() =>
+							onRestart(
+								replay.map(({ card, drill }) => ({
+									...card,
+									repeatMode: drill === "dictation" ? "listen" : drill,
+								})),
+							)
+						}
 						className="h-12 rounded-xl sm:flex-1"
 					>
 						<RotateCcwIcon className="size-4" />
@@ -268,16 +206,20 @@ function Results({
 
 export default function PracticeSession({
 	cards,
-	direction,
+	items,
+	mode,
+	practiceOnly,
 	onClose,
 	onRestart,
 	onComplete,
 }: {
-	cards: FlashcardItem[];
-	direction: PracticeDirection;
+	cards: PracticeCard[];
+	items: VocabItem[];
+	mode: PracticeMode;
+	practiceOnly: boolean;
 	onClose: () => void;
 	onRestart: Restart;
-	onComplete: () => void;
+	onComplete: (correct: number, answered: number) => void;
 }) {
 	const trpc = useTRPC();
 	const { t } = useTranslation("app");
@@ -286,13 +228,19 @@ export default function PracticeSession({
 	const { getElapsedSeconds } = usePracticeTimer();
 	const audio = useVocabularyAudio();
 	const stage = useRef<HTMLDivElement>(null);
+	const nextButton = useRef<HTMLButtonElement>(null);
 	const saving = useRef(false);
-	const [pending, setPending] = useState<VocabularyGrade | null>(null);
-	const [failed, setFailed] = useState<VocabularyGrade | null>(null);
-	const [revealed, setRevealed] = useState(false);
-	const [answer, setAnswer] = useState("");
-	const [hintOpen, setHintOpen] = useState(false);
+	const [failed, setFailed] = useState<VocabularyAttempt | null>(null);
+	const [index, setIndex] = useState(0);
 	const [reviewed, setReviewed] = useState<ReviewedEntry[]>([]);
+	const [silent, setSilent] = useState(false);
+	// Freeze the questions and choice order for the life of this session.
+	const [drills] = useState(() => {
+		const library = items.map(itemToFlashcard);
+		return cards.map((card, i) =>
+			buildVocabularyDrill(card, card.repeatMode ?? mode, i, library),
+		);
+	});
 	const [autoPlay, setAutoPlay] = useState(() => {
 		try {
 			return localStorage.getItem(AUTO_PLAY_KEY) === "1";
@@ -301,6 +249,7 @@ export default function PracticeSession({
 		}
 	});
 	function toggleAutoPlay() {
+		setSilent(false);
 		setAutoPlay(!autoPlay);
 		try {
 			localStorage.setItem(AUTO_PLAY_KEY, autoPlay ? "0" : "1");
@@ -308,33 +257,37 @@ export default function PracticeSession({
 			/* Local storage may be disabled. The session setting still applies. */
 		}
 	}
-	const reviewWord = useMutation(
-		trpc.vocabulary.reviewWord.mutationOptions({
+	const submit = useMutation(
+		trpc.vocabulary.submitAnswer.mutationOptions({
 			retry: false,
 			networkMode: "always",
-		}),
-	);
-	const reviewPhrase = useMutation(
-		trpc.vocabulary.reviewPhrase.mutationOptions({
-			retry: false,
-			networkMode: "always",
+			gcTime: 0,
 		}),
 	);
 	const recordTime = useMutation(
 		trpc.practice.recordPracticeTime.mutationOptions(),
 	);
-	const card = cards[reviewed.length];
-	const recallPrompt =
-		card && direction === "recall"
-			? getRecallPrompt(card.headword, card.translation, card.definition)
-			: null;
+	const card = cards[index];
+	const drill = drills[index];
+	const last = reviewed.at(-1);
+	const feedback = last?.index === index ? last : null;
+	const position = index + 1;
+	const hasNext = position < cards.length;
+
+	useEffect(() => {
+		if (feedback) nextButton.current?.focus({ preventScroll: true });
+		else if (!card) stage.current?.focus({ preventScroll: true });
+	}, [feedback, card]);
 
 	function finish() {
 		recordTime.mutate({
 			activityType: "vocabulary",
 			durationSeconds: Math.min(4 * 60 * 60, getElapsedSeconds()),
 		});
-		void queryClient.invalidateQueries({ queryKey: trpc.vocabulary.pathKey() });
+		if (!practiceOnly)
+			void queryClient.invalidateQueries({
+				queryKey: trpc.vocabulary.pathKey(),
+			});
 	}
 
 	function close() {
@@ -344,57 +297,59 @@ export default function PracticeSession({
 		onClose();
 	}
 
-	function reveal() {
-		if (revealed || !card) return;
-		setRevealed(true);
-		stage.current?.focus({ preventScroll: true });
-		if (autoPlay && !audio.activeId) void audio.play(getCardClip(card));
+	function next() {
+		audio.stop();
+		stage.current?.scrollTo({ top: 0 });
+		if (!hasNext) {
+			if (reviewed.length) finish();
+			onComplete(
+				reviewed.filter((entry) => entry.correct).length,
+				reviewed.length,
+			);
+		}
+		setIndex(index + 1);
 	}
 
-	async function rate(grade: VocabularyGrade) {
-		if (!card || !revealed || saving.current) return;
+	async function check(attempt: VocabularyAttempt) {
+		if (!card || feedback || saving.current) return;
 		saving.current = true;
 		audio.stop();
 		setFailed(null);
-		setPending(grade);
 		try {
-			const result =
-				card.type === "word"
-					? await reviewWord.mutateAsync({
-							userWordId: card.id,
-							quality: grade.quality,
-							expectedLastReviewedAt: card.lastReviewedAt,
-						})
-					: await reviewPhrase.mutateAsync({
-							userPhraseId: card.id,
-							quality: grade.quality,
-							expectedLastReviewedAt: card.lastReviewedAt,
-						});
-			const updated = {
-				...card,
-				currentMastery: result.mastery,
-				repetition: result.repetition,
-				intervalDays: result.intervalDays,
-				easeFactor: result.easeFactor,
-				lapses: result.lapses,
-				lastReviewedAt: toIsoString(result.lastReviewedAt),
-				nextReviewAt: toIsoString(result.nextReviewAt),
-				isDue: false,
-			};
-			setReviewed([...reviewed, { card: updated, grade }]);
-			setRevealed(false);
-			setAnswer("");
-			setHintOpen(false);
-			stage.current?.scrollTo({ top: 0 });
-			stage.current?.focus({ preventScroll: true });
-			if (reviewed.length + 1 === cards.length) {
-				finish();
-				onComplete();
+			// Caught-up sessions and immediate retries keep the original schedule.
+			let entry: ReviewedEntry;
+			if (practiceOnly) {
+				const result = gradeVocabularyAnswer(card, attempt);
+				if (!result) throw new Error("VOCABULARY_REVIEW_CHANGED");
+				entry = { index, card, ...attempt, ...result };
+			} else {
+				const { correct, expected, mastery, ...schedule } =
+					await submit.mutateAsync({
+						kind: card.type,
+						id: card.id,
+						expectedLastReviewedAt: card.lastReviewedAt,
+						expectedExample:
+							attempt.drill === "cloze"
+								? (card.example ?? undefined)
+								: undefined,
+						...attempt,
+					});
+				entry = {
+					index,
+					...attempt,
+					correct,
+					expected,
+					card: { ...card, ...schedule, currentMastery: mastery, isDue: false },
+				};
 			}
+			setReviewed([...reviewed, entry]);
+			stage.current?.scrollTo({ top: 0 });
+			if (autoPlay && !silent) void audio.play(getCardClip(card));
 		} catch (error) {
 			if (
-				error instanceof Error &&
-				error.message.includes("VOCABULARY_REVIEW_CHANGED")
+				(error instanceof Error &&
+					error.message === "VOCABULARY_REVIEW_CHANGED") ||
+				(isTRPCClientError(error) && error.data?.code === "NOT_FOUND")
 			) {
 				if (reviewed.length) finish();
 				else
@@ -403,52 +358,12 @@ export default function PracticeSession({
 					});
 				toast.info(t("vocabulary.session.reviewChanged"));
 				onClose();
-			} else setFailed(grade);
+			} else setFailed(attempt);
 		} finally {
 			saving.current = false;
-			setPending(null);
 		}
 	}
 
-	function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
-		if (
-			!card ||
-			e.metaKey ||
-			e.ctrlKey ||
-			e.altKey ||
-			e.nativeEvent.isComposing ||
-			e.defaultPrevented
-		)
-			return;
-		if (e.target instanceof HTMLInputElement) return;
-		const key = e.key.toLowerCase();
-		if (e.repeat) {
-			if (key === " " || key === "enter") e.preventDefault();
-			return;
-		}
-		if (
-			!revealed &&
-			(key === " " || key === "enter") &&
-			!(e.target instanceof HTMLButtonElement)
-		) {
-			e.preventDefault();
-			reveal();
-		} else if (key === "h" && !revealed && recallPrompt) {
-			setHintOpen((prev) => !prev);
-		} else if (key === "r" && (revealed || !recallPrompt) && !saving.current) {
-			void audio.play(getCardClip(card));
-		} else if (revealed) {
-			const index =
-				key === "arrowleft" ? 0 : key === "arrowright" ? 2 : Number(key) - 1;
-			const grade = VOCABULARY_GRADES[index];
-			if (grade) {
-				e.preventDefault();
-				void rate(grade);
-			}
-		}
-	}
-
-	const position = reviewed.length + 1;
 	return (
 		<Dialog.Root
 			open
@@ -462,9 +377,26 @@ export default function PracticeSession({
 					aria-describedby={undefined}
 					onOpenAutoFocus={(e) => {
 						e.preventDefault();
-						stage.current?.focus();
+						if (!stage.current?.contains(document.activeElement))
+							stage.current?.focus();
 					}}
-					onKeyDown={onKeyDown}
+					onKeyDown={(event) => {
+						if (
+							event.nativeEvent.isComposing ||
+							event.altKey ||
+							event.metaKey ||
+							event.ctrlKey ||
+							event.defaultPrevented
+						)
+							return;
+						if (event.repeat && (event.key === "Enter" || event.key === " ")) {
+							if (!(event.target instanceof HTMLInputElement))
+								event.preventDefault();
+							return;
+						}
+						if (feedback && event.key.toLowerCase() === "r" && !event.repeat)
+							void audio.play(getCardClip(feedback.card));
+					}}
 					className="fixed inset-0 z-50 flex flex-col bg-[#FAFBFD] pt-[env(safe-area-inset-top)] text-[#172033] outline-none"
 				>
 					<Dialog.Title className="sr-only">
@@ -474,7 +406,7 @@ export default function PracticeSession({
 						<button
 							type="button"
 							onClick={close}
-							disabled={!!pending}
+							disabled={submit.isPending}
 							aria-label={t("vocabulary.session.close")}
 							className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#5B6478] outline-none hover:bg-[rgba(23,32,51,0.06)] focus-visible:ring-2 focus-visible:ring-[#0062CC] disabled:opacity-50"
 						>
@@ -531,64 +463,76 @@ export default function PracticeSession({
 						tabIndex={-1}
 						className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain outline-none"
 					>
-						{card ? (
-							<div className="mx-auto flex w-full max-w-xl flex-1 flex-col px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-10">
+						{card && drill ? (
+							<div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-10">
+								{practiceOnly && (
+									<p className="mb-3 text-center text-slate-ink text-sm">
+										{t("vocabulary.session.practiceOnly")}
+									</p>
+								)}
 								<motion.div
 									key={card.id}
 									initial={reduceMotion ? false : { opacity: 0.7, y: 5 }}
 									animate={{ opacity: 1, y: 0 }}
 									transition={{ duration: 0.14 }}
-									className="my-auto pt-2 sm:mb-0"
 								>
-									<LearningCard
-										card={card}
-										recallPrompt={recallPrompt}
-										audio={audio}
-										hasNext={position < cards.length}
-										revealed={revealed}
-										answer={answer}
-										onAnswerChange={setAnswer}
-										hintOpen={hintOpen}
-										onToggleHint={() => setHintOpen(!hintOpen)}
-										onReveal={reveal}
-									/>
-								</motion.div>
-								<div className="sticky bottom-0 z-10 mt-2 flex min-h-[120px] flex-col items-center justify-center gap-2 bg-[#FAFBFD] pt-3 pb-2 sm:static sm:mb-auto">
-									{!revealed ? (
-										<Button
-											type="button"
-											variant="cobalt"
-											aria-label={
-												answer.trim()
-													? t("vocabulary.session.check")
-													: t("vocabulary.session.reveal")
-											}
-											onClick={reveal}
-											className="h-13 w-full rounded-2xl text-base focus-visible:ring-[#0062CC] sm:max-w-sm"
-										>
-											{answer.trim() ? <CheckIcon /> : <EyeIcon />}
-											{answer.trim()
-												? t("vocabulary.session.check")
-												: t("vocabulary.session.reveal")}
-											<kbd className="ms-1 hidden rounded-md border border-white/45 px-1.5 py-0.5 font-sans text-xs sm:inline">
-												{answer.trim()
-													? "Enter"
-													: t("vocabulary.session.space")}
-											</kbd>
-										</Button>
+									{feedback ? (
+										<>
+											<LearningCard card={feedback.card} hasNext={hasNext}>
+												<CardAnswer
+													card={card}
+													audio={audio}
+													feedback={feedback}
+												/>
+											</LearningCard>
+											<div className="mt-6 flex flex-col items-center gap-3">
+												{!practiceOnly && <NextReview card={feedback.card} />}
+												<Button
+													ref={nextButton}
+													variant="cobalt"
+													onClick={next}
+													className="h-13 w-full max-w-sm rounded-2xl text-base"
+												>
+													{hasNext
+														? t("vocabulary.session.continue")
+														: t("vocabulary.session.seeResults")}
+													<kbd
+														aria-hidden
+														className="ms-1 hidden rounded-md border border-white/45 px-1.5 py-0.5 font-sans text-xs sm:inline"
+													>
+														Enter
+													</kbd>
+												</Button>
+											</div>
+										</>
 									) : (
-										<RatingActions
+										<DrillQuestion
 											card={card}
-											pending={pending}
+											initial={
+												silent &&
+												(drill.kind === "listen" || drill.kind === "dictation")
+													? (writtenDrill(card, "recall") ?? drill)
+													: drill
+											}
+											hasNext={hasNext}
+											audio={audio}
+											pending={submit.isPending}
 											failed={failed}
-											onRate={rate}
+											onSubmit={check}
+											onMute={() => {
+												setSilent(true);
+												setAutoPlay(false);
+											}}
+											onSkip={next}
 										/>
 									)}
-								</div>
+								</motion.div>
 							</div>
 						) : (
 							<Results
 								reviewed={reviewed}
+								practiceOnly={practiceOnly}
+								skipped={cards.length - reviewed.length}
 								audio={audio}
 								onClose={close}
 								onRestart={onRestart}

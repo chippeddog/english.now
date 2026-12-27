@@ -2,7 +2,6 @@ import { env } from "@english.now/env/client";
 import { useMutation } from "@tanstack/react-query";
 import {
 	ArrowRight,
-	Loader2,
 	Mic,
 	MicOff,
 	Pause,
@@ -14,6 +13,7 @@ import { useState } from "react";
 import { OverallScore, ScoreBreakdown } from "@/components/pronunciation/score";
 import WordDetailView from "@/components/pronunciation/word-detail-view";
 import { Button } from "@/components/ui/button";
+import { LoaderIcon } from "@/components/ui/icons";
 import useTextToSpeech from "@/hooks/use-text-to-speech";
 import useVoiceRecorder from "@/hooks/use-voice-recorder";
 import { cn } from "@/lib/utils";
@@ -308,7 +308,7 @@ export default function TongueTwistersMode({
 					className="gap-2"
 				>
 					{isTTSLoading ? (
-						<Loader2 className="size-5 animate-spin" />
+						<LoaderIcon className="size-5" />
 					) : isSpeaking ? (
 						<Pause className="size-5" />
 					) : (
@@ -329,7 +329,7 @@ export default function TongueTwistersMode({
 					className={cn("gap-2", isRecording && "animate-pulse")}
 				>
 					{isAssessing || submitAttempt.isPending ? (
-						<Loader2 className="size-5 animate-spin" />
+						<LoaderIcon className="size-5" />
 					) : isRecording ? (
 						<MicOff className="size-5" />
 					) : (
@@ -400,7 +400,7 @@ export default function TongueTwistersMode({
 							className="gap-2"
 						>
 							{completeSession.isPending ? (
-								<Loader2 className="size-4 animate-spin" />
+								<LoaderIcon className="size-4" />
 							) : isLastItem ? (
 								<Trophy className="size-4" />
 							) : (

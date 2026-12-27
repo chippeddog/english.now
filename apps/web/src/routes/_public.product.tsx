@@ -11,9 +11,9 @@ import {
 	PronunciationDemo,
 	VocabularyDemo,
 } from "@/components/product/demos";
+import { Section, SectionHeader } from "@/components/section";
 import { Button } from "@/components/ui/button";
 import { usePaddlePlans } from "@/lib/paddle";
-import { FREE_FEATURES, PRO_FEATURES } from "@/lib/plans";
 import { PUBLIC_PAGES, seo } from "@/utils/seo";
 
 export const Route = createFileRoute("/_public/product")({
@@ -53,62 +53,14 @@ const TUTORS = [
 	{ name: "Leo", tagline: "Work and interview coach", tone: "bg-violet-200" },
 ] as const;
 
-const DETAILS = [
-	{
-		title: "CEFR levels from A1 to C2",
-		description:
-			"Every lesson, topic, and reading is tagged with a level, so you always know where you stand.",
-	},
-	{
-		title: "Interface in 14 languages",
-		description:
-			"Read menus and instructions in your own language while you practice English, including Arabic in right-to-left.",
-	},
-	{
-		title: "No scheduling",
-		description:
-			"Practice at 6 a.m. or at midnight. There's no tutor's calendar to book and no class to miss.",
-	},
-	{
-		title: "Sessions that fit a busy day",
-		description:
-			"Short lessons, quick chats, and bite-sized reviews make it easy to practice between meetings.",
-	},
-	{
-		title: "Progress saved to your account",
-		description:
-			"Sign in on another device and pick up where you left off, streak included.",
-	},
-	{
-		title: "Free to start",
-		description:
-			"Try lessons, conversations, and vocabulary review before you decide to upgrade. No card needed.",
-	},
-] as const;
-
-function SectionHeading({
-	step,
-	label,
-	children,
-}: {
-	step?: number;
-	label: string;
-	children: ReactNode;
-}) {
+function StepLabel({ step, children }: { step: number; children: string }) {
 	return (
-		<div className="max-w-3xl">
-			<p className="flex items-center gap-2.5 font-medium text-[#5B6478] text-sm">
-				{step ? (
-					<span className="flex size-6 items-center justify-center rounded-full bg-white font-medium text-[#172033] text-xs tabular-nums shadow-[0_0_0_1px_rgba(23,32,51,0.12)]">
-						{step}
-					</span>
-				) : null}
-				{label}
-			</p>
-			<h2 className="mt-4 text-balance font-geist-serif font-normal text-[#172033] text-[clamp(2rem,4vw,3rem)] leading-[1.08] tracking-[-0.03em]">
-				{children}
-			</h2>
-		</div>
+		<>
+			<span className="flex size-6 items-center justify-center rounded-full bg-white font-medium text-ink text-xs tabular-nums shadow-[0_0_0_1px_rgba(23,32,51,0.12)]">
+				{step}
+			</span>
+			{children}
+		</>
 	);
 }
 
@@ -126,9 +78,7 @@ function FeatureRow({
 	return (
 		<div className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
 			<div className="max-w-md">
-				<h3 className="font-semibold text-[#172033] text-[1.5rem] leading-[1.25] tracking-[-0.015em]">
-					{title}
-				</h3>
+				<h3 className="title-block">{title}</h3>
 				<p className="mt-3 text-[#5B6478] leading-[1.6]">{description}</p>
 				{children ? <div className="mt-6">{children}</div> : null}
 			</div>
@@ -141,7 +91,7 @@ function CheckList({ items }: { items: readonly string[] }) {
 	return (
 		<ul className="space-y-2.5">
 			{items.map((item) => (
-				<li key={item} className="flex items-start gap-3 text-[#172033]">
+				<li key={item} className="flex items-start gap-3">
 					<Check className="mt-1 size-4 shrink-0 text-now-deep" />
 					<span className="leading-[1.55]">{item}</span>
 				</li>
@@ -151,23 +101,15 @@ function CheckList({ items }: { items: readonly string[] }) {
 }
 
 function ProductPage() {
-	const { data } = usePaddlePlans();
-	const monthly = data?.find((plan) => plan.key === "monthly");
-	const yearly = data?.find((plan) => plan.key === "yearly");
-
 	return (
-		<div>
-			<section className="container mx-auto max-w-6xl px-4 pt-14 md:pt-20">
-				<div className="grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-start md:gap-12">
-					<h2 className="text-balance font-geist-serif text-4xl leading-[1.02] tracking-tight md:text-6xl">
-						Learn English by speaking it, every day.
-					</h2>
-					<div className="md:pb-2">
-						<p className="max-w-[46ch] text-ink/50 text-lg leading-[1.55]">
-							What you learn turns into something you say, and your mistakes
-							come back as practice.
-						</p>
-						<div className="mt-7 flex flex-wrap gap-2.5">
+		<div className="container mx-auto max-w-6xl px-4 pt-14 md:pt-20">
+			<section>
+				<SectionHeader
+					as="h1"
+					title="Learn English by speaking it, every day."
+					description="What you learn turns into something you say, and your mistakes come back as practice."
+					action={
+						<div className="flex flex-wrap gap-2.5 pt-3">
 							<Button asChild variant="cobalt">
 								<Link to="/signup">Start for free</Link>
 							</Button>
@@ -175,15 +117,14 @@ function ProductPage() {
 								<Link to="/pricing">See pricing</Link>
 							</Button>
 						</div>
-					</div>
-				</div>
+					}
+					className="md:items-start"
+				/>
 
-				<div className="mt-14 md:mt-16">
-					<HeroProductShot />
-				</div>
+				<HeroProductShot />
 			</section>
 
-			<section className="container mx-auto max-w-6xl px-4 pb-8">
+			<section>
 				<h2 className="sr-only">How a day with English Now works</h2>
 				<ol
 					className={`grid border-y sm:grid-cols-2 lg:grid-cols-4 ${RULE} divide-y divide-[rgba(23,32,51,0.08)] sm:divide-y-0`}
@@ -212,38 +153,34 @@ function ProductPage() {
 				</ol>
 			</section>
 
-			<section
-				id="learn"
-				className="container mx-auto max-w-6xl scroll-mt-24 px-4 pt-20 md:pt-28"
-			>
-				<SectionHeading step={1} label="Learn">
-					Start where you are, not at chapter one.
-				</SectionHeading>
-				<div className="mt-12 md:mt-16">
-					<FeatureRow
-						title="Lessons and a learning path"
-						description="When you sign up, you pick your level, your goal, and what you want to work on. English Now builds a path through CEFR topics and picks today's lesson for you."
-						demo={<LessonPathDemo />}
-					>
-						<CheckList
-							items={[
-								"Short lessons with explanations, examples, and exercises",
-								"New topics open as you finish the ones they build on",
-								"Practice speaking, grammar, and review whenever you are ready",
-							]}
-						/>
-					</FeatureRow>
-				</div>
-			</section>
+			<Section id="learn" className="scroll-mt-28">
+				<SectionHeader
+					align="stacked"
+					eyebrow={<StepLabel step={1}>Learn</StepLabel>}
+					title="Start where you are, not at chapter one."
+				/>
+				<FeatureRow
+					title="Lessons and a learning path"
+					description="When you sign up, you pick your level, your goal, and what you want to work on. English Now builds a path through CEFR topics and picks today's lesson for you."
+					demo={<LessonPathDemo />}
+				>
+					<CheckList
+						items={[
+							"Short lessons with explanations, examples, and exercises",
+							"New topics open as you finish the ones they build on",
+							"Practice speaking, grammar, and review whenever you are ready",
+						]}
+					/>
+				</FeatureRow>
+			</Section>
 
-			<section
-				id="speak"
-				className="container mx-auto max-w-6xl scroll-mt-24 px-4 pt-20 md:pt-28"
-			>
-				<SectionHeading step={2} label="Speak">
-					Speaking is the practice, not the reward at the end.
-				</SectionHeading>
-				<div className="mt-12 flex flex-col gap-20 md:mt-16 md:gap-28">
+			<Section id="speak" className="scroll-mt-28">
+				<SectionHeader
+					align="stacked"
+					eyebrow={<StepLabel step={2}>Speak</StepLabel>}
+					title="Speaking is the practice, not the reward at the end."
+				/>
+				<div className="flex flex-col gap-20 md:gap-28">
 					<FeatureRow
 						title="AI conversations"
 						description="Pick a role-play, an open topic, or a mini-class. Reply by typing or speaking, and get corrections as you go without stopping the conversation."
@@ -298,138 +235,60 @@ function ProductPage() {
 						/>
 					</FeatureRow>
 				</div>
-			</section>
+			</Section>
 
-			<section
-				id="fix"
-				className="container mx-auto max-w-6xl scroll-mt-24 px-4 pt-20 md:pt-28"
-			>
-				<SectionHeading step={3} label="Fix">
-					Every mistake becomes your next exercise.
-				</SectionHeading>
-				<div className="mt-12 md:mt-16">
-					<FeatureRow
-						title="Feedback and grammar practice"
-						description="After each session you see what you said, a better way to say it, and the rule behind it. Then practice that rule until it sticks."
-						demo={<FeedbackDemo />}
-					>
-						<CheckList
-							items={[
-								"Grammar topics from A1 to C2, with explanations and exercises",
-								"Review sessions built from your own past mistakes",
-								"Fixes for grammar, word choice, and pronunciation in one report",
-							]}
-						/>
-					</FeatureRow>
-				</div>
-			</section>
-
-			<section
-				id="remember"
-				className="container mx-auto max-w-6xl scroll-mt-24 px-4 pt-20 md:pt-28"
-			>
-				<SectionHeading step={4} label="Remember">
-					Keep the words you worked for.
-				</SectionHeading>
-				<div className="mt-12 md:mt-16">
-					<FeatureRow
-						title="Vocabulary with spaced repetition"
-						description="Words and phrases from your lessons and conversations land in one list. English Now brings each one back for review just before you'd forget it, using the SM-2 method."
-						demo={<VocabularyDemo />}
-					>
-						<CheckList
-							items={[
-								"Flip a card, then mark it Know or Don't know",
-								"Hear every word and see it in an example sentence",
-								"Add your own words whenever you find one",
-							]}
-						/>
-					</FeatureRow>
-				</div>
-			</section>
-
-			<section className="container mx-auto max-w-6xl px-4 pt-20 md:pt-28">
-				<div className="rounded-3xl bg-[#F5F7FA] p-4 ring-1 ring-[rgba(23,32,51,0.06)] md:p-10">
-					<div className="grid gap-6 px-2 pt-4 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:px-0 md:pt-0">
-						<h2 className="max-w-[18ch] text-balance font-geist-serif font-normal text-[clamp(2rem,4vw,3rem)] leading-[1.08] tracking-[-0.03em]">
-							See your English change, week by week.
-						</h2>
-						<p className="max-w-[42ch] text-[#5B6478] leading-[1.6] md:pb-1">
-							Your streak, speaking time, words learned, and level live on one
-							page, so you can see the effort adding up.
-						</p>
-					</div>
-					<div className="mt-8 md:mt-10">
-						<ProgressDemo />
-					</div>
-				</div>
-			</section>
-
-			<section className="container mx-auto max-w-6xl px-4 pt-20 md:pt-28">
-				<h2 className="max-w-[24ch] font-semibold text-[2.25rem] leading-[1.12] tracking-[-0.022em]">
-					Made for adults with busy days.{" "}
-					<span className="text-[#5B6478]">
-						The details that keep you practicing.
-					</span>
-				</h2>
-				<div
-					className={`mt-12 grid border-t sm:grid-cols-2 lg:grid-cols-3 ${RULE}`}
+			<Section id="fix" className="scroll-mt-28">
+				<SectionHeader
+					align="stacked"
+					eyebrow={<StepLabel step={3}>Fix</StepLabel>}
+					title="Every mistake becomes your next exercise."
+				/>
+				<FeatureRow
+					title="Feedback and grammar practice"
+					description="After each session you see what you said, a better way to say it, and the rule behind it. Then practice that rule until it sticks."
+					demo={<FeedbackDemo />}
 				>
-					{DETAILS.map((item) => (
-						<div key={item.title} className={`border-b py-7 sm:pr-8 ${RULE}`}>
-							<h3 className="font-semibold text-[1.125rem] leading-[1.3] tracking-[-0.01em]">
-								{item.title}
-							</h3>
-							<p className="mt-2 max-w-[40ch] text-[#5B6478] leading-[1.6]">
-								{item.description}
-							</p>
-						</div>
-					))}
-				</div>
-			</section>
+					<CheckList
+						items={[
+							"Grammar topics from A1 to C2, with explanations and exercises",
+							"Review sessions built from your own past mistakes",
+							"Fixes for grammar, word choice, and pronunciation in one report",
+						]}
+					/>
+				</FeatureRow>
+			</Section>
 
-			<section className="container mx-auto max-w-6xl px-4 pt-20 md:pt-28">
-				<div className="grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-					<div>
-						<h2 className="max-w-[16ch] font-semibold text-[2.25rem] leading-[1.12] tracking-[-0.022em]">
-							Start free. Upgrade for unlimited practice.
-						</h2>
-						<p className="mt-4 text-[#5B6478] leading-[1.6]">
-							{monthly && yearly && !monthly.discount && !yearly.discount
-								? `Pro is ${monthly.totalFormatted} a month, or ${yearly.totalFormatted} a year. `
-								: null}
-							<Link
-								to="/pricing"
-								className="font-medium text-[#172033] underline underline-offset-2 hover:text-[#172033]/80"
-							>
-								Compare plans
-							</Link>
-						</p>
-					</div>
-					<div
-						className={`grid rounded-2xl border sm:grid-cols-2 ${RULE} divide-y divide-[rgba(23,32,51,0.08)] sm:divide-x sm:divide-y-0`}
-					>
-						{[
-							{ name: "Free", features: FREE_FEATURES },
-							{ name: "Pro", features: PRO_FEATURES },
-						].map((plan) => (
-							<div key={plan.name} className="p-6 md:p-8">
-								<h3 className="font-semibold text-[1.3125rem] leading-[1.3] tracking-[-0.012em]">
-									{plan.name}
-								</h3>
-								<ul className="mt-5 space-y-3">
-									{plan.features.map((feature) => (
-										<li key={feature} className="flex items-start gap-3">
-											<Check className="mt-1 size-4 shrink-0 text-[#5B6478]" />
-											<span className="leading-[1.55]">{feature}</span>
-										</li>
-									))}
-								</ul>
-							</div>
-						))}
-					</div>
+			<Section id="remember" className="scroll-mt-28">
+				<SectionHeader
+					align="stacked"
+					eyebrow={<StepLabel step={4}>Remember</StepLabel>}
+					title="Keep the words you worked for."
+				/>
+				<FeatureRow
+					title="Vocabulary with spaced repetition"
+					description="Words and phrases from your lessons and conversations land in one list. English Now brings each one back for review just before you'd forget it, using the SM-2 method."
+					demo={<VocabularyDemo />}
+				>
+					<CheckList
+						items={[
+							"Flip a card, then mark it Know or Don't know",
+							"Hear every word and see it in an example sentence",
+							"Add your own words whenever you find one",
+						]}
+					/>
+				</FeatureRow>
+			</Section>
+
+			<Section>
+				<div className="rounded-3xl bg-[#F5F7FA] p-4 ring-1 ring-[rgba(23,32,51,0.06)] md:p-10">
+					<SectionHeader
+						title="See your English change, week by week."
+						description="Your streak, speaking time, words learned, and level live on one page, so you can see the effort adding up."
+						className="mb-8 px-2 pt-4 md:mb-10 md:px-0 md:pt-0"
+					/>
+					<ProgressDemo />
 				</div>
-			</section>
+			</Section>
 		</div>
 	);
 }

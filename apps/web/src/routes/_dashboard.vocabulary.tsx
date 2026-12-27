@@ -1,12 +1,13 @@
+import type { PracticeMode } from "@english.now/api/services/vocabulary-drills";
 import {
 	loadVocabularyPages,
-	VOCABULARY_SESSION_SIZE,
+	selectPracticeCards,
 } from "@english.now/api/services/vocabulary-practice";
 import { useTranslation } from "@english.now/i18n";
 import { usePostHog } from "@posthog/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Panel, RULE } from "@/components/dashboard/home/shared";
 import { Button } from "@/components/ui/button";
@@ -16,7 +17,6 @@ import {
 	CalendarClockIcon,
 	CalendarPlusIcon,
 	CompassIcon,
-	LayersIcon,
 	ListFilterIcon,
 	PlusIcon,
 	RotateCcwIcon,
@@ -48,25 +48,21 @@ import LexiconItemRow, {
 	LexiconListSkeleton,
 } from "@/components/vocabulary/lexicon-item-row";
 import { VocabularyStatusIcon } from "@/components/vocabulary/mastery-indicator";
-import PracticeSession from "@/components/vocabulary/practice-session";
-import PracticeSetupDialog from "@/components/vocabulary/practice-setup-dialog";
+import PracticeSession, {
+	type PracticeCard,
+} from "@/components/vocabulary/practice-session";
 import ReviewDeckCard, {
 	ReviewDeckSkeleton,
 } from "@/components/vocabulary/review-deck-card";
 import {
-	buildPracticeDeck,
-	type FlashcardItem,
 	getNextUpcomingReviewAt,
 	isReviewDue,
 	itemToFlashcard,
 	normalizeMastery,
-	type PracticeDirection,
-	type PracticeScope,
 	sortVocabItems,
 	toIsoString,
 	type VocabFilter,
 	type VocabItem,
-	type VocabMastery,
 	type VocabPhraseItem,
 	type VocabSort,
 	type VocabTab,
@@ -144,22 +140,21 @@ function VocabularyPage() {
 		(EditPhraseTarget & { userPhraseId: string }) | null
 	>(null);
 
-	// Practice setup & active session
-	const [setupOpen, setSetupOpen] = useState(false);
-	const [practiceKinds, setPracticeKinds] = useState<Array<"word" | "phrase">>([
-		"word",
-		"phrase",
-	]);
-	const [practiceScope, setPracticeScope] = useState<PracticeScope>("due");
-	const [practiceDirection, setPracticeDirection] =
-		useState<PracticeDirection>("recall");
-	const [practiceCount, setPracticeCount] = useState<number>(10);
+	const practiceTrigger = useRef<HTMLElement | null>(null);
 	const [sessionState, setSessionState] = useState<{
-		cards: FlashcardItem[];
-		direction: PracticeDirection;
+		cards: PracticeCard[];
+		mode: PracticeMode;
+		retry: boolean;
+		practiceOnly: boolean;
 		key: number;
 		kinds: Array<"word" | "phrase">;
 	} | null>(null);
+
+	useEffect(() => {
+		if (sessionState) return;
+		practiceTrigger.current?.focus({ preventScroll: true });
+		practiceTrigger.current = null;
+	}, [sessionState]);
 
 	const audio = useVocabularyAudio();
 
@@ -248,46 +243,19 @@ function VocabularyPage() {
 		[wordItems, phraseItems],
 	);
 
-	// Overall collection metrics
-	const stats = useMemo(() => {
-		const masteryCounts: Record<VocabMastery, number> = {
-			new: 0,
-			learning: 0,
-			reviewing: 0,
-			mastered: 0,
-		};
-		let dueReviewCount = 0;
-		let wordsReady = 0;
-		let phrasesReady = 0;
-
-		for (const item of allItems) {
-			masteryCounts[item.mastery] += 1;
-			if (isReviewDue(item)) dueReviewCount += 1;
-			if (item.isDue) {
-				if (item.kind === "word") wordsReady += 1;
-				else phrasesReady += 1;
-			}
-		}
-
-		const nextUpcomingIso = getNextUpcomingReviewAt(allItems);
-
-		return {
-			totalCount: allItems.length,
-			wordCount: wordItems.length,
-			phraseCount: phraseItems.length,
-			wordsReady,
-			phrasesReady,
-			newCount: masteryCounts.new,
-			dueReviewCount,
-			readyTotal: masteryCounts.new + dueReviewCount,
-			masteryCounts,
-			nextUpcomingIso,
-		};
-	}, [allItems, wordItems.length, phraseItems.length]);
+	// Watch the full library so an item can enter a filtered list when it comes due.
+	const nextUpcomingIso = useMemo(
+		() => getNextUpcomingReviewAt(allItems),
+		[allItems],
+	);
+	const masteredCount = useMemo(
+		() => allItems.filter((item) => item.mastery === "mastered").length,
+		[allItems],
+	);
 
 	useEffect(() => {
-		if (!stats.nextUpcomingIso) return;
-		const delay = new Date(stats.nextUpcomingIso).getTime() - Date.now();
+		if (!nextUpcomingIso) return;
+		const delay = new Date(nextUpcomingIso).getTime() - Date.now();
 		if (delay > 2_147_000_000) return;
 		const timer = window.setTimeout(
 			() =>
@@ -297,12 +265,7 @@ function VocabularyPage() {
 			Math.max(delay, 0) + 500,
 		);
 		return () => window.clearTimeout(timer);
-	}, [stats.nextUpcomingIso, queryClient, trpc]);
-
-	const nextUpcomingLabel = useMemo(
-		() => formatReviewTimeLabel(t, stats.nextUpcomingIso, false),
-		[stats.nextUpcomingIso, t],
-	);
+	}, [nextUpcomingIso, queryClient, trpc]);
 
 	// Items scoped by active tab
 	const tabItems = useMemo<VocabItem[]>(() => {
@@ -369,24 +332,11 @@ function VocabularyPage() {
 		return sortVocabItems(filtered, sortBy);
 	}, [tabItems, statusFilter, searchQuery, sortBy]);
 
-	// Keep practice scope sensible when user opens customizer with nothing due
-	useEffect(() => {
-		if (setupOpen && stats.readyTotal === 0 && practiceScope === "due") {
-			setPracticeScope("all");
-		}
-	}, [setupOpen, stats.readyTotal, practiceScope]);
-
-	// Available count in practice setup modal
-	const setupAvailableCount = useMemo(() => {
-		let count = 0;
-		if (practiceKinds.includes("word")) {
-			count += practiceScope === "due" ? stats.wordsReady : stats.wordCount;
-		}
-		if (practiceKinds.includes("phrase")) {
-			count += practiceScope === "due" ? stats.phrasesReady : stats.phraseCount;
-		}
-		return count;
-	}, [practiceKinds, practiceScope, stats]);
+	const nextUpcomingLabel = useMemo(
+		() =>
+			formatReviewTimeLabel(t, getNextUpcomingReviewAt(visibleItems), false),
+		[visibleItems, t],
+	);
 
 	// Mutations
 	const updateWordMutation = useMutation(
@@ -480,48 +430,46 @@ function VocabularyPage() {
 		}
 	};
 
-	const quickCount = Math.min(
-		stats.readyTotal || Math.min(10, stats.totalCount),
-		VOCABULARY_SESSION_SIZE,
-	);
-	const filteredCount = Math.min(visibleItems.length, VOCABULARY_SESSION_SIZE);
-
-	function launchSession(cards: FlashcardItem[]) {
-		setSetupOpen(false);
+	function launchSession(
+		cards: PracticeCard[],
+		mode: PracticeMode,
+		retry = false,
+	) {
 		if (!cards.length) return;
 		audio.stop();
+		const practiceOnly = retry || cards.every((card) => !card.isDue);
 		const kinds = Array.from(new Set(cards.map((card) => card.type)));
 		posthog.capture("vocabulary_practice_started", {
 			card_count: cards.length,
+			practice_only: practiceOnly,
+			mode,
+			retry,
 			focus: kinds.map((k) => (k === "word" ? "words" : "phrases")),
 		});
 		setSessionState((prev) => ({
 			cards,
-			direction: practiceDirection,
+			mode,
+			retry,
+			practiceOnly,
 			key: (prev?.key ?? 0) + 1,
 			kinds,
 		}));
 	}
 
-	const handleQuickReview = () =>
-		launchSession(
-			buildPracticeDeck({
-				items: allItems,
-				includeKinds: ["word", "phrase"],
-				scope: stats.readyTotal ? "due" : "all",
-				maxCards: quickCount,
-			}),
-		);
-
-	const handleStartCustomPractice = () =>
-		launchSession(
-			buildPracticeDeck({
-				items: allItems,
-				includeKinds: practiceKinds,
-				scope: practiceScope,
-				maxCards: practiceCount,
-			}),
-		);
+	function startPractice(items: VocabItem[], mode: PracticeMode = "mixed") {
+		// A menu item or preview button disappears when the session opens.
+		// Return keyboard users to its trigger, including after a retry.
+		const active = document.activeElement;
+		const popup = active?.closest('[role="menu"], [role="dialog"]');
+		practiceTrigger.current = popup?.id
+			? document.querySelector<HTMLElement>(
+					`button[aria-controls="${CSS.escape(popup.id)}"]`,
+				)
+			: active instanceof HTMLElement
+				? active
+				: null;
+		launchSession(selectPracticeCards(items).map(itemToFlashcard), mode);
+	}
 
 	const handleSaveEditWord = (values: EditWordValues) => {
 		if (!editWordTarget) return;
@@ -545,12 +493,6 @@ function VocabularyPage() {
 			userPhraseId: editPhraseTarget.userPhraseId,
 			...values,
 		});
-	};
-
-	const togglePracticeKind = (kind: "word" | "phrase") => {
-		setPracticeKinds((prev) =>
-			prev.includes(kind) ? prev.filter((k) => k !== kind) : [...prev, kind],
-		);
 	};
 
 	const hasActiveFilters =
@@ -641,7 +583,7 @@ function VocabularyPage() {
 								void wordsQuery.refetch();
 								void phrasesQuery.refetch();
 							}}
-							className="mt-5 cursor-pointer rounded-xl border-[rgba(23,32,51,0.12)] bg-white font-medium text-[#172033] hover:bg-[#F5F7FA]"
+							className="mt-5 cursor-pointer rounded-xl border-[rgba(23,32,51,0.12)] bg-white font-medium hover:bg-[#F5F7FA]"
 						>
 							<RotateCcwIcon className="size-4 text-[#5B6478]" />
 							{t("vocabulary.retry")}
@@ -652,12 +594,7 @@ function VocabularyPage() {
 						{isLoading ? (
 							<ExploreSkeleton />
 						) : (
-							<VocabularyExplore
-								items={allItems}
-								onPractice={(saved) =>
-									launchSession(saved.map(itemToFlashcard))
-								}
-							/>
+							<VocabularyExplore items={allItems} onPractice={startPractice} />
 						)}
 					</Suspense>
 				) : isLoading ? (
@@ -675,19 +612,17 @@ function VocabularyPage() {
 							<LexiconListSkeleton count={6} />
 						</Panel>
 					</div>
-				) : stats.totalCount === 0 ? (
+				) : allItems.length === 0 ? (
 					<VocabularyOnboardingEmpty onAdd={() => openAddDialog()} />
 				) : (
 					<div className="flex flex-col gap-5">
 						<ReviewDeckCard
-							sessionCount={quickCount}
-							totalCount={stats.totalCount}
-							masteredCount={stats.masteryCounts.mastered}
-							newCount={stats.newCount}
-							dueReviewCount={stats.dueReviewCount}
+							items={visibleItems}
+							filtered={hasActiveFilters || activeTab !== "all"}
+							totalCount={allItems.length}
+							masteredCount={masteredCount}
 							nextUpcomingLabel={nextUpcomingLabel}
-							onQuickReview={handleQuickReview}
-							onCustomize={() => setSetupOpen(true)}
+							onStart={startPractice}
 						/>
 
 						<Panel className="flex flex-col overflow-hidden">
@@ -702,17 +637,17 @@ function VocabularyPage() {
 											{
 												id: "all" as const,
 												label: t("vocabulary.all"),
-												count: stats.totalCount,
+												count: allItems.length,
 											},
 											{
 												id: "words" as const,
 												label: t("vocabulary.words"),
-												count: stats.wordCount,
+												count: wordItems.length,
 											},
 											{
 												id: "phrases" as const,
 												label: t("vocabulary.phrases"),
-												count: stats.phraseCount,
+												count: phraseItems.length,
 											},
 										] as const
 									).map((option) => {
@@ -855,38 +790,15 @@ function VocabularyPage() {
 								</div>
 							</div>
 
-							{(hasActiveFilters ||
-								activeTab !== "all" ||
-								sortBy === "weakest") &&
-							filteredCount > 0 ? (
-								<div className="flex flex-wrap items-center justify-between gap-1 px-4 pb-2">
-									<button
-										type="button"
-										className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg px-2 font-medium text-[#0062CC] text-sm outline-none hover:bg-[#EEF7FF] focus-visible:ring-2 focus-visible:ring-[#0062CC]"
-										onClick={() =>
-											launchSession(
-												visibleItems
-													.slice(0, filteredCount)
-													.map(itemToFlashcard),
-											)
-										}
-									>
-										<LayersIcon className="size-4" />
-										{t("vocabulary.practiceSelection", {
-											count: filteredCount,
-										})}
-									</button>
-									{hasActiveFilters ? (
-										<button
-											type="button"
-											onClick={resetFilters}
-											className="min-h-10 cursor-pointer rounded-lg px-2 text-[#5B6478] text-sm hover:bg-[#F5F7FA]"
-										>
-											{t("vocabulary.empty.resetFilters")}
-										</button>
-									) : null}
-								</div>
-							) : null}
+							{statusFilter !== "all" && visibleItems.length > 0 && (
+								<button
+									type="button"
+									onClick={resetFilters}
+									className="mx-4 mb-2 min-h-10 cursor-pointer self-end rounded-lg px-2 text-slate-ink text-sm hover:bg-mist focus-visible:ring-2 focus-visible:ring-cobalt"
+								>
+									{t("vocabulary.empty.resetFilters")}
+								</button>
+							)}
 
 							{/* Rows or filtered empty state */}
 							{visibleItems.length === 0 ? (
@@ -917,11 +829,8 @@ function VocabularyPage() {
 											<LexiconItemRow
 												key={itemKey}
 												item={item}
-												showKindTag={activeTab === "all"}
 												audio={audio}
-												onPracticeSingle={() =>
-													launchSession([itemToFlashcard(item)])
-												}
+												onPracticeSingle={() => startPractice([item])}
 												onEdit={() => {
 													if (item.kind === "word") {
 														setEditWordTarget({
@@ -1009,35 +918,24 @@ function VocabularyPage() {
 				isPending={updatePhraseMutation.isPending}
 			/>
 
-			{/* Customize Practice Dialog */}
-			<PracticeSetupDialog
-				open={setupOpen}
-				onOpenChange={setSetupOpen}
-				includeKinds={practiceKinds}
-				onToggleKind={togglePracticeKind}
-				scope={practiceScope}
-				onScopeChange={setPracticeScope}
-				direction={practiceDirection}
-				onDirectionChange={setPracticeDirection}
-				cardCount={practiceCount}
-				onCardCountChange={setPracticeCount}
-				wordCounts={{ total: stats.wordCount, ready: stats.wordsReady }}
-				phraseCounts={{ total: stats.phraseCount, ready: stats.phrasesReady }}
-				availableCount={setupAvailableCount}
-				onStart={handleStartCustomPractice}
-			/>
-
 			{/* Fullscreen SM-2 Review Session */}
 			{sessionState ? (
 				<PracticeSession
 					key={sessionState.key}
 					cards={sessionState.cards}
-					direction={sessionState.direction}
+					items={allItems}
+					mode={sessionState.mode}
+					practiceOnly={sessionState.practiceOnly}
 					onClose={() => setSessionState(null)}
-					onRestart={(cards) => launchSession(cards)}
-					onComplete={() => {
+					onRestart={(cards) => launchSession(cards, sessionState.mode, true)}
+					onComplete={(correct, answered) => {
 						posthog.capture("vocabulary_practice_completed", {
 							card_count: sessionState.cards.length,
+							practice_only: sessionState.practiceOnly,
+							mode: sessionState.mode,
+							retry: sessionState.retry,
+							correct,
+							answered,
 							focus: sessionState.kinds.map((k) =>
 								k === "word" ? "words" : "phrases",
 							),

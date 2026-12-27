@@ -62,11 +62,7 @@ function loadingContent(children: React.ReactNode) {
 			<span className="inline-flex min-w-0 items-center gap-[inherit] opacity-0">
 				{children}
 			</span>
-			<LoaderIcon
-				aria-hidden="true"
-				strokeWidth={2.5}
-				className="absolute inset-0 m-auto motion-safe:animate-spin"
-			/>
+			<LoaderIcon aria-hidden="true" className="absolute inset-0 m-auto" />
 		</>
 	);
 }

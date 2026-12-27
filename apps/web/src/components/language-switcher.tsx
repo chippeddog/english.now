@@ -1,6 +1,5 @@
 import {
 	changeLanguage,
-	getCurrentLanguage,
 	languageNames,
 	type SupportedLanguage,
 	supportedLanguages,
@@ -25,7 +24,7 @@ const interfaceLanguages = supportedLanguages.map((code) => ({
 export function LanguageSwitcher({ className }: { className?: string }) {
 	const { i18n } = useTranslation();
 	const [interfaceLang, setInterfaceLang] = React.useState<SupportedLanguage>(
-		getCurrentLanguage(),
+		i18n.language as SupportedLanguage,
 	);
 
 	// Sync with i18n when language changes externally

@@ -1,10 +1,31 @@
+import {
+	type PracticeMode,
+	vocabularyGap,
+} from "@english.now/api/services/vocabulary-drills";
+import {
+	getRecallPrompt,
+	VOCABULARY_SESSION_SIZE,
+} from "@english.now/api/services/vocabulary-practice";
 import { useTranslation } from "@english.now/i18n";
 import { Panel, RULE } from "@/components/dashboard/home/shared";
 import { Button } from "@/components/ui/button";
-import { SlidersHorizontalIcon } from "@/components/ui/icons";
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+	EllipsisIcon,
+	HeadphonesIcon,
+	KeyboardIcon,
+	MicIcon,
+	SquarePenIcon,
+} from "@/components/ui/icons";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import CaughtUpBadge from "./caught-up-badge";
+import { isReviewDue, itemToFlashcard, type VocabItem } from "./types";
 
 function polarToCartesian(cx: number, cy: number, radius: number, deg: number) {
 	const rad = (deg * Math.PI) / 180;
@@ -113,31 +134,67 @@ export function SegmentedDeckRing({
 	);
 }
 
-export interface ReviewDeckCardProps {
-	sessionCount: number;
+interface ReviewDeckCardProps {
+	items: VocabItem[];
+	filtered: boolean;
 	totalCount: number;
 	masteredCount: number;
-	newCount: number;
-	dueReviewCount: number;
 	nextUpcomingLabel: string | null;
-	onQuickReview: () => void;
-	onCustomize: () => void;
+	onStart: (items: VocabItem[], mode: PracticeMode) => void;
+}
+
+// Only inspect example sentences when the learner opens the menu. A focused
+// exercise should never silently switch to another mode for a missing cue.
+function ModeOptions({
+	items,
+	onStart,
+}: Pick<ReviewDeckCardProps, "items" | "onStart">) {
+	const { t } = useTranslation("app");
+	const sentences: VocabItem[] = [];
+	const meanings: VocabItem[] = [];
+	for (const item of items) {
+		const card = itemToFlashcard(item);
+		if (vocabularyGap(card)) sentences.push(item);
+		if (getRecallPrompt(card.headword, card.translation, card.definition))
+			meanings.push(item);
+	}
+
+	return (
+		[
+			{ mode: "cloze", Icon: SquarePenIcon, cards: sentences },
+			{ mode: "listen", Icon: HeadphonesIcon, cards: items },
+			{ mode: "recall", Icon: KeyboardIcon, cards: meanings },
+			{ mode: "speak", Icon: MicIcon, cards: meanings },
+		] as const
+	).map(({ mode, Icon, cards }) => (
+		<DropdownMenuItem
+			key={mode}
+			className="min-h-11 cursor-pointer gap-3 px-3"
+			disabled={!cards.length}
+			onSelect={() => onStart(cards, mode)}
+		>
+			<Icon aria-hidden className="size-4 text-slate-ink" />
+			{t(`vocabulary.deck.modes.${mode}`)}
+		</DropdownMenuItem>
+	));
 }
 
 export default function ReviewDeckCard({
-	sessionCount,
+	items,
+	filtered,
 	totalCount,
 	masteredCount,
-	newCount,
-	dueReviewCount,
 	nextUpcomingLabel,
-	onQuickReview,
-	onCustomize,
+	onStart,
 }: ReviewDeckCardProps) {
 	const { t } = useTranslation("app");
-
+	const newCount = items.filter(
+		(item) => item.mastery === "new" && item.isDue,
+	).length;
+	const dueReviewCount = items.filter(isReviewDue).length;
 	const readyCount = newCount + dueReviewCount;
-	const caughtUp = readyCount === 0;
+	const empty = items.length === 0;
+	const caughtUp = !empty && readyCount === 0;
 
 	return (
 		<Panel
@@ -153,9 +210,15 @@ export default function ReviewDeckCard({
 					)}
 					<div className="min-w-0">
 						<h2 className="font-semibold text-[#172033] text-base leading-snug tracking-[-0.015em] sm:text-[17px]">
-							{caughtUp
-								? t("vocabulary.deck.caughtUpTitle")
-								: t("vocabulary.deck.readyTitle", { count: readyCount })}
+							{empty
+								? t("vocabulary.deck.empty")
+								: caughtUp
+									? t(
+											filtered
+												? "vocabulary.deck.selectionCaughtUp"
+												: "vocabulary.deck.caughtUpTitle",
+										)
+									: t("vocabulary.deck.readyTitle", { count: readyCount })}
 						</h2>
 
 						{caughtUp ? (
@@ -183,40 +246,39 @@ export default function ReviewDeckCard({
 					</div>
 				</div>
 
-				<div className="flex shrink-0 items-center gap-2">
-					{caughtUp && sessionCount > 0 ? (
-						<Button
-							type="button"
-							variant="outline"
-							onClick={onQuickReview}
-							className="h-11 flex-1 cursor-pointer rounded-full border-[rgba(23,32,51,0.12)] bg-white px-5 font-semibold text-[#172033] text-sm shadow-[0_1px_2px_rgba(23,32,51,0.04)] hover:bg-[#F5F7FA] focus-visible:ring-[#28A4FE]/40 active:scale-[0.98] sm:flex-none"
-						>
-							{t("vocabulary.deck.practiceAnyway")}
-						</Button>
-					) : (
-						<Button
-							type="button"
-							variant="cobalt"
-							size="lg"
-							onClick={onQuickReview}
-							className="h-11 flex-1 rounded-full tabular-nums shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)] focus-visible:ring-[#28A4FE]/40 sm:flex-none"
-						>
-							{t("vocabulary.deck.reviewCta", { count: sessionCount })}
-						</Button>
-					)}
-
+				<div className="flex max-w-full shrink-0 motion-safe:transition-transform motion-safe:active:scale-[0.98]">
 					<Button
-						size="icon"
-						variant="outline"
-						onClick={onCustomize}
-						aria-label={t("vocabulary.deck.customize")}
-						title={t("vocabulary.deck.customize")}
+						variant="cobalt"
+						size="lg"
+						onClick={() => onStart(items, "mixed")}
+						disabled={empty}
+						className="min-w-0 flex-auto rounded-full rounded-e-none tabular-nums shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)] focus-visible:z-10 motion-safe:active:scale-100 sm:flex-none"
 					>
-						<SlidersHorizontalIcon className="size-4" />
-						<span className="font-medium text-sm sm:hidden">
-							{t("vocabulary.deck.customizeShort")}
-						</span>
+						{caughtUp
+							? t("vocabulary.deck.practiceAgain")
+							: readyCount > VOCABULARY_SESSION_SIZE
+								? t("vocabulary.deck.reviewBatch", {
+										count: VOCABULARY_SESSION_SIZE,
+									})
+								: t("vocabulary.deck.startReview")}
 					</Button>
+					<DropdownMenu modal={false}>
+						<DropdownMenuTrigger asChild>
+							<Button
+								variant="cobalt"
+								size="lg"
+								aria-label={t("vocabulary.deck.mode")}
+								title={t("vocabulary.deck.mode")}
+								disabled={empty}
+								className="w-10 rounded-full rounded-s-none border-white/35 border-s px-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)] focus-visible:z-10 data-[state=open]:bg-cobalt-hover motion-safe:active:scale-100"
+							>
+								<EllipsisIcon variant="filled" className="size-[18px]" />
+							</Button>
+						</DropdownMenuTrigger>
+						<DropdownMenuContent align="end" className="min-w-48">
+							<ModeOptions items={items} onStart={onStart} />
+						</DropdownMenuContent>
+					</DropdownMenu>
 				</div>
 			</div>
 
@@ -260,10 +322,7 @@ export function ReviewDeckSkeleton() {
 						</div>
 					</div>
 				</div>
-				<div className="flex items-center gap-2">
-					<Skeleton className="h-10 w-28 rounded-full" />
-					<Skeleton className="size-10 rounded-xl" />
-				</div>
+				<Skeleton className="h-10 w-full rounded-full sm:w-40" />
 			</div>
 			<Skeleton className="mx-5 mb-4 h-5 rounded-lg" />
 		</Panel>

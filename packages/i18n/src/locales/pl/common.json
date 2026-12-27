@@ -1,103 +1,86 @@
 {
-	"app": {
-		"name": "English.now"
-	},
 	"actions": {
-		"continue": "Kontynuuj",
+		"continue": "Dalej",
 		"back": "Wstecz",
-		"skip": "Pomiń",
-		"save": "Zapisz",
-		"cancel": "Anuluj",
-		"confirm": "Potwierdź",
-		"delete": "Usuń",
 		"edit": "Edytuj",
 		"close": "Zamknij",
 		"getStarted": "Zacznij"
 	},
 	"errors": {
-		"required": "To pole jest wymagane",
 		"generic": "Coś poszło nie tak",
-		"networkError": "Błąd sieci. Spróbuj ponownie."
+		"networkError": "Błąd połączenia. Spróbuj ponownie."
 	},
 	"auth": {
 		"signIn": "Zaloguj się",
-		"signUp": "Zarejestruj się",
+		"signUp": "Załóż konto",
 		"signOut": "Wyloguj się",
-		"forgotPassword": "Zapomniałeś hasła?",
-		"resetPassword": "Zresetuj hasło",
-		"alreadyHaveAccount": "Mam już konto",
-		"createAccountTitle": "Utwórz swoje konto",
+		"forgotPassword": "Nie pamiętasz hasła?",
+		"createAccountTitle": "Załóż konto",
 		"alreadyHaveAccountPrompt": "Masz już konto?",
 		"showPassword": "Pokaż hasło",
 		"hidePassword": "Ukryj hasło",
-		"welcomeBack": "Witamy ponownie",
+		"welcomeBack": "Miło, że wracasz!",
 		"dontHaveAccount": "Nie masz konta?",
-		"continueWithEmail": "Kontynuuj przez e-mail",
-		"continueWithGoogle": "Kontynuuj z Google",
-		"signInWithGoogle": "Zaloguj się przez Google",
-		"continueWithApple": "Kontynuuj z Apple",
-		"or": "Lub",
+		"continueWithEmail": "Użyj adresu e-mail",
+		"continueWithGoogle": "Użyj konta Google",
+		"continueWithApple": "Użyj konta Apple",
+		"or": "lub",
 		"fields": {
 			"name": "Imię",
-			"email": "Email",
+			"email": "Adres e-mail",
 			"password": "Hasło",
-			"confirmPassword": "Potwierdź hasło"
+			"confirmPassword": "Powtórz hasło"
 		},
-		"submitSignUp": "Zarejestruj się",
+		"submitSignUp": "Załóż konto",
 		"submitSignIn": "Zaloguj się",
-		"legal": "Tworząc lub wchodząc na konto, zgadzasz się na <br /><terms>Warunki usługi</terms> i <privacy>Politykę prywatności</privacy>.",
+		"legal": "Zakładając konto lub logując się, akceptujesz <br /><terms>regulamin</terms> i <privacy>politykę prywatności</privacy>.",
 		"toast": {
-			"signUpSuccess": "Rejestracja zakończona sukcesem",
-			"signInSuccess": "Logowanie zakończone sukcesem",
-			"verificationSent": "Email weryfikacyjny wysłany",
-			"passwordResetSent": "Email do resetowania hasła wysłany",
-			"passwordUpdated": "Hasło zaktualizowane pomyślnie"
+			"signUpSuccess": "Konto zostało utworzone",
+			"signInSuccess": "Udało się zalogować",
+			"verificationSent": "Wysłaliśmy e-mail z linkiem do potwierdzenia adresu",
+			"passwordResetSent": "Wysłaliśmy e-mail z linkiem do resetowania hasła",
+			"passwordUpdated": "Hasło zostało zmienione"
 		},
 		"validation": {
 			"nameMin": "Imię musi mieć co najmniej 2 znaki",
-			"invalidEmail": "Nieprawidłowy adres email",
-			"mismatch": "Hasła nie są zgodne",
+			"invalidEmail": "Nieprawidłowy adres e-mail",
+			"mismatch": "Hasła się nie zgadzają",
 			"passwordMin": "Hasło musi mieć co najmniej 8 znaków"
 		},
 		"verify": {
-			"title": "Potwierdź swój email",
-			"sentTo": "Wysłaliśmy link weryfikacyjny na",
-			"resend": "Wyślij ponownie email weryfikacyjny",
-			"sending": "Wysyłanie...",
-			"changeEmail": "Zmień email",
-			"spamHint": "Nie możesz znaleźć emaila? Sprawdź folder spam lub wyślij nowy link.",
-			"logoAlt": "Logo English Now"
+			"title": "Potwierdź adres e-mail",
+			"sentTo": "Link do potwierdzenia adresu e-mail wysłaliśmy na:",
+			"resend": "Wyślij link ponownie",
+			"sending": "Wysyłanie…",
+			"changeEmail": "Zmień adres e-mail",
+			"spamHint": "Nie widzisz wiadomości? Sprawdź folder ze spamem lub poproś o nowy link."
 		},
 		"reset": {
-			"title": "Zresetuj hasło",
-			"description": "Wprowadź nowe hasło i potwierdź je, aby zaktualizować swoje hasło.",
-			"submitting": "Przesyłanie...",
-			"updatePassword": "Zaktualizuj hasło"
+			"title": "Ustaw nowe hasło",
+			"description": "Wpisz nowe hasło i powtórz je.",
+			"updatePassword": "Zapisz nowe hasło"
 		},
 		"forgot": {
-			"title": "Zapomniałeś hasła",
-			"description": "Podaj adres e-mail, aby otrzymać link do resetowania hasła.",
-			"rememberPassword": "Pamiętasz swoje hasło?",
-			"backToLogin": "Powrót do logowania",
-			"submitting": "Przesyłanie...",
-			"sendResetLink": "Zresetuj hasło"
+			"title": "Resetowanie hasła",
+			"description": "Podaj adres e-mail, a wyślemy Ci link do resetowania hasła.",
+			"backToLogin": "Wróć do logowania",
+			"sendResetLink": "Wyślij link do resetowania hasła"
 		}
 	},
 	"nav": {
 		"home": "Strona główna",
-		"practice": "Ćwiczenia",
-		"vocabulary": "Słownictwo",
+		"vocabulary": "Słówka",
 		"lessons": "Lekcje",
+		"b2b": "Dla firm",
 		"settings": "Ustawienia",
 		"pricing": "Cennik",
 		"about": "O nas",
 		"blog": "Blog",
-		"product": "Produkt",
-		"b2b": "Dla biznesu"
+		"product": "O aplikacji"
 	},
 	"notFound": {
 		"title": "Nie znaleziono strony",
-		"description": "Strona, której szukasz, nie została znaleziona. Jeśli problem będzie się powtarzał, <contact>skontaktuj się z nami</contact>.",
+		"description": "Nie możemy znaleźć tej strony. Jeśli problem się powtarza, <contact>skontaktuj się z nami</contact>.",
 		"goBack": "Wróć"
 	}
 }

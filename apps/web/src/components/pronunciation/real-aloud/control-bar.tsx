@@ -1,7 +1,6 @@
 import {
 	AudioLines,
 	CornerDownRight,
-	Loader,
 	Pause,
 	Play,
 	RotateCw,
@@ -20,6 +19,7 @@ import {
 	AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import { LoaderIcon } from "@/components/ui/icons";
 import { Separator } from "@/components/ui/separator";
 import {
 	Tooltip,
@@ -360,7 +360,7 @@ export default function ControlBar(props: ReadAloudControlBarProps) {
 									)}
 								>
 									{isSaving || submitPending ? (
-										<Loader className="size-4 animate-spin" />
+										<LoaderIcon className="size-4" />
 									) : hasRecordingSession ? (
 										<Square className="size-4" fill="currentColor" />
 									) : (
@@ -407,8 +407,13 @@ export default function ControlBar(props: ReadAloudControlBarProps) {
 										</AlertDialogDescription>
 									</AlertDialogHeader>
 									<AlertDialogFooter>
-										<AlertDialogCancel>{t("practice.cancel")}</AlertDialogCancel>
-										<AlertDialogAction onClick={onFinish} disabled={isFinishing}>
+										<AlertDialogCancel>
+											{t("practice.cancel")}
+										</AlertDialogCancel>
+										<AlertDialogAction
+											onClick={onFinish}
+											disabled={isFinishing}
+										>
 											{t("pronunciation.session.controls.finish")}
 										</AlertDialogAction>
 									</AlertDialogFooter>

@@ -89,10 +89,14 @@ t("greeting", { name: "John" }); // "Hello, John!"
 2. Run the auto-translation script:
 
 ```bash
-OPENAI_API_KEY=sk-... pnpm -F @english.now/i18n translate
+cd packages/i18n
+export OPENAI_API_KEY=sk-...
+pnpm translate               # translate new and changed strings
+pnpm translate uk pl         # only these languages
+pnpm translate uk --force    # retranslate everything, replacing hand edits
 ```
 
-This will automatically translate missing keys to all target languages using GPT-4o.
+The script also refreshes a translation when its English text has changed, and removes keys that no longer exist in English. It knows what changed from the hashes in `translated-from/`, so commit those files together with the translations. The model is set at the top of `scripts/translate.ts`.
 
 ## File Structure
 

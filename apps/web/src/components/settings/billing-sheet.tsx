@@ -1,12 +1,13 @@
 import { env } from "@english.now/env/client";
 import { useTranslation } from "@english.now/i18n";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowUpRight, Loader2, Zap } from "lucide-react";
+import { ArrowUpRight, Zap } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { ProgressBar } from "@/components/dashboard/home/shared";
 import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
 import { Button } from "@/components/ui/button";
+import { LoaderIcon } from "@/components/ui/icons";
 import { useCapabilities } from "@/hooks/use-capabilities";
 import { cn } from "@/lib/utils";
 import { useTRPC } from "@/utils/trpc";
@@ -121,7 +122,7 @@ export function PlanSheet({
 		>
 			{isLoading ? (
 				<div className="flex items-center justify-center py-8">
-					<Loader2 className="size-5 animate-spin text-[#8892A4]" />
+					<LoaderIcon className="size-5 text-[#8892A4]" />
 				</div>
 			) : (
 				<div className="space-y-4 py-1">
@@ -211,9 +212,7 @@ export function PlanSheet({
 								disabled={isOpeningPortal}
 								className="h-10 w-full rounded-xl border-[rgba(23,32,51,0.1)] text-sm"
 							>
-								{isOpeningPortal ? (
-									<Loader2 className="size-4 animate-spin" />
-								) : null}
+								{isOpeningPortal ? <LoaderIcon className="size-4" /> : null}
 								<span>
 									{isOpeningPortal
 										? t("settings.billingSection.customerPortalLoading")
@@ -269,7 +268,7 @@ export function UsageSheet({
 		>
 			{isLoading ? (
 				<div className="flex items-center justify-center gap-2 py-8 text-[#5B6478] text-sm">
-					<Loader2 className="size-4 animate-spin" />
+					<LoaderIcon className="size-4" />
 					{t("settings.billingSection.usage.loading")}
 				</div>
 			) : !limits ? (

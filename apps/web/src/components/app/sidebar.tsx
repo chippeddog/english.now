@@ -1,6 +1,5 @@
 import {
 	changeLanguage,
-	getCurrentLanguage,
 	languageNames,
 	type SupportedLanguage,
 	supportedLanguages,
@@ -14,7 +13,7 @@ import {
 	useNavigate,
 } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import { type ReactNode, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { FeedbackDialog } from "@/components/app/feedback-dialog";
 import Streak from "@/components/app/navbar/streak";
 import { useUpgradeDialog } from "@/components/dashboard/upgrade-dialog";
@@ -25,6 +24,7 @@ import {
 	DrawerContent,
 	DrawerDescription,
 	DrawerTitle,
+	DrawerTrigger,
 } from "@/components/ui/drawer";
 import {
 	DropdownMenu,
@@ -90,7 +90,7 @@ const LIQUID_GLASS_TAB_LENS = {
 } as const;
 
 const SHEET_ROW_CLASS =
-	"flex min-h-12 w-full touch-manipulation items-center gap-3 px-4 text-left text-[#172033] text-[15px] transition-colors [-webkit-tap-highlight-color:transparent] active:bg-[#F5F7FA]";
+	"flex min-h-14 w-full cursor-pointer touch-manipulation items-center gap-3 rounded-xl px-2 py-2 text-start font-medium text-[0.9375rem] outline-none transition-colors [-webkit-tap-highlight-color:transparent] hover:bg-mist focus-visible:ring-2 focus-visible:ring-signal has-focus-visible:ring-2 has-focus-visible:ring-signal active:bg-track motion-reduce:transition-none";
 
 const PROFILE_MENU_ITEM_CLASS =
 	"h-9 cursor-pointer gap-2.5 rounded-xl px-2.5 text-[#172033] text-sm focus:bg-[#F5F7FA] focus:text-[#172033]";
@@ -162,7 +162,7 @@ function useStreakData() {
 function useLanguage() {
 	const { i18n } = useTranslation();
 	const [language, setLanguage] = useState<SupportedLanguage>(
-		getCurrentLanguage(),
+		i18n.language as SupportedLanguage,
 	);
 
 	useEffect(() => {
@@ -302,7 +302,7 @@ function DailyGoalStat({
 				<button
 					type="button"
 					aria-label={t("home.dailyGoal", { count: dailyGoal })}
-					className="flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-sm outline-none transition-colors hover:bg-[#F5F7FA] focus-visible:ring-[#28A4FE]/35 focus-visible:ring-[2px] data-[state=open]:bg-[#F5F7FA]"
+					className="flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-sm outline-none transition-colors hover:bg-[#F5F7FA] focus-visible:ring-2 focus-visible:ring-[#28A4FE]/35 data-[state=open]:bg-[#F5F7FA]"
 				>
 					<CommitmentRing progress={isLoading ? 0 : progress} />
 					<span
@@ -627,100 +627,108 @@ export function AppSidebar() {
 	);
 }
 
-function SheetGroup({ children }: { children: ReactNode }) {
+function SheetIcon({ icon: Icon }: { icon: AppIcon }) {
 	return (
-		<div className="divide-y divide-[rgba(23,32,51,0.06)] overflow-hidden rounded-2xl bg-white shadow-[0_0_0_1px_rgba(23,32,51,0.06)]">
-			{children}
-		</div>
+		<span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-mist text-slate-ink">
+			<Icon className="size-5" />
+		</span>
 	);
 }
 
 function SheetRow({
-	icon: Icon,
+	icon,
 	label,
 	onClick,
-	destructive = false,
 }: {
 	icon: AppIcon;
 	label: string;
 	onClick: () => void;
-	destructive?: boolean;
 }) {
 	return (
-		<button
-			type="button"
-			onClick={onClick}
-			className={cn(SHEET_ROW_CLASS, destructive && "text-red-600")}
-		>
-			<Icon
-				className={cn(
-					"size-[18px] shrink-0",
-					destructive ? "text-red-600" : "text-[#5B6478]",
-				)}
-			/>
+		<button type="button" onClick={onClick} className={SHEET_ROW_CLASS}>
+			<SheetIcon icon={icon} />
 			<span className="flex-1">{label}</span>
-			{destructive ? null : (
-				<ChevronRightIcon className="size-4 shrink-0 text-[#5B6478]/50" />
-			)}
+			<ChevronRightIcon className="size-5 text-slate-ink/70 rtl:rotate-180" />
 		</button>
 	);
 }
 
-function AccountSheet({
-	open,
-	onOpenChange,
-}: {
-	open: boolean;
-	onOpenChange: (open: boolean) => void;
-}) {
+function AccountSheet() {
 	const { t } = useTranslation("app");
 	const navigate = useNavigate();
-	const { session, isPro, isProfilePending } = useAccount();
+	const { session, isPending, profile, isPro } = useAccount();
 	const [language, selectLanguage] = useLanguage();
 	const { openDialog } = useUpgradeDialog();
 	const signOut = useSignOut();
+	const [open, setOpen] = useState(false);
 	const [feedbackOpen, setFeedbackOpen] = useState(false);
 
 	const closeThen = (action: () => void) => {
-		onOpenChange(false);
+		setOpen(false);
 		action();
 	};
 
 	return (
 		<>
-			<Drawer open={open} onOpenChange={onOpenChange}>
-				<DrawerContent className="bg-neutral-50 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+			<Drawer open={open} onOpenChange={setOpen} autoFocus>
+				<DrawerTrigger
+					aria-label={t("nav.menu")}
+					className="flex size-11 cursor-pointer touch-manipulation items-center justify-center rounded-full outline-none [-webkit-tap-highlight-color:transparent] focus-visible:ring-2 focus-visible:ring-signal active:opacity-70"
+				>
+					{isPending || !session ? (
+						<Skeleton className="size-8 rounded-full" />
+					) : (
+						<UserAvatar name={session.user.name} image={session.user.image} />
+					)}
+				</DrawerTrigger>
+				<DrawerContent className="mx-auto w-full max-w-lg bg-white pb-[env(safe-area-inset-bottom)]">
 					<DrawerTitle className="sr-only">{t("nav.more")}</DrawerTitle>
 					<DrawerDescription className="sr-only">
 						{session?.user.email}
 					</DrawerDescription>
-					<div className="flex flex-col gap-4 overflow-y-auto overscroll-contain px-4 pt-4">
+					<div className="overflow-y-auto overscroll-contain px-3 py-4">
 						{session ? (
-							<div className="flex items-center gap-3 px-1">
+							<div className="flex items-center gap-3 px-2 pb-5">
 								<UserAvatar
 									name={session.user.name}
 									image={session.user.image}
-									className="size-12 text-sm"
+									className="size-12 text-sm ring-1 ring-rule"
 								/>
 								<div className="min-w-0 flex-1">
-									<div className="truncate font-semibold">
-										{session.user.name}
+									<div className="flex items-center gap-2">
+										<span className="truncate font-semibold text-lg leading-6 tracking-tight">
+											{session.user.name}
+										</span>
+										{profile && (
+											<span
+												className={cn(
+													"inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 font-semibold text-xs",
+													isPro
+														? "bg-ice text-cobalt"
+														: "bg-mist text-slate-ink",
+												)}
+											>
+												{isPro
+													? t("settings.billingSection.pro")
+													: t("settings.billingSection.free")}
+											</span>
+										)}
 									</div>
-									<div className="truncate text-[#5B6478] text-sm">
-										{session.user.email}
+									<div className="mt-0.5 truncate text-slate-ink text-sm">
+										<bdi>{session.user.email}</bdi>
 									</div>
 								</div>
-								<span className="rounded-md border border-[rgba(23,32,51,0.14)] px-1.5 py-0.5 font-medium text-[#5B6478] text-[11px] leading-none">
-									{isPro ? "Pro" : "Free"}
-								</span>
 							</div>
 						) : null}
 
-						{!isProfilePending && !isPro ? (
-							<UpgradeCard onUpgrade={() => closeThen(openDialog)} />
+						{profile && !isPro ? (
+							<div className="px-2 pb-4">
+								<UpgradeCard onUpgrade={() => closeThen(openDialog)} />
+							</div>
 						) : null}
 
-						<SheetGroup>
+						<div className="mx-2 h-px bg-rule" />
+						<div className="py-2">
 							<SheetRow
 								icon={SettingsIcon}
 								label={t("nav.settings")}
@@ -728,19 +736,19 @@ function AccountSheet({
 							/>
 
 							<label className={cn(SHEET_ROW_CLASS, "relative")}>
-								<LanguagesIcon className="size-[18px] shrink-0 text-[#5B6478]" />
+								<SheetIcon icon={LanguagesIcon} />
 								<span className="flex-1">{t("nav.language")}</span>
-								<span className="text-[#5B6478] text-sm">
+								<span className="flex items-center gap-1 font-normal text-slate-ink text-sm">
 									{languageNames[language]}
+									<ChevronsUpDownIcon className="size-5 text-slate-ink/70" />
 								</span>
-								<ChevronsUpDownIcon className="size-4 shrink-0 text-[#5B6478]/50" />
 								<select
 									value={language}
 									onChange={(event) =>
 										selectLanguage(event.target.value as SupportedLanguage)
 									}
 									aria-label={t("nav.language")}
-									className="absolute inset-0 cursor-pointer appearance-none text-base opacity-0"
+									className="absolute inset-0 size-full cursor-pointer appearance-none text-base opacity-0"
 								>
 									{supportedLanguages.map((code) => (
 										<option key={code} value={code}>
@@ -749,24 +757,22 @@ function AccountSheet({
 									))}
 								</select>
 							</label>
-						</SheetGroup>
-
-						<SheetGroup>
 							<SheetRow
 								icon={MessagePlusIcon}
 								label={t("nav.feedback")}
 								onClick={() => closeThen(() => setFeedbackOpen(true))}
 							/>
-						</SheetGroup>
-
-						<SheetGroup>
-							<SheetRow
-								icon={LogOutIcon}
-								label={t("nav.signOut")}
-								onClick={signOut}
-								destructive
-							/>
-						</SheetGroup>
+						</div>
+						<div className="mx-2 mb-2 h-px bg-rule" />
+						<Button
+							variant="ghost"
+							size="xl"
+							onClick={signOut}
+							className="w-full text-destructive hover:bg-destructive/5"
+						>
+							<LogOutIcon className="rtl:-scale-x-100 size-5" />
+							{t("nav.signOut")}
+						</Button>
 					</div>
 				</DrawerContent>
 			</Drawer>
@@ -776,13 +782,10 @@ function AccountSheet({
 }
 
 export function AppMobileNav() {
-	const { t } = useTranslation("app");
 	const navItems = useNavItems();
 	const streak = useStreakData();
 	const location = useLocation();
 	const reduceMotion = useReducedMotion();
-	const { session, isPending } = useAccount();
-	const [sheetOpen, setSheetOpen] = useState(false);
 
 	const activeTabKey =
 		navItems.find(
@@ -802,21 +805,7 @@ export function AppMobileNav() {
 					<Logo link="/dashboard" />
 					<div className="flex items-center gap-1">
 						<Streak {...streak} />
-						<button
-							type="button"
-							aria-label={t("nav.menu")}
-							onClick={() => setSheetOpen(true)}
-							className="flex size-11 touch-manipulation items-center justify-center rounded-full [-webkit-tap-highlight-color:transparent] active:opacity-70"
-						>
-							{isPending || !session ? (
-								<Skeleton className="size-8 rounded-full" />
-							) : (
-								<UserAvatar
-									name={session.user.name}
-									image={session.user.image}
-								/>
-							)}
-						</button>
+						<AccountSheet />
 					</div>
 				</div>
 			</header>
@@ -874,8 +863,6 @@ export function AppMobileNav() {
 					</div>
 				</div>
 			</nav>
-
-			<AccountSheet open={sheetOpen} onOpenChange={setSheetOpen} />
 		</>
 	);
 }

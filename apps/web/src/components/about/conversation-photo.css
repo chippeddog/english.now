@@ -1,0 +1,106 @@
+.about-question::before,
+.about-reply {
+	box-shadow: 0 8px 24px rgb(23 32 51 / 14%);
+}
+
+/* Keep the text at its final size while the bubble opens. */
+.about-question::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background-color: white;
+}
+
+.about-typing {
+	opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+	.about-chat[data-ready="false"] {
+		visibility: hidden;
+	}
+
+	.about-chat[data-ready="true"] {
+		--arrive: about-arrive 480ms cubic-bezier(0.22, 1, 0.36, 1);
+		--reply-delay: 1850ms;
+
+		& img {
+			animation: var(--arrive) backwards;
+		}
+
+		& .about-question {
+			animation: var(--arrive) 100ms backwards;
+		}
+
+		& .about-typing {
+			animation: about-typing 140ms ease-in 835ms backwards;
+		}
+
+		& .about-typing span {
+			animation: about-dot 460ms ease-in-out 2;
+		}
+
+		& .about-question::before {
+			animation: about-expand 420ms cubic-bezier(0.22, 1, 0.36, 1) 780ms
+				backwards;
+		}
+
+		& .about-prompt {
+			animation: var(--arrive) 935ms backwards;
+		}
+
+		& .about-reply {
+			animation: var(--arrive) var(--reply-delay) backwards;
+		}
+
+		& .about-reply::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(
+				110deg,
+				transparent 30%,
+				rgb(255 255 255 / 30%),
+				transparent 70%
+			);
+			mask-image: linear-gradient(white, transparent 32% 68%, white);
+			animation: about-sheen 900ms ease-in-out var(--reply-delay) both;
+		}
+	}
+}
+
+@keyframes about-arrive {
+	from {
+		opacity: 0;
+		transform: translateY(8px) scale(0.92);
+	}
+}
+
+@keyframes about-typing {
+	from {
+		opacity: 1;
+	}
+}
+
+@keyframes about-dot {
+	45% {
+		opacity: 1;
+		transform: translateY(-0.22em);
+	}
+}
+
+@keyframes about-expand {
+	from {
+		inset-inline-end: calc(100% - 3.5em);
+	}
+}
+
+@keyframes about-sheen {
+	from {
+		transform: translateX(-100%);
+	}
+	to {
+		transform: translateX(100%);
+	}
+}

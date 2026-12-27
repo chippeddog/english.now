@@ -1,4 +1,5 @@
 import { useTranslation } from "@english.now/i18n";
+import { Section, SectionHeader } from "@/components/section";
 import {
 	Accordion,
 	AccordionContent,
@@ -19,26 +20,22 @@ export default function FAQ() {
 	const { t } = useTranslation("home");
 
 	return (
-		<div className="group mx-auto my-16 md:my-32">
-			<div className="flex flex-col gap-4 md:flex-row">
-				<div className="md:w-1/4">
-					<div className="mb-10 text-center md:mb-14">
-						<h2 className="mb-4 text-center font-bold font-geist-serif text-4xl tracking-tight md:text-left md:text-5xl">
-							{t("faq.title")}
-						</h2>
-						<div className="flex flex-col gap-0 text-center md:gap-3 md:text-left">
-							<p className="text-balance text-muted-foreground text-sm md:mx-auto md:max-w-boundary-sm md:text-lg">
-								{t("faq.subtitle")}
-							</p>
-							<a
-								href="mailto:support@english.now"
-								className="text-blue-700 text-sm underline transition-all duration-300 hover:text-blue-700/80 md:text-base"
-							>
-								{t("faq.contact")}
-							</a>
-						</div>
-					</div>
-				</div>
+		<Section>
+			<div className="flex flex-col md:flex-row md:gap-4">
+				<SectionHeader
+					align="stacked"
+					title={t("faq.title")}
+					description={t("faq.subtitle")}
+					action={
+						<a
+							href="mailto:support@english.now"
+							className="text-blue-700 underline transition-colors hover:text-blue-700/80"
+						>
+							{t("faq.contact")}
+						</a>
+					}
+					className="content-start md:mb-0 md:w-1/4"
+				/>
 				<div className="md:w-3/4">
 					<div>
 						<Accordion type="single" collapsible className="w-full">
@@ -62,6 +59,6 @@ export default function FAQ() {
 					</div>
 				</div>
 			</div>
-		</div>
+		</Section>
 	);
 }

@@ -155,9 +155,7 @@ export function DemoRequestForm({ className }: { className?: string }) {
 					<span className="flex size-10 items-center justify-center rounded-md bg-now-gradient text-now-deep">
 						<CheckCircle2 className="size-5" />
 					</span>
-					<h2 className="mt-5 font-semibold text-[#172033] text-[1.3125rem] leading-[1.3] tracking-[-0.012em]">
-						Contact Sales
-					</h2>
+					<h2 className="title-block mt-5 text-ink">Contact Sales</h2>
 					<p className="mt-2 text-[#5B6478] leading-[1.6]">
 						We'll email{" "}
 						<span className="font-medium text-[#172033]">{submittedEmail}</span>{" "}
@@ -182,10 +180,7 @@ export function DemoRequestForm({ className }: { className?: string }) {
 					}}
 					aria-labelledby={`${formId}-title`}
 				>
-					<h2
-						id={`${formId}-title`}
-						className="font-semibold text-[1.3125rem] leading-[1.3] tracking-[-0.012em]"
-					>
+					<h2 id={`${formId}-title`} className="title-block">
 						Request a demo
 					</h2>
 

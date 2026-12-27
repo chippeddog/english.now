@@ -107,6 +107,7 @@ export async function synthesizeTutorSpeech(
 export async function transcribeAudio(
 	audio: Buffer,
 	mimeType: string,
+	options: { language?: string; model?: string; signal?: AbortSignal } = {},
 ): Promise<string> {
 	const extension = mimeType.split("/")[1]?.split(";")[0] ?? "webm";
 	const form = new FormData();
@@ -115,7 +116,8 @@ export async function transcribeAudio(
 		new Blob([new Uint8Array(audio)], { type: mimeType }),
 		`audio.${extension === "mpeg" ? "mp3" : extension}`,
 	);
-	form.append("model", OPENAI_TRANSCRIBE_MODEL);
+	form.append("model", options.model ?? OPENAI_TRANSCRIBE_MODEL);
+	if (options.language) form.append("language", options.language);
 
 	const response = await fetch(
 		"https://api.openai.com/v1/audio/transcriptions",
@@ -123,6 +125,7 @@ export async function transcribeAudio(
 			method: "POST",
 			headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}` },
 			body: form,
+			signal: options.signal,
 		},
 	);
 

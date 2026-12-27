@@ -1,3 +1,4 @@
+import { VOCABULARY_SESSION_SIZE } from "@english.now/api/services/vocabulary-practice";
 import { useTranslation } from "@english.now/i18n";
 import {
 	useIsMutating,
@@ -9,6 +10,7 @@ import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { CefrBadge, RULE } from "@/components/dashboard/home/shared";
 import { LEVELS } from "@/components/onboarding/onboarding-data";
+import { cefrBadgeClass } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -186,12 +188,13 @@ export default function VocabularyExplore({ items, onPractice }: ExploreProps) {
 					{SET_LEVELS.map((code) => (
 						<Button
 							key={code}
-							variant={level === code ? "default" : "outline"}
+							variant="ghost"
 							aria-pressed={level === code}
 							onClick={() => setSelection(code)}
 							className={cn(
-								"min-h-10 rounded-[10px] px-1 tabular-nums sm:w-12",
-								level !== code && "text-[#5B6478]",
+								cefrBadgeClass(code),
+								"min-h-10 rounded-xl px-1 hover:bg-current/5 aria-pressed:ring-2 aria-pressed:ring-current/75 sm:w-12",
+								"focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:ring-0",
 							)}
 						>
 							{code}
@@ -328,6 +331,10 @@ function SetCards({ cards, save, onPractice }: SetProps) {
 	const audio = useVocabularyAudio();
 	const missing = cards.filter(({ item }) => !item);
 	const saved = cards.flatMap(({ item }) => (item ? [item] : []));
+	const practiceCount = Math.min(
+		saved.filter((item) => item.isDue).length || saved.length,
+		VOCABULARY_SESSION_SIZE,
+	);
 	return (
 		<>
 			<div className="min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-5">
@@ -366,7 +373,7 @@ function SetCards({ cards, save, onPractice }: SetProps) {
 								onClick={() => onPractice(saved)}
 							>
 								<LayersIcon />
-								{t("vocabulary.explore.practice", { count: saved.length })}
+								{t("vocabulary.explore.practice", { count: practiceCount })}
 							</Button>
 						</DialogClose>
 					)}

@@ -3,15 +3,12 @@
 		"title": "The last English learning app<br/> you will ever need.",
 		"subtitle": "AI-powered English learning app that helps you learn faster and easier through personalized lessons, real conversations, and instant feedback.",
 		"getStarted": "Get Started",
-		"watchDemo": "Watch Demo",
-		"learners": "{{count}}+ learners",
 		"noCard": "No card required"
 	},
 	"features": {
 		"title": "English learning is broken.",
 		"titleLine2": "We are here to fix it for you",
 		"subtitle": "Lessons, conversations, feedback, and review in one place. What you learn turns into something you say.",
-		"learnMore": "Want to know more about our features?",
 		"learnMoreLink": "Learn more",
 		"items": {
 			"speaking": "Practice conversation",
@@ -66,13 +63,11 @@
 		}
 	},
 	"socialProof": {
-		"title": "Loved by learners in {{countries}} countries.",
-		"subtitle": "Average rating from {{reviews}} learners"
+		"title": "Loved by learners in {{countries}} countries."
 	},
 	"compare": {
 		"title": "Private-tutor in your pocket for 50x cheaper than a real one",
 		"subtitle": "High-quality learning doesn't have to be costly. No more waiting for a lesson.",
-		"subtitleLine2": "No more waiting for a lesson.",
 		"realTutors": "Real Tutors",
 		"comparisons": {
 			"costPerMonth": "Cost per month (USD)",
@@ -90,36 +85,28 @@
 		"notIncluded": "Not included"
 	},
 	"letter": {
-		"title": "The story behind English.now",
-		"subtitle": "I depend on English Now every day too, and I'm obsessed with making it the best English learning app out there.",
+		"title": "About",
 		"readMore": "Read more",
 		"greeting": "Hi, I'm Dmytro.",
-		"paragraph1": "I grew up in Ukraine where learning English felt like an impossible mountain to climb. Traditional classes were boring, textbooks were outdated, and apps felt more like games than real learning tools.",
-		"thatsWhenItHitMe": "That's when it hit me:",
-		"highlight1": "the best way to learn a language is by actually using it.",
-		"paragraph2": "Not by memorizing vocabulary lists or completing gamified lessons that give you points but don't prepare you for real-world conversations.",
-		"paragraph3": "English.now is my answer to everything that frustrated me about language learning. It's built on a simple belief:",
-		"highlight2": "AI can be that patient friend.",
-		"paragraph4": "It never judges your mistakes, it's available 24/7, and it adapts to exactly where you are in your learning journey.",
-		"isItCompletely": "It is completely",
-		"freeToStart": "free to start",
-		"freeNote": ", and I'm committed to keeping it that way.",
-		"signOff": "Thank you for using English Now.",
+		"intro": "I grew up in Ukraine. When I was learning English, I understood a lot more than I could say.",
+		"experience": "It’s a strange feeling to have a whole story in your head and hear yourself give a two-word answer.",
+		"motivation": "I wanted to sound like myself in English.",
+		"practice": "That’s why I built English Now. You can take your time telling that story to an AI tutor. It asks questions about what you’ve said, and if you get stuck, you can ask for help in your own language.",
+		"review": "Afterward, you can go back to the sentence that gave you trouble, hear a more natural way to say it, and try again.",
+		"closing": "I hope one day you’ll be halfway through a story before you realize you’re telling it in English.",
+		"signOff": "Warmly,",
 		"founder": "Dmytro Tihunov",
-		"founderTitle": "Founder, English Now"
+		"postscript": "P.S. You can <start>try English Now for free</start>."
 	},
 	"pricing": {
 		"title": "Pricing",
 		"subtitle": "Choose the plan that's right for you.",
 		"pageTitle": "Pricing",
 		"pageSubtitle": "All plans include access to our AI-powered learning tools.",
-		"save20": "Save 20%",
-		"mostPopular": "Most Popular",
 		"whatsIncluded": "What's included",
 		"startTrial": "Start 7-day trial",
 		"getStarted": "Get started",
 		"contactSales": "Contact sales",
-		"learnMoreBusiness": "Learn more about Business",
 		"billing": {
 			"label": "Billing period",
 			"monthly": "Monthly",
@@ -136,11 +123,6 @@
 			"monthly": "Billed monthly",
 			"yearly": "{{price}} billed yearly",
 			"custom": "Tailored to your team's size and needs"
-		},
-		"duration": {
-			"forever": "forever",
-			"month": "month",
-			"year": "year"
 		},
 		"faqSection": {
 			"title": "FAQs",

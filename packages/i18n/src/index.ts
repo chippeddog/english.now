@@ -1,6 +1,11 @@
-import i18n from "i18next";
+import i18n, { type i18n as I18n, type InitOptions } from "i18next";
 import resourcesToBackend from "i18next-resources-to-backend";
-import { initReactI18next, Trans, useTranslation } from "react-i18next";
+import {
+	I18nextProvider,
+	initReactI18next,
+	Trans,
+	useTranslation,
+} from "react-i18next";
 
 // Only English is eagerly loaded (for instant fallback and TypeScript type inference).
 // All other languages are lazy-loaded on demand via i18next-resources-to-backend.
@@ -56,16 +61,50 @@ const rtlLanguages: ReadonlySet<SupportedLanguage> = new Set(["ar"]);
 
 /**
  * Check if a language uses right-to-left text direction.
- *
- * @param lng - Language code to check (defaults to the current language)
  */
-export function isRTL(lng?: SupportedLanguage): boolean {
-	return rtlLanguages.has(lng ?? getCurrentLanguage());
+export function isRTL(lng: SupportedLanguage): boolean {
+	return rtlLanguages.has(lng);
+}
+
+// English is bundled for instant availability; other languages are lazy-loaded.
+function lazyLocales() {
+	return resourcesToBackend(
+		(language: string, namespace: string) =>
+			import(`./locales/${language}/${namespace}.json`),
+	);
+}
+
+function getInitOptions(lng: SupportedLanguage): InitOptions {
+	return {
+		lng,
+		fallbackLng,
+		defaultNS,
+		ns: [...namespaces],
+		partialBundledLanguages: true,
+		resources: { en },
+		interpolation: {
+			escapeValue: false, // React already escapes values
+		},
+		react: {
+			useSuspense: false,
+		},
+	};
 }
 
 /**
- * Initialize i18next with the provided configuration.
- * Call this once at the root of your application.
+ * Create a separate i18next instance for one server request. Requests overlap
+ * on the server, so sharing the global instance would render one visitor's page
+ * in another visitor's language.
+ */
+export async function createI18n(lng: SupportedLanguage): Promise<I18n> {
+	const instance = i18n.createInstance();
+	await instance.use(lazyLocales()).init(getInitOptions(lng));
+	return instance;
+}
+
+/**
+ * Initialize the global i18next instance. Browser only: on the server use
+ * `createI18n` instead.
  *
  * @param lng - Initial language to use (defaults to "en")
  */
@@ -79,33 +118,7 @@ export async function initI18n(lng: SupportedLanguage = "en") {
 		return i18n;
 	}
 
-	await i18n
-		.use(initReactI18next)
-		.use(
-			resourcesToBackend(
-				(language: string, namespace: string) =>
-					import(`./locales/${language}/${namespace}.json`),
-			),
-		)
-		.init({
-			lng,
-			fallbackLng,
-			defaultNS,
-			ns: [...namespaces],
-			// English is bundled for instant availability; other languages are lazy-loaded.
-			partialBundledLanguages: true,
-			resources: { en },
-			// By default i18next resolves init on the next tick (initImmediate: true),
-			// which causes a flash of raw keys on first render. Setting this to false
-			// makes init resolve synchronously when resources are already bundled.
-			// initImmediate: false,
-			interpolation: {
-				escapeValue: false, // React already escapes values
-			},
-			react: {
-				useSuspense: false,
-			},
-		});
+	await i18n.use(initReactI18next).use(lazyLocales()).init(getInitOptions(lng));
 
 	return i18n;
 }
@@ -134,13 +147,6 @@ export function changeLanguage(lng: SupportedLanguage) {
 }
 
 /**
- * Get the current language.
- */
-export function getCurrentLanguage(): SupportedLanguage {
-	return (i18n.language as SupportedLanguage) || fallbackLng;
-}
-
-/**
  * Check if a language is supported.
  */
 export function isLanguageSupported(lng: string): lng is SupportedLanguage {
@@ -149,15 +155,37 @@ export function isLanguageSupported(lng: string): lng is SupportedLanguage {
 
 /**
  * Get browser's preferred language if supported, otherwise return fallback.
- * Iterates through all browser-preferred languages and handles regional
- * variants (e.g. "pt-BR" -> "pt", "zh-TW" -> "zh").
  */
 export function getPreferredLanguage(): SupportedLanguage {
-	if (typeof navigator === "undefined") {
-		return fallbackLng;
-	}
+	return matchLanguage(
+		typeof navigator === "undefined" ? [] : navigator.languages,
+	);
+}
 
-	for (const lang of navigator.languages) {
+/**
+ * Pick the preferred language from an HTTP Accept-Language header,
+ * e.g. "pt-BR,pt;q=0.9,en;q=0.8" -> "pt".
+ */
+export function parseAcceptLanguage(header = ""): SupportedLanguage {
+	const ranges = header.split(",").map((range) => {
+		const [tag = "", ...params] = range.trim().split(";");
+		const quality = params.find((param) => param.trim().startsWith("q="));
+		return { tag, quality: quality ? Number(quality.trim().slice(2)) : 1 };
+	});
+	return matchLanguage(
+		ranges
+			.filter(({ quality }) => quality > 0)
+			.sort((a, b) => b.quality - a.quality)
+			.map(({ tag }) => tag),
+	);
+}
+
+/**
+ * Return the first supported language, most preferred first. Handles regional
+ * variants (e.g. "pt-BR" -> "pt", "zh-TW" -> "zh").
+ */
+function matchLanguage(languages: readonly string[]): SupportedLanguage {
+	for (const lang of languages) {
 		// Try exact match first (e.g., "en")
 		if (isLanguageSupported(lang)) return lang;
 		// Try base language (e.g., "pt-BR" -> "pt")
@@ -169,7 +197,7 @@ export function getPreferredLanguage(): SupportedLanguage {
 }
 
 // Re-export hooks and components from react-i18next
-export { useTranslation, Trans };
+export { I18nextProvider, useTranslation, Trans };
 
 // Export i18n instance for advanced usage
 export { i18n };

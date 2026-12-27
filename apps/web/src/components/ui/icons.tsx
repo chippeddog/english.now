@@ -773,9 +773,28 @@ export const EyeIcon = createIcon(
 	),
 );
 
-export const LoaderIcon = createIcon("LoaderIcon", () => (
-	<path d="M12 3A9 9 0 1 1 3.6 15.3" />
+const BaseLoaderIcon = createIcon("LoaderIcon", () => (
+	<>
+		<path
+			d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+			strokeOpacity={0.3}
+		/>
+		<path
+			d="M20.9451 13C20.4839 17.1716 17.1716 20.4839 13 20.9451"
+			strokeLinecap="round"
+		/>
+	</>
 ));
+
+export function LoaderIcon({ className, ...props }: IconProps) {
+	return (
+		<BaseLoaderIcon
+			className={cn("motion-safe:animate-spin", className)}
+			{...props}
+		/>
+	);
+}
+LoaderIcon.displayName = "LoaderIcon";
 
 /* -------------------------------------------------------------------------- */
 /* Communication & Audio                                                      */

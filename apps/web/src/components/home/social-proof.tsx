@@ -1,6 +1,7 @@
 import { useTranslation } from "@english.now/i18n";
 import { Star } from "lucide-react";
 import type { CSSProperties } from "react";
+import { Section, SectionHeader } from "@/components/section";
 import { cn } from "@/lib/utils";
 
 type Cefr = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
@@ -254,17 +255,17 @@ export function SocialProof() {
 	const { t } = useTranslation("home");
 
 	return (
-		<section className="relative mx-[calc(50%-50vw)] mt-20 border-[rgba(23,32,51,0.06)] py-16 md:mt-28 md:py-24">
-			<div className="mx-auto grid max-w-6xl gap-6 px-4 md:items-end md:gap-12">
-				<h2 className="text-balance text-center font-geist-serif font-normal text-[#172033] text-[clamp(2.25rem,4.6vw,3.5rem)] leading-[1.05] tracking-[-0.035em]">
-					{t("socialProof.title", { countries: RATING.countries })}
-				</h2>
-			</div>
+		<Section className="mx-[calc(50%-50vw)]">
+			<SectionHeader
+				align="center"
+				title={t("socialProof.title", { countries: RATING.countries })}
+				className="mx-4"
+			/>
 
-			<div className="mask-[linear-gradient(90deg,transparent,black_7%,black_93%,transparent)] mt-10 flex flex-col gap-4 md:mt-14">
+			<div className="mask-[linear-gradient(90deg,transparent,black_7%,black_93%,transparent)] flex flex-col gap-4">
 				<MarqueeRow items={ROWS[0]} duration="80s" />
 				<MarqueeRow items={ROWS[1]} duration="90s" reverse />
 			</div>
-		</section>
+		</Section>
 	);
 }

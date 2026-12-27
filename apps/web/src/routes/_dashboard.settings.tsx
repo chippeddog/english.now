@@ -1,6 +1,5 @@
 import {
 	changeLanguage,
-	getCurrentLanguage,
 	languageNames,
 	type SupportedLanguage,
 	supportedLanguages,
@@ -8,7 +7,6 @@ import {
 } from "@english.now/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Loader2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { FeedbackDialog } from "@/components/app/feedback-dialog";
@@ -33,6 +31,7 @@ import { StudyPlanRows } from "@/components/settings/study-plan-rows";
 import { TutorPreference } from "@/components/settings/tutor-preference";
 import { useUpdateProfile } from "@/components/settings/use-update-profile";
 import { Button } from "@/components/ui/button";
+import { LoaderIcon } from "@/components/ui/icons";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useCapabilities } from "@/hooks/use-capabilities";
 import { authClient } from "@/lib/auth-client";
@@ -103,7 +102,7 @@ function RouteComponent() {
 	const [isSigningOut, setIsSigningOut] = useState(false);
 	const [detectedTimezone, setDetectedTimezone] = useState("UTC");
 	const [uiLanguage, setUiLanguage] = useState<SupportedLanguage>(
-		getCurrentLanguage(),
+		i18n.language as SupportedLanguage,
 	);
 
 	useEffect(() => {
@@ -441,7 +440,7 @@ function RouteComponent() {
 						disabled={isSigningOut}
 						className="cursor-pointer rounded-[10px] border-[rgba(23,32,51,0.14)]"
 					>
-						{isSigningOut && <Loader2 className="size-4 animate-spin" />}
+						{isSigningOut && <LoaderIcon className="size-4" />}
 						{t("common:auth.signOut")}
 					</Button>
 				</div>

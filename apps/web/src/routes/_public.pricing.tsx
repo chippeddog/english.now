@@ -7,6 +7,7 @@ import {
 	usePlanCheckout,
 	usePlanPricing,
 } from "@/components/pricing/plan-cards";
+import { Section, SectionHeader } from "@/components/section";
 import {
 	Accordion,
 	AccordionContent,
@@ -55,22 +56,20 @@ function PricingPage() {
 
 	return (
 		<div className="relative">
-			<div className="container relative mx-auto max-w-6xl px-4 py-10 md:py-20">
-				<div className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
-					<h1 className="mb-5 font-bold font-geist-serif text-4xl text-neutral-900 tracking-tight md:text-5xl dark:text-white">
-						{t("pricing.pageTitle")}
-					</h1>
-					<p className="mx-auto max-w-2xl text-balance text-muted-foreground md:text-lg">
-						{t("pricing.pageSubtitle")}
-					</p>
-					<div className="mt-8">
+			<div className="container relative mx-auto max-w-6xl px-4 pt-14 pb-10 md:py-20">
+				<SectionHeader
+					as="h1"
+					align="center"
+					title={t("pricing.pageTitle")}
+					description={t("pricing.pageSubtitle")}
+					action={
 						<BillingToggle
 							pricing={pricing}
 							value={billingPeriod}
 							onChange={setBillingPeriod}
 						/>
-					</div>
-				</div>
+					}
+				/>
 
 				<PlanCards
 					pricing={pricing}
@@ -97,15 +96,12 @@ function PricingPage() {
 					</a>
 				</p>
 
-				<div className="mx-auto mt-20 max-w-4xl md:mt-32">
-					<div className="mb-10 text-center">
-						<h2 className="mb-2 font-bold font-geist-serif text-4xl tracking-tight md:text-5xl">
-							{t("pricing.faqSection.title")}
-						</h2>
-						<p className="text-lg text-muted-foreground">
-							{t("pricing.faqSection.subtitle")}
-						</p>
-					</div>
+				<Section className="mx-auto max-w-4xl">
+					<SectionHeader
+						align="center"
+						title={t("pricing.faqSection.title")}
+						description={t("pricing.faqSection.subtitle")}
+					/>
 
 					<Accordion
 						type="single"
@@ -123,7 +119,7 @@ function PricingPage() {
 							</AccordionItem>
 						))}
 					</Accordion>
-				</div>
+				</Section>
 			</div>
 		</div>
 	);

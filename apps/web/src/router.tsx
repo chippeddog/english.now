@@ -1,11 +1,6 @@
 import type { AppRouter } from "@english.now/api/routers/index";
 import { env } from "@english.now/env/client";
-import {
-	getPreferredLanguage,
-	initI18n,
-	isLanguageSupported,
-	type SupportedLanguage,
-} from "@english.now/i18n";
+import { I18nextProvider } from "@english.now/i18n";
 import * as Sentry from "@sentry/tanstackstart-react";
 import {
 	QueryCache,
@@ -18,31 +13,12 @@ import { createTRPCOptionsProxy } from "@trpc/tanstack-react-query";
 import { toast } from "sonner";
 import Loader from "@/components/loader";
 import NotFound from "@/components/not-found";
+import { loadI18n } from "@/functions/get-language";
 import { routeTree } from "./routeTree.gen";
 import { TRPCProvider } from "./utils/trpc";
 
-// Get saved language from cookie/localStorage, or fall back to browser preference
-function getSavedLanguage(): SupportedLanguage {
-	if (typeof document !== "undefined") {
-		const match = document.cookie.match(/(?:^|;\s*)interface-language=([^;]+)/);
-		const cookieLang = match?.[1];
-		if (cookieLang && isLanguageSupported(cookieLang)) {
-			return cookieLang;
-		}
-	}
-	if (typeof localStorage !== "undefined") {
-		const saved = localStorage.getItem("interface-language");
-		if (saved && isLanguageSupported(saved)) {
-			return saved;
-		}
-	}
-	return getPreferredLanguage();
-}
-
 export const getRouter = async () => {
-	if (typeof window !== "undefined") {
-		await initI18n(getSavedLanguage());
-	}
+	const i18n = await loadI18n();
 
 	const queryClient = new QueryClient({
 		queryCache: new QueryCache({
@@ -90,11 +66,13 @@ export const getRouter = async () => {
 		defaultPendingComponent: () => <Loader />,
 		defaultNotFoundComponent: () => <NotFound />,
 		Wrap: ({ children }) => (
-			<QueryClientProvider client={queryClient}>
-				<TRPCProvider trpcClient={trpcClient} queryClient={queryClient}>
-					{children}
-				</TRPCProvider>
-			</QueryClientProvider>
+			<I18nextProvider i18n={i18n}>
+				<QueryClientProvider client={queryClient}>
+					<TRPCProvider trpcClient={trpcClient} queryClient={queryClient}>
+						{children}
+					</TRPCProvider>
+				</QueryClientProvider>
+			</I18nextProvider>
 		),
 	});
 

@@ -1,103 +1,86 @@
 {
-	"app": {
-		"name": "English.now"
-	},
 	"actions": {
 		"continue": "Continuar",
 		"back": "Voltar",
-		"skip": "Pular",
-		"save": "Salvar",
-		"cancel": "Cancelar",
-		"confirm": "Confirmar",
-		"delete": "Excluir",
 		"edit": "Editar",
 		"close": "Fechar",
 		"getStarted": "Começar"
 	},
 	"errors": {
-		"required": "Este campo é obrigatório",
 		"generic": "Algo deu errado",
-		"networkError": "Erro de rede. Por favor, tente novamente."
+		"networkError": "Erro de conexão. Tente novamente."
 	},
 	"auth": {
 		"signIn": "Entrar",
-		"signUp": "Registrar-se",
+		"signUp": "Criar conta",
 		"signOut": "Sair",
 		"forgotPassword": "Esqueceu a senha?",
-		"resetPassword": "Redefinir senha",
-		"alreadyHaveAccount": "Já tenho uma conta",
 		"createAccountTitle": "Crie sua conta",
-		"alreadyHaveAccountPrompt": "Já tem uma conta?",
+		"alreadyHaveAccountPrompt": "Já tem conta?",
 		"showPassword": "Mostrar senha",
 		"hidePassword": "Ocultar senha",
-		"welcomeBack": "Bem-vindo de volta",
-		"dontHaveAccount": "Não tem uma conta?",
+		"welcomeBack": "Que bom ter você de volta!",
+		"dontHaveAccount": "Ainda não tem conta?",
 		"continueWithEmail": "Continuar com e-mail",
-		"continueWithGoogle": "Continuar com o Google",
-		"signInWithGoogle": "Entrar com o Google",
-		"continueWithApple": "Continuar com a Apple",
-		"or": "Ou",
+		"continueWithGoogle": "Continuar com Google",
+		"continueWithApple": "Continuar com Apple",
+		"or": "ou",
 		"fields": {
 			"name": "Nome",
-			"email": "Email",
+			"email": "E-mail",
 			"password": "Senha",
-			"confirmPassword": "Confirmar Senha"
+			"confirmPassword": "Confirmar senha"
 		},
-		"submitSignUp": "Cadastrar-se",
+		"submitSignUp": "Criar conta",
 		"submitSignIn": "Entrar",
-		"legal": "Ao criar ou entrar em uma conta, você concorda com os <br /><terms>Termos de Serviço</terms> e a <privacy>Política de Privacidade</privacy>.",
+		"legal": "Ao criar uma conta ou entrar, você concorda com os <br /><terms>Termos de serviço</terms> e com a <privacy>Política de privacidade</privacy>.",
 		"toast": {
-			"signUpSuccess": "Cadastro realizado com sucesso",
-			"signInSuccess": "Login realizado com sucesso",
-			"verificationSent": "Email de verificação enviado",
-			"passwordResetSent": "Email de redefinição de senha enviado",
+			"signUpSuccess": "Conta criada com sucesso",
+			"signInSuccess": "Você entrou na sua conta",
+			"verificationSent": "E-mail de confirmação enviado",
+			"passwordResetSent": "E-mail de redefinição de senha enviado",
 			"passwordUpdated": "Senha atualizada com sucesso"
 		},
 		"validation": {
 			"nameMin": "O nome deve ter pelo menos 2 caracteres",
-			"invalidEmail": "Endereço de email inválido",
+			"invalidEmail": "E-mail inválido",
 			"mismatch": "As senhas não coincidem",
 			"passwordMin": "A senha deve ter pelo menos 8 caracteres"
 		},
 		"verify": {
-			"title": "Confirme seu email",
-			"sentTo": "Enviamos um link de verificação para",
-			"resend": "Reenviar email de verificação",
-			"sending": "Enviando...",
-			"changeEmail": "Alterar Email",
-			"spamHint": "Não encontrou o email? Verifique sua pasta de spam ou reenvie um novo link.",
-			"logoAlt": "Logo do English Now"
+			"title": "Confirme seu e-mail",
+			"sentTo": "Enviamos um link de confirmação para",
+			"resend": "Reenviar e-mail de confirmação",
+			"sending": "Enviando…",
+			"changeEmail": "Alterar e-mail",
+			"spamHint": "Não encontrou o e-mail? Confira a pasta de spam ou solicite um novo link."
 		},
 		"reset": {
-			"title": "Redefinir Senha",
-			"description": "Digite sua nova senha e confirme-a para atualizar sua senha.",
-			"submitting": "Enviando...",
-			"updatePassword": "Atualizar Senha"
+			"title": "Redefinir senha",
+			"description": "Digite e confirme sua nova senha.",
+			"updatePassword": "Atualizar senha"
 		},
 		"forgot": {
-			"title": "Esqueceu a Senha",
-			"description": "Digite seu e-mail para receber um link de redefinição de senha.",
-			"rememberPassword": "Lembrou sua senha?",
-			"backToLogin": "Voltar para Login",
-			"submitting": "Enviando...",
-			"sendResetLink": "Redefinir Senha"
+			"title": "Esqueceu a senha?",
+			"description": "Informe seu e-mail para receber um link para redefinir a senha.",
+			"backToLogin": "Voltar para a tela de login",
+			"sendResetLink": "Enviar link de redefinição"
 		}
 	},
 	"nav": {
 		"home": "Início",
-		"practice": "Praticar",
 		"vocabulary": "Vocabulário",
 		"lessons": "Lições",
+		"b2b": "Para empresas",
 		"settings": "Configurações",
 		"pricing": "Preços",
 		"about": "Sobre",
 		"blog": "Blog",
-		"product": "Produto",
-		"b2b": "Para Empresas"
+		"product": "Produto"
 	},
 	"notFound": {
 		"title": "Página não encontrada",
-		"description": "A página que você está procurando não foi encontrada. Se isso continuar acontecendo, <contact>entre em contato conosco</contact>.",
+		"description": "Não encontramos a página que você procura. Se o problema persistir, <contact>fale com a gente</contact>.",
 		"goBack": "Voltar"
 	}
 }
