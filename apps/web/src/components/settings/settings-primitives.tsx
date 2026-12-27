@@ -25,22 +25,8 @@ import {
 	XIcon,
 } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
+import { useIsMobileSheet } from "@/hooks/use-is-mobile-sheet";
 import { cn } from "@/lib/utils";
-
-function useIsMobileSheet() {
-	const [isMobile, setIsMobile] = useState(false);
-
-	useEffect(() => {
-		if (typeof window === "undefined") return;
-		const media = window.matchMedia("(max-width: 639px)");
-		const update = () => setIsMobile(media.matches);
-		update();
-		media.addEventListener("change", update);
-		return () => media.removeEventListener("change", update);
-	}, []);
-
-	return isMobile;
-}
 
 export function SettingsRow({
 	label,

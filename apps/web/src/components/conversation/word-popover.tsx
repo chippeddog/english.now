@@ -1,109 +1,120 @@
-import * as PopoverPrimitive from "@radix-ui/react-popover";
-import { Button } from "@/components/ui/button";
+import { useTranslation } from "@english.now/i18n";
 import {
 	BookPlusIcon,
 	LoaderIcon,
 	MessagePlusIcon,
 } from "@/components/ui/icons";
+import {
+	Popover,
+	PopoverAnchor,
+	PopoverContent,
+} from "@/components/ui/popover";
 import { useConversationVocabulary } from "@/hooks/use-conversation-vocabulary";
-import { cn } from "@/lib/utils";
 
-type WordPopoverProps = {
-	sessionId: string;
-	text: string;
-	mode: "word" | "phrase";
-	selectionCount?: number;
-	anchorEl: HTMLElement;
-	onClose: () => void;
-};
+// Keep the menu aligned with the word, but clear of the whole reply. For a
+// very tall reply, leave enough room to use the menu beside the chosen line.
+function wordAnchor(anchor: HTMLButtonElement) {
+	const message = anchor.closest("[data-vocabulary-message]");
+	return {
+		contextElement: anchor,
+		getBoundingClientRect() {
+			const word = anchor.getBoundingClientRect();
+			const bounds = message?.getBoundingClientRect();
+			if (!bounds || bounds.height > window.innerHeight / 2) return word;
+			return new DOMRect(word.x, bounds.y, word.width, bounds.height);
+		},
+	};
+}
 
 export function WordPopover({
 	sessionId,
-	text,
-	mode,
-	selectionCount,
-	anchorEl,
+	anchor,
+	word,
+	sentence,
 	onClose,
-}: WordPopoverProps) {
-	const { addVocabulary, isPending } = useConversationVocabulary(sessionId);
-
-	const canSavePhrase = (selectionCount ?? 0) > 1;
-
+}: {
+	sessionId: string;
+	anchor: HTMLButtonElement;
+	word: string;
+	sentence: string;
+	onClose: () => void;
+}) {
+	const { t } = useTranslation("app");
+	const { addVocabulary, isPending, pendingText } =
+		useConversationVocabulary(sessionId);
+	function returnToWord() {
+		onClose();
+		anchor.focus({ preventScroll: true });
+	}
+	const options = [
+		{ label: t("tutor.saveWord"), text: word, icon: BookPlusIcon },
+	];
+	if (sentence !== word) {
+		options.push({
+			label: t("tutor.saveSentence"),
+			text: sentence,
+			icon: MessagePlusIcon,
+		});
+	}
 	return (
-		<PopoverPrimitive.Root open onOpenChange={(open) => !open && onClose()}>
-			<PopoverPrimitive.Anchor virtualRef={{ current: anchorEl }} />
-			<PopoverPrimitive.Portal>
-				<PopoverPrimitive.Content
-					side="top"
-					align="center"
-					sideOffset={8}
-					className={cn(
-						"z-50 w-64 rounded-xl border bg-white p-3 shadow-lg outline-hidden",
-						"data-[state=closed]:animate-out data-[state=open]:animate-in",
-						"data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-						"data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
-						"data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2",
-					)}
-					onOpenAutoFocus={(e) => e.preventDefault()}
-					onInteractOutside={(e) => {
-						const target = e.target as HTMLElement | null;
-						if (target?.closest("[data-vocab-token='true']")) {
-							e.preventDefault();
-						}
-					}}
-				>
-					<p className="mb-2.5 text-center font-semibold text-sm">"{text}"</p>
-
-					{mode === "word" ? (
-						<div className="flex flex-col gap-2">
-							<Button
-								size="sm"
-								className="w-full justify-start gap-2 rounded-lg"
-								onClick={() =>
-									addVocabulary(
-										{ text: text.toLowerCase() },
-										{ onSuccess: () => onClose() },
-									)
-								}
-								disabled={isPending}
-							>
-								{isPending ? (
-									<LoaderIcon className="size-3.5 animate-spin" />
+		<Popover open onOpenChange={(open) => !open && onClose()}>
+			<PopoverAnchor virtualRef={{ current: wordAnchor(anchor) }} />
+			<PopoverContent
+				onEscapeKeyDown={returnToWord}
+				onInteractOutside={(event) => {
+					if (event.target === anchor) event.preventDefault();
+				}}
+				aria-label={t("vocabulary.add.title")}
+				side="top"
+				sideOffset={8}
+				hideWhenDetached
+				collisionPadding={12}
+				className="max-h-(--radix-popover-content-available-height) w-76 max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain rounded-2xl border-rule bg-white p-1.5 text-ink shadow-[0_6px_24px_rgb(23_32_51/0.12)] motion-reduce:animate-none!"
+			>
+				{options.map(({ label, text, icon: Icon }) => {
+					const tooLong = text.length > 300;
+					return (
+						<button
+							key={text}
+							type="button"
+							aria-busy={pendingText === text}
+							className="flex w-full cursor-pointer items-start gap-2.5 rounded-xl p-2.5 text-start outline-none hover:bg-ice focus-visible:bg-ice focus-visible:ring-2 focus-visible:ring-cobalt disabled:cursor-default disabled:hover:bg-transparent"
+							disabled={isPending || tooLong}
+							onClick={() =>
+								addVocabulary({ text }, { onSuccess: returnToWord })
+							}
+						>
+							{pendingText === text ? (
+								<LoaderIcon className="mt-0.5 size-4 text-cobalt motion-safe:animate-spin" />
+							) : (
+								<Icon
+									className={
+										tooLong
+											? "mt-0.5 size-4 text-slate-ink"
+											: "mt-0.5 size-4 text-cobalt"
+									}
+								/>
+							)}
+							<span className="min-w-0">
+								<span className="block font-semibold text-sm">{label}</span>
+								{tooLong ? (
+									<span className="mt-0.5 block text-slate-ink text-xs">
+										{t("tutor.vocabularyLimit")}
+									</span>
 								) : (
-									<BookPlusIcon className="size-3.5" />
+									<span
+										lang="en"
+										dir="ltr"
+										className="wrap-anywhere mt-0.5 block text-[13px] text-slate-ink leading-5"
+									>
+										{text}
+									</span>
 								)}
-								Add word
-							</Button>
-							<p className="text-center text-muted-foreground text-xs">
-								Word mode saves one selected word at a time.
-							</p>
-						</div>
-					) : (
-						<div className="flex flex-col gap-2">
-							<Button
-								size="sm"
-								className="w-full justify-start gap-2 rounded-lg"
-								onClick={() =>
-									addVocabulary({ text }, { onSuccess: () => onClose() })
-								}
-								disabled={!canSavePhrase || isPending}
-							>
-								{isPending ? (
-									<LoaderIcon className="size-3.5 animate-spin" />
-								) : (
-									<MessagePlusIcon className="size-3.5" />
-								)}
-								Add phrase
-							</Button>
-							<p className="text-center text-muted-foreground text-xs">
-								{canSavePhrase
-									? "Phrase mode saves the selected words as one phrase."
-									: "Select at least 2 words to save a phrase."}
-							</p>
-						</div>
-					)}
-				</PopoverPrimitive.Content>
-			</PopoverPrimitive.Portal>
-		</PopoverPrimitive.Root>
+							</span>
+						</button>
+					);
+				})}
+			</PopoverContent>
+		</Popover>
 	);
 }

@@ -1,140 +1,107 @@
-import { useEffect, useMemo, useState } from "react";
-import { cn } from "@/lib/utils";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { WordPopover } from "./word-popover";
 
-type ClickableMessageProps = {
-	sessionId: string;
-	content: string;
-	vocabMode: "off" | "word" | "phrase";
-	disabled?: boolean;
-};
+type Word = { index: number; word: string; sentence: string };
 
-type Token = { key: string; text: string; word: string | null };
+// Keep contractions, hyphenated words and dotted abbreviations together.
+const wordPattern =
+	/(?:\p{L}\.){2,}|[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:['’ʼ‑-][\p{L}\p{M}\p{N}]+)*/gu;
 
-function stripPunctuation(token: string) {
-	return token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+function sentences(content: string) {
+	if (typeof Intl.Segmenter === "undefined") {
+		return content.split(/(?<=[.!?])(?=\s)|(?=\n)/u);
+	}
+	const segmenter = new Intl.Segmenter("en", { granularity: "sentence" });
+	const result: string[] = [];
+	for (const { segment } of segmenter.segment(content)) {
+		// English sentence segmentation can split a title from the name.
+		if (/\b(?:Mr|Mrs|Ms|Dr|Prof)\. +$/i.test(result.at(-1) ?? "")) {
+			result[result.length - 1] += segment;
+		} else {
+			result.push(segment);
+		}
+	}
+	return result;
 }
 
-function tokenize(content: string): Token[] {
-	const parts = content.split(/(\s+)/);
-	const counts = new Map<string, number>();
-
-	return parts.map((text) => {
-		const count = (counts.get(text) ?? 0) + 1;
-		counts.set(text, count);
-		const key = `${text}__${count}`;
-
-		if (/^\s+$/.test(text)) {
-			return { key, text, word: null };
+// Keep all separators in the original text. The offset identifies the exact
+// occurrence when the same word appears in more than one sentence.
+function tokenize(content: string) {
+	const tokens: (string | Word)[] = [];
+	let offset = 0;
+	for (const segment of sentences(content)) {
+		const sentence = segment.trim();
+		let cursor = 0;
+		for (const match of segment.matchAll(wordPattern)) {
+			const word = match[0];
+			if (!/\p{L}/u.test(word)) continue;
+			tokens.push(segment.slice(cursor, match.index), {
+				index: offset + match.index,
+				word,
+				sentence,
+			});
+			cursor = match.index + word.length;
 		}
-
-		const clean = stripPunctuation(text);
-		return { key, text, word: clean || null };
-	});
+		tokens.push(segment.slice(cursor));
+		offset += segment.length;
+	}
+	return tokens;
 }
 
 export default function ClickableMessage({
 	sessionId,
 	content,
-	vocabMode,
-	disabled,
-}: ClickableMessageProps) {
-	const [selectedWord, setSelectedWord] = useState<string | null>(null);
-	const [selectedPhraseKeys, setSelectedPhraseKeys] = useState<string[]>([]);
-	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	onExit,
+}: {
+	sessionId: string;
+	content: string;
+	onExit: () => void;
+}) {
 	const tokens = useMemo(() => tokenize(content), [content]);
-	const selectedPhrase = useMemo(() => {
-		if (selectedPhraseKeys.length === 0) return "";
-		return tokens
-			.filter((token) => token.word && selectedPhraseKeys.includes(token.key))
-			.map((token) => token.word)
-			.join(" ");
-	}, [selectedPhraseKeys, tokens]);
-
+	const [selected, setSelected] = useState<
+		Word & { anchor: HTMLButtonElement }
+	>();
+	const text = useRef<HTMLSpanElement>(null);
 	useEffect(() => {
-		setSelectedWord(null);
-		setSelectedPhraseKeys([]);
-		setAnchorEl(null);
-	}, [content, vocabMode]);
-
-	if (vocabMode === "off") {
-		return <>{content}</>;
-	}
+		// The vocabulary toggle follows the text in the tab order.
+		text.current?.querySelector("button")?.focus({ preventScroll: true });
+	}, []);
 
 	return (
-		<>
-			<span>
-				{tokens.map((token) => {
-					if (!token.word) {
-						return <span key={token.key}>{token.text}</span>;
-					}
-
-					return (
-						<button
-							key={token.key}
-							type="button"
-							data-vocab-token="true"
-							tabIndex={disabled ? -1 : 0}
-							className={cn(
-								"cursor-pointer rounded-sm transition-colors duration-100",
-								"decoration-current decoration-dotted underline-offset-4 hover:underline",
-								"hover:bg-[#EEF7FF] hover:text-[#0062CC]",
-								selectedPhraseKeys.includes(token.key) &&
-									"bg-[#EEF7FF] text-[#0062CC] underline",
-								disabled && "pointer-events-none",
-							)}
-							onClick={(e) => {
-								if (!token.word) return;
-								e.stopPropagation();
-								if (vocabMode === "word") {
-									setSelectedPhraseKeys([]);
-									setSelectedWord(token.word);
-									setAnchorEl(e.currentTarget);
-									return;
-								}
-
-								setSelectedWord(null);
-								const nextSelection = selectedPhraseKeys.includes(token.key)
-									? selectedPhraseKeys.filter((key) => key !== token.key)
-									: [...selectedPhraseKeys, token.key];
-								setSelectedPhraseKeys(nextSelection);
-								setAnchorEl(nextSelection.length > 0 ? e.currentTarget : null);
-							}}
-						>
-							{token.text}
-						</button>
-					);
-				})}
-			</span>
-
-			{selectedWord && anchorEl && (
+		<span ref={text}>
+			{tokens.map((token) => {
+				if (typeof token === "string") return token;
+				const active = selected?.index === token.index;
+				return (
+					<button
+						key={token.index}
+						type="button"
+						aria-haspopup="dialog"
+						aria-expanded={active}
+						className="max-w-full cursor-pointer rounded-sm underline decoration-cobalt/45 decoration-dotted underline-offset-4 outline-none hover:bg-cobalt/10 hover:text-cobalt focus-visible:ring-2 focus-visible:ring-signal aria-expanded:bg-cobalt aria-expanded:text-white aria-expanded:no-underline aria-expanded:ring-2 aria-expanded:ring-cobalt"
+						onClick={(event) =>
+							setSelected(
+								active ? undefined : { ...token, anchor: event.currentTarget },
+							)
+						}
+						onKeyDown={(event) => {
+							if (!selected && event.key === "Escape") onExit();
+						}}
+					>
+						{token.word}
+					</button>
+				);
+			})}
+			{selected && (
 				<WordPopover
+					key={selected.index}
 					sessionId={sessionId}
-					text={selectedWord}
-					mode="word"
-					anchorEl={anchorEl}
-					onClose={() => {
-						setSelectedWord(null);
-						setAnchorEl(null);
-					}}
+					anchor={selected.anchor}
+					word={selected.word}
+					sentence={selected.sentence}
+					onClose={() => setSelected(undefined)}
 				/>
 			)}
-			{vocabMode === "phrase" &&
-			selectedPhraseKeys.length > 1 &&
-			selectedPhrase &&
-			anchorEl ? (
-				<WordPopover
-					sessionId={sessionId}
-					text={selectedPhrase}
-					mode="phrase"
-					selectionCount={selectedPhraseKeys.length}
-					anchorEl={anchorEl}
-					onClose={() => {
-						setSelectedPhraseKeys([]);
-						setAnchorEl(null);
-					}}
-				/>
-			) : null}
-		</>
+		</span>
 	);
 }

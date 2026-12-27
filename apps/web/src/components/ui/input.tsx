@@ -2,6 +2,10 @@ import type * as React from "react";
 
 import { cn } from "@/lib/utils";
 
+/** Roomy form field, shared by login and the edit forms. Inputs add `h-12`. */
+const formFieldClassName =
+	"rounded-xl border-[#D8DFE9] bg-white shadow-none focus-visible:border-[#007AFF] focus-visible:ring-[#007AFF]/15 md:text-base";
+
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
 	return (
 		<input
@@ -18,4 +22,4 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
 	);
 }
 
-export { Input };
+export { formFieldClassName, Input };

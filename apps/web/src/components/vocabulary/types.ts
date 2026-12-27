@@ -42,7 +42,6 @@ export interface VocabPhraseItem {
 	primaryText: string;
 	translation: string | null;
 	meaning: string;
-	literalTranslation: string | null;
 	exampleUsage: string | null;
 	ipa: string | null;
 	audioUrl: string | null;
@@ -60,7 +59,6 @@ export interface VocabPhraseItem {
 	customMeaning: string | null;
 	customExampleUsage: string | null;
 	customTranslation: string | null;
-	customLiteralTranslation: string | null;
 }
 
 export type VocabItem = VocabWordItem | VocabPhraseItem;
@@ -76,7 +74,6 @@ export interface FlashcardItem {
 	headword: string;
 	translation: string | null;
 	definition: string;
-	literalTranslation: string | null;
 	partOfSpeech: string | null;
 	ipa: string | null;
 	audioUrl: string | null;
@@ -127,7 +124,6 @@ export function itemToFlashcard(item: VocabItem): FlashcardItem {
 			headword: item.primaryText,
 			translation: item.translation,
 			definition: item.definition,
-			literalTranslation: null,
 			partOfSpeech: item.partOfSpeech,
 			ipa: item.ipa,
 			audioUrl: item.audioUrl,
@@ -150,7 +146,6 @@ export function itemToFlashcard(item: VocabItem): FlashcardItem {
 		headword: item.primaryText,
 		translation: item.translation,
 		definition: item.meaning,
-		literalTranslation: item.literalTranslation,
 		partOfSpeech: null,
 		ipa: item.ipa,
 		audioUrl: item.audioUrl,

@@ -6,16 +6,23 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
-	DialogClose,
 	DialogContent,
 	DialogDescription,
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import {
+	Drawer,
+	DrawerContent,
+	DrawerDescription,
+	DrawerHeader,
+	DrawerTitle,
+} from "@/components/ui/drawer";
 import { PlusIcon } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useIsMobileSheet } from "@/hooks/use-is-mobile-sheet";
 import { useTRPC } from "@/utils/trpc";
 
 export type SavedVocabulary = Exclude<
@@ -26,36 +33,64 @@ export type SavedVocabulary = Exclude<
 type AddFormProps = {
 	initialText: string;
 	onSaved: (item: SavedVocabulary) => void;
+	onCancel: () => void;
 };
+
+const TITLE_CLASS =
+	"font-geist-serif font-normal text-2xl leading-[1.15] tracking-[-0.025em] [overflow-wrap:anywhere]";
 
 export default function AddVocabularyDialog({
 	open,
 	onOpenChange,
 	...formProps
-}: AddFormProps & {
+}: Omit<AddFormProps, "onCancel"> & {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 }) {
 	const { t } = useTranslation("app");
+	const isMobile = useIsMobileSheet(open);
+
+	// Mounted with the dialog, so every opening starts fresh.
+	const form = <AddForm {...formProps} onCancel={() => onOpenChange(false)} />;
+
+	if (isMobile) {
+		return (
+			<Drawer open={open} onOpenChange={onOpenChange} autoFocus>
+				<DrawerContent className="mx-auto w-full max-w-lg pb-[env(safe-area-inset-bottom)]">
+					<div className="overflow-y-auto overscroll-contain px-5 pt-4 pb-5">
+						<DrawerHeader className="p-0 pb-5 group-data-[vaul-drawer-direction=bottom]/drawer-content:text-start">
+							<DrawerTitle className={TITLE_CLASS}>
+								{t("vocabulary.add.title")}
+							</DrawerTitle>
+							<DrawerDescription>
+								{t("vocabulary.add.description")}
+							</DrawerDescription>
+						</DrawerHeader>
+						{form}
+					</div>
+				</DrawerContent>
+			</Drawer>
+		);
+	}
+
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-md">
 				<DialogHeader>
-					<DialogTitle className="font-geist-serif font-normal text-2xl leading-[1.15] tracking-[-0.025em] [overflow-wrap:anywhere]">
+					<DialogTitle className={TITLE_CLASS}>
 						{t("vocabulary.add.title")}
 					</DialogTitle>
 					<DialogDescription>
 						{t("vocabulary.add.description")}
 					</DialogDescription>
 				</DialogHeader>
-				{/* Mounted with the dialog, so every opening starts fresh. */}
-				<AddForm {...formProps} />
+				{form}
 			</DialogContent>
 		</Dialog>
 	);
 }
 
-function AddForm({ initialText, onSaved }: AddFormProps) {
+function AddForm({ initialText, onSaved, onCancel }: AddFormProps) {
 	const { t } = useTranslation("app");
 	const trpc = useTRPC();
 	const queryClient = useQueryClient();
@@ -157,11 +192,9 @@ function AddForm({ initialText, onSaved }: AddFormProps) {
 			</div>
 
 			<DialogFooter>
-				<DialogClose asChild>
-					<Button type="button" variant="outline" size="lg">
-						{t("vocabulary.add.cancel")}
-					</Button>
-				</DialogClose>
+				<Button type="button" variant="outline" size="lg" onClick={onCancel}>
+					{t("vocabulary.add.cancel")}
+				</Button>
 				<Button
 					type="submit"
 					variant="cobalt"

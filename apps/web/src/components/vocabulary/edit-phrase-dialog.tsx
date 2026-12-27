@@ -10,21 +10,17 @@ import {
 	DialogTitle,
 } from "@/components/ui/dialog";
 import { LoaderIcon, RotateCcwIcon } from "@/components/ui/icons";
-import { Input } from "@/components/ui/input";
+import { formFieldClassName, Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 
-type ResettableField =
-	| "meaning"
-	| "translation"
-	| "literalTranslation"
-	| "exampleUsage";
+type ResettableField = "meaning" | "translation" | "exampleUsage";
 
 export interface EditPhraseValues {
 	meaning?: string | null;
 	exampleUsage?: string | null;
 	translation?: string | null;
-	literalTranslation?: string | null;
 }
 
 export interface EditPhraseTarget {
@@ -32,11 +28,9 @@ export interface EditPhraseTarget {
 	meaning: string;
 	exampleUsage: string | null;
 	translation: string | null;
-	literalTranslation: string | null;
 	customMeaning: string | null;
 	customExampleUsage: string | null;
 	customTranslation: string | null;
-	customLiteralTranslation: string | null;
 }
 
 export default function EditPhraseDialog({
@@ -55,7 +49,6 @@ export default function EditPhraseDialog({
 	const { t } = useTranslation("app");
 	const [meaning, setMeaning] = useState("");
 	const [translation, setTranslation] = useState("");
-	const [literalTranslation, setLiteralTranslation] = useState("");
 	const [exampleUsage, setExampleUsage] = useState("");
 	const [resetFields, setResetFields] = useState<Set<ResettableField>>(
 		() => new Set(),
@@ -65,7 +58,6 @@ export default function EditPhraseDialog({
 		if (!target) return;
 		setMeaning(target.meaning ?? "");
 		setTranslation(target.translation ?? "");
-		setLiteralTranslation(target.literalTranslation ?? "");
 		setExampleUsage(target.exampleUsage ?? "");
 		setResetFields(new Set());
 	}, [target]);
@@ -121,20 +113,6 @@ export default function EditPhraseDialog({
 			}
 		}
 
-		if (resetFields.has("literalTranslation")) {
-			next.literalTranslation = null;
-		} else {
-			const trimmedLiteral = literalTranslation.trim();
-			if (
-				trimmedLiteral &&
-				trimmedLiteral !== (target.literalTranslation ?? "")
-			) {
-				next.literalTranslation = trimmedLiteral;
-			} else if (!trimmedLiteral && target.customLiteralTranslation) {
-				next.literalTranslation = null;
-			}
-		}
-
 		if (resetFields.has("exampleUsage")) {
 			next.exampleUsage = null;
 		} else {
@@ -165,7 +143,7 @@ export default function EditPhraseDialog({
 					}}
 					className="space-y-4 pt-1"
 				>
-					<div className="space-y-1.5">
+					<div className="space-y-2">
 						<div className="flex items-center justify-between gap-2">
 							<Label
 								htmlFor="edit-phrase-meaning"
@@ -187,7 +165,7 @@ export default function EditPhraseDialog({
 							) : null}
 						</div>
 						{resetFields.has("meaning") ? (
-							<p className="rounded-[10px] border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
+							<p className="rounded-xl border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
 								{t("vocabulary.edit.resetPendingHint")}
 							</p>
 						) : (
@@ -201,12 +179,12 @@ export default function EditPhraseDialog({
 									clearReset("meaning");
 									setMeaning(e.target.value);
 								}}
-								className="rounded-[10px] border-[rgba(23,32,51,0.14)] bg-white text-[#172033] focus-visible:border-[#28A4FE] focus-visible:ring-[#28A4FE]/25"
+								className={cn("py-3", formFieldClassName)}
 							/>
 						)}
 					</div>
 
-					<div className="space-y-1.5">
+					<div className="space-y-2">
 						<div className="flex items-center justify-between gap-2">
 							<Label
 								htmlFor="edit-phrase-translation"
@@ -228,7 +206,7 @@ export default function EditPhraseDialog({
 							) : null}
 						</div>
 						{resetFields.has("translation") ? (
-							<p className="rounded-[10px] border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
+							<p className="rounded-xl border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
 								{t("vocabulary.edit.resetPendingHint")}
 							</p>
 						) : (
@@ -239,50 +217,12 @@ export default function EditPhraseDialog({
 									clearReset("translation");
 									setTranslation(e.target.value);
 								}}
-								className="h-10 rounded-[10px] border-[rgba(23,32,51,0.14)] bg-white text-[#172033] focus-visible:border-[#28A4FE] focus-visible:ring-[#28A4FE]/25"
+								className={cn("h-12", formFieldClassName)}
 							/>
 						)}
 					</div>
 
-					<div className="space-y-1.5">
-						<div className="flex items-center justify-between gap-2">
-							<Label
-								htmlFor="edit-phrase-literal"
-								className="text-[#172033] text-sm"
-							>
-								{t("vocabulary.edit.literalTranslation")}
-							</Label>
-							{target.customLiteralTranslation ? (
-								<button
-									type="button"
-									onClick={() => toggleReset("literalTranslation")}
-									className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#0062CC] text-xs hover:underline"
-								>
-									<RotateCcwIcon className="size-3" />
-									{resetFields.has("literalTranslation")
-										? t("vocabulary.edit.undoReset")
-										: t("vocabulary.edit.resetDefault")}
-								</button>
-							) : null}
-						</div>
-						{resetFields.has("literalTranslation") ? (
-							<p className="rounded-[10px] border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
-								{t("vocabulary.edit.resetPendingHint")}
-							</p>
-						) : (
-							<Input
-								id="edit-phrase-literal"
-								value={literalTranslation}
-								onChange={(e) => {
-									clearReset("literalTranslation");
-									setLiteralTranslation(e.target.value);
-								}}
-								className="h-10 rounded-[10px] border-[rgba(23,32,51,0.14)] bg-white text-[#172033] focus-visible:border-[#28A4FE] focus-visible:ring-[#28A4FE]/25"
-							/>
-						)}
-					</div>
-
-					<div className="space-y-1.5">
+					<div className="space-y-2">
 						<div className="flex items-center justify-between gap-2">
 							<Label
 								htmlFor="edit-phrase-example"
@@ -304,7 +244,7 @@ export default function EditPhraseDialog({
 							) : null}
 						</div>
 						{resetFields.has("exampleUsage") ? (
-							<p className="rounded-[10px] border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
+							<p className="rounded-xl border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
 								{t("vocabulary.edit.resetPendingHint")}
 							</p>
 						) : (
@@ -318,26 +258,22 @@ export default function EditPhraseDialog({
 									clearReset("exampleUsage");
 									setExampleUsage(e.target.value);
 								}}
-								className="rounded-[10px] border-[rgba(23,32,51,0.14)] bg-white text-[#172033] focus-visible:border-[#28A4FE] focus-visible:ring-[#28A4FE]/25"
+								className={cn("py-3", formFieldClassName)}
 							/>
 						)}
 					</div>
 
 					<DialogFooter className="pt-1">
 						<DialogClose asChild>
-							<Button
-								type="button"
-								variant="outline"
-								className="cursor-pointer rounded-xl border-[rgba(23,32,51,0.12)] bg-white font-medium text-[#172033] hover:bg-[#F5F7FA]"
-							>
+							<Button type="button" variant="outline" size="lg">
 								{t("vocabulary.edit.cancel")}
 							</Button>
 						</DialogClose>
 						<Button
 							type="submit"
-							variant="brand"
+							variant="cobalt"
+							size="lg"
 							disabled={isPending}
-							className="cursor-pointer rounded-xl font-semibold"
 						>
 							{isPending ? (
 								<LoaderIcon className="size-4 motion-safe:animate-spin" />

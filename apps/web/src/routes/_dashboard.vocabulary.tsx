@@ -35,6 +35,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import AddVocabularyDialog, {
 	type SavedVocabulary,
 } from "@/components/vocabulary/add-vocabulary-dialog";
+import CardPreviewDialog from "@/components/vocabulary/card-preview";
 import EditPhraseDialog, {
 	type EditPhraseTarget,
 	type EditPhraseValues,
@@ -130,6 +131,11 @@ function VocabularyPage() {
 	const [statusFilter, setStatusFilter] = useState<VocabFilter>("all");
 	const [sortBy, setSortBy] = useState<VocabSort>("due");
 
+	// Card preview: the key outlives closing, so the card can animate out.
+	const [previewOpen, setPreviewOpen] = useState(false);
+	const [previewKey, setPreviewKey] = useState<string | null>(null);
+	const previewTrigger = useRef<HTMLElement | null>(null);
+
 	// Add / Edit dialogs
 	const [addOpen, setAddOpen] = useState(false);
 	const [addText, setAddText] = useState("");
@@ -216,7 +222,6 @@ function VocabularyPage() {
 			primaryText: p.text,
 			translation: p.translation,
 			meaning: p.meaning,
-			literalTranslation: p.literalTranslation,
 			exampleUsage: p.exampleUsage,
 			ipa: p.ipa,
 			audioUrl: p.audioUrl,
@@ -234,7 +239,6 @@ function VocabularyPage() {
 			customMeaning: p.customMeaning,
 			customExampleUsage: p.customExampleUsage,
 			customTranslation: p.customTranslation,
-			customLiteralTranslation: p.customLiteralTranslation,
 		}));
 	}, [phrasesQuery.data]);
 
@@ -319,7 +323,6 @@ function VocabularyPage() {
 							item.primaryText,
 							item.translation,
 							item.meaning,
-							item.literalTranslation,
 							item.exampleUsage,
 							item.level,
 						];
@@ -469,6 +472,34 @@ function VocabularyPage() {
 				? active
 				: null;
 		launchSession(selectPracticeCards(items).map(itemToFlashcard), mode);
+	}
+
+	function openEditor(item: VocabItem) {
+		if (item.kind === "word") {
+			setEditWordTarget({
+				userWordId: item.id,
+				lemma: item.primaryText,
+				partOfSpeech: item.partOfSpeech,
+				definition: item.definition,
+				exampleSentence: item.exampleSentence,
+				translation: item.translation,
+				customPartOfSpeech: item.customPartOfSpeech,
+				customDefinition: item.customDefinition,
+				customExampleSentence: item.customExampleSentence,
+				customTranslation: item.customTranslation,
+			});
+		} else {
+			setEditPhraseTarget({
+				userPhraseId: item.id,
+				text: item.primaryText,
+				meaning: item.meaning,
+				exampleUsage: item.exampleUsage,
+				translation: item.translation,
+				customMeaning: item.customMeaning,
+				customExampleUsage: item.customExampleUsage,
+				customTranslation: item.customTranslation,
+			});
+		}
 	}
 
 	const handleSaveEditWord = (values: EditWordValues) => {
@@ -830,37 +861,14 @@ function VocabularyPage() {
 												key={itemKey}
 												item={item}
 												audio={audio}
-												onPracticeSingle={() => startPractice([item])}
-												onEdit={() => {
-													if (item.kind === "word") {
-														setEditWordTarget({
-															userWordId: item.id,
-															lemma: item.primaryText,
-															partOfSpeech: item.partOfSpeech,
-															definition: item.definition,
-															exampleSentence: item.exampleSentence,
-															translation: item.translation,
-															customPartOfSpeech: item.customPartOfSpeech,
-															customDefinition: item.customDefinition,
-															customExampleSentence: item.customExampleSentence,
-															customTranslation: item.customTranslation,
-														});
-													} else {
-														setEditPhraseTarget({
-															userPhraseId: item.id,
-															text: item.primaryText,
-															meaning: item.meaning,
-															exampleUsage: item.exampleUsage,
-															translation: item.translation,
-															literalTranslation: item.literalTranslation,
-															customMeaning: item.customMeaning,
-															customExampleUsage: item.customExampleUsage,
-															customTranslation: item.customTranslation,
-															customLiteralTranslation:
-																item.customLiteralTranslation,
-														});
-													}
+												onOpen={(trigger) => {
+													audio.stop();
+													previewTrigger.current = trigger;
+													setPreviewKey(itemKey);
+													setPreviewOpen(true);
 												}}
+												onPracticeSingle={() => startPractice([item])}
+												onEdit={() => openEditor(item)}
 												onDelete={() => {
 													if (item.kind === "word") {
 														removeWordMutation.mutate({ userWordId: item.id });
@@ -888,6 +896,25 @@ function VocabularyPage() {
 					</div>
 				)}
 			</div>
+
+			<CardPreviewDialog
+				open={previewOpen}
+				onOpenChange={(open) => {
+					audio.stop();
+					setPreviewOpen(open);
+				}}
+				item={
+					allItems.find((item) => `${item.kind}:${item.id}` === previewKey) ??
+					null
+				}
+				trigger={previewTrigger}
+				audio={audio}
+				onEdit={openEditor}
+				onPractice={(item) => {
+					startPractice([item]);
+					practiceTrigger.current = previewTrigger.current;
+				}}
+			/>
 
 			<AddVocabularyDialog
 				open={addOpen}

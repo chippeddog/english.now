@@ -10,7 +10,7 @@ import {
 	DialogTitle,
 } from "@/components/ui/dialog";
 import { LoaderIcon, RotateCcwIcon } from "@/components/ui/icons";
-import { Input } from "@/components/ui/input";
+import { formFieldClassName, Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
 	Select,
@@ -20,6 +20,7 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 
 const PART_OF_SPEECH_OPTIONS = [
 	"noun",
@@ -183,7 +184,7 @@ export default function EditWordDialog({
 					}}
 					className="space-y-4 pt-1"
 				>
-					<div className="space-y-1.5">
+					<div className="space-y-2">
 						<div className="flex items-center justify-between gap-2">
 							<Label htmlFor="edit-word-pos" className="text-[#172033] text-sm">
 								{t("vocabulary.edit.partOfSpeech")}
@@ -202,7 +203,7 @@ export default function EditWordDialog({
 							) : null}
 						</div>
 						{resetFields.has("partOfSpeech") ? (
-							<p className="rounded-[10px] border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
+							<p className="rounded-xl border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
 								{t("vocabulary.edit.resetPendingHint")}
 							</p>
 						) : (
@@ -215,7 +216,10 @@ export default function EditWordDialog({
 							>
 								<SelectTrigger
 									id="edit-word-pos"
-									className="h-10 w-full rounded-[10px] border-[rgba(23,32,51,0.14)] bg-white text-[#172033]"
+									className={cn(
+										"w-full text-base data-[size=default]:h-12",
+										formFieldClassName,
+									)}
 								>
 									<SelectValue
 										placeholder={t("vocabulary.edit.partOfSpeechPlaceholder")}
@@ -232,7 +236,7 @@ export default function EditWordDialog({
 						)}
 					</div>
 
-					<div className="space-y-1.5">
+					<div className="space-y-2">
 						<div className="flex items-center justify-between gap-2">
 							<Label
 								htmlFor="edit-word-translation"
@@ -254,7 +258,7 @@ export default function EditWordDialog({
 							) : null}
 						</div>
 						{resetFields.has("translation") ? (
-							<p className="rounded-[10px] border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
+							<p className="rounded-xl border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
 								{t("vocabulary.edit.resetPendingHint")}
 							</p>
 						) : (
@@ -265,12 +269,12 @@ export default function EditWordDialog({
 									clearReset("translation");
 									setTranslation(e.target.value);
 								}}
-								className="h-10 rounded-[10px] border-[rgba(23,32,51,0.14)] bg-white text-[#172033] focus-visible:border-[#28A4FE] focus-visible:ring-[#28A4FE]/25"
+								className={cn("h-12", formFieldClassName)}
 							/>
 						)}
 					</div>
 
-					<div className="space-y-1.5">
+					<div className="space-y-2">
 						<div className="flex items-center justify-between gap-2">
 							<Label
 								htmlFor="edit-word-definition"
@@ -292,7 +296,7 @@ export default function EditWordDialog({
 							) : null}
 						</div>
 						{resetFields.has("definition") ? (
-							<p className="rounded-[10px] border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
+							<p className="rounded-xl border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
 								{t("vocabulary.edit.resetPendingHint")}
 							</p>
 						) : (
@@ -306,12 +310,12 @@ export default function EditWordDialog({
 									clearReset("definition");
 									setDefinition(e.target.value);
 								}}
-								className="rounded-[10px] border-[rgba(23,32,51,0.14)] bg-white text-[#172033] focus-visible:border-[#28A4FE] focus-visible:ring-[#28A4FE]/25"
+								className={cn("py-3", formFieldClassName)}
 							/>
 						)}
 					</div>
 
-					<div className="space-y-1.5">
+					<div className="space-y-2">
 						<div className="flex items-center justify-between gap-2">
 							<Label
 								htmlFor="edit-word-example"
@@ -333,7 +337,7 @@ export default function EditWordDialog({
 							) : null}
 						</div>
 						{resetFields.has("exampleSentence") ? (
-							<p className="rounded-[10px] border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
+							<p className="rounded-xl border border-[#28A4FE]/25 bg-[#EEF7FF] px-3 py-2 text-[#0062CC] text-xs">
 								{t("vocabulary.edit.resetPendingHint")}
 							</p>
 						) : (
@@ -347,26 +351,22 @@ export default function EditWordDialog({
 									clearReset("exampleSentence");
 									setExampleSentence(e.target.value);
 								}}
-								className="rounded-[10px] border-[rgba(23,32,51,0.14)] bg-white text-[#172033] focus-visible:border-[#28A4FE] focus-visible:ring-[#28A4FE]/25"
+								className={cn("py-3", formFieldClassName)}
 							/>
 						)}
 					</div>
 
 					<DialogFooter className="pt-1">
 						<DialogClose asChild>
-							<Button
-								type="button"
-								variant="outline"
-								className="cursor-pointer rounded-xl border-[rgba(23,32,51,0.12)] bg-white font-medium text-[#172033] hover:bg-[#F5F7FA]"
-							>
+							<Button type="button" variant="outline" size="lg">
 								{t("vocabulary.edit.cancel")}
 							</Button>
 						</DialogClose>
 						<Button
 							type="submit"
-							variant="brand"
+							variant="cobalt"
+							size="lg"
 							disabled={isPending}
-							className="cursor-pointer rounded-xl font-semibold"
 						>
 							{isPending ? (
 								<LoaderIcon className="size-4 motion-safe:animate-spin" />

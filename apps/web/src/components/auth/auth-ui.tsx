@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Eye, EyeOff } from "lucide-react";
 import { type ComponentProps, type ReactNode, useState } from "react";
 import { Button } from "../ui/button";
-import { Input } from "../ui/input";
+import { formFieldClassName, Input } from "../ui/input";
 
 export const authLink =
 	"rounded-sm font-medium text-[#0062CC] underline-offset-4 hover:underline";
@@ -110,7 +110,7 @@ export function AuthField({ field, login }: FieldProps) {
 					autoComplete={
 						password ? (login ? "current-password" : "new-password") : name
 					}
-					className={`h-12 rounded-xl border-[#D8DFE9] bg-white shadow-none focus-visible:border-[#007AFF] focus-visible:ring-[#007AFF]/15 md:text-base ${password ? "pe-12" : ""}`}
+					className={`h-12 ${formFieldClassName} ${password ? "pe-12" : ""}`}
 					aria-invalid={!!error}
 					aria-describedby={error || hint ? `${name}-detail` : undefined}
 					value={state.value}

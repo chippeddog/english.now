@@ -1,9 +1,11 @@
 import { env } from "@english.now/env/client";
+import { useTranslation } from "@english.now/i18n";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useTRPC } from "@/utils/trpc";
 
 export function useConversationVocabulary(sessionId: string) {
+	const { t } = useTranslation("app");
 	const trpc = useTRPC();
 	const queryClient = useQueryClient();
 
@@ -34,7 +36,7 @@ export function useConversationVocabulary(sessionId: string) {
 				jobId: string | null;
 			}>;
 		},
-		onSuccess: (_data, variables) => {
+		onSuccess: () => {
 			const refreshQueries = () => {
 				queryClient.invalidateQueries({
 					queryKey: trpc.vocabulary.pathKey(),
@@ -44,10 +46,10 @@ export function useConversationVocabulary(sessionId: string) {
 			refreshQueries();
 			window.setTimeout(refreshQueries, 2500);
 			window.setTimeout(refreshQueries, 8000);
-			toast.success(`"${variables.text}" is being added in the background`);
+			toast.success(t("tutor.vocabularyQueued"));
 		},
-		onError: (err) => {
-			toast.error(err.message);
+		onError: () => {
+			toast.error(t("vocabulary.add.error"));
 		},
 	});
 
@@ -55,5 +57,6 @@ export function useConversationVocabulary(sessionId: string) {
 		addVocabulary: mutation.mutate,
 		addVocabularyAsync: mutation.mutateAsync,
 		isPending: mutation.isPending,
+		pendingText: mutation.isPending ? mutation.variables.text : undefined,
 	};
 }

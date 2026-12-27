@@ -13,7 +13,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { AskTutor } from "@/components/tutor/ask-tutor";
-import { Transcript, type VocabularyMode } from "@/components/tutor/transcript";
+import { Transcript } from "@/components/tutor/transcript";
 import { duration } from "@/components/tutor/voice-controls";
 import {
 	AlertDialog,
@@ -25,29 +25,11 @@ import {
 	AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuRadioGroup,
-	DropdownMenuRadioItem,
-	DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
-	BookmarkIcon,
-	ClockIcon,
-	LoaderIcon,
-	PhoneIcon,
-} from "@/components/ui/icons";
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { ClockIcon, LoaderIcon, PhoneIcon } from "@/components/ui/icons";
 import useAudioDevices from "@/hooks/use-audio-devices";
 import { usePracticeTimer } from "@/hooks/use-practice-timer";
 import { useTutorMessages } from "@/hooks/use-tutor-messages";
 import { useTutorVoice } from "@/hooks/use-tutor-voice";
-import { cn } from "@/lib/utils";
 import { useTRPC } from "@/utils/trpc";
 import { ControlToolbar } from "./control-toolbar";
 import ConversationSettingsDrawer from "./settings-drawer";
@@ -107,7 +89,6 @@ export default function PracticeView({ data }: { data: SessionData }) {
 	const composer = useRef<HTMLInputElement>(null);
 	const [finishing, setFinishing] = useState(false);
 	const [saving, setSaving] = useState(false);
-	const [vocabMode, setVocabMode] = useState<VocabularyMode>("off");
 	const [autoPlay, setAutoPlay] = usePreference("conversation:autoPlay", true);
 	const [autoTranslate, setAutoTranslate] = usePreference(
 		"conversation:autoTranslate",
@@ -273,49 +254,6 @@ export default function PracticeView({ data }: { data: SessionData }) {
 					</div>
 					<div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
 						{askTutor}
-						<DropdownMenu>
-							<Tooltip>
-								<TooltipTrigger asChild>
-									<DropdownMenuTrigger asChild>
-										<button
-											type="button"
-											aria-label={
-												vocabMode === "off"
-													? t("nav.vocabulary")
-													: t(`tutor.${vocabMode}`)
-											}
-											className={cn(
-												"grid size-9 shrink-0 cursor-pointer place-items-center rounded-full outline-none transition-[background-color,color,transform] duration-150 focus-visible:ring-[3px] focus-visible:ring-signal/40 focus-visible:ring-offset-2 motion-safe:active:scale-[0.97] sm:size-10",
-												vocabMode !== "off"
-													? "bg-cobalt text-white hover:bg-cobalt-hover"
-													: "bg-[#EEF1F5] text-[#172033] hover:bg-[#E5EAF2]",
-											)}
-										>
-											<BookmarkIcon className="size-[18px]" />
-										</button>
-									</DropdownMenuTrigger>
-								</TooltipTrigger>
-								<TooltipContent side="bottom">
-									{vocabMode === "off"
-										? t("nav.vocabulary")
-										: t(`tutor.${vocabMode}`)}
-								</TooltipContent>
-							</Tooltip>
-							<DropdownMenuContent side="bottom" align="end">
-								<DropdownMenuRadioGroup
-									value={vocabMode}
-									onValueChange={(value) =>
-										setVocabMode(value as VocabularyMode)
-									}
-								>
-									{(["off", "word", "phrase"] as const).map((mode) => (
-										<DropdownMenuRadioItem key={mode} value={mode}>
-											{t(`tutor.${mode}`)}
-										</DropdownMenuRadioItem>
-									))}
-								</DropdownMenuRadioGroup>
-							</DropdownMenuContent>
-						</DropdownMenu>
 						<ConversationSettingsDrawer
 							open={settingsOpen}
 							mic={mic}
@@ -349,7 +287,6 @@ export default function PracticeView({ data }: { data: SessionData }) {
 					audio={mic.audio}
 					disabled={busy || mic.recording}
 					autoTranslate={autoTranslate}
-					vocabMode={vocabMode}
 					connecting={connecting}
 				/>
 				<div className="shrink-0 pt-2">

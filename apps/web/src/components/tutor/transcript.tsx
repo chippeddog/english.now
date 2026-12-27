@@ -1,19 +1,33 @@
 import { useTranslation } from "@english.now/i18n";
 import { useMutation } from "@tanstack/react-query";
-import { memo, useCallback, useEffect, useRef, useState } from "react";
+import {
+	memo,
+	type RefObject,
+	useCallback,
+	useEffect,
+	useRef,
+	useState,
+} from "react";
 import ClickableMessage from "@/components/conversation/clickable-message";
 import {
+	BookmarkIcon,
 	LanguagesIcon,
 	LoaderIcon,
 	PauseIcon,
 	VolumeIcon,
 } from "@/components/ui/icons";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { useTutorAudio } from "@/hooks/use-tutor-audio";
 import type { TutorMessage } from "@/hooks/use-tutor-messages";
 import { cn } from "@/lib/utils";
 import { useTRPC } from "@/utils/trpc";
 
-export type VocabularyMode = "off" | "word" | "phrase";
+const actionClass =
+	"grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg outline-none hover:bg-mist hover:text-cobalt focus-visible:ring-2 focus-visible:ring-signal";
 
 function TutorReply({
 	message,
@@ -21,6 +35,9 @@ function TutorReply({
 	playing,
 	loading,
 	onPlay,
+	selecting,
+	vocabularyButton,
+	onToggleVocabulary,
 	disabled,
 }: {
 	message: TutorMessage;
@@ -28,6 +45,9 @@ function TutorReply({
 	playing: boolean;
 	loading: boolean;
 	onPlay: () => void;
+	selecting: boolean;
+	vocabularyButton: RefObject<HTMLButtonElement | null>;
+	onToggleVocabulary: () => void;
 	disabled: boolean;
 }) {
 	const trpc = useTRPC();
@@ -46,10 +66,10 @@ function TutorReply({
 	}, [autoTranslate, mutate, message.content]);
 	return (
 		<>
-			<div className="mt-1 flex items-center gap-0.5 ps-1 text-[#5B6478]">
+			<div className="mt-1 flex items-center gap-0.5 px-1 text-slate-ink">
 				<button
 					type="button"
-					className="grid size-8 cursor-pointer place-items-center rounded-lg hover:bg-[#F5F7FA] hover:text-[#0062CC]"
+					className={actionClass}
 					disabled={disabled}
 					onClick={onPlay}
 					aria-label={t(playing || loading ? "tutor.stop" : "tutor.listen")}
@@ -64,10 +84,7 @@ function TutorReply({
 				</button>
 				<button
 					type="button"
-					className={cn(
-						"grid size-8 cursor-pointer place-items-center rounded-lg hover:bg-[#F5F7FA] hover:text-[#0062CC]",
-						visible && "text-[#0062CC]",
-					)}
+					className={cn(actionClass, visible && "text-cobalt")}
 					aria-label={t("tutor.translate")}
 					aria-pressed={visible}
 					disabled={isPending}
@@ -84,6 +101,35 @@ function TutorReply({
 						<LanguagesIcon className="size-4" />
 					)}
 				</button>
+				<div className="@container flex-1">
+					{selecting && (
+						<span className="@min-[9rem]:block hidden pe-2 text-end font-medium text-cobalt text-xs">
+							{t("tutor.pickWord")}
+						</span>
+					)}
+				</div>
+				<Tooltip>
+					<TooltipTrigger asChild>
+						<button
+							ref={vocabularyButton}
+							type="button"
+							className={cn(
+								actionClass,
+								selecting && "bg-ice text-cobalt hover:bg-ice",
+							)}
+							aria-label={t("nav.vocabulary")}
+							aria-pressed={selecting}
+							disabled={!/\p{L}/u.test(message.content)}
+							onClick={onToggleVocabulary}
+						>
+							<BookmarkIcon
+								className="size-4"
+								variant={selecting ? "filled" : "outlined"}
+							/>
+						</button>
+					</TooltipTrigger>
+					<TooltipContent side="bottom">{t("nav.vocabulary")}</TooltipContent>
+				</Tooltip>
 			</div>
 			{visible && (data || isError) && (
 				<p
@@ -106,7 +152,8 @@ const Message = memo(function Message({
 	play,
 	stop,
 	autoTranslate,
-	vocabMode,
+	selecting,
+	onSelectMessage,
 	disabled,
 }: {
 	sessionId: string;
@@ -116,21 +163,27 @@ const Message = memo(function Message({
 	play: (message: TutorMessage) => Promise<void>;
 	stop: () => void;
 	autoTranslate: boolean;
-	vocabMode: VocabularyMode;
+	selecting: boolean;
+	onSelectMessage: (id: string | null) => void;
 	disabled: boolean;
 }) {
 	const { t } = useTranslation("app");
 	const learner = message.role === "user";
+	const vocabularyButton = useRef<HTMLButtonElement>(null);
 	return (
-		<div className={cn("flex flex-col items-start", learner && "items-end")}>
+		<div
+			data-vocabulary-message={selecting || undefined}
+			className={cn("w-fit max-w-[85%] sm:max-w-[80%]", learner && "ms-auto")}
+		>
 			<div
 				lang="en"
 				dir="ltr"
 				className={cn(
-					"max-w-[85%] whitespace-pre-wrap rounded-[18px] px-3.5 py-2.5 text-sm leading-relaxed [overflow-wrap:anywhere] sm:max-w-[80%] sm:px-4 sm:text-[15px]",
+					"w-fit max-w-full whitespace-pre-wrap rounded-[18px] px-3.5 py-2.5 text-sm leading-relaxed [overflow-wrap:anywhere] sm:px-4 sm:text-[15px]",
 					learner
 						? "rounded-br-md bg-[#0062CC] text-white"
 						: "rounded-bl-md bg-[#F0F2F6] text-[#172033]",
+					selecting && "bg-ice ring-1 ring-cobalt/25",
 				)}
 			>
 				<span className="sr-only">
@@ -138,13 +191,17 @@ const Message = memo(function Message({
 				</span>
 				{message.pending && !message.content ? (
 					<LoaderIcon className="size-5 motion-safe:animate-spin" />
-				) : (
+				) : selecting ? (
 					<ClickableMessage
 						sessionId={sessionId}
 						content={message.content}
-						vocabMode={vocabMode}
-						disabled={message.pending}
+						onExit={() => {
+							onSelectMessage(null);
+							vocabularyButton.current?.focus();
+						}}
 					/>
+				) : (
+					message.content
 				)}
 			</div>
 			{message.pending && playing && (
@@ -157,13 +214,18 @@ const Message = memo(function Message({
 					<PauseIcon className="size-4" />
 				</button>
 			)}
-			{!learner && !message.pending && (
+			{message.role === "assistant" && !message.pending && (
 				<TutorReply
 					message={message}
 					disabled={disabled}
 					autoTranslate={autoTranslate}
 					playing={playing}
 					loading={loading}
+					selecting={selecting}
+					vocabularyButton={vocabularyButton}
+					onToggleVocabulary={() =>
+						onSelectMessage(selecting ? null : message.id)
+					}
 					onPlay={() => (playing ? stop() : void play(message))}
 				/>
 			)}
@@ -176,7 +238,6 @@ export function Transcript({
 	messages,
 	audio,
 	autoTranslate,
-	vocabMode,
 	connecting,
 	disabled,
 }: {
@@ -184,12 +245,12 @@ export function Transcript({
 	messages: TutorMessage[];
 	audio: ReturnType<typeof useTutorAudio>;
 	autoTranslate: boolean;
-	vocabMode: VocabularyMode;
 	/** The tutor is about to speak, so do not invite the learner to start. */
 	connecting: boolean;
 	disabled: boolean;
 }) {
 	const { t } = useTranslation("app");
+	const [vocabularyId, setVocabularyId] = useState<string | null>(null);
 	const panel = useRef<HTMLDivElement>(null);
 	const atEnd = useRef(true);
 	const pinnedTop = useRef<number | null>(null);
@@ -250,7 +311,8 @@ export function Transcript({
 								play={audio.play}
 								stop={audio.stop}
 								autoTranslate={autoTranslate && last?.id === message.id}
-								vocabMode={vocabMode}
+								selecting={vocabularyId === message.id}
+								onSelectMessage={setVocabularyId}
 								disabled={disabled}
 							/>
 						);

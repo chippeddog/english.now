@@ -1,7 +1,6 @@
 import { useTranslation } from "@english.now/i18n";
 import type { TFunction } from "i18next";
 import { useState } from "react";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -18,7 +17,6 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { ListenButton } from "./card-example";
-import CardPreview from "./card-preview";
 import DeleteItemDialog from "./delete-item-dialog";
 import MasteryIndicator from "./mastery-indicator";
 import { isReviewDue, type VocabItem } from "./types";
@@ -50,6 +48,7 @@ export function formatReviewTimeLabel(
 export interface LexiconItemRowProps {
 	item: VocabItem;
 	audio: ReturnType<typeof useVocabularyAudio>;
+	onOpen: (trigger: HTMLElement) => void;
 	onPracticeSingle: () => void;
 	onEdit: () => void;
 	onDelete: () => void;
@@ -58,6 +57,7 @@ export interface LexiconItemRowProps {
 export default function LexiconItemRow({
 	item,
 	audio,
+	onOpen,
 	onPracticeSingle,
 	onEdit,
 	onDelete,
@@ -87,54 +87,37 @@ export default function LexiconItemRow({
 					}}
 					className="size-10 rounded-xl bg-[#F5F7FA] text-[#5B6478] hover:bg-[#EEF7FF] hover:text-[#0062CC]"
 				/>
-				<Dialog onOpenChange={audio.stop}>
-					<DialogTrigger asChild>
-						<button
-							type="button"
-							className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-xl py-3.5 text-start outline-none focus-visible:ring-2 focus-visible:ring-[#0062CC]"
+				<button
+					type="button"
+					aria-haspopup="dialog"
+					onClick={(event) => onOpen(event.currentTarget)}
+					className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-xl py-3.5 text-start outline-none focus-visible:ring-2 focus-visible:ring-[#0062CC]"
+				>
+					<span className="min-w-0 flex-1">
+						<span
+							lang="en"
+							dir="ltr"
+							className="block font-semibold text-[#172033] text-[15px] leading-snug tracking-[-0.01em] [overflow-wrap:anywhere]"
 						>
-							<span className="min-w-0 flex-1">
-								<span
-									lang="en"
-									dir="ltr"
-									className="block font-semibold text-[#172033] text-[15px] leading-snug tracking-[-0.01em] [overflow-wrap:anywhere]"
-								>
-									{item.primaryText}
-								</span>
-								<span className="mt-0.5 line-clamp-1 text-[#5B6478] text-sm leading-snug [overflow-wrap:anywhere]">
-									<bdi>{item.translation || definition}</bdi>
-								</span>
-							</span>
-							<span className="flex shrink-0 items-center gap-1.5">
-								<span
-									className={cn(
-										"text-xs tabular-nums",
-										isDueReview
-											? "font-medium text-[#9A4506]"
-											: "text-[#5B6478]",
-										!item.isDue && "hidden sm:inline",
-									)}
-								>
-									{status}
-								</span>
-								<MasteryIndicator mastery={item.mastery} isDue={isDueReview} />
-							</span>
-						</button>
-					</DialogTrigger>
-					<DialogContent
-						showCloseButton={false}
-						aria-describedby={undefined}
-						className="flex max-h-[calc(100dvh-2rem)] flex-col gap-0 overflow-hidden bg-white p-0 sm:max-w-[34rem]"
-					>
-						<CardPreview
-							item={item}
-							audio={audio}
-							scheduleLabel={scheduleLabel}
-							onEdit={onEdit}
-							onPractice={onPracticeSingle}
-						/>
-					</DialogContent>
-				</Dialog>
+							{item.primaryText}
+						</span>
+						<span className="mt-0.5 line-clamp-1 text-[#5B6478] text-sm leading-snug [overflow-wrap:anywhere]">
+							<bdi>{item.translation || definition}</bdi>
+						</span>
+					</span>
+					<span className="flex shrink-0 items-center gap-1.5">
+						<span
+							className={cn(
+								"text-xs tabular-nums",
+								isDueReview ? "font-medium text-[#9A4506]" : "text-[#5B6478]",
+								!item.isDue && "hidden sm:inline",
+							)}
+						>
+							{status}
+						</span>
+						<MasteryIndicator mastery={item.mastery} isDue={isDueReview} />
+					</span>
+				</button>
 				<div className="shrink-0">
 					<DropdownMenu modal={false}>
 						<DropdownMenuTrigger asChild>

@@ -160,12 +160,6 @@ export function CardAnswer({
 						{card.definition}
 					</p>
 				) : null}
-				{card.literalTranslation && card.literalTranslation !== meaning ? (
-					<p className="text-[#5B6478] text-sm">
-						{t("vocabulary.detail.literal")}{" "}
-						<bdi>{card.literalTranslation}</bdi>
-					</p>
-				) : null}
 			</div>
 			{card.example ? (
 				<CardExample
