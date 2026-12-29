@@ -3,7 +3,7 @@ import { useTranslation } from "@english.now/i18n";
 import { useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { CefrBadge, SKILL_TINT } from "@/components/dashboard/home/shared";
-import { TUTOR_CARD_PALETTES } from "@/components/dashboard/home/tutor-practice";
+import { TUTOR_CARD_PALETTES } from "@/components/tutor/tutor-card";
 import {
 	type AppIcon,
 	BookOpenIcon,

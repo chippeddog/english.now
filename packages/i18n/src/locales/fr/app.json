@@ -412,6 +412,8 @@
 		"start": "Commencer avec {{name}}",
 		"topics": "Sujets",
 		"roleplays": "Jeux de rôle",
+		"miniLessons": "Mini-leçons",
+		"ownTopic": "Mon sujet",
 		"custom": "Sujet libre",
 		"customExample": "De quoi aimeriez-vous parler ? Par exemple, d’un projet en cours ou d’un voyage que vous préparez.",
 		"goal": "Votre objectif",

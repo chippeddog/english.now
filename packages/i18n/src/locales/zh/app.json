@@ -384,6 +384,8 @@
 		"start": "和 {{name}} 开始练习",
 		"topics": "话题",
 		"roleplays": "角色扮演",
+		"miniLessons": "迷你课程",
+		"ownTopic": "自选话题",
 		"custom": "自选话题",
 		"customExample": "想聊些什么？可以聊聊你正在做的项目，或是正在计划的旅行。",
 		"goal": "你的目标",

@@ -1,7 +1,7 @@
 import { getCallTutor } from "@english.now/api/services/call-tutors";
 import { useTranslation } from "@english.now/i18n";
 import { motion, useReducedMotion } from "motion/react";
-import { TUTOR_CARD_PALETTES } from "@/components/dashboard/home/tutor-practice";
+import { TUTOR_CARD_PALETTES } from "@/components/tutor/tutor-card";
 import { cn } from "@/lib/utils";
 import { getGoal } from "./onboarding-data";
 import { StepHeading } from "./step-heading";

@@ -398,6 +398,8 @@
 		"start": "{{name}} ile başlayın",
 		"topics": "Konular",
 		"roleplays": "Rol yapma",
+		"miniLessons": "Mini Dersler",
+		"ownTopic": "Kendi konun",
 		"custom": "Kendi konunuz",
 		"customExample": "Ne hakkında konuşmak istersiniz? Üzerinde çalıştığınız bir projeden ya da planladığınız bir geziden söz edebilirsiniz.",
 		"goal": "Hedefiniz",

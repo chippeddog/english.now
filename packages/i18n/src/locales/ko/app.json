@@ -384,6 +384,8 @@
 		"start": "{{name}} 튜터와 시작하기",
 		"topics": "대화 주제",
 		"roleplays": "역할극",
+		"miniLessons": "미니 레슨",
+		"ownTopic": "나만의 주제",
 		"custom": "주제 직접 정하기",
 		"customExample": "어떤 이야기를 해 볼까요? 요즘 진행 중인 프로젝트나 계획 중인 여행도 좋아요.",
 		"goal": "내 목표",

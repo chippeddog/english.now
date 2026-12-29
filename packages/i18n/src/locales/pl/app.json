@@ -426,6 +426,8 @@
 		"start": "Rozpocznij rozmowę ({{name}})",
 		"topics": "Tematy",
 		"roleplays": "Scenki",
+		"miniLessons": "Minilekcje",
+		"ownTopic": "Własny temat",
 		"custom": "Własny temat",
 		"customExample": "O czym chcesz porozmawiać? Może o projekcie, nad którym pracujesz, albo o podróży, którą planujesz?",
 		"goal": "Twój cel",

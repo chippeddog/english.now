@@ -29,7 +29,7 @@ describe("tutor activities", () => {
 			expect(startTutorSchema.parse({ ...input, channel })).toEqual(input);
 		}
 	});
-	it("builds distinct conversations and roleplays from the catalog", () => {
+	it("builds each preset with the right tutor mode and goal", () => {
 		for (const item of TUTOR_ACTIVITIES) {
 			const activity = resolveTutorActivity({
 				scenario: item.id,
@@ -40,14 +40,59 @@ describe("tutor activities", () => {
 				activity,
 				"intermediate",
 			);
-			expect(session.mode).toBe(
-				item.aiRole ? "roleplay" : "general-conversation",
-			);
+			expect(session.mode).toBe(item.mode);
+			expect(session.context.modeConfig.kind).toBe(item.mode);
 			expect(session.sessionLabel).toBe(item.name);
 			expect(session.context.systemPrompt).toContain(item.description);
-			if (item.aiRole) {
+			if (item.mode === "roleplay") {
 				expect(session.context.participants.aiRole).toBe(item.aiRole);
 			}
+		}
+	});
+	it("teaches the previewed phrase before guided and independent practice", () => {
+		const lessons = TUTOR_ACTIVITIES.filter(
+			(item) => item.mode === "mini-class",
+		);
+		expect(lessons.length).toBeGreaterThan(0);
+		for (const lesson of lessons) {
+			const activity = resolveTutorActivity({
+				scenario: lesson.id,
+				scenarioType: "preset",
+			});
+			if (!activity) throw new Error(lesson.id);
+			const { context } = buildConversationSessionFromPayload(
+				activity,
+				"beginner",
+			);
+			expect(context.modeConfig).toMatchObject({
+				kind: "mini-class",
+				lessonId: lesson.id,
+				objective: lesson.description,
+				steps: [
+					expect.stringContaining(lesson.example),
+					expect.stringContaining(lesson.practice),
+					expect.stringContaining(lesson.challenge),
+				],
+			});
+			expect(context.systemPrompt).toContain(lesson.phrase);
+			expect(context.systemPrompt).toContain(lesson.example);
+		}
+	});
+	it("distinguishes Free Talk from a custom topic with the same title", () => {
+		for (const scenarioType of ["preset", "custom"] as const) {
+			const activity = resolveTutorActivity({
+				scenario: scenarioType === "preset" ? "free" : "Free talk",
+				scenarioType,
+			});
+			if (!activity) throw new Error(scenarioType);
+			const { context } = buildConversationSessionFromPayload(
+				activity,
+				"beginner",
+			);
+			expect(context.modeConfig).toMatchObject({
+				kind: "general-conversation",
+				topicId: scenarioType === "preset" ? "free" : "custom",
+			});
 		}
 	});
 	it("rejects activities that are not in the catalog", () => {

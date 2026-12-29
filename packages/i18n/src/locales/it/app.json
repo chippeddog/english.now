@@ -412,6 +412,8 @@
 		"start": "Inizia con {{name}}",
 		"topics": "Argomenti",
 		"roleplays": "Simulazioni",
+		"miniLessons": "Mini lezioni",
+		"ownTopic": "Un tuo argomento",
 		"custom": "Argomento libero",
 		"customExample": "Di cosa ti va di parlare? Per esempio, di un progetto a cui stai lavorando o di un viaggio che stai organizzando.",
 		"goal": "Il tuo obiettivo",
