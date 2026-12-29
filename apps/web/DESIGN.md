@@ -48,7 +48,7 @@ Cool, clear, and light-first. Ink-navy for structure, Sky Blue for brand energy 
 | Paper | `#FFFFFF` | Page canvas, cards, sidebar, lifted fragments |
 | Mist | `#F5F7FA` (`#FAFBFD` hover, `#EEF1F5` track) | Recessed bento tiles, secondary fills, progress tracks, hover surfaces |
 | Sky | `#28A4FE` → `#1D92FB` | Brand mark backdrop, forward-action CTAs (`brand`), active nav icons, progress fills |
-| Night | `#0B111D` (`#0E1524` tiles) | Dark focal surfaces: closing CTA card, live call phone screen, scenario showcase |
+| Night | `#0B111D` (`#0E1524` tiles) | Live call phone screen, scenario showcase |
 
 ### Supporting & semantic colors
 
@@ -67,10 +67,10 @@ Cool, clear, and light-first. Ink-navy for structure, Sky Blue for brand energy 
 
 ### Rules
 
-- **Ink anchors marketing; Sky Blue drives action.** On the marketing hero and navbar, primary buttons are solid Ink (`bg-primary`). Sky Blue (`variant="brand"`) is reserved for high-intent momentum: starting a tutor call, advancing onboarding, upgrading to Pro, and the closing CTA.
+- **Marketing buttons use Ink.** Use solid Ink (`bg-primary`) for the navbar, hero, and closing invitation. Use Sky Blue (`variant="brand"`) to start a tutor call, advance onboarding, or upgrade to Pro.
 - **Blue chat grammar:** Signal blue (`#007AFF`) means **you** (the learner's own spoken or typed bubble). Neutral light (`#E9E9EB` / `#F2F4F7`) means the **tutor**. Never flip this mapping.
 - **Correction grammar:** Rose wavy underline marks the slip; an Ice callout (`bg-[#EEF7FF] border-[#28A4FE]/25`) with Cobalt (`#0062CC`, weight 600) shows the better phrasing. Errors in forms use `destructive`, never rose.
-- **Night is rare:** use `#0B111D` / `#0E1524` sparingly (closing CTA, live voice-call screen, dark scenario bento) lit with a single restrained azure radial glow (`rgba(40,164,254,0.22–0.32)`). Never turn the whole marketing page dark.
+- **Use Night sparingly.** Reserve `#0B111D` / `#0E1524` on light marketing pages for the live voice-call screen and dark scenario bento. Use a single restrained azure radial glow (`rgba(40,164,254,0.22–0.32)`) on those surfaces.
 - **Pure `#000` is for device bezels only.** All dark UI text and surfaces use Ink or Night.
 
 ### Skill-area icon tints (in-app only)
@@ -175,7 +175,7 @@ Radius encodes hierarchy — do not apply one radius everywhere.
 | `12px` | `rounded-xl` | Nav links, large buttons (`size="lg"`), inner callouts, list selections |
 | `16px` | `rounded-2xl` | In-app panels, settings groups, option cards, floating hero fragments |
 | `18px` + `6px` tail | `rounded-[18px] rounded-br-md` / `rounded-bl-md` | Chat bubbles (sharp corner toward the speaker) |
-| `24–28px` | `rounded-3xl` / `rounded-[28px]` | Marketing bento tiles, pricing cards, dark closing CTA, onboarding bubble |
+| `24–28px` | `rounded-3xl` / `rounded-[28px]` | Marketing bento tiles, pricing cards, closing CTA, onboarding bubble |
 | `full` | `rounded-full` | Avatars, live badges, billing toggle, mobile tab bar, Liquid Glass call button |
 
 ### Three elevation & surface tiers
@@ -282,8 +282,8 @@ It stays open until the learner chooses. With reduced motion it goes straight to
 
 | Variant | Appearance | Use |
 | --- | --- | --- |
-| `default` | Solid Ink (`bg-primary text-primary-foreground`) | Primary marketing actions (Navbar Sign up, Hero Get started) |
-| `brand` | Sky Blue gradient, Night label and subtle inner highlight | Start call, onboarding Continue, popular Pro CTA, closing CTA |
+| `default` | Solid Ink (`bg-primary text-primary-foreground`) | Navbar Sign up, hero and closing Get started |
+| `brand` | Sky Blue gradient, white label and inner highlight | Start call, onboarding Continue, popular Pro CTA |
 | `cobalt` | Solid Cobalt (`bg-cobalt text-white`, `#0056B3` hover) | In-app primary actions (Start cards, Send, Check, Continue, Save) |
 | `outline` | White fill, `border-[rgba(23,32,51,0.14)]`, Ink text, Mist hover | Secondary actions ("Book a demo", non-popular pricing tiers) |
 | `ghost` | Transparent, subtle neutral hover | Navbar "Sign in", secondary toolbar actions |
@@ -293,7 +293,7 @@ It stays open until the learner chooses. With reduced motion it goes straight to
 
 Rules:
 
-- **One primary CTA per viewport.** Hero uses `default` + `outline`; Closing CTA uses `brand` + translucent dark outline (`bg-white/[0.06] border-white/15`). Never place two filled primaries side by side.
+- **One primary CTA per viewport.** Pair `default` with `outline` in both the hero and closing invitation. Use `size="lg"` for both actions and equal widths in the closing invitation.
 - **Tactile press feedback** on high-touch app buttons: `active:scale-[0.97]` to `active:scale-[0.985]`.
 - **Visible keyboard focus** on every interactive element: `focus-visible:ring-[3px] focus-visible:ring-[#28A4FE]/40` (or `#007AFF]/40`).
 
@@ -341,7 +341,7 @@ Navbar (sticky translucent white, max-w-7xl)
 ├─ Compare ───────── 7/5 serif header + Mist cost/calendar card + highlighted table
 ├─ Pricing ───────── centered serif header, pill billing toggle, 3 lifted cards (Pro ringed Sky)
 ├─ FAQ ───────────── 1/4 serif intro + contact link, 3/4 clean ruled accordion
-└─ Closing CTA ───── Night (#0B111D) rounded-3xl card, subtle dot grid & azure halo, Sky CTA
+└─ Closing CTA ───── Ice panel with a centered title, Ink and Outline buttons, trial note
 Footer (4-col link grid, mascot mark, language switcher)
 ```
 

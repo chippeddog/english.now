@@ -6,7 +6,7 @@ import { CheckCircle2, ChevronDownIcon } from "lucide-react";
 import { type FormEvent, type ReactNode, useId, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { formFieldClassName, Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
@@ -35,8 +35,8 @@ const FIELD_ORDER: readonly RequiredField[] = [
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const FIELD_CLASS =
-	" shadow-none placeholder:text-[#5B6478]/70 focus-visible:border-[#007AFF] focus-visible:bg-white focus-visible:ring-[#007AFF]/40";
+const FIELD_CLASS = cn("placeholder:text-[#5B6478]/70", formFieldClassName);
+const INPUT_CLASS = cn("h-12", FIELD_CLASS);
 
 function isTeamSize(value: string): value is TeamSize {
 	return TEAM_SIZE_OPTIONS.some((option) => option.value === value);
@@ -137,6 +137,7 @@ export function DemoRequestForm({ className }: { className?: string }) {
 		return {
 			id: fieldId(name),
 			name,
+			"aria-required": true,
 			"aria-invalid": error ? true : undefined,
 			"aria-describedby": error ? errorId(name) : undefined,
 		};
@@ -188,6 +189,7 @@ export function DemoRequestForm({ className }: { className?: string }) {
 						<Field
 							label="Full name"
 							htmlFor={fieldId("name")}
+							required
 							error={errors.name}
 							errorId={errorId("name")}
 						>
@@ -197,10 +199,10 @@ export function DemoRequestForm({ className }: { className?: string }) {
 								autoComplete="name"
 								placeholder="Alex Morgan"
 								maxLength={200}
-								className={FIELD_CLASS}
+								className={INPUT_CLASS}
 							/>
 						</Field>
-						<Field label="Job title" htmlFor={fieldId("jobTitle")} optional>
+						<Field label="Job title" htmlFor={fieldId("jobTitle")}>
 							<Input
 								id={fieldId("jobTitle")}
 								name="jobTitle"
@@ -208,12 +210,13 @@ export function DemoRequestForm({ className }: { className?: string }) {
 								autoComplete="organization-title"
 								placeholder="Head of L&D"
 								maxLength={200}
-								className={FIELD_CLASS}
+								className={INPUT_CLASS}
 							/>
 						</Field>
 						<Field
 							label="Work email"
 							htmlFor={fieldId("email")}
+							required
 							error={errors.email}
 							errorId={errorId("email")}
 							className="sm:col-span-2"
@@ -225,12 +228,13 @@ export function DemoRequestForm({ className }: { className?: string }) {
 								autoComplete="email"
 								placeholder="alex@company.com"
 								maxLength={320}
-								className={FIELD_CLASS}
+								className={INPUT_CLASS}
 							/>
 						</Field>
 						<Field
 							label="Company"
 							htmlFor={fieldId("company")}
+							required
 							error={errors.company}
 							errorId={errorId("company")}
 						>
@@ -240,12 +244,13 @@ export function DemoRequestForm({ className }: { className?: string }) {
 								autoComplete="organization"
 								placeholder="Acme Inc."
 								maxLength={200}
-								className={FIELD_CLASS}
+								className={INPUT_CLASS}
 							/>
 						</Field>
 						<Field
 							label="Team size"
 							htmlFor={fieldId("teamSize")}
+							required
 							error={errors.teamSize}
 							errorId={errorId("teamSize")}
 						>
@@ -255,8 +260,8 @@ export function DemoRequestForm({ className }: { className?: string }) {
 									defaultValue=""
 									onChange={() => clearError("teamSize")}
 									className={cn(
+										"h-12 w-full appearance-none border px-3 pr-9 text-base outline-none transition-[color,box-shadow] invalid:text-[#5B6478]/70 focus-visible:ring-[3px]",
 										FIELD_CLASS,
-										"w-full appearance-none border px-3 pr-9 text-sm outline-none transition-[color,box-shadow] invalid:text-[#5B6478]/70 focus-visible:ring-[3px]",
 										"aria-invalid:border-destructive aria-invalid:ring-destructive/20",
 									)}
 									required
@@ -279,7 +284,6 @@ export function DemoRequestForm({ className }: { className?: string }) {
 						<Field
 							label="What should your team get better at?"
 							htmlFor={fieldId("message")}
-							optional
 							className="sm:col-span-2"
 						>
 							<Textarea
@@ -290,14 +294,14 @@ export function DemoRequestForm({ className }: { className?: string }) {
 								placeholder="For example: support agents handling calls with US customers."
 								className={cn(
 									FIELD_CLASS,
-									"field-sizing-fixed h-auto min-h-24 resize-none py-2.5",
+									"field-sizing-fixed h-auto min-h-24 resize-none py-3",
 								)}
 							/>
 						</Field>
 					</div>
 
 					<Button
-						variant="cobalt"
+						variant="brand"
 						type="submit"
 						disabled={submitInquiry.isPending}
 						className="mt-6 h-10 w-full"
@@ -323,7 +327,7 @@ export function DemoRequestForm({ className }: { className?: string }) {
 function Field({
 	label,
 	htmlFor,
-	optional,
+	required,
 	error,
 	errorId,
 	className,
@@ -331,23 +335,25 @@ function Field({
 }: {
 	label: string;
 	htmlFor: string;
-	optional?: boolean;
+	required?: boolean;
 	error?: string;
 	errorId?: string;
 	className?: string;
 	children: ReactNode;
 }) {
 	return (
-		<div className={cn("space-y-1.5", className)}>
-			<Label htmlFor={htmlFor} className="text-[#172033]">
+		<div className={className}>
+			<Label htmlFor={htmlFor} className="mb-2.5 gap-0.5 text-[#172033]">
 				{label}
-				{optional ? (
-					<span className="font-normal text-[#5B6478]">Optional</span>
+				{required ? (
+					<span aria-hidden="true" className="text-destructive">
+						*
+					</span>
 				) : null}
 			</Label>
 			{children}
 			{error ? (
-				<p id={errorId} className="text-destructive text-xs">
+				<p id={errorId} className="mt-1.5 text-destructive text-xs">
 					{error}
 				</p>
 			) : null}

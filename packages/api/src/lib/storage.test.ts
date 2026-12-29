@@ -1,4 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { env } from "@english.now/env/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
 	getOwnedStorageKey,
 	getStorageKeyFromPublicUrl,
@@ -79,5 +83,37 @@ describe("resolveLocalStoragePath", () => {
 		expect(() => resolveLocalStoragePath("_audio", "../../etc/passwd")).toThrow(
 			"INVALID_STORAGE_KEY",
 		);
+	});
+});
+
+describe("deleting a user's files", () => {
+	let folder: string;
+	beforeEach(async () => {
+		folder = await mkdtemp(path.join(tmpdir(), "storage-"));
+		vi.spyOn(env, "LOCAL_STORAGE_DIR", "get").mockReturnValue(folder);
+	});
+	afterEach(async () => {
+		vi.restoreAllMocks();
+		await rm(folder, { recursive: true, force: true });
+	});
+
+	it("removes only that user's folder in that area", async () => {
+		const file = Buffer.from("x");
+		await storage.put("audio", "user-1/s/a.wav", file, "audio/wav");
+		await storage.put("audio", "user-10/s/a.wav", file, "audio/wav");
+		await storage.put("avatars", "user-1/a.png", file, "image/png");
+
+		await storage.deleteUserFiles("audio", "user-1");
+
+		expect(await storage.get("audio", "user-1/s/a.wav")).toBeNull();
+		expect(await storage.get("audio", "user-10/s/a.wav")).toEqual(file);
+		expect(await storage.get("avatars", "user-1/a.png")).toEqual(file);
+	});
+
+	it("refuses anything that could match other users", async () => {
+		for (const userId of ["", "/", ".", "..", "user-1/", "user-1/s"])
+			await expect(storage.deleteUserFiles("audio", userId)).rejects.toThrow(
+				"INVALID_STORAGE_KEY",
+			);
 	});
 });

@@ -40,7 +40,7 @@ function LibraryLink({
 		<Link
 			to="/mistake-bank"
 			search={phrases ? { tab: "phrases" } : {}}
-			className="flex min-h-12 flex-wrap items-center gap-1 border-[#172033]/[0.08] border-t px-3 py-2 font-medium text-xs outline-none transition-colors hover:bg-[#FAFBFD] hover:text-[#0062CC] focus-visible:ring-2 focus-visible:ring-[#0062CC] focus-visible:ring-inset max-[360px]:px-2.5 sm:gap-2 sm:px-5 sm:text-sm"
+			className="flex min-h-12 flex-wrap items-center gap-1 border-base-300/60 border-t px-3 py-2 font-medium text-xs outline-none transition-colors hover:bg-[#FAFBFD] hover:text-[#0062CC] focus-visible:ring-2 focus-visible:ring-[#0062CC] focus-visible:ring-inset max-[360px]:px-2.5 sm:gap-2 sm:px-5 sm:text-sm"
 		>
 			<Icon className="hidden size-4 text-[#5B6478] sm:block" aria-hidden />
 			<span>{t(phrases ? "bank.phrases" : "bank.title")}</span>

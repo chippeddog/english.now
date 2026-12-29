@@ -22,7 +22,8 @@ export const getRouter = async () => {
 
 	const queryClient = new QueryClient({
 		queryCache: new QueryCache({
-			onError: (error) => {
+			onError: (error, query) => {
+				if (query.meta?.inlineError && query.state.data === undefined) return;
 				if (typeof window !== "undefined") {
 					toast.error(error.message, {
 						action: {

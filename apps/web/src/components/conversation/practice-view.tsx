@@ -3,7 +3,6 @@ import {
 	countLearnerReplies,
 	getCallTutor,
 } from "@english.now/api/services/call-tutors";
-import { getConversationSessionMeta } from "@english.now/api/services/conversation-mode";
 import { env } from "@english.now/env/client";
 import { useTranslation } from "@english.now/i18n";
 import { useQueryClient } from "@tanstack/react-query";
@@ -77,7 +76,6 @@ export default function PracticeView({ data }: { data: SessionData }) {
 	const { session } = data;
 	const sessionId = session.id;
 	const tutor = getCallTutor(session.tutorId);
-	const meta = getConversationSessionMeta(session);
 	const portrait = `/images/home/tutor-${tutor.id}.jpg`;
 	const [settingsOpen, setSettingsOpen] = useState(false);
 	const [asking, setAsking] = useState(false);
@@ -229,7 +227,7 @@ export default function PracticeView({ data }: { data: SessionData }) {
 			<div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col px-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6">
 				{/* Messages fade out as they scroll under the header. */}
 				<header className="sticky top-0 z-10 flex shrink-0 items-center justify-between gap-3 bg-white px-1 pt-[max(0.75rem,env(safe-area-inset-top))] pb-1 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-6 after:bg-linear-to-b after:from-white after:to-transparent sm:pt-4">
-					<h1 className="sr-only">{meta.title}</h1>
+					<h1 className="sr-only">{session.title}</h1>
 					<div className="flex min-w-0 items-center gap-2.5">
 						<img
 							src={portrait}

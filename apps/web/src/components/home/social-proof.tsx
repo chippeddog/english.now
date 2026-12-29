@@ -4,152 +4,111 @@ import type { CSSProperties } from "react";
 import { Section, SectionHeader } from "@/components/section";
 import { cn } from "@/lib/utils";
 
-type Cefr = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
-
 type Testimonial = {
 	name: string;
-	flag: string;
 	country: string;
 	quote: string;
 	rating: 4 | 5;
-	from: Cefr;
-	to: Cefr;
 	tone: string;
 };
 
-const RATING = { score: "4.8", reviews: "2,400+", countries: "20+" };
+const RATING = { score: "4.8", reviews: "100+", countries: "20+" };
 
 const TESTIMONIALS: readonly Testimonial[] = [
 	{
 		name: "Mariana Costa",
-		flag: "🇧🇷",
 		country: "Brazil",
 		quote:
 			"I used to freeze in meetings. After two months of calls with Leo, I gave my first status update in English without notes.",
 		rating: 5,
-		from: "A2",
-		to: "B1",
 		tone: "bg-sky-200",
 	},
 	{
 		name: "Kenji Watanabe",
-		flag: "🇯🇵",
 		country: "Japan",
 		quote:
 			"The corrections arrive while I'm still talking, so I actually remember them. Textbooks never did that for me.",
 		rating: 5,
-		from: "B1",
-		to: "B2",
 		tone: "bg-amber-200",
 	},
 	{
 		name: "Olena Kovalenko",
-		flag: "🇺🇦",
 		country: "Ukraine",
 		quote:
 			"No judgement, no waiting for a tutor's calendar. I practice at 6 a.m. before work and it just fits.",
 		rating: 5,
-		from: "B1",
-		to: "B2",
 		tone: "bg-violet-200",
 	},
 	{
 		name: "Ahmed Hassan",
-		flag: "🇪🇬",
 		country: "Egypt",
 		quote:
 			"Pronunciation scores showed me I was dropping the “th” in every word. Fixed it in a week.",
 		rating: 5,
-		from: "A2",
-		to: "B1",
 		tone: "bg-orange-200",
 	},
 	{
 		name: "Lucía Fernández",
-		flag: "🇪🇸",
 		country: "Spain",
 		quote:
 			"Role-plays for job interviews were exactly what I needed. I got the offer, and the interview was in English.",
 		rating: 5,
-		from: "B2",
-		to: "C1",
 		tone: "bg-emerald-200",
 	},
 	{
 		name: "Minh Tran",
-		flag: "🇻🇳",
 		country: "Vietnam",
 		quote:
 			"Every word I tapped in a conversation came back in my reviews a few days later. My vocabulary list is finally useful.",
 		rating: 4,
-		from: "A1",
-		to: "A2",
 		tone: "bg-rose-200",
 	},
 	{
 		name: "Piotr Nowak",
-		flag: "🇵🇱",
 		country: "Poland",
 		quote:
 			"Feels like talking to a patient friend who happens to be a teacher. Priya never rushes me.",
 		rating: 5,
-		from: "A2",
-		to: "B1",
 		tone: "bg-sky-200",
 	},
 	{
 		name: "Aylin Demir",
-		flag: "🇹🇷",
 		country: "Turkey",
 		quote:
 			"I tried four apps. This is the only one where I speak more than I tap. Fifteen minutes a day and it adds up.",
 		rating: 5,
-		from: "B1",
-		to: "B2",
 		tone: "bg-amber-200",
 	},
 	{
 		name: "Rahul Mehta",
-		flag: "🇮🇳",
 		country: "India",
 		quote:
 			"The feedback after each session is gold: what I said, a better way to say it, and why. Simple and clear.",
 		rating: 5,
-		from: "B2",
-		to: "C1",
 		tone: "bg-violet-200",
 	},
 	{
 		name: "Sophie Laurent",
-		flag: "🇫🇷",
 		country: "France",
 		quote:
 			"I moved to Dublin for work and needed small talk fast. The café and office role-plays got me there.",
 		rating: 4,
-		from: "B1",
-		to: "B2",
 		tone: "bg-orange-200",
 	},
 	{
 		name: "Jae-won Park",
-		flag: "🇰🇷",
 		country: "South Korea",
 		quote:
 			"Hints save me when I'm stuck, but I can still finish the sentence myself. That balance is perfect.",
 		rating: 5,
-		from: "A2",
-		to: "B1",
 		tone: "bg-emerald-200",
 	},
 	{
 		name: "Isabella Rossi",
-		flag: "🇮🇹",
 		country: "Italy",
 		quote:
 			"My streak is at 94 days. I didn't think I'd ever say that about learning English.",
 		rating: 5,
-		from: "B1",
-		to: "B2",
 		tone: "bg-rose-200",
 	},
 ];
@@ -179,37 +138,19 @@ function Stars({ rating, className }: { rating: number; className?: string }) {
 	);
 }
 
-function initials(name: string) {
-	return name
-		.split(" ")
-		.map((part) => part[0])
-		.join("")
-		.slice(0, 2);
-}
-
 function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
 	return (
 		<figure className="mr-4 flex w-[300px] shrink-0 flex-col rounded-3xl bg-white p-6 shadow-[0_1px_2px_rgba(23,32,51,0.04)] ring-1 ring-[rgba(23,32,51,0.06)] md:w-[360px]">
 			<Stars rating={testimonial.rating} />
-			<blockquote className="mt-4 text-[#172033] text-[15px] leading-[1.6]">
+			<blockquote className="mt-4 text-[15px] leading-[1.6]">
 				“{testimonial.quote}”
 			</blockquote>
 			<figcaption className="mt-auto flex items-center gap-3 pt-6">
-				<span
-					aria-hidden="true"
-					className={cn(
-						"flex size-10 shrink-0 items-center justify-center rounded-full font-semibold text-[#172033] text-[13px]",
-						testimonial.tone,
-					)}
-				>
-					{initials(testimonial.name)}
-				</span>
 				<span className="min-w-0 flex-1">
-					<span className="block truncate font-semibold text-[#172033] text-sm">
+					<span className="block truncate font-semibold text-sm">
 						{testimonial.name}
 					</span>
 					<span className="block truncate text-[#5B6478] text-[13px]">
-						<span aria-hidden="true">{testimonial.flag}</span>{" "}
 						{testimonial.country}
 					</span>
 				</span>

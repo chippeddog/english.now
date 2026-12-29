@@ -595,7 +595,15 @@
 			"addAll": "Alle hinzufügen ({{count}})",
 			"practice": "Üben ({{count}})",
 			"saveError": "Die Lernkarte konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+			"listCount": "{{count}} Listen",
+			"cardCount": "{{count}} Karten",
 			"topics": {
+				"everyday": "Alltag",
+				"journeys": "Unterwegs",
+				"career": "Arbeit und Lernen",
+				"leisure": "Freizeit"
+			},
+			"lists": {
 				"travel": "Reisen",
 				"food": "Essen und Trinken",
 				"conversation": "Smalltalk",
@@ -604,7 +612,14 @@
 				"entertainment": "Film und Musik",
 				"shopping": "Einkaufen",
 				"sports": "Sport",
-				"nature": "Natur"
+				"nature": "Natur",
+				"airport": "Am Flughafen",
+				"hotel": "Im Hotel",
+				"transport": "Öffentliche Verkehrsmittel",
+				"interviews": "Vorstellungsgespräche",
+				"classroom": "Im Unterricht",
+				"exams": "Prüfungsvorbereitung",
+				"gaming": "Videospiele"
 			}
 		},
 		"searchPlaceholder": "Wortschatz durchsuchen",

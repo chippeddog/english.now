@@ -62,13 +62,13 @@ function RouteComponent() {
 			<div className="container relative z-10 mx-auto max-w-2xl px-4 pt-4 pb-16 md:pt-6">
 				<header className="mb-6">
 					<p
-						className="mb-1 font-medium text-ink/70 text-sm"
+						className="mb-1 font-medium text-ink/60 text-sm"
 						suppressHydrationWarning
 					>
 						{formatTodayDate(language, timezone)}
 					</p>
 					<h1
-						className="font-geist-serif text-4xl leading-[1.1] tracking-[-0.03em]"
+						className="font-geist-serif text-3xl leading-[1.1] tracking-[-0.03em] md:text-4xl"
 						suppressHydrationWarning
 					>
 						{t(getGreetingKey(timezone), { firstName })}
@@ -80,11 +80,11 @@ function RouteComponent() {
 
 					<DailyReviewCards />
 
-					{/* <PracticeHub /> */}
+					<PracticeHub />
 
 					<Link
 						to="/sessions"
-						className="group flex items-center justify-between gap-3 rounded-2xl border border-[rgba(23,32,51,0.08)] bg-white px-4 py-3 text-left shadow-[0_1px_2px_rgba(23,32,51,0.04)] outline-none transition-[border-color,background-color] duration-150 hover:border-[rgba(23,32,51,0.14)] hover:bg-[#FAFBFD] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[3px]"
+						className="group flex items-center justify-between gap-3 rounded-2xl border border-base-300/60 bg-white px-4 py-3 text-left shadow-[0_1px_2px_rgba(23,32,51,0.04)] outline-none transition-[border-color,background-color] duration-150 hover:border-[rgba(23,32,51,0.14)] hover:bg-[#FAFBFD] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[3px]"
 					>
 						<span className="flex min-w-0 items-center gap-3">
 							<span
@@ -104,7 +104,7 @@ function RouteComponent() {
 						</span>
 						<ChevronRight
 							aria-hidden="true"
-							className="size-4 shrink-0 text-[#8892A4] transition-transform duration-150 group-hover:translate-x-0.5 rtl:rotate-180"
+							className="size-4 shrink-0 text-ink/50 transition-transform duration-150 group-hover:translate-x-0.5 rtl:rotate-180"
 						/>
 					</Link>
 				</div>

@@ -655,7 +655,15 @@
 			"addAll": "إضافة الكل ({{count}})",
 			"practice": "تدرّب ({{count}})",
 			"saveError": "تعذّر حفظ البطاقة. يرجى المحاولة مجددًا.",
+			"listCount": "{{count}} قوائم",
+			"cardCount": "{{count}} بطاقات",
 			"topics": {
+				"everyday": "الحياة اليومية",
+				"journeys": "السفر والتنقل",
+				"career": "العمل والدراسة",
+				"leisure": "وقت الفراغ"
+			},
+			"lists": {
 				"travel": "السفر",
 				"food": "الطعام والشراب",
 				"conversation": "الدردشة اليومية",
@@ -664,7 +672,14 @@
 				"entertainment": "الأفلام والموسيقى",
 				"shopping": "التسوّق",
 				"sports": "الرياضة",
-				"nature": "الطبيعة"
+				"nature": "الطبيعة",
+				"airport": "في المطار",
+				"hotel": "الإقامة في الفندق",
+				"transport": "المواصلات العامة",
+				"interviews": "مقابلات العمل",
+				"classroom": "في الصف",
+				"exams": "الاستعداد للامتحانات",
+				"gaming": "ألعاب الفيديو"
 			}
 		},
 		"searchPlaceholder": "البحث في مفرداتك",

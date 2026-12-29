@@ -297,9 +297,9 @@ function PronunciationCard({
 	description: string;
 }) {
 	return (
-		<article className="relative h-[640px] overflow-hidden rounded-[28px] bg-[#F5F7FA] ring-1 ring-[rgba(23,32,51,0.06)] md:h-[580px] lg:col-span-7">
+		<article className="relative h-[640px] overflow-hidden rounded-[28px] ring-1 ring-[rgba(23,32,51,0.06)] md:h-[580px] lg:col-span-7">
 			<div className="relative z-10 max-w-[22rem] p-7 md:max-w-[calc(100%-300px)]">
-				<h3 className={cn(cardTitle, "text-[#172033]")}>{title}</h3>
+				<h3 className={cn(cardTitle)}>{title}</h3>
 				<p className="mt-3 text-[#5B6478] text-[15px] leading-[1.55]">
 					{description}
 				</p>
@@ -310,9 +310,7 @@ function PronunciationCard({
 					<StatusBar />
 					<div className="flex items-center justify-between px-5 pt-2">
 						<X className="size-4 text-[#5B6478]" />
-						<span className="font-semibold text-[#172033] text-[13px]">
-							Read aloud
-						</span>
+						<span className="font-semibold text-[13px]">Read aloud</span>
 						<span className="text-[#5B6478] text-[11px] tabular-nums">3/8</span>
 					</div>
 					<div className="mt-3 flex gap-1 px-5">
@@ -335,10 +333,10 @@ function PronunciationCard({
 							Trabajé allí durante seis meses
 						</p>
 						<div className="mt-3 flex gap-1.5">
-							<span className="flex size-8 items-center justify-center rounded-full bg-[#F5F7FA] text-[#172033]">
+							<span className="flex size-8 items-center justify-center rounded-full bg-[#F5F7FA]">
 								<Volume2 className="size-4" />
 							</span>
-							<span className="flex size-8 items-center justify-center rounded-full bg-[#F5F7FA] text-[#172033]">
+							<span className="flex size-8 items-center justify-center rounded-full bg-[#F5F7FA]">
 								<Bookmark className="size-4" />
 							</span>
 						</div>
@@ -359,9 +357,7 @@ function PronunciationCard({
 						lifted,
 					)}
 				>
-					<p className="font-semibold text-[#172033] text-[15px]">
-						Pronunciation
-					</p>
+					<p className="font-semibold text-[15px]">Pronunciation</p>
 					<div className="relative mt-5 mb-4 h-2.5 rounded-full bg-[linear-gradient(90deg,#F43F5E_0%,#F59E0B_42%,#84CC16_70%,#16A34A_100%)]">
 						<span className="-translate-x-1/2 -translate-y-1/2 absolute top-1/2 left-[82%] flex size-10 items-center justify-center rounded-full bg-white font-semibold text-[#172033] text-[14px] shadow-[0_4px_12px_rgba(23,32,51,0.15)] ring-[3px] ring-emerald-500">
 							82
@@ -371,7 +367,7 @@ function PronunciationCard({
 						{PRONUNCIATION_SCORES.map((score) => (
 							<div key={score.label}>
 								<p className="text-[#5B6478] text-[11px]">{score.label}</p>
-								<p className="font-semibold text-[#172033] text-[15px] tabular-nums">
+								<p className="font-semibold text-[15px] tabular-nums">
 									{score.value}
 								</p>
 								<div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#EEF1F5]">
@@ -392,7 +388,7 @@ function PronunciationCard({
 							loading="lazy"
 							className="size-8 shrink-0 rounded-full object-cover object-top"
 						/>
-						<p className="text-[#172033] text-[12.5px] leading-snug">
+						<p className="text-[12.5px] leading-snug">
 							Hold the “th” in <b>months</b> a little longer.
 						</p>
 					</div>

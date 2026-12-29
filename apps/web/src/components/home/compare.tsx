@@ -44,16 +44,14 @@ function CostBar({
 	return (
 		<div>
 			<div className="flex items-center justify-between gap-3">
-				<span className="flex items-center gap-2 font-medium text-[#172033] text-sm">
+				<span className="flex items-center gap-2 font-medium text-sm">
 					{icon}
 					{label}
 				</span>
 				<span
 					className={cn(
 						"tabular-nums",
-						highlighted
-							? "font-semibold text-[#172033] text-lg"
-							: "text-[#5B6478]",
+						highlighted ? "font-semibold text-lg" : "text-[#5B6478]",
 					)}
 				>
 					{price}
@@ -92,9 +90,7 @@ function AvailabilityDemo() {
 				)}
 			>
 				<div className="flex items-baseline justify-between">
-					<p className="font-semibold text-[#172033] text-[13px]">
-						Tutor's calendar
-					</p>
+					<p className="font-semibold text-[13px]">Tutor's calendar</p>
 					<p className="text-[#5B6478] text-[11px]">This week</p>
 				</div>
 				<div className="mt-3 grid flex-1 grid-cols-5 gap-1.5">
@@ -122,8 +118,7 @@ function AvailabilityDemo() {
 					))}
 				</div>
 				<p className="mt-3 text-[#5B6478] text-[11px]">
-					Next free slot:{" "}
-					<span className="font-medium text-[#172033]">Thu, 6:00 pm</span>
+					Next free slot: <span className="font-medium">Thu, 6:00 pm</span>
 				</p>
 			</div>
 
@@ -140,9 +135,7 @@ function AvailabilityDemo() {
 				<div className="flex items-center gap-2">
 					<LogoMark className="size-8" />
 					<div>
-						<p className="font-semibold text-[#172033] text-[13px] leading-tight">
-							Now
-						</p>
+						<p className="font-semibold text-[13px] leading-tight">Now</p>
 						<p className="flex items-center gap-1 text-[#5B6478] text-[11px]">
 							<span className="size-1.5 rounded-full bg-emerald-500" />
 							Ready when you are

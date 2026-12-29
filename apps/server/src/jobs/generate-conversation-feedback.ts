@@ -1,4 +1,4 @@
-import type { PgBoss } from "pg-boss";
+import type { ConnectionOptions, PgBoss } from "pg-boss";
 import { generateConversationFeedback } from "../services/generate-conversation-feedback";
 import {
 	processTracedJob,
@@ -47,8 +47,10 @@ export async function registerGenerateConversationFeedbackWorker(boss: PgBoss) {
 export async function enqueueGenerateConversationFeedback(
 	boss: PgBoss,
 	data: GenerateConversationFeedbackJobData,
+	connection?: ConnectionOptions,
 ) {
 	const jobId = await sendTracedJob(boss, QUEUE_NAME, data, {
+		...connection,
 		singletonKey: data.sessionId,
 		retryLimit: 2,
 		retryDelay: 10,

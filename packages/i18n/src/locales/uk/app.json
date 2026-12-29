@@ -625,7 +625,15 @@
 			"addAll": "Додати все ({{count}})",
 			"practice": "Потренуватися ({{count}})",
 			"saveError": "Не вдалося зберегти картку. Спробуйте ще раз.",
+			"listCount": "{{count}} списки",
+			"cardCount": "{{count}} карток",
 			"topics": {
+				"everyday": "Повсякденне життя",
+				"journeys": "У дорозі",
+				"career": "Робота й навчання",
+				"leisure": "Дозвілля"
+			},
+			"lists": {
 				"travel": "Подорожі",
 				"food": "Їжа й напої",
 				"conversation": "Невимушені розмови",
@@ -634,7 +642,14 @@
 				"entertainment": "Кіно й музика",
 				"shopping": "Покупки",
 				"sports": "Спорт",
-				"nature": "Природа"
+				"nature": "Природа",
+				"airport": "В аеропорту",
+				"hotel": "У готелі",
+				"transport": "Громадський транспорт",
+				"interviews": "Співбесіди",
+				"classroom": "На уроці",
+				"exams": "Підготовка до іспитів",
+				"gaming": "Відеоігри"
 			}
 		},
 		"searchPlaceholder": "Пошук у словнику",

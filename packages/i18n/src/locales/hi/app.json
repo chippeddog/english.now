@@ -595,7 +595,15 @@
 			"addAll": "सभी जोड़ें ({{count}})",
 			"practice": "अभ्यास करें ({{count}})",
 			"saveError": "कार्ड सेव नहीं हो सका। फिर कोशिश करें।",
+			"listCount": "{{count}} सूचियाँ",
+			"cardCount": "{{count}} कार्ड",
 			"topics": {
+				"everyday": "रोज़मर्रा की ज़िंदगी",
+				"journeys": "सफ़र में",
+				"career": "काम और पढ़ाई",
+				"leisure": "खाली समय"
+			},
+			"lists": {
 				"travel": "यात्रा",
 				"food": "खान-पान",
 				"conversation": "हल्की-फुल्की बातचीत",
@@ -604,7 +612,14 @@
 				"entertainment": "फ़िल्में और संगीत",
 				"shopping": "खरीदारी",
 				"sports": "खेल",
-				"nature": "प्रकृति"
+				"nature": "प्रकृति",
+				"airport": "हवाई अड्डे पर",
+				"hotel": "होटल में ठहरना",
+				"transport": "सार्वजनिक परिवहन",
+				"interviews": "नौकरी के इंटरव्यू",
+				"classroom": "कक्षा में",
+				"exams": "परीक्षा की तैयारी",
+				"gaming": "वीडियो गेम"
 			}
 		},
 		"searchPlaceholder": "अपनी शब्दावली में खोजें",

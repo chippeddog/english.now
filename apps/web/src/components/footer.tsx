@@ -63,15 +63,19 @@ export default function Footer() {
 
 	return (
 		<footer>
-			<div className="container relative z-10 mx-auto max-w-6xl px-4 pt-16 pb-8 md:pt-20 md:pb-10">
-				<div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+			<div className="container relative z-10 mx-auto max-w-6xl px-4 pt-12 pb-6 md:pt-16 md:pb-8">
+				<div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
 					<div className="flex flex-col lg:col-span-5">
-						<div className="mb-5 flex items-center gap-2">
-							<Link to="/" className="flex items-center gap-3">
+						<div className="mb-4 flex items-center gap-2">
+							<Link
+								to="/"
+								aria-label={t("nav.home")}
+								className="flex items-center gap-3"
+							>
 								<LogoMark variant="neutral" />
 							</Link>
 						</div>
-						<div className="max-w-sm space-y-1.5 text-muted-foreground">
+						<div className="max-w-sm space-y-1 text-muted-foreground">
 							<p className="font-medium text-[13px] leading-5 tracking-[0.1px]">
 								{tHome("footer.description")}
 							</p>
@@ -79,28 +83,28 @@ export default function Footer() {
 								{tHome("footer.descriptionNote")}
 							</p>
 						</div>
-						<AskAiLinks className="mt-7" />
+						<AskAiLinks className="mt-4" />
 					</div>
-					<div className="lg:col-span-7">
-						<div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 sm:gap-x-6 lg:gap-x-8">
+					<div className="lg:col-span-7 lg:pt-2">
+						<div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-[1fr_1fr_0.85fr_1.3fr] sm:gap-x-6">
 							{navigation.map(({ label, items }) => (
 								<div key={label} className="flex flex-col">
-									<h5 className="mb-3.5 font-semibold text-sm leading-none tracking-tight">
+									<h5 className="mb-2 font-semibold text-sm tracking-tight">
 										{label}
 									</h5>
-									<ul className="wrap-anywhere flex flex-col gap-3 hyphens-auto">
+									<ul className="wrap-anywhere flex flex-col hyphens-auto">
 										{items.map((item) => (
 											<li key={item.to ?? item.href}>
 												{item.href ? (
 													<a
-														className="text-muted-foreground text-sm transition-colors hover:text-foreground"
+														className="inline-flex min-h-8 items-center py-1.5 text-muted-foreground text-sm transition-colors hover:text-foreground"
 														href={item.href}
 													>
 														{item.label}
 													</a>
 												) : (
 													<Link
-														className="text-muted-foreground text-sm transition-colors hover:text-foreground"
+														className="inline-flex min-h-8 items-center py-1.5 text-muted-foreground text-sm transition-colors hover:text-foreground"
 														to={item.to}
 													>
 														{item.label}
@@ -115,7 +119,7 @@ export default function Footer() {
 					</div>
 				</div>
 
-				<div className="mt-14 flex flex-col gap-4 border-border/50 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
+				<div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-border/50 border-t pt-3 md:mt-10 md:pt-5">
 					<div className="flex items-center">
 						<div className="text-muted-foreground text-xs">
 							© {new Date().getFullYear()} English Now.{" "}
@@ -142,7 +146,7 @@ export default function Footer() {
 						</div> */}
 					</div>
 
-					<div className="flex items-center gap-2">
+					<div className="-ms-2.5 flex items-center gap-2 sm:ms-0">
 						<LanguageSwitcher />
 						{/* <div className="flex items-center gap-1 text-muted-foreground text-xs">
 							<span>Payments by</span>

@@ -76,6 +76,7 @@ export function usePaddlePlans(enabled = true) {
 	return useQuery({
 		queryKey: ["paddle-prices", environment],
 		queryFn: getPaddlePlans,
+		meta: { inlineError: true },
 		enabled: enabled && typeof window !== "undefined",
 		staleTime: 30_000,
 		retry: false,

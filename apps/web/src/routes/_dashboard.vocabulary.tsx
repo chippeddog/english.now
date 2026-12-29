@@ -721,7 +721,7 @@ function VocabularyPage() {
 											size="sm"
 											aria-label={t("vocabulary.filters.label")}
 											className={cn(
-												"gap-1.5 rounded-lg border-[rgba(23,32,51,0.1)] bg-white px-2.5 text-xs shadow-none hover:bg-[#F5F7FA] hover:text-[#172033] data-[size=sm]:h-10 sm:data-[size=sm]:h-9",
+												"gap-1.5 rounded-lg border-[rgba(23,32,51,0.1)] bg-white px-2.5 text-xs shadow-none hover:bg-[#F5F7FA] data-[size=sm]:h-10 sm:data-[size=sm]:h-9",
 												statusFilter !== "all"
 													? "border-[#28A4FE]/35 bg-[#EEF7FF] text-[#0062CC] hover:bg-[#E1F1FF] hover:text-[#0062CC]"
 													: "text-[#5B6478]",
@@ -769,7 +769,7 @@ function VocabularyPage() {
 										<SelectTrigger
 											size="sm"
 											aria-label={t("vocabulary.sort.label")}
-											className="gap-1.5 rounded-lg border-[rgba(23,32,51,0.1)] bg-white px-2.5 text-[#5B6478] text-xs shadow-none hover:bg-[#F5F7FA] hover:text-[#172033] data-[size=sm]:h-10 sm:data-[size=sm]:h-9"
+											className="gap-1.5 rounded-lg border-[rgba(23,32,51,0.1)] bg-white px-2.5 text-[#5B6478] text-xs shadow-none hover:bg-[#F5F7FA] data-[size=sm]:h-10 sm:data-[size=sm]:h-9"
 										>
 											<SelectValue />
 										</SelectTrigger>
@@ -806,7 +806,7 @@ function VocabularyPage() {
 										onChange={(e) => setSearchQuery(e.target.value)}
 										placeholder={t("vocabulary.searchPlaceholder")}
 										aria-label={t("vocabulary.searchPlaceholder")}
-										className="h-11 w-full rounded-[10px] border border-[rgba(23,32,51,0.08)] pr-9 pl-9 text-[#172033] text-base outline-none transition-colors placeholder:text-[#5B6478] focus:border-[#28A4FE] focus:bg-white focus:ring-[#28A4FE]/20 focus:ring-[3px] sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+										className="h-11 w-full rounded-[10px] border border-base-300/60 pr-9 pl-9 text-base outline-none transition-colors placeholder:text-[#5B6478] focus:border-[#28A4FE] focus:bg-white focus:ring-[#28A4FE]/20 focus:ring-[3px] sm:text-sm [&::-webkit-search-cancel-button]:hidden"
 									/>
 									{searchQuery ? (
 										<button
@@ -886,7 +886,7 @@ function VocabularyPage() {
 							{visibleItems.length > listLimit ? (
 								<button
 									type="button"
-									className="min-h-12 cursor-pointer border-[rgba(23,32,51,0.08)] border-t font-medium text-[#0062CC] text-sm hover:bg-[#F5F7FA]"
+									className="min-h-12 cursor-pointer border-base-300/60 border-t font-medium text-[#0062CC] text-sm hover:bg-[#F5F7FA]"
 									onClick={() => setListLimit((n) => n + 50)}
 								>
 									{t("vocabulary.showMore")}
@@ -976,17 +976,24 @@ function VocabularyPage() {
 
 function ExploreSkeleton() {
 	return (
-		<div aria-hidden>
-			<Skeleton className="mb-6 h-10 motion-reduce:animate-none" />
-			<div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
-				{Array.from({ length: 9 }, (_, index) => (
-					<div key={String(index)}>
-						<Skeleton className="aspect-2/1 rounded-2xl motion-reduce:animate-none" />
-						<Skeleton className="mt-3 h-5 w-1/2 motion-reduce:animate-none" />
-						<Skeleton className="mt-1 h-4 w-3/4 motion-reduce:animate-none" />
-					</div>
-				))}
+		<div aria-hidden className="space-y-6">
+			<div className="flex flex-col justify-between gap-3 sm:flex-row">
+				<Skeleton className="h-10 rounded-xl motion-reduce:animate-none sm:w-82" />
+				<Skeleton className="h-11 rounded-full motion-reduce:animate-none sm:w-36" />
 			</div>
+			{Array.from({ length: 3 }, (_, index) => (
+				<div key={String(index)}>
+					<Skeleton className="mb-2.5 h-5 w-32 motion-reduce:animate-none" />
+					<div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+						{Array.from({ length: 4 }, (_, card) => (
+							<Skeleton
+								key={String(card)}
+								className="h-29 rounded-2xl motion-reduce:animate-none sm:h-[66px]"
+							/>
+						))}
+					</div>
+				</div>
+			))}
 		</div>
 	);
 }

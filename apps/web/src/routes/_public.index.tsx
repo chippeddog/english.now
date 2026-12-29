@@ -5,7 +5,6 @@ import { Compare } from "@/components/home/compare";
 import FAQ from "@/components/home/faq";
 import { Features } from "@/components/home/features";
 import Hero from "@/components/home/hero";
-import { HowItWorks } from "@/components/home/how-it-works";
 import { Pricing } from "@/components/home/pricing";
 import { SocialProof } from "@/components/home/social-proof";
 import { Start } from "@/components/home/start";

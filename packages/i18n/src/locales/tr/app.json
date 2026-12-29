@@ -595,7 +595,15 @@
 			"addAll": "Tümünü ekleyin ({{count}})",
 			"practice": "Alıştırma yapın ({{count}})",
 			"saveError": "Kart kaydedilemedi. Tekrar deneyin.",
+			"listCount": "{{count}} liste",
+			"cardCount": "{{count}} kart",
 			"topics": {
+				"everyday": "Günlük hayat",
+				"journeys": "Yolda",
+				"career": "İş ve eğitim",
+				"leisure": "Boş zaman"
+			},
+			"lists": {
 				"travel": "Seyahat",
 				"food": "Yeme içme",
 				"conversation": "Gündelik sohbet",
@@ -604,7 +612,14 @@
 				"entertainment": "Film ve müzik",
 				"shopping": "Alışveriş",
 				"sports": "Spor",
-				"nature": "Doğa"
+				"nature": "Doğa",
+				"airport": "Havalimanında",
+				"hotel": "Otelde",
+				"transport": "Toplu taşıma",
+				"interviews": "İş görüşmeleri",
+				"classroom": "Sınıfta",
+				"exams": "Sınava hazırlık",
+				"gaming": "Video oyunları"
 			}
 		},
 		"searchPlaceholder": "Kelime dağarcığınızda arayın",

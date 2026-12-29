@@ -3,6 +3,7 @@ import path from "node:path";
 import {
 	DeleteObjectCommand,
 	GetObjectCommand,
+	ListObjectsV2Command,
 	PutObjectCommand,
 	S3Client,
 } from "@aws-sdk/client-s3";
@@ -27,6 +28,8 @@ export interface StorageAdapter {
 	): Promise<string>;
 	get(area: StorageArea, key: string): Promise<Buffer | null>;
 	delete(area: StorageArea, key: string): Promise<void>;
+	/** Removes every file a user owns in one area. */
+	deleteUserFiles(area: StorageArea, userId: string): Promise<void>;
 	publicUrl(area: StorageArea, key: string): string;
 }
 
@@ -58,14 +61,32 @@ function assertSafeKey(key: string) {
 	}
 }
 
+/** An empty or nested folder could match files that belong to other users. */
+function assertUserFolder(userId: string) {
+	assertSafeKey(userId);
+	if (userId.includes("/")) {
+		throw new Error("INVALID_STORAGE_KEY");
+	}
+}
+
 function createR2Adapter(): StorageAdapter {
+	const credentials = {
+		accessKeyId: env.R2_ACCESS_KEY_ID ?? "",
+		secretAccessKey: env.R2_SECRET_ACCESS_KEY ?? "",
+	};
+	// The endpoint already ends with the bucket, so each area passed as `Bucket`
+	// is really a folder inside it. Listing has to name the actual bucket.
 	const client = new S3Client({
 		region: "auto",
 		endpoint: env.R2_ENDPOINT,
-		credentials: {
-			accessKeyId: env.R2_ACCESS_KEY_ID ?? "",
-			secretAccessKey: env.R2_SECRET_ACCESS_KEY ?? "",
-		},
+		credentials,
+	});
+	const root = new URL(env.R2_ENDPOINT ?? "");
+	const bucketClient = new S3Client({
+		region: "auto",
+		endpoint: root.origin,
+		forcePathStyle: true,
+		credentials,
 	});
 
 	return {
@@ -106,6 +127,29 @@ function createR2Adapter(): StorageAdapter {
 				new DeleteObjectCommand({ Bucket: AREA_PREFIX[area], Key: key }),
 			);
 		},
+		async deleteUserFiles(area, userId) {
+			assertUserFolder(userId);
+			const areaFolder = `${AREA_PREFIX[area]}/`;
+			let token: string | undefined;
+			do {
+				const page = await bucketClient.send(
+					new ListObjectsV2Command({
+						Bucket: root.pathname.replaceAll("/", ""),
+						Prefix: `${areaFolder}${userId}/`,
+						ContinuationToken: token,
+					}),
+				);
+				const keys = (page.Contents ?? []).flatMap(({ Key }) => Key ?? []);
+				for (let index = 0; index < keys.length; index += 25) {
+					await Promise.all(
+						keys
+							.slice(index, index + 25)
+							.map((key) => this.delete(area, key.slice(areaFolder.length))),
+					);
+				}
+				token = page.NextContinuationToken;
+			} while (token);
+		},
 		publicUrl: buildPublicUrl,
 	};
 }
@@ -145,6 +189,13 @@ function createLocalAdapter(): StorageAdapter {
 		async delete(area, key) {
 			assertSafeKey(key);
 			await rm(resolveLocalStoragePath(AREA_PREFIX[area], key), {
+				force: true,
+			});
+		},
+		async deleteUserFiles(area, userId) {
+			assertUserFolder(userId);
+			await rm(resolveLocalStoragePath(AREA_PREFIX[area], userId), {
+				recursive: true,
 				force: true,
 			});
 		},

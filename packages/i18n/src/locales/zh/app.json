@@ -580,7 +580,15 @@
 			"addAll": "全部添加（{{count}}）",
 			"practice": "练习（{{count}}）",
 			"saveError": "卡片保存失败，请重试。",
+			"listCount": "{{count}} 个词单",
+			"cardCount": "{{count}} 张卡片",
 			"topics": {
+				"everyday": "日常生活",
+				"journeys": "出行与交通",
+				"career": "工作与学习",
+				"leisure": "休闲时光"
+			},
+			"lists": {
 				"travel": "旅行",
 				"food": "饮食",
 				"conversation": "闲聊",
@@ -589,7 +597,14 @@
 				"entertainment": "电影与音乐",
 				"shopping": "购物",
 				"sports": "运动",
-				"nature": "自然"
+				"nature": "自然",
+				"airport": "在机场",
+				"hotel": "入住酒店",
+				"transport": "公共交通",
+				"interviews": "求职面试",
+				"classroom": "在课堂上",
+				"exams": "备考",
+				"gaming": "电子游戏"
 			}
 		},
 		"searchPlaceholder": "搜索词汇本",

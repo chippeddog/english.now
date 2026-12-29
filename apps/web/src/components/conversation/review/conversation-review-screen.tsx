@@ -1,5 +1,4 @@
 import { getCallTutor } from "@english.now/api/services/call-tutors";
-import { getConversationSessionMeta } from "@english.now/api/services/conversation-mode";
 import {
 	inReadingOrder,
 	inTalkOrder,
@@ -127,7 +126,7 @@ function SessionHeading({
 	return (
 		<header className={className}>
 			<h1 className="max-w-[28ch] text-balance font-geist-serif text-[32px] leading-[1.1] tracking-[-0.03em] [overflow-wrap:anywhere] sm:text-4xl">
-				{getConversationSessionMeta(session).title}
+				{session.title}
 			</h1>
 			<div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-slate-ink text-sm tabular-nums">
 				<span className="flex items-center gap-2 font-medium text-ink">

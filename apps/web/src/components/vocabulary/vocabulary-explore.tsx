@@ -21,13 +21,7 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
-import {
-	CheckIcon,
-	ChevronRightIcon,
-	LayersIcon,
-	PlusIcon,
-	SparklesIcon,
-} from "@/components/ui/icons";
+import { CheckIcon, LayersIcon, PlusIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import type { CefrLevel } from "@/types/lesson";
 import { useTRPC, useTRPCClient } from "@/utils/trpc";
@@ -39,9 +33,11 @@ import {
 } from "./custom-vocabulary-lists";
 import type { VocabItem } from "./types";
 import { useVocabularyAudio } from "./use-vocabulary-audio";
+import { VocabularyListIcon } from "./vocabulary-list-icon";
 import {
 	SET_LEVELS,
 	type VocabularySet,
+	vocabularyLists,
 	vocabularyTopics,
 } from "./vocabulary-sets";
 
@@ -109,30 +105,12 @@ function useSetSave() {
 	return {
 		add: save.mutate,
 		busy,
+		isSaving: (cards: SetCard[]) =>
+			cards.some(({ text }) => text === pending[0]?.text),
 		batch: pending.length > 1,
 		current: pending[completed]?.text,
 		added: new Set(pending.slice(0, completed).map(({ text }) => text)),
 	};
-}
-
-function Cover({
-	position,
-	className,
-}: {
-	position: string;
-	className?: string;
-}) {
-	// The WebP is a 3 × 3 sheet. Inset each scene by 0.5% to avoid edge bleed.
-	return (
-		<span
-			aria-hidden
-			className={cn(
-				"block aspect-2/1 rounded-2xl bg-[url(/images/vocabulary-topics.webp)] bg-mist bg-size-[303%_303%] bg-no-repeat",
-				className,
-			)}
-			style={{ backgroundPosition: position }}
-		/>
-	);
 }
 
 type ExploreProps = {
@@ -204,24 +182,37 @@ export default function VocabularyExplore({ items, onPractice }: ExploreProps) {
 				<CreateListDialog key={level} level={level} renderList={renderList} />
 			</div>
 			<CustomLists level={level} renderList={renderList} />
-			<div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-6">
-				{vocabularyTopics.map(({ id, position, sets }) => {
-					const set = sets[level];
-					return (
-						<Topic
-							key={id}
-							{...setProps}
-							level={level}
-							title={t(`vocabulary.explore.topics.${id}`)}
-							position={position}
-							cards={getCards(entriesForSet(set))}
-							preview={[
-								Object.keys(set.words)[0],
-								Object.keys(set.phrases)[0],
-							].join(", ")}
-						/>
-					);
-				})}
+			<div className="space-y-6">
+				{vocabularyTopics.map(({ id, lists }) => (
+					<section key={id} aria-labelledby={`topic-${id}`}>
+						<div className="mb-2.5 flex items-center justify-between gap-2">
+							<h2
+								id={`topic-${id}`}
+								className="font-semibold text-ink text-lg leading-tight tracking-[-0.015em]"
+							>
+								{t(`vocabulary.explore.topics.${id}`)}
+							</h2>
+							<span className="shrink-0 rounded-full bg-mist px-2 py-0.5 font-medium text-slate-ink text-xs tabular-nums">
+								{t("vocabulary.explore.listCount", { count: lists.length })}
+							</span>
+						</div>
+						<div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+							{lists.map((listId) => {
+								const { emoji, sets } = vocabularyLists[listId];
+								return (
+									<ListCard
+										key={listId}
+										{...setProps}
+										level={level}
+										title={t(`vocabulary.explore.lists.${listId}`)}
+										emoji={emoji}
+										cards={getCards(entriesForSet(sets[level]))}
+									/>
+								);
+							})}
+						</div>
+					</section>
+				))}
 			</div>
 		</section>
 	);
@@ -234,7 +225,7 @@ type SetProps = Omit<ExploreProps, "items"> & {
 
 type SetContentProps = SetProps & {
 	title: string;
-	position?: string;
+	emoji?: string;
 	level: CefrLevel;
 };
 
@@ -242,51 +233,111 @@ function countSaved({ cards, save }: SetProps) {
 	return cards.filter(({ item, text }) => item || save.added.has(text)).length;
 }
 
-function Topic({
-	preview,
-	position,
-	...props
-}: SetContentProps & { position: string; preview: string }) {
+function ListSummary({
+	cards,
+	level,
+	saved,
+}: {
+	cards: SetCard[];
+	level: CefrLevel;
+	saved: number;
+}) {
 	const { t } = useTranslation("app");
+	if (saved > 0) {
+		return (
+			<span
+				className={cn(
+					"text-xs tabular-nums",
+					saved === cards.length ? "text-emerald-700" : "text-cobalt",
+				)}
+			>
+				{t("vocabulary.explore.saved", { count: saved, total: cards.length })}
+			</span>
+		);
+	}
+
+	const word = cards.find((card) => card.kind === "word");
+	const phrase = cards.find((card) => card.kind === "phrase");
+	return (
+		<span className="flex items-center gap-2 text-slate-ink text-xs">
+			<span className="shrink-0 tabular-nums sm:border-rule-strong sm:border-e sm:pe-2">
+				{t("vocabulary.explore.cardCount", { count: cards.length })}
+			</span>
+			<CefrBadge level={level} className="h-4 px-1 text-[10px] sm:hidden" />
+			{/* Wrap the entire phrase out of view when only the word fits. */}
+			<bdi
+				lang="en"
+				dir="ltr"
+				className="hidden h-4 min-w-0 flex-wrap overflow-hidden whitespace-nowrap leading-4 sm:flex rtl:justify-end"
+			>
+				<span>{word?.text}</span>
+				<span>, {phrase?.text}</span>
+			</bdi>
+		</span>
+	);
+}
+
+function ListCard(props: SetContentProps & { emoji: string }) {
+	const { t } = useTranslation("app");
+	const { cards, emoji, level, save, title } = props;
+	const saved = countSaved(props);
+	const complete = saved === cards.length;
+	const addLabel = complete
+		? t("vocabulary.add.alreadySaved")
+		: t("vocabulary.explore.add", { text: title });
 	return (
 		<Dialog>
-			<DialogTrigger asChild>
-				<button
-					type="button"
-					className="group min-w-0 cursor-pointer self-start rounded-2xl text-start outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-4"
-				>
-					<Cover position={position} />
-					<span className="mt-2 flex items-center gap-1 ps-0.5 sm:pe-1">
-						<span className="min-w-0 flex-1">
-							<span className="wrap-anywhere block font-semibold text-base text-ink leading-tight tracking-[-0.02em] group-hover:text-cobalt sm:text-lg">
-								{props.title}
+			<div
+				className={cn(
+					"relative flex min-w-0 rounded-2xl border bg-white hover:border-rule-strong",
+					RULE,
+				)}
+			>
+				<DialogTrigger asChild>
+					<button
+						type="button"
+						className="group flex min-w-0 flex-1 cursor-pointer flex-col items-start gap-3 rounded-2xl p-3 text-start outline-none hover:bg-[#FAFBFD] focus-visible:ring-2 focus-visible:ring-signal sm:flex-row sm:items-center sm:ps-3.5 sm:pe-14"
+					>
+						<VocabularyListIcon emoji={emoji} />
+						<span className="flex w-full min-w-0 flex-1 flex-col justify-end gap-1">
+							<span className="wrap-anywhere font-semibold text-[15px] text-ink leading-tight tracking-[-0.012em] group-hover:text-cobalt">
+								{title}
 							</span>
-							<span className="wrap-anywhere mt-0.5 block text-pretty text-[#5B6478] text-[13px] leading-snug sm:text-sm">
-								<bdi lang="en" dir="ltr">
-									{preview}
-								</bdi>
-							</span>
+							<ListSummary cards={cards} level={level} saved={saved} />
 						</span>
-						{countSaved(props) === props.cards.length ? (
-							<CheckIcon
-								className="size-[18px] shrink-0 text-emerald-700"
-								aria-label={t("vocabulary.add.alreadySaved")}
-							/>
-						) : (
-							<ChevronRightIcon
-								aria-hidden
-								className="size-[18px] shrink-0 text-[#5B6478] group-hover:text-cobalt rtl:rotate-180"
-							/>
+					</button>
+				</DialogTrigger>
+				<Button
+					variant="ghost"
+					size="icon"
+					className={cn(
+						"sm:-translate-y-1/2 absolute end-1.5 top-1.5 rounded-full sm:end-2 sm:top-1/2",
+						complete
+							? "text-emerald-700 disabled:opacity-100"
+							: "text-slate-ink hover:bg-ice hover:text-cobalt",
+					)}
+					aria-label={addLabel}
+					title={addLabel}
+					disabled={complete || save.busy}
+					loading={save.isSaving(cards)}
+					onClick={() => save.add(cards.filter(({ item }) => !item))}
+				>
+					<span
+						className={cn(
+							"grid size-7 place-items-center rounded-full",
+							complete ? "bg-emerald-50" : "bg-mist",
 						)}
+					>
+						{complete ? <CheckIcon /> : <PlusIcon />}
 					</span>
-				</button>
-			</DialogTrigger>
-			<SetContent {...props} position={position} />
+				</Button>
+			</div>
+			<SetContent {...props} />
 		</Dialog>
 	);
 }
 
-function SetContent({ title, position, level, ...props }: SetContentProps) {
+function SetContent({ title, emoji, level, ...props }: SetContentProps) {
 	const { t } = useTranslation("app");
 	return (
 		<DialogContent className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden p-0 sm:max-w-lg">
@@ -296,16 +347,7 @@ function SetContent({ title, position, level, ...props }: SetContentProps) {
 					RULE,
 				)}
 			>
-				{position ? (
-					<Cover
-						position={position}
-						className="w-16 shrink-0 rounded-[10px] sm:w-24"
-					/>
-				) : (
-					<span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF7FF] text-cobalt">
-						<SparklesIcon aria-hidden className="size-5" />
-					</span>
-				)}
+				<VocabularyListIcon emoji={emoji} />
 				<div className="min-w-0">
 					<DialogTitle className="wrap-anywhere flex flex-wrap items-center gap-2 leading-tight group-data-[close-button=true]/dialog:pe-0">
 						<bdi className="line-clamp-2 min-w-0" title={title}>
@@ -382,7 +424,7 @@ function SetCards({ cards, save, onPractice }: SetProps) {
 							size="lg"
 							className="flex-1"
 							disabled={save.busy}
-							loading={save.batch}
+							loading={save.batch && save.isSaving(cards)}
 							onClick={() => save.add(missing)}
 						>
 							<PlusIcon />

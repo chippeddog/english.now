@@ -155,7 +155,7 @@ function RootDocument() {
 						<Toaster />
 					</UpgradeDialogProvider>
 				</PostHogProvider>
-				<TanStackRouterDevtools position="bottom-left" />
+				<TanStackRouterDevtools position="top-right" />
 				<ReactQueryDevtools position="bottom" buttonPosition="bottom-right" />
 				<Scripts />
 			</body>

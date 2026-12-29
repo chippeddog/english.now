@@ -595,7 +595,15 @@
 			"addAll": "Add all ({{count}})",
 			"practice": "Practice ({{count}})",
 			"saveError": "Couldn’t save this card. Try again.",
+			"listCount": "{{count}} lists",
+			"cardCount": "{{count}} cards",
 			"topics": {
+				"everyday": "Everyday life",
+				"journeys": "On the move",
+				"career": "Work & study",
+				"leisure": "Free time"
+			},
+			"lists": {
 				"travel": "Travel",
 				"food": "Food & drink",
 				"conversation": "Small talk",
@@ -604,7 +612,14 @@
 				"entertainment": "Film & music",
 				"shopping": "Shopping",
 				"sports": "Sports",
-				"nature": "Nature"
+				"nature": "Nature",
+				"airport": "At the airport",
+				"hotel": "Hotel stays",
+				"transport": "Public transport",
+				"interviews": "Job interviews",
+				"classroom": "In the classroom",
+				"exams": "Exam prep",
+				"gaming": "Gaming"
 			}
 		},
 		"searchPlaceholder": "Search your vocabulary",

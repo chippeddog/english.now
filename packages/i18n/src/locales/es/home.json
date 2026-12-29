@@ -247,7 +247,8 @@
 		}
 	},
 	"start": {
-		"title": "Se suponía que te llevaría unos fines de semana, <br/> no toda la vida.",
+		"title": "¿Todo listo para hablar inglés?",
+		"bookDemo": "Reservar demo",
 		"subtitle": "Prueba gratis de 7 días, sin tarjeta de crédito"
 	},
 	"footer": {

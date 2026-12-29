@@ -610,7 +610,15 @@
 			"addAll": "Adicionar tudo ({{count}})",
 			"practice": "Praticar ({{count}})",
 			"saveError": "Não foi possível salvar o cartão. Tente novamente.",
+			"listCount": "{{count}} listas",
+			"cardCount": "{{count}} cartões",
 			"topics": {
+				"everyday": "Dia a dia",
+				"journeys": "Em movimento",
+				"career": "Trabalho e estudos",
+				"leisure": "Tempo livre"
+			},
+			"lists": {
 				"travel": "Viagens",
 				"food": "Comidas e bebidas",
 				"conversation": "Papo casual",
@@ -619,7 +627,14 @@
 				"entertainment": "Cinema e música",
 				"shopping": "Compras",
 				"sports": "Esportes",
-				"nature": "Natureza"
+				"nature": "Natureza",
+				"airport": "No aeroporto",
+				"hotel": "No hotel",
+				"transport": "Transporte público",
+				"interviews": "Entrevistas de emprego",
+				"classroom": "Na sala de aula",
+				"exams": "Preparação para provas",
+				"gaming": "Videogames"
 			}
 		},
 		"searchPlaceholder": "Buscar no seu vocabulário",

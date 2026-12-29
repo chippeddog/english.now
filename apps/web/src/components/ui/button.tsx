@@ -18,7 +18,7 @@ const buttonVariants = cva(
 			variant: {
 				default: "bg-primary text-primary-foreground hover:bg-primary/90",
 				brand:
-					"bg-linear-to-t from-sky-bottom to-sky-top font-semibold text-night shadow-[inset_0_1px_1px_rgb(255_255_255/0.35)] hover:brightness-105",
+					"bg-linear-to-t from-sky-bottom to-sky-top font-semibold text-white shadow-[inset_0_1px_4px_0_rgb(255_255_255/0.4)] hover:brightness-105",
 				cobalt: "bg-cobalt font-semibold text-white hover:bg-cobalt-hover",
 				destructive:
 					"bg-destructive text-white hover:brightness-90 dark:text-night dark:hover:brightness-105",

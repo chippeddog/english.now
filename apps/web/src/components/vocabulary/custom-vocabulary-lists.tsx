@@ -24,16 +24,12 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
-import {
-	LayersIcon,
-	LoaderIcon,
-	SparklesIcon,
-	TrashIcon,
-} from "@/components/ui/icons";
+import { LoaderIcon, SparklesIcon, TrashIcon } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import type { CefrLevel } from "@/types/lesson";
 import { useTRPC } from "@/utils/trpc";
+import { VocabularyListIcon } from "./vocabulary-list-icon";
 
 export type VocabularyList =
 	inferRouterOutputs<AppRouter>["vocabulary"]["getLists"][number];
@@ -217,9 +213,7 @@ export function CustomLists({ level, renderList }: ListProps) {
 									type="button"
 									className="group flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-2xl p-3 text-start outline-none focus-visible:ring-2 focus-visible:ring-signal"
 								>
-									<span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF7FF] text-cobalt">
-										<LayersIcon className="size-5" aria-hidden />
-									</span>
+									<VocabularyListIcon />
 									<span className="min-w-0">
 										<bdi className="block truncate font-semibold text-[15px] text-ink group-hover:text-cobalt">
 											{list.title}

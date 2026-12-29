@@ -62,10 +62,7 @@ export function Journey() {
 	);
 	return (
 		<>
-			<div className="flex items-center justify-center">
-				<p className="text-ink">SOON</p>
-			</div>
-			{/* <div aria-hidden className="absolute inset-0" />
+			<div aria-hidden className="absolute inset-0" />
 			<div
 				className="relative mx-auto w-full max-w-[736px] px-4 pt-3 pb-12 text-ink lg:pt-0 lg:pb-24"
 				ref={container}
@@ -114,7 +111,7 @@ export function Journey() {
 						restoreFocus={restoreFocus}
 					/>
 				)}
-			</div> */}
+			</div>
 		</>
 	);
 }

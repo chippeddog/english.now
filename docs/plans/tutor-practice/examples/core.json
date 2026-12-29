@@ -1,0 +1,296 @@
+{
+	"$schema": "./pack.schema.json",
+	"schemaVersion": 1,
+	"id": "core",
+	"revision": 1,
+	"freeTalk": "free",
+	"modes": [
+		{
+			"id": "discussion",
+			"label": "Discussion",
+			"behavior": "conversation",
+			"icon": "messages",
+			"hint": "Share a story and ask a question."
+		},
+		{
+			"id": "roleplay",
+			"label": "Roleplay",
+			"behavior": "scene",
+			"icon": "drama",
+			"hint": "Solve a problem in a real situation."
+		},
+		{
+			"id": "debate",
+			"label": "Debate",
+			"behavior": "debate",
+			"icon": "scale",
+			"hint": "Make a case and respond to a challenge."
+		},
+		{
+			"id": "interview",
+			"label": "Interview",
+			"behavior": "interview",
+			"icon": "mic",
+			"hint": "Answer follow-up questions with examples."
+		}
+	],
+	"collections": [
+		{
+			"id": "travel",
+			"title": "Travel",
+			"art": "travel",
+			"items": ["hotel", "missed-train", "travel", "solo"]
+		},
+		{
+			"id": "work",
+			"title": "At work",
+			"art": "work",
+			"items": ["deadline", "interview", "work", "hybrid"]
+		},
+		{
+			"id": "dining",
+			"title": "Eating out",
+			"art": "cafe",
+			"items": ["cafe", "wrong-order", "food", "menu"]
+		},
+		{
+			"id": "everyday",
+			"title": "Everyday life",
+			"art": "home",
+			"items": ["weekend", "neighbour", "roommate", "phones"]
+		}
+	],
+	"activities": [
+		{
+			"id": "free",
+			"mode": "discussion",
+			"level": "any",
+			"title": "Free talk",
+			"brief": "Talk about anything on your mind.",
+			"goals": ["Share something about your day.", "Ask a question in return."],
+			"opening": "Hey! What would you like to talk about today?"
+		},
+		{
+			"id": "hotel",
+			"mode": "roleplay",
+			"level": "A2",
+			"minutes": 3,
+			"title": "Hotel check-in",
+			"brief": "You’ve just arrived at your hotel. You need to leave later than usual tomorrow.",
+			"roles": { "learner": "guest", "tutor": "receptionist" },
+			"goals": [
+				"Confirm your booking.",
+				"Ask about breakfast.",
+				"Request a late checkout."
+			],
+			"opening": "Welcome! What name is the booking under?",
+			"twist": "A noon checkout is free, but staying until two costs extra."
+		},
+		{
+			"id": "missed-train",
+			"mode": "roleplay",
+			"level": "B1",
+			"minutes": 4,
+			"title": "You missed your train",
+			"brief": "The last direct train has left. Find another way to get to the airport by eight.",
+			"roles": { "learner": "passenger", "tutor": "ticket agent" },
+			"goals": [
+				"Explain what happened.",
+				"Ask about another route.",
+				"Confirm the arrival time."
+			],
+			"opening": "The direct train just left. What time do you need to get to the airport?",
+			"twist": "The express bus arrives at 7:40, but train tickets are only valid on the slower local service."
+		},
+		{
+			"id": "travel",
+			"mode": "discussion",
+			"level": "A2",
+			"minutes": 3,
+			"title": "Travel stories",
+			"brief": "Tell a friend about a trip you still remember.",
+			"goals": ["Say where you went.", "Explain what made it memorable."],
+			"opening": "What’s a place you’d love to visit again?"
+		},
+		{
+			"id": "solo",
+			"mode": "debate",
+			"level": "B1",
+			"minutes": 5,
+			"title": "Travel alone or together?",
+			"brief": "A friend wants to take a trip alone. Decide whether you agree.",
+			"motion": "Travelling alone is better than going with friends.",
+			"goals": [
+				"Give a reason for your choice.",
+				"Respond to a different point of view."
+			],
+			"opening": "Would you rather go on your next trip alone or with friends?"
+		},
+		{
+			"id": "deadline",
+			"mode": "roleplay",
+			"level": "B1",
+			"minutes": 4,
+			"title": "Ask for more time",
+			"brief": "Your team needs two extra days. Agree on a new deadline with your manager.",
+			"roles": { "learner": "team member", "tutor": "manager" },
+			"goals": [
+				"Explain the delay.",
+				"Propose a new date.",
+				"Agree on the next step."
+			],
+			"opening": "How’s the project going? Will it be ready on Friday?",
+			"twist": "The client needs a first draft on Friday, but the final version can wait."
+		},
+		{
+			"id": "interview",
+			"mode": "interview",
+			"level": "B1",
+			"minutes": 5,
+			"title": "Job interview",
+			"brief": "Introduce yourself to a hiring manager and describe a problem you solved.",
+			"roles": { "learner": "candidate", "tutor": "hiring manager" },
+			"questions": [
+				"What have you been working on recently?",
+				"What problem did you have to solve?",
+				"What changed because of what you did?"
+			],
+			"goals": [
+				"Introduce your experience.",
+				"Describe your own contribution.",
+				"Give a concrete result."
+			],
+			"opening": "Thanks for joining me. What have you been working on recently?"
+		},
+		{
+			"id": "work",
+			"mode": "discussion",
+			"level": "A2",
+			"minutes": 3,
+			"title": "At work",
+			"brief": "Talk about a project with a new colleague.",
+			"goals": ["Describe one task.", "Say what was difficult."],
+			"opening": "What are you working on this week?"
+		},
+		{
+			"id": "hybrid",
+			"mode": "debate",
+			"level": "B2",
+			"minutes": 5,
+			"title": "Do we need office days?",
+			"brief": "Your team is choosing how often to meet in person.",
+			"motion": "Everyone on the team should work in the office twice a week.",
+			"goals": [
+				"State your position.",
+				"Explain one trade-off.",
+				"Respond to a colleague’s concern."
+			],
+			"opening": "Should everyone on our team come to the office twice a week?"
+		},
+		{
+			"id": "cafe",
+			"mode": "roleplay",
+			"level": "A1",
+			"minutes": 3,
+			"title": "At a café",
+			"brief": "Order a drink the way you like it.",
+			"roles": { "learner": "customer", "tutor": "barista" },
+			"goals": ["Order a drink.", "Ask for one change.", "Check the price."],
+			"opening": "Hi! What can I get you?"
+		},
+		{
+			"id": "wrong-order",
+			"mode": "roleplay",
+			"level": "A2",
+			"minutes": 3,
+			"title": "That’s not my order",
+			"brief": "The waiter brings the wrong dish. Get the meal you ordered.",
+			"roles": { "learner": "diner", "tutor": "waiter" },
+			"goals": ["Explain the mix-up politely.", "Ask for the right dish."],
+			"opening": "Here’s your pasta. Can I get you anything else?"
+		},
+		{
+			"id": "food",
+			"mode": "discussion",
+			"level": "A1",
+			"minutes": 3,
+			"title": "A meal you love",
+			"brief": "Tell a friend about your favourite food.",
+			"goals": ["Name a dish.", "Describe how it tastes."],
+			"opening": "What do you like to eat for dinner?"
+		},
+		{
+			"id": "menu",
+			"mode": "interview",
+			"level": "B2",
+			"minutes": 5,
+			"title": "Meet the chef",
+			"brief": "A local reporter wants to hear the story behind your signature dish.",
+			"roles": { "learner": "chef", "tutor": "reporter" },
+			"questions": [
+				"Which dish tells your story?",
+				"Where did the idea come from?",
+				"How has the recipe changed?"
+			],
+			"goals": [
+				"Tell the story behind a dish.",
+				"Describe how you adapted the recipe."
+			],
+			"opening": "If I could try just one dish from your menu, which one would tell me your story?"
+		},
+		{
+			"id": "weekend",
+			"mode": "discussion",
+			"level": "A1",
+			"minutes": 3,
+			"title": "Weekend plans",
+			"brief": "Talk with a friend about the weekend.",
+			"goals": ["Share one plan.", "Ask about your friend’s plans."],
+			"opening": "What are you doing this weekend?"
+		},
+		{
+			"id": "neighbour",
+			"mode": "roleplay",
+			"level": "A2",
+			"minutes": 3,
+			"title": "Meet a neighbour",
+			"brief": "You’ve just moved in. Introduce yourself and find out about the area.",
+			"roles": { "learner": "new resident", "tutor": "neighbour" },
+			"goals": ["Introduce yourself.", "Ask for a local recommendation."],
+			"opening": "Hi, I live upstairs. Did you just move in?"
+		},
+		{
+			"id": "roommate",
+			"mode": "interview",
+			"level": "B1",
+			"minutes": 4,
+			"title": "Could we share a flat?",
+			"brief": "A potential flatmate wants to learn about your daily routine.",
+			"roles": { "learner": "prospective flatmate", "tutor": "current tenant" },
+			"questions": [
+				"What’s a normal weekday like for you?",
+				"How do you split chores?",
+				"When do you prefer quiet time?"
+			],
+			"goals": [
+				"Describe a typical day.",
+				"Explain one house rule you care about."
+			],
+			"opening": "What’s a normal weekday like for you?"
+		},
+		{
+			"id": "phones",
+			"mode": "debate",
+			"level": "B2",
+			"minutes": 5,
+			"title": "Phones at the dinner table",
+			"brief": "Your friends are deciding whether to put their phones away during meals.",
+			"motion": "Dinner should always be phone-free.",
+			"goals": [
+				"Support an opinion with an example.",
+				"Consider one exception."
+			],
+			"opening": "Should we put our phones away whenever we eat together?"
+		}
+	]
+}

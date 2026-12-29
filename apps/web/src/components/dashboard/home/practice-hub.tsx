@@ -182,14 +182,14 @@ function ModeTile({
 			type="button"
 			onClick={() => onSelect(item)}
 			className={cn(
-				"group flex min-h-[60px] w-full cursor-pointer items-center gap-2.5 rounded-2xl border bg-white p-3 text-left shadow-[0_1px_2px_rgba(23,32,51,0.04)] outline-none transition-[border-color,background-color,transform] duration-150 hover:border-[rgba(23,32,51,0.14)] hover:bg-[#FAFBFD] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[3px] active:scale-[0.985] sm:min-h-[64px] sm:gap-3 sm:px-3.5 sm:py-3",
+				"group flex min-h-[60px] w-full cursor-pointer items-center gap-2.5 rounded-2xl border border-base-300/60 bg-white p-3 text-left shadow-[0_1px_2px_rgba(23,32,51,0.04)] outline-none transition-[border-color,background-color,transform] duration-150 hover:border-[rgba(23,32,51,0.14)] hover:bg-[#FAFBFD] focus-visible:ring-[#28A4FE]/40 focus-visible:ring-[3px] active:scale-[0.985] sm:min-h-16 sm:gap-3 sm:px-3.5 sm:py-3",
 				RULE,
 			)}
 		>
 			<span
 				aria-hidden="true"
 				className={cn(
-					"flex size-9 shrink-0 items-center justify-center rounded-[10px] text-[#172033] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] ring-1 ring-[rgba(23,32,51,0.06)] ring-inset",
+					"flex size-9 shrink-0 items-center justify-center rounded-[10px] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] ring-1 ring-[rgba(23,32,51,0.06)] ring-inset",
 					SKILL_TINT[item.tint],
 				)}
 			>
@@ -197,7 +197,7 @@ function ModeTile({
 			</span>
 
 			<span className="min-w-0 flex-1">
-				<span className="block font-semibold text-[#172033] text-[13px] leading-snug sm:truncate sm:text-sm">
+				<span className="block font-semibold text-[13px] leading-snug sm:truncate sm:text-sm">
 					{item.title}
 				</span>
 				<span className="mt-0.5 hidden truncate text-[#5B6478] text-xs leading-snug sm:block">
@@ -237,7 +237,7 @@ export default function PracticeHub() {
 					<section key={section.id} aria-labelledby={`hub-${section.id}`}>
 						<h2
 							id={`hub-${section.id}`}
-							className="mb-2.5 font-semibold text-[#172033] text-[15px] leading-[1.3] tracking-[-0.012em]"
+							className="mb-2.5 font-semibold text-[15px] leading-[1.3] tracking-[-0.012em]"
 						>
 							{section.title}
 						</h2>

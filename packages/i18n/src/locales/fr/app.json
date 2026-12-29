@@ -610,7 +610,15 @@
 			"addAll": "Tout ajouter ({{count}})",
 			"practice": "S’entraîner ({{count}})",
 			"saveError": "Impossible d’enregistrer cette carte. Réessayez.",
+			"listCount": "{{count}} listes",
+			"cardCount": "{{count}} cartes",
 			"topics": {
+				"everyday": "Vie quotidienne",
+				"journeys": "En déplacement",
+				"career": "Travail et études",
+				"leisure": "Temps libre"
+			},
+			"lists": {
 				"travel": "Voyages",
 				"food": "Repas et boissons",
 				"conversation": "Parler de tout et de rien",
@@ -619,7 +627,14 @@
 				"entertainment": "Cinéma et musique",
 				"shopping": "Achats",
 				"sports": "Sport",
-				"nature": "Nature"
+				"nature": "Nature",
+				"airport": "À l’aéroport",
+				"hotel": "À l’hôtel",
+				"transport": "Transports en commun",
+				"interviews": "Entretiens d’embauche",
+				"classroom": "En classe",
+				"exams": "Révisions d’examens",
+				"gaming": "Jeux vidéo"
 			}
 		},
 		"searchPlaceholder": "Rechercher dans votre vocabulaire",

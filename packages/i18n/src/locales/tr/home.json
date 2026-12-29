@@ -247,7 +247,8 @@
 		}
 	},
 	"start": {
-		"title": "Bir ömür değil, <br/> birkaç hafta sonu sürecekti.",
+		"title": "İngilizce konuşmaya hazır mısınız?",
+		"bookDemo": "Demo planlayın",
 		"subtitle": "7 gün ücretsiz deneyin, kredi kartı gerekmez"
 	},
 	"footer": {

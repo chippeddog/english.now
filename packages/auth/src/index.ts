@@ -13,6 +13,7 @@ import { capabilities, env } from "@english.now/env/server";
 import { type BetterAuthOptions, betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError } from "better-auth/api";
+import { runBeforeAccountDelete } from "./account-deletion";
 import {
 	removeDeletedUserFromLoops,
 	shouldDeleteLoopsContactOnUserDelete,
@@ -138,6 +139,7 @@ export const auth = betterAuth<BetterAuthOptions>({
 						message: "Cancel your subscription before deleting your account.",
 					});
 				}
+				await runBeforeAccountDelete(user.id);
 			},
 			afterDelete: async (user) => {
 				if (

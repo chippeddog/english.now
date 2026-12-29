@@ -1,320 +1,315 @@
+import type { PaddlePlan } from "@english.now/api/services/paddle-pricing";
 import { useTranslation } from "@english.now/i18n";
-import { useNavigate } from "@tanstack/react-router";
-import { CheckIcon } from "lucide-react";
-import { useState } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { Check } from "lucide-react";
+import { type ReactNode, useState } from "react";
 import { Button } from "@/components/ui/button";
-import {
-	Carousel,
-	CarouselContent,
-	CarouselItem,
-} from "@/components/ui/carousel";
+import { Skeleton } from "@/components/ui/skeleton";
 import { authClient } from "@/lib/auth-client";
 import { openCheckout, usePaddlePlans } from "@/lib/paddle";
-import {
-	type BillingPeriod,
-	getBillingOptions,
-	monthlyPrice,
-	type PricingTier,
-	type PricingTierKey,
-	pricingTiers,
-} from "@/lib/plans";
+import { getPublicPlanPricing, monthlyPriceParts } from "@/lib/plans";
 import { cn } from "@/lib/utils";
-import { DiscountBadge } from "./discount-badge";
+import { DiscountLabel } from "./discount-badge";
 import { RenewalNote } from "./renewal-note";
 
-const CARD_SHADOW =
-	"0 0 0 1px rgba(0,0,0,.05),0 10px 10px -5px rgba(0,0,0,.04),0 20px 25px -5px rgba(0,0,0,.04),0 20px 32px -12px rgba(0,0,0,.04)";
+type Heading = "h2" | "h3";
+const nameStyle =
+	"wrap-anywhere font-semibold text-xl leading-8 tracking-tight";
+const currencyStyle =
+	"static me-0.5 align-top text-slate-ink text-sm dark:text-slate-400";
 
-export function usePlanPricing(billingPeriod: BillingPeriod) {
-	const { t, i18n } = useTranslation("home");
-	const query = usePaddlePlans();
-	const { monthly, yearly, selected, savings } = getBillingOptions(
-		query.data,
-		billingPeriod,
-	);
-	const locale = i18n.resolvedLanguage ?? "en";
-	const originalMonthly = selected?.discount
-		? monthlyPrice(selected, locale, true)
-		: selected?.key === "yearly" && savings > 0 && monthly
-			? monthlyPrice(monthly, locale, true)
-			: null;
-
-	function getPriceLabel(tier: PricingTier) {
-		if (tier.key === "business") return t("pricing.customPrice");
-		if (tier.key === "free") return "$0";
-		if (!selected) return query.isPending ? "…" : "—";
-		return monthlyPrice(selected, locale);
-	}
-
-	function getPriceSuffix(tier: PricingTier) {
-		if (tier.key === "free") return t("pricing.priceSuffix.forever");
-		if (tier.key === "pro" && selected) return t("pricing.priceSuffix.month");
-		return null;
-	}
-
-	function getBilledNote(tier: PricingTier) {
-		if (tier.key === "business") return t("pricing.billedNote.custom");
-		if (tier.key === "free") return t("pricing.billedNote.free");
-		if (!selected) return query.isPending ? null : t("app:upgrade.unavailable");
-		if (selected.key === "three_months")
-			return t("app:upgrade.billedThreeMonths", {
-				price: selected.totalFormatted,
-			});
-		return selected.key === "yearly"
-			? t("pricing.billedNote.yearly", { price: selected.totalFormatted })
-			: t("pricing.billedNote.monthly");
-	}
-
-	return {
-		getPriceLabel,
-		getPriceSuffix,
-		getBilledNote,
-		originalMonthly,
-		selected,
-		savings,
-		canToggle: Boolean(monthly && yearly),
-		isPending: query.isPending,
-		refresh: query.refetch,
-	};
-}
-
-type PlanPricing = ReturnType<typeof usePlanPricing>;
-
-export function usePlanCheckout(pricing: PlanPricing) {
-	const { data: session } = authClient.useSession();
-	const navigate = useNavigate();
-	const [checkoutTier, setCheckoutTier] = useState<PricingTierKey | null>(null);
-
-	async function selectPlan(tier: PricingTier) {
-		if (tier.cta === "contact") {
-			navigate({ to: "/for-business" });
-			return;
-		}
-
-		if (tier.cta === "signup" || !session?.user) {
-			navigate({ to: "/signup" });
-			return;
-		}
-
-		if (!pricing.selected) return;
-		setCheckoutTier(tier.key);
-		try {
-			if (!(await openCheckout(pricing.selected, session.user.email))) {
-				void pricing.refresh();
-			}
-		} finally {
-			setCheckoutTier(null);
-		}
-	}
-
-	return { checkoutTier, selectPlan };
-}
-
-export function BillingToggle({
-	pricing,
-	value,
-	onChange,
+function PlanCard({
+	tier,
+	heading,
+	offer,
+	pending,
+	price,
+	children,
 }: {
-	pricing: PlanPricing;
-	value: BillingPeriod;
-	onChange: (period: BillingPeriod) => void;
+	tier: "free" | "pro" | "business";
+	heading: Heading;
+	offer?: ReactNode;
+	pending?: boolean;
+	price: ReactNode;
+	children: ReactNode;
 }) {
 	const { t } = useTranslation("home");
+	const pro = tier === "pro";
+	const name = t(`pricing.plans.${tier}.name`);
+	const features = t(`pricing.plans.${tier}.features`, {
+		returnObjects: true,
+	}) as string[];
 
-	if (!pricing.canToggle) return null;
 	return (
-		<div className="flex flex-col items-center justify-center gap-3">
-			<fieldset className="relative inline-grid grid-cols-2 rounded-full bg-neutral-100 p-1 ring-1 ring-black/5 dark:bg-neutral-800 dark:ring-white/10">
-				<legend className="sr-only">{t("pricing.billing.label")}</legend>
-				<span
-					aria-hidden="true"
-					className={cn(
-						"absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-white shadow-sm ring-1 ring-black/5 transition-transform duration-300 ease-out dark:bg-neutral-700",
-						value === "yearly" && "translate-x-full",
-					)}
-				/>
-				{(["monthly", "yearly"] as const).map((period) => (
-					<button
-						key={period}
-						type="button"
-						aria-pressed={value === period}
-						onClick={() => onChange(period)}
-						className={cn(
-							"relative z-10 inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2 font-medium text-sm transition-colors",
-							value === period
-								? "text-[#172033] dark:text-white"
-								: "text-muted-foreground hover:text-[#172033] dark:hover:text-white",
-						)}
-					>
-						{t(`pricing.billing.${period}`)}
-					</button>
-				))}
-			</fieldset>
-			{pricing.savings > 0 && (
-				<div className="mt-2 text-muted-foreground text-sm">
-					{t("pricing.billing.yearly")} ·{" "}
-					{t("pricing.billing.save", { percent: pricing.savings })}
-				</div>
+		<article
+			aria-busy={pending}
+			className={cn(
+				"grid min-w-0 gap-y-6 rounded-3xl border bg-background p-5 text-ink shadow-[0_1px_2px_rgb(23_32_51/0.04),0_12px_28px_-12px_rgb(23_32_51/0.12)] lg:row-span-5 lg:grid-rows-subgrid xl:p-7 min-[375px]:p-6 dark:text-foreground",
+				pro
+					? "border-sky-top bg-linear-to-b from-ice to-50% to-background ring-1 ring-sky-top/20 max-lg:order-first dark:from-sky-top/15"
+					: "border-rule dark:border-border",
 			)}
+		>
+			<header className="flex flex-wrap items-center gap-x-2 gap-y-1.5 self-start">
+				{heading === "h2" ? (
+					<h2 className={nameStyle}>{name}</h2>
+				) : (
+					<h3 className={nameStyle}>{name}</h3>
+				)}
+				{offer && (
+					<span className="rounded-full bg-sky-top/15 px-2 py-0.5 font-semibold text-cobalt text-xs tabular-nums dark:text-sky-top">
+						{offer}
+					</span>
+				)}
+				{pro && (
+					<div className="-space-x-2 ms-auto flex shrink-0 rtl:space-x-reverse">
+						{["emma", "jack", "priya"].map((tutor) => (
+							<img
+								key={tutor}
+								src={`/images/home/tutor-${tutor}.jpg`}
+								alt=""
+								width={32}
+								height={32}
+								loading="lazy"
+								className="size-8 rounded-full border-2 border-background bg-mist object-cover object-[50%_18%]"
+							/>
+						))}
+					</div>
+				)}
+				{/* <p className="basis-full text-[15px] text-slate-ink leading-snug dark:text-slate-400">
+					{t(`pricing.plans.${tier}.description`)}
+				</p> */}
+			</header>
+
+			{price}
+			{children}
+
+			<div className="grid gap-y-4 border-rule border-t pt-5 lg:row-span-2 lg:grid-rows-subgrid dark:border-border">
+				<p className="font-semibold text-[15px]">
+					{tier === "free"
+						? t("pricing.whatsIncluded")
+						: t(`pricing.plans.${tier}.includedLabel`)}
+				</p>
+				<ul className="space-y-3 text-sm">
+					{features.map((feature) => (
+						<li className="flex items-start gap-2.5" key={feature}>
+							<Check
+								aria-hidden="true"
+								strokeWidth={2.5}
+								className={cn(
+									"mt-0.5 size-4 shrink-0",
+									pro
+										? "text-sky-bottom"
+										: "text-slate-ink dark:text-slate-400",
+								)}
+							/>
+							{feature}
+						</li>
+					))}
+				</ul>
+			</div>
+		</article>
+	);
+}
+
+function PlanPrice({
+	amount,
+	suffix,
+	original,
+	children,
+}: {
+	amount: ReactNode;
+	suffix?: string;
+	original?: string;
+	children: ReactNode;
+}) {
+	return (
+		<div className="text-slate-ink text-sm tabular-nums dark:text-slate-400">
+			<div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+				<bdi className="wrap-anywhere text-balance font-normal text-[1.75rem] text-ink leading-8 dark:text-foreground">
+					{amount}
+				</bdi>
+				{suffix && (
+					<span className="whitespace-nowrap pt-1 text-base">
+						{suffix.replace(/^\//, "/ ")}
+					</span>
+				)}
+				{original && (
+					<del className="ms-1 pt-1">
+						<bdi>{original}</bdi>
+					</del>
+				)}
+			</div>
+			<p className="mt-1.5">{children}</p>
 		</div>
 	);
 }
 
-function PlanCtaButton({
-	pricing,
-	tier,
-	checkoutTier,
-	onSelect,
+function ProPrice({
+	plan,
+	original,
 }: {
-	pricing: PlanPricing;
-	tier: PricingTier;
-	checkoutTier: PricingTierKey | null;
-	onSelect: (tier: PricingTier) => void;
+	plan: PaddlePlan;
+	original?: PaddlePlan;
 }) {
-	const { t } = useTranslation("home");
-
-	function getCtaLabel() {
-		if (tier.cta === "contact") return t("pricing.contactSales");
-		if (tier.cta === "checkout") {
-			if (!pricing.selected && !pricing.isPending)
-				return t("app:upgrade.retry");
-			if (pricing.selected?.trialDays === 7) return t("pricing.startTrial");
-		}
-		return t("pricing.getStarted");
-	}
+	const { t, i18n } = useTranslation("home");
+	const locale = i18n.resolvedLanguage ?? "en";
+	const price = plan.totalFormatted;
+	const billingNote =
+		plan.key === "yearly"
+			? t("pricing.billedNote.yearly", { price })
+			: plan.key === "three_months"
+				? t("app:upgrade.billedThreeMonths", { price })
+				: t("pricing.billedNote.monthly");
 
 	return (
-		<Button
-			size="lg"
-			disabled={
-				checkoutTier !== null || (tier.cta === "checkout" && pricing.isPending)
+		<PlanPrice
+			amount={monthlyPriceParts(plan, locale).map(({ type, value }) =>
+				type === "currency" ? (
+					<sup key={type} className={currencyStyle}>
+						{value}
+					</sup>
+				) : (
+					value
+				),
+			)}
+			suffix={t("pricing.priceSuffix.month")}
+			original={
+				original &&
+				monthlyPriceParts(original, locale, true)
+					.map(({ value }) => value)
+					.join("")
 			}
-			loading={checkoutTier === tier.key}
-			variant={tier.isPopular ? "brand" : "outline"}
-			onClick={() =>
-				tier.cta === "checkout" && !pricing.selected
-					? void pricing.refresh()
-					: onSelect(tier)
-			}
-			className="w-full"
 		>
-			{getCtaLabel()}
-		</Button>
+			{billingNote}
+			{plan.discount?.cycles && (
+				<span className="block">
+					<RenewalNote plan={plan} />
+				</span>
+			)}
+		</PlanPrice>
 	);
 }
 
-export function PlanCards({
-	pricing,
-	checkoutTier,
-	onSelect,
-}: {
-	pricing: PlanPricing;
-	checkoutTier: PricingTierKey | null;
-	onSelect: (tier: PricingTier) => void;
-}) {
+function ProCard({ heading }: { heading: Heading }) {
 	const { t } = useTranslation("home");
-	const { getPriceLabel, getPriceSuffix, getBilledNote } = pricing;
+	const { data: session } = authClient.useSession();
+	const navigate = useNavigate();
+	const [checkingOut, setCheckingOut] = useState(false);
+	const { data, isPending, refetch } = usePaddlePlans();
+	const { selected, original, savings } = getPublicPlanPricing(data);
 
-	function renderPlanCard(tier: PricingTier) {
-		const features = t(`pricing.plans.${tier.key}.features`, {
-			returnObjects: true,
-		}) as string[];
-		const priceSuffix = getPriceSuffix(tier);
-
-		return (
-			<div className="p-2">
-				<div
-					className={cn(
-						"relative flex w-full flex-col rounded-3xl bg-background p-6 md:min-h-[540px]",
-						tier.isPopular && "border border-[#28A4FE]",
-					)}
-					style={{ boxShadow: CARD_SHADOW }}
-				>
-					<div className="font-geist-serif font-normal text-2xl">
-						{t(`pricing.plans.${tier.key}.name`)}
-					</div>
-					<p className="mt-1.5 text-muted-foreground text-sm">
-						{t(`pricing.plans.${tier.key}.description`)}
-					</p>
-
-					<div className="mt-6 flex items-baseline gap-1.5">
-						{tier.key === "pro" && pricing.originalMonthly && (
-							<span className="text-lg text-muted-foreground tabular-nums line-through decoration-1">
-								{pricing.originalMonthly}
-							</span>
-						)}
-						<span className="font-medium text-3xl tabular-nums tracking-tight">
-							{getPriceLabel(tier)}
-						</span>
-						{priceSuffix && (
-							<span className="text-muted-foreground text-sm">
-								{priceSuffix}
-							</span>
-						)}
-					</div>
-					<p className="mt-1.5 text-muted-foreground text-xs">
-						{tier.key === "pro" && pricing.selected?.discount && (
-							<>
-								<DiscountBadge discount={pricing.selected.discount} />{" "}
-							</>
-						)}
-						{getBilledNote(tier)}
-						{tier.key === "pro" && <RenewalNote plan={pricing.selected} />}
-					</p>
-
-					<div className="mt-6">
-						<PlanCtaButton
-							pricing={pricing}
-							tier={tier}
-							checkoutTier={checkoutTier}
-							onSelect={onSelect}
-						/>
-					</div>
-
-					<div className="mt-6 mb-4 font-medium text-black/50 text-sm dark:text-white/50">
-						{tier.key === "free"
-							? t("pricing.whatsIncluded")
-							: t(`pricing.plans.${tier.key}.includedLabel`)}
-					</div>
-					<ul className="space-y-3 text-sm">
-						{features.map((feature) => (
-							<li className="flex items-start gap-2" key={feature}>
-								<CheckIcon
-									className={cn(
-										"mt-0.5 size-4 shrink-0",
-										tier.isPopular ? "text-[#3479d7]" : "text-muted-foreground",
-									)}
-								/>
-								{feature}
-							</li>
-						))}
-					</ul>
-				</div>
-			</div>
-		);
+	async function selectPro() {
+		if (!selected) {
+			void refetch();
+			return;
+		}
+		if (!session?.user) {
+			navigate({ to: "/signup" });
+			return;
+		}
+		setCheckingOut(true);
+		try {
+			if (!(await openCheckout(selected, session.user.email))) {
+				void refetch();
+			}
+		} finally {
+			setCheckingOut(false);
+		}
 	}
 
-	return (
-		<>
-			<div className="relative hidden w-full flex-row items-end justify-between gap-3 md:flex">
-				{pricingTiers.map((tier) => (
-					<div className="w-full" key={tier.key}>
-						{renderPlanCard(tier)}
-					</div>
-				))}
-			</div>
+	const offer = selected?.discount ? (
+		<span dir="ltr">
+			<DiscountLabel discount={selected.discount} />
+		</span>
+	) : savings > 0 ? (
+		t("pricing.billing.save", { percent: savings })
+	) : null;
 
-			<div className="overflow-hidden md:hidden">
-				<Carousel opts={{ align: "center", startIndex: 1 }}>
-					<CarouselContent className="items-end pb-4">
-						{pricingTiers.map((tier) => (
-							<CarouselItem key={tier.key} className="basis-[85%] pr-2 pl-2">
-								{renderPlanCard(tier)}
-							</CarouselItem>
-						))}
-					</CarouselContent>
-				</Carousel>
-			</div>
-		</>
+	return (
+		<PlanCard
+			tier="pro"
+			heading={heading}
+			offer={offer}
+			pending={isPending}
+			price={
+				<div aria-live="polite">
+					{isPending ? (
+						<div aria-hidden="true" className="space-y-3.5 py-0.5">
+							<Skeleton className="h-6 w-2/5 bg-ink/10 motion-reduce:animate-none dark:bg-white/10" />
+							<Skeleton className="h-4 w-1/2 bg-ink/10 motion-reduce:animate-none dark:bg-white/10" />
+						</div>
+					) : selected ? (
+						<ProPrice plan={selected} original={original} />
+					) : (
+						<p className="flex min-h-[3.625rem] items-center text-sm">
+							{t("app:upgrade.unavailable")}
+						</p>
+					)}
+				</div>
+			}
+		>
+			{isPending ? (
+				<Skeleton
+					aria-hidden="true"
+					className="h-10 rounded-xl bg-sky-top/20 motion-reduce:animate-none"
+				/>
+			) : (
+				<Button
+					variant="brand"
+					size="lg"
+					loading={checkingOut}
+					onClick={selectPro}
+				>
+					{!selected
+						? t("app:upgrade.retry")
+						: selected.trialDays === 7
+							? t("pricing.startTrial")
+							: t("pricing.getStarted")}
+				</Button>
+			)}
+		</PlanCard>
+	);
+}
+
+export function PlanCards({ heading = "h3" }: { heading?: Heading }) {
+	const { t } = useTranslation("home");
+	return (
+		<div className="mx-auto grid max-w-md gap-5 [reading-flow:grid-rows] lg:max-w-none lg:grid-cols-3 lg:gap-y-6">
+			<PlanCard
+				tier="free"
+				heading={heading}
+				price={
+					<PlanPrice
+						amount={
+							<>
+								<sup className={currencyStyle}>$</sup>0
+							</>
+						}
+						suffix={t("pricing.priceSuffix.forever")}
+					>
+						{t("pricing.billedNote.free")}
+					</PlanPrice>
+				}
+			>
+				<Button variant="outline" size="lg" asChild>
+					<Link to="/signup">{t("pricing.getStarted")}</Link>
+				</Button>
+			</PlanCard>
+			<ProCard heading={heading} />
+			<PlanCard
+				tier="business"
+				heading={heading}
+				price={
+					<PlanPrice amount={t("pricing.customPrice")}>
+						{t("pricing.billedNote.custom")}
+					</PlanPrice>
+				}
+			>
+				<Button variant="outline" size="lg" asChild>
+					<Link to="/for-business">{t("pricing.contactSales")}</Link>
+				</Button>
+			</PlanCard>
+		</div>
 	);
 }

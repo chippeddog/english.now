@@ -307,7 +307,7 @@ function RouteComponent() {
 	const loadingValue = <Skeleton className="h-4 w-24 max-w-full" />;
 
 	return (
-		<div className="mx-auto flex w-full max-w-2xl flex-col gap-7 px-4 pt-4 pb-12 text-[#172033] md:gap-8 md:pt-6">
+		<div className="mx-auto flex w-full max-w-2xl flex-col gap-7 px-4 pt-4 pb-12 md:gap-8 md:pt-6">
 			<h1 className="font-geist-serif text-3xl leading-[1.1] tracking-[-0.03em] sm:text-4xl">
 				{t("app:settings.title")}
 			</h1>

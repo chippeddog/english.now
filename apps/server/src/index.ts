@@ -5,6 +5,7 @@ import { createContext } from "@english.now/api/context";
 import { storage } from "@english.now/api/lib/storage";
 import { appRouter } from "@english.now/api/routers/index";
 import { auth } from "@english.now/auth";
+import { onBeforeAccountDelete } from "@english.now/auth/account-deletion";
 import { capabilities, env } from "@english.now/env/server";
 import { serve } from "@hono/node-server";
 import { trpcServer } from "@hono/trpc-server";
@@ -16,7 +17,7 @@ import { logger } from "hono/logger";
 import { requestId } from "hono/request-id";
 import { WebSocketServer } from "ws";
 import { ZodError } from "zod";
-import { registerAllWorkers } from "./jobs";
+import { enqueueDeleteAccountRecordings, registerAllWorkers } from "./jobs";
 import contentRoutes from "./routes/content";
 import conversationRoutes from "./routes/conversation";
 import filesRoutes from "./routes/files";
@@ -163,6 +164,10 @@ console.log(
 );
 
 const boss = getQueue();
+
+onBeforeAccountDelete((userId) =>
+	enqueueDeleteAccountRecordings(boss, { userId }),
+);
 
 void boss
 	.start()

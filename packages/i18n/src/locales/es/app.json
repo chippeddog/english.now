@@ -610,7 +610,15 @@
 			"addAll": "Agregar todas ({{count}})",
 			"practice": "Practicar ({{count}})",
 			"saveError": "No se pudo guardar la tarjeta. Inténtalo de nuevo.",
+			"listCount": "{{count}} listas",
+			"cardCount": "{{count}} tarjetas",
 			"topics": {
+				"everyday": "Vida cotidiana",
+				"journeys": "De un lugar a otro",
+				"career": "Trabajo y estudios",
+				"leisure": "Tiempo libre"
+			},
+			"lists": {
 				"travel": "Viajes",
 				"food": "Comida y bebida",
 				"conversation": "Charlas informales",
@@ -619,7 +627,14 @@
 				"entertainment": "Cine y música",
 				"shopping": "Compras",
 				"sports": "Deportes",
-				"nature": "Naturaleza"
+				"nature": "Naturaleza",
+				"airport": "En el aeropuerto",
+				"hotel": "En el hotel",
+				"transport": "Transporte público",
+				"interviews": "Entrevistas de trabajo",
+				"classroom": "En clase",
+				"exams": "Preparar exámenes",
+				"gaming": "Videojuegos"
 			}
 		},
 		"searchPlaceholder": "Busca en tu vocabulario",

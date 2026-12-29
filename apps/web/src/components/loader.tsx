@@ -8,16 +8,10 @@ interface RouteLoaderProps {
 export function RouteLoader({ className }: RouteLoaderProps) {
 	return (
 		<div
-			className={cn(
-				"flex h-dvh w-full items-center justify-center bg-neutral-50 dark:bg-neutral-900",
-				className,
-			)}
+			className={cn("flex h-dvh w-full items-center justify-center", className)}
 			aria-live="polite"
 		>
-			<LoaderIcon
-				aria-hidden="true"
-				className="size-6 text-neutral-900 dark:text-neutral-100"
-			/>
+			<LoaderIcon aria-hidden="true" className="size-6 text-neutral-900" />
 			<span className="sr-only">Loading page</span>
 		</div>
 	);

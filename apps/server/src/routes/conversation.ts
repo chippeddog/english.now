@@ -7,12 +7,17 @@ import {
 	getCallTutor,
 } from "@english.now/api/services/call-tutors";
 import { tooShortReport } from "@english.now/api/services/conversation-report";
-import { withAdvisoryLock } from "@english.now/api/services/feature-usage";
+import { REVIEW_TIMEOUT_MS } from "@english.now/api/services/conversation-review";
+import {
+	type DbExecutor,
+	withAdvisoryLock,
+} from "@english.now/api/services/feature-usage";
 import { recordActivity } from "@english.now/api/services/record-activity";
 import { vocabularyText } from "@english.now/api/services/vocabulary-catalog";
 import { auth } from "@english.now/auth";
 import {
 	and,
+	type ConversationReviewStatus,
 	conversationFeedback,
 	conversationMessage,
 	conversationSession,
@@ -20,6 +25,7 @@ import {
 	eq,
 	inArray,
 	isNull,
+	lt,
 	or,
 	sql,
 } from "@english.now/db";
@@ -33,7 +39,7 @@ import {
 	enqueueAddConversationVocabulary,
 	enqueueGenerateConversationFeedback,
 } from "../jobs";
-import { getQueue } from "../utils/queue";
+import { getQueue, queueWith } from "../utils/queue";
 
 type Variables = {
 	session: Awaited<ReturnType<typeof auth.api.getSession>>;
@@ -335,27 +341,14 @@ conversation.post(
 	},
 );
 
-async function queueReview(sessionId: string, userId: string) {
-	try {
-		const jobId = await enqueueGenerateConversationFeedback(getQueue(), {
-			sessionId,
-			userId,
-		});
-		if (jobId) return true;
-	} catch (error) {
-		console.error("[conversation] Failed to queue review", error);
-	}
-	await db
-		.update(conversationSession)
-		.set({ reviewStatus: "failed" })
-		.where(
-			and(
-				eq(conversationSession.id, sessionId),
-				eq(conversationSession.userId, userId),
-				eq(conversationSession.reviewStatus, "processing"),
-			),
-		);
-	return false;
+/** Commit the job with the session, so a report never waits for a lost job. */
+async function queueReview(tx: DbExecutor, sessionId: string, userId: string) {
+	const jobId = await enqueueGenerateConversationFeedback(
+		getQueue(),
+		{ sessionId, userId },
+		queueWith(tx),
+	);
+	if (!jobId) throw new Error("The report job was not queued");
 }
 
 conversation.post(
@@ -372,42 +365,56 @@ conversation.post(
 		if (!input.success) return c.json({ error: "Invalid request" }, 400);
 		const { sessionId } = input.data;
 		const userId = session.user.id;
-		const [claimed] = await db
-			.update(conversationSession)
-			.set({ reviewStatus: "processing", updatedAt: new Date() })
-			.where(
-				and(
-					eq(conversationSession.id, sessionId),
-					eq(conversationSession.userId, userId),
-					eq(conversationSession.status, "completed"),
-					or(
-						eq(conversationSession.reviewStatus, "failed"),
+		try {
+			const claimed = await db.transaction(async (tx) => {
+				const [session] = await tx
+					.update(conversationSession)
+					.set({ reviewStatus: "processing", updatedAt: new Date() })
+					.where(
 						and(
-							isNull(conversationSession.review),
-							inArray(conversationSession.reviewStatus, [
-								"pending",
-								"completed",
-							]),
-							notExists(
-								db
-									.select({ id: conversationFeedback.id })
-									.from(conversationFeedback)
-									.where(
-										and(
-											eq(conversationFeedback.sessionId, sessionId),
-											ne(conversationFeedback.status, "failed"),
-										),
+							eq(conversationSession.id, sessionId),
+							eq(conversationSession.userId, userId),
+							eq(conversationSession.status, "completed"),
+							or(
+								eq(conversationSession.reviewStatus, "failed"),
+								and(
+									eq(conversationSession.reviewStatus, "processing"),
+									lt(
+										conversationSession.updatedAt,
+										new Date(Date.now() - REVIEW_TIMEOUT_MS),
 									),
+								),
+								and(
+									isNull(conversationSession.review),
+									inArray(conversationSession.reviewStatus, [
+										"pending",
+										"completed",
+									]),
+									notExists(
+										tx
+											.select({ id: conversationFeedback.id })
+											.from(conversationFeedback)
+											.where(
+												and(
+													eq(conversationFeedback.sessionId, sessionId),
+													ne(conversationFeedback.status, "failed"),
+												),
+											),
+									),
+								),
 							),
+							isNull(conversationSession.deletedAt),
 						),
-					),
-					isNull(conversationSession.deletedAt),
-				),
-			)
-			.returning({ id: conversationSession.id });
-		if (!claimed) return c.json({ error: "No failed report to retry" }, 409);
-		if (!(await queueReview(sessionId, userId)))
+					)
+					.returning({ id: conversationSession.id });
+				if (session) await queueReview(tx, sessionId, userId);
+				return session;
+			});
+			if (!claimed) return c.json({ error: "No failed report to retry" }, 409);
+		} catch (error) {
+			console.error("[conversation] Failed to queue review", error);
 			return c.json({ error: "Report unavailable" }, 503);
+		}
 		return c.json({ status: "processing" });
 	},
 );
@@ -467,7 +474,19 @@ conversation.post("/finish", jsonBodyLimit, requireAuth, async (c) => {
 			);
 			const userMessageCount = countLearnerReplies(turns);
 			const canGenerateFeedback = userMessageCount >= 3;
-			const status = canGenerateFeedback ? "processing" : "completed";
+			let status: ConversationReviewStatus = "completed";
+			if (canGenerateFeedback) {
+				try {
+					// A savepoint, so a queue problem can't undo the finished session.
+					await tx.transaction((savepoint) =>
+						queueReview(savepoint, sessionId, userId),
+					);
+					status = "processing";
+				} catch (error) {
+					console.error("[conversation] Failed to queue review", error);
+					status = "failed";
+				}
+			}
 			await tx
 				.update(conversationSession)
 				.set({
@@ -489,15 +508,8 @@ conversation.post("/finish", jsonBodyLimit, requireAuth, async (c) => {
 		},
 	);
 	if (!result) return c.json({ error: "Session not found" }, 404);
-	if (result.finished) {
-		if (result.userMessageCount)
-			recordActivity(userId, "conversation", result.elapsed).catch(
-				console.error,
-			);
-		if (result.canGenerateFeedback && !(await queueReview(sessionId, userId))) {
-			return c.json({ canGenerateFeedback: true, status: "failed" });
-		}
-	}
+	if (result.finished && result.userMessageCount)
+		recordActivity(userId, "conversation", result.elapsed).catch(console.error);
 	return c.json(result);
 });
 

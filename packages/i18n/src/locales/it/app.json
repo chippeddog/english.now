@@ -610,7 +610,15 @@
 			"addAll": "Aggiungi tutto ({{count}})",
 			"practice": "Esercitati ({{count}})",
 			"saveError": "Non è stato possibile salvare la scheda. Riprova.",
+			"listCount": "{{count}} liste",
+			"cardCount": "{{count}} carte",
 			"topics": {
+				"everyday": "Vita quotidiana",
+				"journeys": "In viaggio",
+				"career": "Lavoro e studio",
+				"leisure": "Tempo libero"
+			},
+			"lists": {
 				"travel": "Viaggi",
 				"food": "Cibo e bevande",
 				"conversation": "Chiacchiere",
@@ -619,7 +627,14 @@
 				"entertainment": "Cinema e musica",
 				"shopping": "Shopping",
 				"sports": "Sport",
-				"nature": "Natura"
+				"nature": "Natura",
+				"airport": "In aeroporto",
+				"hotel": "In albergo",
+				"transport": "Trasporti pubblici",
+				"interviews": "Colloqui di lavoro",
+				"classroom": "In classe",
+				"exams": "Prepararsi agli esami",
+				"gaming": "Videogiochi"
 			}
 		},
 		"searchPlaceholder": "Cerca nel tuo vocabolario",

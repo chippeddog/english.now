@@ -9,10 +9,9 @@ export type VocabularySet = {
 
 // The first word and phrase are the preview for this level. Meanings describe
 // the sense used in this topic, even when the word has other common uses.
-export const vocabularyTopics = [
-	{
-		id: "travel",
-		position: "0.5% 0.5%",
+export const vocabularyLists = {
+	travel: {
+		emoji: "🧳",
 		sets: {
 			A1: {
 				words: {
@@ -115,9 +114,8 @@ export const vocabularyTopics = [
 			},
 		},
 	},
-	{
-		id: "food",
-		position: "50% 0.5%",
+	food: {
+		emoji: "☕",
 		sets: {
 			A1: {
 				words: {
@@ -221,9 +219,8 @@ export const vocabularyTopics = [
 			},
 		},
 	},
-	{
-		id: "conversation",
-		position: "99.5% 0.5%",
+	conversation: {
+		emoji: "💬",
 		sets: {
 			A1: {
 				words: {
@@ -324,9 +321,8 @@ export const vocabularyTopics = [
 			},
 		},
 	},
-	{
-		id: "work",
-		position: "0.5% 50%",
+	work: {
+		emoji: "💼",
 		sets: {
 			A1: {
 				words: {
@@ -428,9 +424,8 @@ export const vocabularyTopics = [
 			},
 		},
 	},
-	{
-		id: "home",
-		position: "50% 50%",
+	home: {
+		emoji: "🏡",
 		sets: {
 			A1: {
 				words: {
@@ -532,9 +527,8 @@ export const vocabularyTopics = [
 			},
 		},
 	},
-	{
-		id: "entertainment",
-		position: "99.5% 50%",
+	entertainment: {
+		emoji: "🎬",
 		sets: {
 			A1: {
 				words: {
@@ -634,9 +628,8 @@ export const vocabularyTopics = [
 			},
 		},
 	},
-	{
-		id: "shopping",
-		position: "0.5% 99.5%",
+	shopping: {
+		emoji: "🛍️",
 		sets: {
 			A1: {
 				words: {
@@ -736,9 +729,8 @@ export const vocabularyTopics = [
 			},
 		},
 	},
-	{
-		id: "sports",
-		position: "50% 99.5%",
+	sports: {
+		emoji: "🏀",
 		sets: {
 			A1: {
 				words: {
@@ -841,9 +833,8 @@ export const vocabularyTopics = [
 			},
 		},
 	},
-	{
-		id: "nature",
-		position: "99.5% 99.5%",
+	nature: {
+		emoji: "🏔️",
 		sets: {
 			A1: {
 				words: {
@@ -945,8 +936,770 @@ export const vocabularyTopics = [
 			},
 		},
 	},
-] as const satisfies {
-	id: string;
-	position: string;
-	sets: Record<CefrLevel, VocabularySet>;
-}[];
+	airport: {
+		emoji: "✈️",
+		sets: {
+			A1: {
+				words: {
+					plane: "A vehicle with wings that flies",
+					seat: "A place to sit on a plane",
+					gate: "The place where you get on a plane",
+					airport: "A place where planes arrive and leave",
+					fly: "Travel by plane",
+				},
+				phrases: {
+					"my first flight": "The first time I travel by plane",
+					"a window seat": "A seat next to a window",
+					"show your passport": "Let someone see your travel document",
+					"where is my gate?": "Ask where to go for your flight",
+					"on the plane": "Inside the aircraft",
+				},
+			},
+			A2: {
+				words: {
+					board: "Get on a plane",
+					pilot: "The person who flies the plane",
+					queue: "A line of people waiting",
+					land: "Come down to the ground",
+					suitcase: "A large case for clothes when you travel",
+				},
+				phrases: {
+					"boarding pass": "The document you show to get on a plane",
+					"take off": "Leave the ground and start flying",
+					"hand luggage": "Small bags you take into the cabin",
+					"wait in line": "Stand behind other people until it is your turn",
+					"on time": "At the planned time",
+				},
+			},
+			B1: {
+				words: {
+					terminal: "An airport building where passengers arrive or leave",
+					aisle: "The space you walk along between the seats",
+					security: "The place where staff check passengers and bags",
+					customs: "The place where officials check goods entering a country",
+					runway: "The long strip where planes take off and land",
+				},
+				phrases: {
+					"go through security": "Pass the airport safety checks",
+					"fasten your seat belt":
+						"Join the ends of the safety belt around you",
+					"catch a flight": "Get to the airport in time to take a plane",
+					"baggage claim":
+						"The area where you collect checked bags after landing",
+					"final call": "The last announcement asking passengers to board",
+				},
+			},
+			B2: {
+				words: {
+					turbulence: "Rough air that makes a plane shake",
+					connection: "A flight you take after arriving on another flight",
+					divert: "Send a plane to a different airport",
+					allowance: "The amount of baggage included in your fare",
+					crew: "The people who work on a plane",
+				},
+				phrases: {
+					"connecting flight": "The next flight on a journey with a stop",
+					"clear customs":
+						"Finish the checks on goods you bring into a country",
+					"overhead locker": "A storage space above the seats",
+					"be cleared for takeoff":
+						"Have official permission to leave the ground",
+					"excess baggage": "Luggage above the weight or size limit",
+				},
+			},
+			C1: {
+				words: {
+					clearance: "Official permission to move or proceed",
+					concourse: "A large open area leading to several gates",
+					taxi: "Move along the ground under the plane's own power",
+					standby: "A waiting status for passengers without a confirmed seat",
+					visibility: "How far the pilot can see clearly",
+				},
+				phrases: {
+					"be bumped from a flight":
+						"Lose your seat because the airline sold too many tickets",
+					"a tight connection": "Very little time between two flights",
+					"circle the airport": "Fly around an airport while waiting to land",
+					"at cruising altitude":
+						"At the steady height used for most of a flight",
+					"be grounded by fog": "Be unable to take off because of thick fog",
+				},
+			},
+			C2: {
+				words: {
+					airworthy: "In a safe condition to fly",
+					disembark: "Leave an aircraft after landing",
+					manifest: "An official list of passengers or cargo",
+					reroute: "Send a flight along a different path",
+					depressurisation: "A drop in air pressure inside the cabin",
+				},
+				phrases: {
+					"abort a landing": "Stop a landing attempt before it is complete",
+					"in a holding pattern":
+						"Flying a set route while waiting for permission to land",
+					"at the captain's discretion": "For the pilot in command to decide",
+					"subject to availability":
+						"Only possible if a seat or service is free",
+					"be denied boarding": "Be refused permission to get on a flight",
+				},
+			},
+		},
+	},
+	hotel: {
+		emoji: "🛎️",
+		sets: {
+			A1: {
+				words: {
+					room: "A space in a hotel where you stay",
+					bed: "A piece of furniture you sleep in",
+					shower: "A place to wash under running water",
+					towel: "A piece of cloth you use to dry yourself",
+					night: "The time between evening and morning",
+				},
+				phrases: {
+					"a single room": "A room for one person",
+					"for two nights": "Staying until the second morning",
+					"my room number": "The number on my hotel room door",
+					"is breakfast included?": "Ask if the room price covers breakfast",
+					"a clean towel": "A towel that is ready to use",
+				},
+			},
+			A2: {
+				words: {
+					reception: "The desk where hotel guests get help",
+					guest: "A person staying at a hotel",
+					lift: "A machine that takes people between floors",
+					floor: "One level of a building",
+					pool: "A place to swim",
+				},
+				phrases: {
+					"check out": "Leave a hotel after paying the bill",
+					"a double room": "A room with a bed for two people",
+					"an extra pillow": "One more soft support for your head",
+					"on the first floor": "On the level marked one",
+					"wake me up at seven": "Ask someone to help you wake up at seven",
+				},
+			},
+			B1: {
+				words: {
+					booking: "An arrangement to keep a room for you",
+					available: "Free for someone to use or book",
+					view: "What you can see from your window",
+					lobby: "The main area just inside a hotel",
+					service: "Help a hotel provides for its guests",
+				},
+				phrases: {
+					"confirm a booking": "Check that a room is reserved for you",
+					"room service": "Food or drinks brought to your room",
+					"leave a message": "Give someone information to pass on",
+					"fully booked": "With no rooms left to reserve",
+					"a room with a view": "A room overlooking an attractive place",
+				},
+			},
+			B2: {
+				words: {
+					suite: "A group of connected rooms for one guest or party",
+					complimentary: "Provided without an extra charge",
+					upgrade: "A change to a better room or service",
+					housekeeping: "The hotel staff who clean guest rooms",
+					cancellation: "A decision to end a booking before the stay",
+				},
+				phrases: {
+					"extend your stay": "Arrange to leave later than planned",
+					"late checkout": "Permission to keep your room past the usual time",
+					"request a refund": "Ask to have money returned",
+					"a non-refundable rate": "A price you cannot get back if you cancel",
+					"within walking distance": "Close enough to reach on foot",
+				},
+			},
+			C1: {
+				words: {
+					concierge: "A hotel employee who arranges services for guests",
+					adjoining: "Next to another room",
+					occupancy: "The proportion of rooms in use",
+					incidentals: "Extra expenses beyond the room price",
+					accessible: "Designed so people with disabilities can use it",
+				},
+				phrases: {
+					"settle the bill": "Pay everything you owe before leaving",
+					"at no extra charge": "Without paying more than the agreed price",
+					"a room overlooking the bay": "A room with a view across the water",
+					"waive the cancellation fee": "Agree not to charge for cancelling",
+					"raise a concern": "Tell staff about something that worries you",
+				},
+			},
+			C2: {
+				words: {
+					accommodate: "Meet a guest's needs or requests",
+					discrepancy:
+						"A difference between what was agreed and what appears on a bill",
+					discretion: "Care in protecting the privacy of guests",
+					overbooking:
+						"The practice of accepting more reservations than there are rooms",
+					opulent: "Richly decorated and luxurious",
+				},
+				phrases: {
+					"at the hotel's expense": "Paid for by the hotel",
+					"a gesture of goodwill":
+						"Something offered to maintain a good relationship",
+					"honour a reservation":
+						"Provide the room or service promised in a booking",
+					"fall short of expectations":
+						"Be less satisfactory than someone hoped",
+					"be booked up months in advance":
+						"Have no rooms available even a long time before the stay",
+				},
+			},
+		},
+	},
+	transport: {
+		emoji: "🚋",
+		sets: {
+			A1: {
+				words: {
+					bus: "A large road vehicle that carries many people",
+					train: "A vehicle that travels on rails",
+					car: "A small road vehicle for a few people",
+					stop: "A place where a bus picks up passengers",
+					bike: "A vehicle with two wheels and pedals",
+				},
+				phrases: {
+					"take the bus": "Travel by bus",
+					"go by car": "Travel in a car",
+					"on foot": "Walking from place to place",
+					"where is the station?": "Ask how to find the station",
+					"wait for the train": "Stay until the train comes",
+				},
+			},
+			A2: {
+				words: {
+					tram: "A vehicle that runs on rails along city streets",
+					driver: "The person controlling a road vehicle",
+					bridge: "A structure that takes you across a river or road",
+					underground: "A city railway that runs mainly below the streets",
+					corner: "A place where two streets meet",
+				},
+				phrases: {
+					"get on": "Step onto a bus or train",
+					"change trains": "Leave one train and take another",
+					"the next stop": "The first place the vehicle will stop after here",
+					"go straight ahead": "Keep going without turning",
+					"take a taxi": "Travel in a car with a driver you pay",
+				},
+			},
+			B1: {
+				words: {
+					fare: "The price of a journey",
+					route: "The way a vehicle goes from one place to another",
+					commute: "Travel regularly between home and work",
+					traffic: "Vehicles moving along a road",
+					timetable: "A list of the times a service runs",
+				},
+				phrases: {
+					"rush hour": "The busy time when many people travel to or from work",
+					"miss the bus": "Arrive too late to catch a bus",
+					"a return ticket": "One ticket for going somewhere and coming back",
+					"give someone a lift": "Take someone somewhere in your car",
+					"run late": "Be behind the planned time",
+				},
+			},
+			B2: {
+				words: {
+					congestion: "Heavy traffic that slows movement",
+					transfer: "A change from one service to another",
+					pedestrian: "Someone travelling on foot",
+					junction: "A point where roads or rail lines meet",
+					shuttle: "A service that runs back and forth between places",
+				},
+				phrases: {
+					"a season ticket":
+						"A pass for repeated journeys over a period of time",
+					"take a shortcut": "Use a quicker way to get somewhere",
+					"be held up in traffic": "Be delayed by busy roads",
+					"off-peak travel": "Journeys made outside the busiest hours",
+					"a replacement bus service": "Buses provided while trains cannot run",
+				},
+			},
+			C1: {
+				words: {
+					diversion: "An alternative route around a closed road",
+					gridlock: "Traffic so heavy that vehicles cannot move",
+					interchange: "A hub where several transport routes meet",
+					infrastructure:
+						"The roads, rails and other systems that support travel",
+					subsidise: "Pay part of the cost to keep a service affordable",
+				},
+				phrases: {
+					"ease congestion": "Reduce overcrowding on a road or network",
+					"grind to a halt": "Slow down until movement stops completely",
+					"a knock-on effect":
+						"An indirect consequence that causes further changes",
+					"be back up and running": "Be operating again after a disruption",
+					"within easy reach": "Close enough to get to without difficulty",
+				},
+			},
+			C2: {
+				words: {
+					artery: "A major route carrying traffic through an area",
+					contraflow:
+						"A system that sends traffic along lanes normally used in the opposite direction",
+					thoroughfare: "A main road through a town or district",
+					bypass: "A road that carries traffic around a built-up area",
+					intermodal: "Using more than one form of transport in a journey",
+				},
+				phrases: {
+					"a lifeline for commuters":
+						"A service people depend on to get to work",
+					"at a standstill": "Unable to move or make progress",
+					"bear the cost of delays":
+						"Suffer the expense caused by late services",
+					"a feat of engineering": "An impressive technical achievement",
+					"a seamless transition":
+						"A change from one system to another without difficulty",
+				},
+			},
+		},
+	},
+	interviews: {
+		emoji: "📋",
+		sets: {
+			A1: {
+				words: {
+					work: "Things you do as part of a job",
+					help: "Make something easier for someone",
+					learn: "Get a new skill or new knowledge",
+					speak: "Say words in a language",
+					time: "The hour when something happens",
+				},
+				phrases: {
+					"tell me about yourself": "Ask someone to introduce themselves",
+					"I can start today": "Say you are ready to begin now",
+					"I speak English": "Say which language you know",
+					"nice to meet you both": "Greet two people for the first time",
+					"thank you for your time":
+						"Politely thank someone at the end of a meeting",
+				},
+			},
+			A2: {
+				words: {
+					interview: "A meeting to see if a job is right for you",
+					skill: "Something you know how to do well",
+					company: "A business that sells things or services",
+					experience: "Knowledge you get by doing something",
+					friendly: "Kind and easy to talk to",
+				},
+				phrases: {
+					"look for work": "Try to find a job",
+					"work well with others": "Be good at working in a group",
+					"part-time job": "Work for fewer hours than a full working week",
+					"tell me more": "Ask someone for more information",
+					"when can you start?": "Ask when someone is free to begin work",
+				},
+			},
+			B1: {
+				words: {
+					candidate: "A person being considered for a job",
+					strength: "Something you are good at",
+					position: "A particular job in an organisation",
+					employer: "A person or company that gives people work",
+					confident: "Sure that you can do something well",
+				},
+				phrases: {
+					"give an example": "Describe a real situation to explain your point",
+					"meet the requirements": "Have the skills or experience a job needs",
+					"a good fit": "Someone well suited to a particular role",
+					"hear back from someone": "Receive an answer after making contact",
+					"take responsibility for":
+						"Accept that a task or result is your duty",
+				},
+			},
+			B2: {
+				words: {
+					applicant: "Someone who has formally asked for a job",
+					qualification:
+						"A certificate or skill that makes you suitable for work",
+					initiative: "The ability to act without being told what to do",
+					reliable: "Someone others can count on",
+					reference: "A statement about your work from someone who knows you",
+				},
+				phrases: {
+					"stand out from the crowd":
+						"Be noticeably different from other candidates",
+					"handle pressure": "Work effectively in stressful situations",
+					"walk me through your CV": "Explain your work history step by step",
+					"a steep learning curve":
+						"A situation where you have to learn a lot quickly",
+					"negotiate a salary": "Discuss and agree how much a job will pay",
+				},
+			},
+			C1: {
+				words: {
+					aptitude: "A natural ability to do something well",
+					resourceful: "Good at finding practical solutions with what you have",
+					setback: "A problem that delays progress",
+					shortlist: "A small group chosen for the final selection stage",
+					competency: "An ability needed to perform a job effectively",
+				},
+				phrases: {
+					"draw on past experience": "Use what you learned in earlier roles",
+					"a proven track record": "A history of achieving good results",
+					"bring something to the table": "Offer a valuable skill or quality",
+					"think on your feet": "Respond quickly to an unexpected situation",
+					"take constructive criticism":
+						"Accept feedback that helps you improve",
+				},
+			},
+			C2: {
+				words: {
+					acumen: "The ability to make sound judgements quickly",
+					candour: "Openness and honesty in what you say",
+					equanimity: "A calm state of mind under pressure",
+					discernment: "The ability to judge subtle differences well",
+					versatility: "The ability to perform many different roles well",
+				},
+				phrases: {
+					"make a compelling case": "Give convincing reasons for a decision",
+					"put a positive spin on":
+						"Describe something in a way that makes it sound favourable",
+					"hold your own": "Perform as well as others in a demanding situation",
+					"be forthcoming about": "Speak openly and willingly about something",
+					"leave a lasting impression":
+						"Make someone remember you long afterwards",
+				},
+			},
+		},
+	},
+	classroom: {
+		emoji: "📚",
+		sets: {
+			A1: {
+				words: {
+					teacher: "Someone who helps you learn",
+					book: "Pages with words or pictures joined together",
+					pen: "Something you use to write in ink",
+					school: "A place where children learn",
+					read: "Look at written words and understand them",
+				},
+				phrases: {
+					"open your book": "Get your book ready to read",
+					"listen to the teacher": "Pay attention to what the teacher says",
+					"write your name": "Put your name on the page",
+					"can you repeat that?": "Ask to hear something again",
+					"I don't understand": "Say that something is not clear",
+				},
+			},
+			A2: {
+				words: {
+					lesson: "A period of time when you learn something",
+					homework: "Schoolwork you do after class",
+					classmate: "Someone in the same class as you",
+					dictionary: "A book or app that explains words",
+					practise: "Do something many times to get better at it",
+				},
+				phrases: {
+					"put your hand up": "Show that you want to speak in class",
+					"work in pairs": "Do a task with one other person",
+					"look up a word": "Find a word in a dictionary",
+					"read aloud": "Say the words as you read them",
+					"what does it mean?": "Ask for an explanation",
+				},
+			},
+			B1: {
+				words: {
+					assignment: "A piece of work a teacher asks you to do",
+					subject: "An area you study at school",
+					explain: "Help someone understand something",
+					project: "A piece of work that takes time and planning",
+					discussion: "A conversation where people share ideas",
+				},
+				phrases: {
+					"take notes": "Write down the important points",
+					"hand in homework": "Give completed work to a teacher",
+					"keep up with the class":
+						"Learn at the same pace as the other students",
+					"ask a question": "Request information about something",
+					"give a presentation": "Explain a topic to a group",
+				},
+			},
+			B2: {
+				words: {
+					lecture: "A talk given to students about a subject",
+					seminar: "A class where a small group discusses a subject",
+					syllabus: "A plan of the topics covered in a course",
+					participate: "Be actively involved in an activity",
+					summarise: "Express the main ideas in a shorter form",
+				},
+				phrases: {
+					"fall behind with coursework":
+						"Make less progress on assignments than expected",
+					"raise a point": "Introduce an idea for discussion",
+					"back up an argument": "Support an opinion with evidence",
+					"take something on board": "Understand and consider a suggestion",
+					"cover a topic": "Teach or study a particular subject",
+				},
+			},
+			C1: {
+				words: {
+					curriculum: "The full range of subjects and content taught",
+					prerequisite: "Something required before you can start a course",
+					critique: "A detailed assessment of strengths and weaknesses",
+					hypothesis: "An idea that can be tested against evidence",
+					inference: "A conclusion reached from the available evidence",
+				},
+				phrases: {
+					"challenge an assumption": "Question an idea people take for granted",
+					"draw a distinction": "Explain how two similar things differ",
+					"put theory into practice": "Apply an idea in a real situation",
+					"build on an idea": "Develop a point that someone has already made",
+					"engage with the material":
+						"Think actively about what you are studying",
+				},
+			},
+			C2: {
+				words: {
+					pedagogy: "The study and practice of teaching",
+					erudite: "Showing deep knowledge gained through study",
+					digression: "A temporary move away from the main subject",
+					synthesis: "The combination of ideas into a coherent whole",
+					discourse: "A formal exchange of ideas on a subject",
+				},
+				phrases: {
+					"unpack a concept": "Explain a complex idea by examining its parts",
+					"invite scrutiny": "Encourage others to examine something closely",
+					"probe a line of reasoning":
+						"Examine the steps that led to a conclusion",
+					"bridge a gap in knowledge":
+						"Supply missing information or understanding",
+					"a thought-provoking exchange":
+						"A discussion that encourages deeper reflection",
+				},
+			},
+		},
+	},
+	exams: {
+		emoji: "🎓",
+		sets: {
+			A1: {
+				words: {
+					test: "A set of questions to see what you know",
+					answer: "What you say or write after a question",
+					paper: "Something you write on",
+					easy: "Simple to do or understand",
+					hard: "Difficult to do or understand",
+				},
+				phrases: {
+					"read the question": "Look at what the test asks you to do",
+					"write the answer": "Put your answer on the page",
+					"choose one": "Pick just one thing",
+					"good luck": "Wish someone success",
+					"time is up": "There is no time left",
+				},
+			},
+			A2: {
+				words: {
+					exam: "An important test at school or college",
+					pass: "Get a high enough mark to succeed",
+					mistake: "Something you do or write incorrectly",
+					mark: "A number or letter showing how well you did",
+					remember: "Bring something back into your mind",
+				},
+				phrases: {
+					"study for a test": "Learn and practise before a test",
+					"check your answers": "Look again for mistakes",
+					"fill in the gaps": "Write missing words in empty spaces",
+					"take an exam": "Answer the questions in a formal test",
+					"get a good mark": "Do well in a test",
+				},
+			},
+			B1: {
+				words: {
+					revise: "Study material again before an exam",
+					result: "The score or grade you get after a test",
+					essay: "A piece of writing about a subject",
+					section: "One part of a test",
+					instructions: "Directions explaining what you need to do",
+				},
+				phrases: {
+					"multiple choice": "A format where you select from several answers",
+					"run out of time": "Have no time left to finish a task",
+					"make a study plan": "Decide what to study and when",
+					"learn by heart": "Memorise something exactly",
+					"sit an exam": "Take a formal test",
+				},
+			},
+			B2: {
+				words: {
+					assessment: "A task used to judge your knowledge or skills",
+					criteria: "The standards used to judge a piece of work",
+					resit: "Take an exam again after an unsuccessful attempt",
+					timed: "Having a fixed amount of time to finish",
+					accuracy: "The degree to which answers are correct",
+				},
+				phrases: {
+					"a mock exam": "A practice test under exam conditions",
+					"pace yourself": "Control your speed so you can finish on time",
+					"rule out an option":
+						"Decide that a possible answer cannot be correct",
+					"under exam conditions":
+						"With the time limits and rules of a real exam",
+					"lose marks for": "Get a lower score because of something",
+				},
+			},
+			C1: {
+				words: {
+					invigilator: "Someone who supervises candidates during an exam",
+					threshold: "The minimum score needed for a particular result",
+					benchmark: "A standard against which performance is compared",
+					comprehension: "The ability to understand what you read or hear",
+					paraphrase: "Express the same meaning in different words",
+				},
+				phrases: {
+					"pass with flying colours":
+						"Succeed with an exceptionally good result",
+					"a borderline result": "A score close to the boundary between grades",
+					"draw a blank": "Suddenly be unable to remember something",
+					"cram for an exam": "Study intensively just before a test",
+					"account for your answer": "Explain the reasoning behind your answer",
+				},
+			},
+			C2: {
+				words: {
+					moderation: "A review process to ensure consistent marking",
+					rubric: "A scoring guide that explains how work is judged",
+					proficiency: "A high degree of skill in an area",
+					concision: "The quality of expressing ideas clearly in few words",
+					ambiguity: "The possibility of more than one interpretation",
+				},
+				phrases: {
+					"substantiate a claim": "Provide evidence that supports a statement",
+					"weigh the evidence":
+						"Consider the strength of the facts before deciding",
+					"qualify a statement": "Limit a claim to make it more precise",
+					"scrape through an exam": "Pass by a very small margin",
+					"demonstrate a command of":
+						"Show a thorough understanding of a subject",
+				},
+			},
+		},
+	},
+	gaming: {
+		emoji: "🎮",
+		sets: {
+			A1: {
+				words: {
+					play: "Take part in a game",
+					screen: "The part of a device that shows pictures",
+					button: "A small part you press to make something happen",
+					jump: "Move up into the air",
+					star: "A bright shape you can collect in a game",
+				},
+				phrases: {
+					"play with me": "Invite someone to join a game",
+					"press the button": "Push a control with your finger",
+					"my turn": "Say that you are the next player",
+					"try again": "Have another go",
+					"game over": "The game has ended",
+				},
+			},
+			A2: {
+				words: {
+					player: "Someone taking part in a game",
+					level: "A stage in a game",
+					point: "A unit used to count your score",
+					lose: "Fail to win a game",
+					online: "Connected to the internet",
+				},
+				phrases: {
+					"start a game": "Begin playing",
+					"play together": "Join someone in the same game",
+					"beat a level": "Finish a stage successfully",
+					"take a turn": "Play when it is your chance",
+					"get a high score": "Earn a lot of points",
+				},
+			},
+			B1: {
+				words: {
+					controller: "A device you hold to play a video game",
+					challenge: "A task that tests your ability",
+					character: "A person or creature in a game",
+					unlock: "Make a new feature available by playing",
+					reward: "Something you get for completing a task",
+				},
+				phrases: {
+					"save your progress": "Store your place so you can continue later",
+					"level up": "Reach a higher rank or gain new abilities",
+					"team up with": "Join another player to work together",
+					"take on a challenge": "Try to complete a difficult task",
+					"run out of lives": "Use all your chances to continue playing",
+				},
+			},
+			B2: {
+				words: {
+					strategy: "A plan for achieving a goal",
+					quest: "A mission you complete in a game",
+					multiplayer: "Designed for several people to play together",
+					immersive: "Making you feel part of the game world",
+					checkpoint: "A place where the game records your progress",
+				},
+				phrases: {
+					"gain an advantage": "Get into a better position than another player",
+					"turn the tide": "Change the course of a game in your favour",
+					"get the hang of it": "Learn how to do something through practice",
+					"play against the clock": "Try to finish before time runs out",
+					"explore an open world":
+						"Move freely around a large game environment",
+				},
+			},
+			C1: {
+				words: {
+					tactics: "Specific actions used to achieve a short-term goal",
+					latency: "The delay between an action and a system's response",
+					replayability: "The appeal of playing a game more than once",
+					progression: "The way abilities or challenges develop as you play",
+					mechanic: "A rule or action that shapes how a game works",
+				},
+				phrases: {
+					"outsmart an opponent": "Win by making cleverer decisions",
+					"a hidden gem": "An excellent game that few people know about",
+					"immerse yourself in": "Become completely involved in an experience",
+					"a steep difficulty curve":
+						"A rapid increase in how hard a game becomes",
+					"push the limits of": "Test how far something can go",
+				},
+			},
+			C2: {
+				words: {
+					ludic: "Relating to play or games",
+					agency: "The power to influence events through meaningful choices",
+					verisimilitude: "The quality of seeming real or believable",
+					emergent: "Arising from interactions rather than a fixed script",
+					asymmetrical: "Giving players different roles or abilities",
+				},
+				phrases: {
+					"suspend disbelief": "Accept an imaginary world as real for a time",
+					"subvert expectations":
+						"Deliberately challenge what players think will happen",
+					"tip the balance in your favour":
+						"Make a small change that gives you an advantage",
+					"reward lateral thinking":
+						"Give an advantage for solving problems in unusual ways",
+					"keep players on their toes":
+						"Make players stay alert for unexpected changes",
+				},
+			},
+		},
+	},
+} satisfies Record<
+	string,
+	{
+		emoji: string;
+		sets: Record<CefrLevel, VocabularySet>;
+	}
+>;
+
+export const vocabularyTopics = [
+	{ id: "everyday", lists: ["food", "home", "shopping", "conversation"] },
+	{ id: "journeys", lists: ["travel", "airport", "hotel", "transport"] },
+	{ id: "career", lists: ["work", "interviews", "classroom", "exams"] },
+	{ id: "leisure", lists: ["entertainment", "sports", "nature", "gaming"] },
+] as const satisfies { id: string; lists: (keyof typeof vocabularyLists)[] }[];

@@ -21,40 +21,47 @@ export const FREE_FEATURES = [
 	"Progress tracking",
 ];
 
-export type BillingPeriod = "monthly" | "yearly";
-export type PricingTierKey = "free" | "pro" | "business";
+// Use the currency's minor unit (e.g. JPY has none) for monthly equivalents.
+function monthlyAmount(
+	plan: PaddlePlan,
+	formatter: Intl.NumberFormat,
+	regular = false,
+) {
+	const total =
+		regular && plan.discount ? plan.discount.originalTotal : plan.total;
+	const decimals = formatter.resolvedOptions().maximumFractionDigits ?? 2;
+	return Number(total) / (10 ** decimals * billingMonths[plan.key]);
+}
 
-export type PricingTier = {
-	key: PricingTierKey;
-	isPopular: boolean;
-	cta: "signup" | "checkout" | "contact";
-};
-
-export const pricingTiers: PricingTier[] = [
-	{ key: "free", isPopular: false, cta: "signup" },
-	{ key: "pro", isPopular: true, cta: "checkout" },
-	{ key: "business", isPopular: false, cta: "contact" },
-];
-
-// Paddle formats the amount charged. Only the per-month comparison needs
-// local formatting, using the currency's minor unit (e.g. JPY has none).
 export function monthlyPrice(
 	plan: PaddlePlan,
 	locale: string,
 	regular = false,
 ) {
-	const months = billingMonths[plan.key];
-	const original = regular && plan.discount ? plan.discount : null;
-	if (months === 1)
-		return original?.originalTotalFormatted ?? plan.totalFormatted;
+	if (plan.key === "monthly")
+		return regular && plan.discount
+			? plan.discount.originalTotalFormatted
+			: plan.totalFormatted;
 	const formatter = new Intl.NumberFormat(locale, {
 		style: "currency",
 		currency: plan.currencyCode,
 	});
-	const decimals = formatter.resolvedOptions().maximumFractionDigits ?? 2;
-	return formatter.format(
-		Number(original?.originalTotal ?? plan.total) / (10 ** decimals * months),
-	);
+	return formatter.format(monthlyAmount(plan, formatter, regular));
+}
+
+// The public cards style the currency separately, in its localized position.
+export function monthlyPriceParts(
+	plan: PaddlePlan,
+	locale: string,
+	regular = false,
+) {
+	const options = {
+		style: "currency",
+		currency: plan.currencyCode,
+		trailingZeroDisplay: "stripIfInteger",
+	} as const;
+	const formatter = new Intl.NumberFormat(locale, options);
+	return formatter.formatToParts(monthlyAmount(plan, formatter, regular));
 }
 
 export function savingsPercent(plan?: PaddlePlan, monthly?: PaddlePlan) {
@@ -74,24 +81,16 @@ export function savingsPercent(plan?: PaddlePlan, monthly?: PaddlePlan) {
 		: 0;
 }
 
-export function getBillingOptions(
-	plans: PaddlePlan[] | undefined,
-	period: BillingPeriod,
-) {
+export function getPublicPlanPricing(plans: PaddlePlan[] | undefined) {
 	const monthly = plans?.find((item) => item.key === "monthly");
 	const yearly = plans?.find((item) => item.key === "yearly");
-	const selected =
-		(period === "yearly" ? (yearly ?? monthly) : (monthly ?? yearly)) ??
-		plans?.[0];
+	const selected = yearly ?? monthly ?? plans?.[0];
+	// A promotion replaces the comparison with the regular monthly plan.
+	const savings =
+		yearly?.discount || monthly?.discount ? 0 : savingsPercent(yearly, monthly);
 	return {
 		selected,
-		monthly,
-		yearly,
-		// A promotion has its own badge. Comparing list prices would show
-		// a different saving from the offer on the selected plan.
-		savings:
-			yearly?.discount || monthly?.discount
-				? 0
-				: savingsPercent(yearly, monthly),
+		savings,
+		original: selected?.discount ? selected : savings > 0 ? monthly : undefined,
 	};
 }

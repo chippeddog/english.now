@@ -2,9 +2,15 @@ import type {
 	ConversationReview,
 	ConversationReviewProblem,
 	ConversationReviewSound,
+	ConversationSession,
 } from "@english.now/db";
 import { describe, expect, it } from "vitest";
-import { limitReviewForPreview } from "./conversation-review";
+import {
+	getResolvedReview,
+	limitReviewForPreview,
+	REVIEW_TIMEOUT_MS,
+	toClientSession,
+} from "./conversation-review";
 import { criterionOf } from "./report-criteria";
 
 const problem = (
@@ -104,5 +110,69 @@ describe("criterionOf", () => {
 		expect(criterionOf(problem("e", { feedbackKind: undefined }))).toBe(
 			"grammarAccuracy",
 		);
+	});
+});
+
+function session(details: Partial<ConversationSession> = {}) {
+	const now = new Date();
+	return {
+		id: "session",
+		userId: "user",
+		scenario: "Travel",
+		tutorId: "maya",
+		voiceLimitSeconds: null,
+		voiceStartedAt: null,
+		durationSeconds: 90,
+		mode: "general-conversation",
+		level: "beginner",
+		context: null,
+		status: "completed",
+		reviewStatus: "processing",
+		reviewGeneratedAt: null,
+		review: null,
+		createdAt: now,
+		updatedAt: now,
+		deletedAt: null,
+		...details,
+	} satisfies ConversationSession;
+}
+
+describe("getResolvedReview", () => {
+	const status = (details: Partial<ConversationSession>) =>
+		getResolvedReview({ session: session(details), legacyFeedback: null })
+			.reviewStatus;
+
+	it("offers a retry once every attempt at the report must be over", () => {
+		const ago = (ms: number) => new Date(Date.now() - ms);
+		expect(status({ updatedAt: ago(REVIEW_TIMEOUT_MS - 60_000) })).toBe(
+			"processing",
+		);
+		expect(status({ updatedAt: ago(REVIEW_TIMEOUT_MS + 1) })).toBe("failed");
+	});
+
+	it("leaves unfinished sessions alone", () => {
+		expect(status({ status: "active", reviewStatus: "pending" })).toBe(
+			"pending",
+		);
+	});
+});
+
+describe("toClientSession", () => {
+	it("never sends the tutor's instructions to the browser", () => {
+		const client = toClientSession(
+			session({
+				context: {
+					mode: "general-conversation",
+					display: { title: "A trip to Rome", subtitle: "" },
+					goals: [],
+					participants: { aiRole: "Guide" },
+					modeConfig: { kind: "general-conversation", topicId: "travel" },
+					systemPrompt: "SECRET",
+				},
+			}),
+		);
+		expect(client.title).toBe("A trip to Rome");
+		expect(client.tutorId).toBe("maya");
+		expect(JSON.stringify(client)).not.toContain("SECRET");
 	});
 });

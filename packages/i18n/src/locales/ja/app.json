@@ -580,7 +580,15 @@
 			"addAll": "{{count}}件すべて追加",
 			"practice": "練習する（{{count}}件）",
 			"saveError": "カードを保存できませんでした。もう一度お試しください。",
+			"listCount": "{{count}}リスト",
+			"cardCount": "{{count}}枚",
 			"topics": {
+				"everyday": "日常生活",
+				"journeys": "旅行と移動",
+				"career": "仕事と勉強",
+				"leisure": "趣味と娯楽"
+			},
+			"lists": {
 				"travel": "旅行",
 				"food": "食べ物・飲み物",
 				"conversation": "雑談",
@@ -589,7 +597,14 @@
 				"entertainment": "映画・音楽",
 				"shopping": "買い物",
 				"sports": "スポーツ",
-				"nature": "自然"
+				"nature": "自然",
+				"airport": "空港で",
+				"hotel": "ホテルで",
+				"transport": "公共交通機関",
+				"interviews": "就職面接",
+				"classroom": "授業中",
+				"exams": "試験対策",
+				"gaming": "ゲーム"
 			}
 		},
 		"searchPlaceholder": "単語帳を検索",

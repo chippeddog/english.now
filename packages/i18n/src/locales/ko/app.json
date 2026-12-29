@@ -580,7 +580,15 @@
 			"addAll": "모두 추가 ({{count}}개)",
 			"practice": "연습하기 ({{count}}개)",
 			"saveError": "카드를 저장하지 못했어요. 다시 시도해 주세요.",
+			"listCount": "목록 {{count}}개",
+			"cardCount": "카드 {{count}}장",
 			"topics": {
+				"everyday": "일상생활",
+				"journeys": "여행과 이동",
+				"career": "일과 공부",
+				"leisure": "여가 생활"
+			},
+			"lists": {
 				"travel": "여행",
 				"food": "음식과 음료",
 				"conversation": "가벼운 대화",
@@ -589,7 +597,14 @@
 				"entertainment": "영화와 음악",
 				"shopping": "쇼핑",
 				"sports": "스포츠",
-				"nature": "자연"
+				"nature": "자연",
+				"airport": "공항에서",
+				"hotel": "호텔에서",
+				"transport": "대중교통",
+				"interviews": "취업 면접",
+				"classroom": "수업 시간",
+				"exams": "시험 준비",
+				"gaming": "비디오 게임"
 			}
 		},
 		"searchPlaceholder": "내 단어장 검색",

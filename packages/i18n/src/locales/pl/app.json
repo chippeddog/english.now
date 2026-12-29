@@ -625,7 +625,15 @@
 			"addAll": "Dodaj wszystkie ({{count}})",
 			"practice": "Ćwicz ({{count}})",
 			"saveError": "Nie udało się zapisać fiszki. Spróbuj ponownie.",
+			"listCount": "{{count}} listy",
+			"cardCount": "{{count}} fiszek",
 			"topics": {
+				"everyday": "Życie codzienne",
+				"journeys": "W drodze",
+				"career": "Praca i nauka",
+				"leisure": "Czas wolny"
+			},
+			"lists": {
 				"travel": "Podróże",
 				"food": "Jedzenie i napoje",
 				"conversation": "Luźne rozmowy",
@@ -634,7 +642,14 @@
 				"entertainment": "Film i muzyka",
 				"shopping": "Zakupy",
 				"sports": "Sport",
-				"nature": "Przyroda"
+				"nature": "Przyroda",
+				"airport": "Na lotnisku",
+				"hotel": "W hotelu",
+				"transport": "Transport publiczny",
+				"interviews": "Rozmowy kwalifikacyjne",
+				"classroom": "Na lekcji",
+				"exams": "Przygotowanie do egzaminów",
+				"gaming": "Gry wideo"
 			}
 		},
 		"searchPlaceholder": "Szukaj w swoim słownictwie",

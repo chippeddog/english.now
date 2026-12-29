@@ -19,8 +19,27 @@ import {
 import { FREE_CONVERSATION_PREVIEW_CORRECTIONS } from "@english.now/shared/feature-limit-config";
 import { TRPCError } from "@trpc/server";
 import { getSessionTutor } from "./call-tutors";
+import { getConversationSessionMeta } from "./conversation-mode";
 import { getReportAccessSummary } from "./feature-gating";
 import { criterionOf } from "./report-criteria";
+
+/**
+ * By now every attempt at a report is over: three of up to five minutes each,
+ * plus the waits between them. Nothing else would move the session on.
+ */
+export const REVIEW_TIMEOUT_MS = 20 * 60_000;
+
+/** What the apps receive. `context` holds the tutor's private instructions. */
+export function toClientSession(session: ConversationSession) {
+	return {
+		id: session.id,
+		status: session.status,
+		title: getConversationSessionMeta(session).title,
+		tutorId: getSessionTutor(session).id,
+		durationSeconds: session.durationSeconds,
+		createdAt: session.createdAt,
+	};
+}
 
 function toReviewStatus(
 	status: string | null | undefined,
@@ -119,7 +138,7 @@ export function buildLegacyConversationReview(
 	};
 }
 
-function getResolvedReview(input: {
+export function getResolvedReview(input: {
 	session: ConversationSession;
 	legacyFeedback: ConversationFeedback | null;
 }) {
@@ -147,9 +166,10 @@ function getResolvedReview(input: {
 
 	// A finished session with neither a stored report nor a running job can
 	// be retried. Polling it forever would hide the recovery action.
-	const missing =
-		input.session.status === "completed" &&
-		input.session.reviewStatus !== "processing";
+	const running =
+		input.session.reviewStatus === "processing" &&
+		Date.now() - input.session.updatedAt.getTime() < REVIEW_TIMEOUT_MS;
+	const missing = input.session.status === "completed" && !running;
 	return {
 		review: null,
 		reviewStatus: missing ? ("failed" as const) : input.session.reviewStatus,
@@ -281,11 +301,7 @@ export async function getConversationReviewData(input: {
 			: fullReview;
 
 	return {
-		session: {
-			...session,
-			tutorId: getSessionTutor(session).id,
-			review: null, // The stored report can hold more than a preview allows.
-		},
+		session: toClientSession(session),
 		messages,
 		review,
 		reviewStatus,

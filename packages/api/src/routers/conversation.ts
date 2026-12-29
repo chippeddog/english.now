@@ -26,9 +26,11 @@ import {
 	tutorAnswerSchema,
 	tutorQuestionSchema,
 } from "../prompts/conversation/ask";
-import { getSessionTutor } from "../services/call-tutors";
 import { getConversationSessionMeta } from "../services/conversation-mode";
-import { getConversationReviewData } from "../services/conversation-review";
+import {
+	getConversationReviewData,
+	toClientSession,
+} from "../services/conversation-review";
 import {
 	countExpectedAssistantReplies,
 	getConversationReplyAccessSummary,
@@ -109,11 +111,7 @@ export const conversationRouter = router({
 			);
 
 			return {
-				session: {
-					...session[0],
-					tutorId: getSessionTutor(session[0]).id,
-					review: null, // Review access and previews are handled by getReview.
-				},
+				session: toClientSession(session[0]),
 				messages,
 				liveAvailable: capabilities.geminiLive,
 				replyAccess,

@@ -557,7 +557,7 @@ export function AppSidebar() {
 		: { type: "spring" as const, stiffness: 480, damping: 36, mass: 0.85 };
 
 	return (
-		<aside className="sticky top-0 hidden h-dvh w-60 shrink-0 overflow-y-auto overflow-x-hidden border-[rgba(23,32,51,0.08)] border-r bg-white lg:block">
+		<aside className="sticky top-0 hidden h-dvh w-60 shrink-0 overflow-y-auto overflow-x-hidden border-base-300/60 border-r bg-white lg:block">
 			<div className="flex min-h-full flex-col">
 				<div className="flex flex-1 flex-col gap-6 px-3 pt-5 pb-3.5">
 					<div className="px-1.5">
@@ -618,7 +618,7 @@ export function AppSidebar() {
 					</div>
 				</div>
 
-				<div className="shrink-0 border-[rgba(23,32,51,0.08)] border-t px-3 py-3">
+				<div className="shrink-0 border-base-300/60 border-t px-3 py-3">
 					<AccountSwitcher onOpenFeedback={() => setFeedbackOpen(true)} />
 				</div>
 			</div>

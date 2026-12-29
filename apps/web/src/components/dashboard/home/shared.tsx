@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cefrBadgeClass } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
-export const RULE = "border-[rgba(23,32,51,0.08)]";
+export const RULE = "border-base-300/60";
 
 export const SKILL_TINT = {
 	conversation: "bg-[#C5E0FF]",
@@ -37,7 +37,7 @@ export function PanelHeader({
 				className,
 			)}
 		>
-			<h2 className="font-semibold text-[#172033] text-[15px]">{title}</h2>
+			<h2 className="font-semibold text-[15px]">{title}</h2>
 			{action}
 		</div>
 	);
@@ -68,7 +68,7 @@ export function PanelGroup({
 					className="mb-2.5 p-0 tracking-[-0.012em]"
 				/>
 			)}
-			<Panel className="divide-y divide-[rgba(23,32,51,0.08)] overflow-hidden">
+			<Panel className="divide-y divide-base-300/60 overflow-hidden">
 				{children}
 			</Panel>
 		</div>
