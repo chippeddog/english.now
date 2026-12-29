@@ -557,73 +557,83 @@ export function AppSidebar() {
 		: { type: "spring" as const, stiffness: 480, damping: 36, mass: 0.85 };
 
 	return (
-		<aside className="sticky top-0 hidden h-dvh w-60 shrink-0 overflow-y-auto overflow-x-hidden border-base-300/60 border-r bg-white lg:block">
-			<div className="flex min-h-full flex-col">
-				<div className="flex flex-1 flex-col gap-6 px-3 pt-5 pb-3.5">
-					<div className="px-1.5">
-						<Logo link="/dashboard" />
-					</div>
-
-					<nav aria-label="Primary" className="flex flex-col gap-1">
-						{navItems.map((item) => (
-							<Link
-								key={item.to}
-								to={item.to}
-								className={NAV_LINK_CLASS}
-								inactiveProps={{
-									className: "hover:bg-[#F5F7FA] hover:text-[#172033]",
-								}}
-								activeProps={{ className: "font-semibold text-[#172033]" }}
-							>
-								{({ isActive }) => (
-									<>
-										{isActive ? (
-											<motion.span
-												layoutId="sidebar-nav-pill"
-												transition={pillTransition}
-												style={SIDEBAR_ACTIVE_PILL}
-												aria-hidden="true"
-												className="pointer-events-none absolute inset-0 rounded-xl"
-											/>
-										) : null}
-										<item.icon
-											variant={isActive ? "filled" : "outlined"}
-											className={cn(
-												"relative z-10 size-[19px] transition-colors duration-150",
-												isActive
-													? "text-[#1D92FB]"
-													: "text-[#687387] group-hover:text-[#172033]",
-											)}
-										/>
-										<span className="relative z-10 truncate">{item.label}</span>
-									</>
-								)}
-							</Link>
-						))}
-					</nav>
-
-					<div className="mt-auto flex flex-col gap-2.5">
-						<div className="flex items-center justify-between px-1">
-							<Streak {...streak} variant="stat" />
-							<DailyGoalStat
-								todayMinutes={streak.todayMinutes}
-								dailyGoal={streak.dailyGoal}
-								isLoading={streak.isLoading}
-							/>
+		// Fixed, not sticky: sticky shifts at the end of the page, and the active
+		// pill would animate from the wrong place after navigating while scrolled.
+		// The wrapper keeps the sidebar's space in the layout.
+		<div data-app-sidebar className="hidden w-60 shrink-0 lg:block">
+			<motion.aside
+				layoutScroll
+				className="fixed inset-y-0 w-60 overflow-y-auto overflow-x-hidden border-base-300/60 border-r bg-white"
+			>
+				<div className="flex min-h-full flex-col">
+					<div className="flex flex-1 flex-col gap-6 px-3 pt-5 pb-3.5">
+						<div className="px-1.5">
+							<Logo link="/dashboard" />
 						</div>
 
-						{!isProfilePending && !isPro ? (
-							<UpgradeCard onUpgrade={openDialog} />
-						) : null}
+						<nav aria-label="Primary" className="flex flex-col gap-1">
+							{navItems.map((item) => (
+								<Link
+									key={item.to}
+									to={item.to}
+									className={NAV_LINK_CLASS}
+									inactiveProps={{
+										className: "hover:bg-[#F5F7FA] hover:text-[#172033]",
+									}}
+									activeProps={{ className: "font-semibold text-[#172033]" }}
+								>
+									{({ isActive }) => (
+										<>
+											{isActive ? (
+												<motion.span
+													layoutId="sidebar-nav-pill"
+													transition={pillTransition}
+													style={SIDEBAR_ACTIVE_PILL}
+													aria-hidden="true"
+													className="pointer-events-none absolute inset-0 rounded-xl"
+												/>
+											) : null}
+											<item.icon
+												variant={isActive ? "filled" : "outlined"}
+												className={cn(
+													"relative z-10 size-[19px] transition-colors duration-150",
+													isActive
+														? "text-[#1D92FB]"
+														: "text-[#687387] group-hover:text-[#172033]",
+												)}
+											/>
+											<span className="relative z-10 truncate">
+												{item.label}
+											</span>
+										</>
+									)}
+								</Link>
+							))}
+						</nav>
+
+						<div className="mt-auto flex flex-col gap-2.5">
+							<div className="flex items-center justify-between px-1">
+								<Streak {...streak} variant="stat" />
+								<DailyGoalStat
+									todayMinutes={streak.todayMinutes}
+									dailyGoal={streak.dailyGoal}
+									isLoading={streak.isLoading}
+								/>
+							</div>
+
+							{!isProfilePending && !isPro ? (
+								<UpgradeCard onUpgrade={openDialog} />
+							) : null}
+						</div>
+					</div>
+
+					<div className="shrink-0 border-base-300/60 border-t px-3 py-3">
+						<AccountSwitcher onOpenFeedback={() => setFeedbackOpen(true)} />
 					</div>
 				</div>
-
-				<div className="shrink-0 border-base-300/60 border-t px-3 py-3">
-					<AccountSwitcher onOpenFeedback={() => setFeedbackOpen(true)} />
-				</div>
-			</div>
-			<FeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} />
-		</aside>
+				<FeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} />
+			</motion.aside>
+		</div>
 	);
 }
 

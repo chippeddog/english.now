@@ -2,7 +2,7 @@
 export const FRAME_MS = 20;
 export const MAX_SPEECH_MS = 60_000;
 
-// Only a held recording needs local buffering. Hands-free input goes straight
+// Only a tap-to-talk recording needs local buffering. Hands-free input goes straight
 // to the provider's speech detector, even during tutor playback.
 export class TutorSpeech {
 	private frames: Float32Array[] = [];
@@ -41,7 +41,7 @@ export class TutorSpeech {
 	}
 
 	// A valid turn may have sent all its frames. Only null means a silent
-	// or accidental hold that should be discarded.
+	// or accidental recording that should be discarded.
 	take() {
 		const remaining = this.read();
 		this.frames = [];

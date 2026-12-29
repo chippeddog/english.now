@@ -477,7 +477,7 @@
 		"paused": "Mikrofon pausiert"
 	},
 	"tutorSettings": {
-		"handsFreeHelp": "Sprechen Sie, ohne eine Taste gedrückt zu halten. Das Mikrofon schaltet sich ein, sobald Sie zur Übung zurückkehren.",
+		"handsFreeHelp": "Sprechen Sie, ohne eine Taste zu drücken. Das Mikrofon schaltet sich ein, sobald Sie zur Übung zurückkehren.",
 		"autoPlay": "Antworten vorlesen",
 		"autoTranslate": "Antworten automatisch übersetzen",
 		"microphone": "Mikrofon",
@@ -488,9 +488,6 @@
 		"typeButton": "Tippen",
 		"voiceButton": "Sprechen",
 		"handsFree": "Freisprechen",
-		"hold": "Zum Sprechen gedrückt halten",
-		"release": "Zum Senden loslassen",
-		"cancel": "Zum Löschen loslassen",
 		"delete": "Löschen",
 		"send": "Senden",
 		"connecting": "Verbindung wird aufgebaut …",

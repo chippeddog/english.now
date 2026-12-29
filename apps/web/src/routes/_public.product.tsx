@@ -197,7 +197,7 @@ function ProductPage() {
 
 					<FeatureRow
 						title="Speak at your own pace"
-						description="Hold to talk or turn on hands-free practice. Your tutor reads each reply aloud."
+						description="Tap to talk or turn on hands-free practice. Your tutor reads each reply aloud."
 						demo={<HandsFreeDemo />}
 					>
 						<ul

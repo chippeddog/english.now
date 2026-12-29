@@ -109,7 +109,7 @@ function TopicPicker({ practice }: { practice: PracticeProps }) {
 	return (
 		<section aria-labelledby="free-talk">
 			<h2 id="free-talk" className="title-block mb-3 text-pretty sm:mb-4">
-				{t("call.chooseTopic")}
+				{t("tutor.topics")}
 			</h2>
 			<fieldset
 				aria-labelledby="free-talk"

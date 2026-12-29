@@ -19,7 +19,7 @@ function TutorPracticePage() {
 				{t("nav.home")}
 			</Link>
 			<h1 className="sm:title-page mb-5 text-balance font-geist-serif text-[1.625rem] leading-tight tracking-tight sm:mb-7">
-				{t("tutor.title")}
+				{t("call.chooseTopic")}
 			</h1>
 			<TutorPracticeSetup />
 		</div>

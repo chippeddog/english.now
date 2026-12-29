@@ -572,7 +572,7 @@ export function serveLiveTutor(client: WebSocket, options: Options) {
 		if (text) emit({ type: "input", turn: turn.id, text });
 		deadline(180_000, "unavailable");
 		// Manual activity markers can lose a short interruption. Only the
-		// hold-to-talk path needs to restart Gemini to cancel the previous reply.
+		// tap-to-talk path needs to restart Gemini to cancel the previous reply.
 		if ((!handsFree && previous) || (!upstream && prompt)) connect();
 		else flush();
 		void authorize(turn).catch(fail);

@@ -477,7 +477,7 @@
 		"paused": "Mic paused"
 	},
 	"tutorSettings": {
-		"handsFreeHelp": "Speak without holding a button. Listening starts when you return to practice.",
+		"handsFreeHelp": "Speak without pressing a button. Listening starts when you return to practice.",
 		"autoPlay": "Play replies aloud",
 		"autoTranslate": "Auto-translate replies",
 		"microphone": "Microphone",
@@ -488,9 +488,6 @@
 		"typeButton": "Type",
 		"voiceButton": "Speak",
 		"handsFree": "Hands-free",
-		"hold": "Hold to talk",
-		"release": "Release to send",
-		"cancel": "Release to delete",
 		"delete": "Delete",
 		"send": "Send",
 		"connecting": "Connecting…",

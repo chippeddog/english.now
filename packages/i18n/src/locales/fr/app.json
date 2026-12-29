@@ -491,7 +491,7 @@
 		"paused": "Micro en pause"
 	},
 	"tutorSettings": {
-		"handsFreeHelp": "Parlez sans maintenir de bouton. Le micro s’active dès votre retour à la conversation.",
+		"handsFreeHelp": "Parlez sans appuyer sur un bouton. Le micro s’active dès votre retour à la conversation.",
 		"autoPlay": "Lire les réponses à voix haute",
 		"autoTranslate": "Traduire automatiquement les réponses",
 		"microphone": "Microphone",
@@ -502,9 +502,6 @@
 		"typeButton": "Écrire",
 		"voiceButton": "Parler",
 		"handsFree": "Mains libres",
-		"hold": "Maintenez pour parler",
-		"release": "Relâchez pour envoyer",
-		"cancel": "Relâchez pour supprimer",
 		"delete": "Supprimer",
 		"send": "Envoyer",
 		"connecting": "Connexion…",

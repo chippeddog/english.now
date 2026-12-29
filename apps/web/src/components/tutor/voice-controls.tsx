@@ -1,21 +1,16 @@
 import { useTranslation } from "@english.now/i18n";
 import {
 	type ComponentProps,
-	type CSSProperties,
-	type PointerEvent,
 	type ReactNode,
+	type RefObject,
 	useEffect,
 	useId,
 	useRef,
-	useState,
 } from "react";
 import {
 	type AppIcon,
 	ArrowUpIcon,
-	ChevronLeftIcon,
-	ChevronRightIcon,
 	LoaderIcon,
-	LockOpenIcon,
 	MicIcon,
 	MicOffIcon,
 	TrashIcon,
@@ -134,247 +129,144 @@ export function SideButton({
 	);
 }
 
-// Where the learner can slide the held button. `reach` is how close it is,
-// from 0 to 1, and negative while it moves the other way.
-function SlideTarget({
-	action,
-	reach,
+/**
+ * The round button in the middle. Its ring sends out a slow wave until the
+ * learner starts, then fills up as the recording gets longer.
+ */
+export function MicButton({
+	label,
+	ring,
+	spoken,
+	muted = false,
+	children,
+	...props
 }: {
-	action: "delete" | "lock";
-	reach: number;
-}) {
-	const chevron =
-		"size-4 rtl:rotate-180 motion-safe:animate-[slide-hint_1.2s_ease-in-out_infinite]";
+	label: string;
+	ring: "still" | "invite" | "fill" | "full";
+	/** Read on every frame while the ring fills, so it never re-renders. */
+	spoken: RefObject<number>;
+	muted?: boolean;
+} & ComponentProps<"button">) {
+	const arc = useRef<SVGCircleElement>(null);
+	useEffect(() => {
+		if (ring !== "fill") return;
+		let frame = window.requestAnimationFrame(function tick() {
+			arc.current?.setAttribute("stroke-dashoffset", `${1 - spoken.current}`);
+			frame = window.requestAnimationFrame(tick);
+		});
+		return () => window.cancelAnimationFrame(frame);
+	}, [ring, spoken]);
+
 	return (
-		<div
-			aria-hidden="true"
+		<button
+			type="button"
+			aria-label={label}
+			title={label}
 			className={cn(
-				"fade-in zoom-in-90 pointer-events-none flex h-12 w-[76px] items-center justify-center gap-1.5 rounded-full ring-1 ring-inset transition-[scale,opacity,background-color,color] duration-100 motion-safe:animate-in",
-				action === "lock"
-					? "bg-[#EEF7FF] text-cobalt ring-cobalt/15"
-					: reach < 1
-						? "bg-red-50 text-red-600 ring-red-600/15"
-						: "bg-red-600 text-white ring-red-600",
+				"group relative grid size-20 shrink-0 cursor-pointer touch-manipulation select-none place-items-center rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-signal/40 focus-visible:ring-offset-2 sm:size-[84px]",
+				muted ? "text-ink" : "text-cobalt",
 			)}
-			style={{
-				scale: 1 + Math.max(0, reach) * 0.12,
-				opacity: 1 + Math.min(0, reach) * 0.65,
-			}}
+			{...props}
 		>
-			{action === "delete" ? (
-				<>
-					<TrashIcon variant="filled" className="size-5" />
-					<ChevronLeftIcon
-						className={cn(
-							chevron,
-							"[--slide-hint:-3px] rtl:[--slide-hint:3px]",
-						)}
-					/>
-				</>
-			) : (
-				<>
-					<ChevronRightIcon
-						className={cn(
-							chevron,
-							"[--slide-hint:3px] rtl:[--slide-hint:-3px]",
-						)}
-					/>
-					<LockOpenIcon variant="filled" className="size-5" />
-				</>
+			{ring === "invite" && (
+				<span
+					aria-hidden="true"
+					className="pointer-events-none absolute inset-0 rounded-full border-[3px] border-current opacity-0 motion-safe:animate-[mic-invite_2.6s_ease-out_infinite]"
+				/>
 			)}
-		</div>
+			<svg
+				aria-hidden="true"
+				viewBox="0 0 84 84"
+				className="-rotate-90 absolute inset-0 fill-none stroke-[3] stroke-current"
+			>
+				<circle cx="42" cy="42" r="40.5" className="opacity-20" />
+				{(ring === "fill" || ring === "full") && (
+					<circle
+						ref={arc}
+						cx="42"
+						cy="42"
+						r="40.5"
+						pathLength={1}
+						strokeDasharray={1}
+						strokeDashoffset={ring === "full" ? 0 : 1}
+						strokeLinecap="round"
+					/>
+				)}
+			</svg>
+			<span
+				className={cn(
+					"relative grid size-16 place-items-center rounded-full text-white transition-[background-color,transform] duration-150 motion-safe:group-active:scale-[0.96] sm:size-[68px]",
+					muted
+						? "bg-ink group-hover:bg-ink/90"
+						: "bg-cobalt group-hover:bg-cobalt-hover",
+				)}
+			>
+				{children}
+			</span>
+		</button>
 	);
 }
 
-const SLIDE_PX = 64;
-
-export function HoldToTalk({
+/** One press starts the recording and the next one sends it. */
+export function TapToTalk({
 	mic,
 	start,
 	end,
-	onCancelChange,
 }: {
 	mic: Microphone;
-	/** The buttons on either side while the learner is not recording. */
+	/** The buttons on either side. Delete replaces the first while recording. */
 	start: ReactNode;
 	end: ReactNode;
-	onCancelChange: (cancel: boolean) => void;
 }) {
 	const { t } = useTranslation("app");
-	const press = useRef<number | string | null>(null);
-	const origin = useRef(0);
-	const ignoreClick = useRef(false);
-	// From -1 (delete) to 1 (lock) in reading direction.
-	const [slide, setSlide] = useState(0);
-	const cancel = slide === -1;
-	const { holding: grip, locked } = mic;
+	const { started, opening } = mic;
 	// The button always accepts a press. Speaking again before the reply adds to
 	// the same message, and speaking over the reply interrupts it.
-	const working = mic.opening || (mic.waiting && !grip);
-	const label = mic.opening
+	const working = opening || (mic.waiting && !started);
+	const label = opening
 		? t("tutorMic.starting")
-		: locked
+		: started
 			? t("tutorMic.send")
-			: grip
-				? t(cancel ? "tutorMic.cancel" : "tutorMic.release")
-				: mic.waiting
-					? t("tutorMic.processing")
-					: t("tutorMic.hold");
-
-	function update(next: number) {
-		if ((next === -1) !== cancel) {
-			onCancelChange(next === -1);
-			if (next === -1) navigator.vibrate?.(10);
-		}
-		setSlide(next);
-	}
-	function begin(id: string | number) {
-		if (press.current != null) return;
-		press.current = id;
-		update(0);
-		mic.hold();
-	}
-	function release(discard: boolean) {
-		press.current = null;
-		update(0);
-		if (discard) mic.discard();
-		else mic.finish();
-	}
-	function lock() {
-		press.current = null;
-		// Lifting the finger that locked the button must not press Send.
-		ignoreClick.current = true;
-		update(0);
-		navigator.vibrate?.(10);
-		mic.lock();
-	}
-	function slideTo({ clientX, currentTarget }: PointerEvent<HTMLElement>) {
-		const distance = (clientX - origin.current) / SLIDE_PX;
-		const next = isRtl(currentTarget) ? -distance : distance;
-		// Some slack keeps Delete from flickering at its edge.
-		if (next <= (cancel ? -0.75 : -1)) return -1;
-		return Math.min(1, next);
-	}
-	useEffect(() => {
-		if (!grip) {
-			press.current = null;
-			setSlide(0);
-			onCancelChange(false);
-		}
-	}, [grip, onCancelChange]);
+			: mic.waiting
+				? t("tutorMic.processing")
+				: t("tutorMic.voiceButton");
 
 	return (
 		<>
-			{locked ? (
+			{started ? (
 				<SideButton
 					icon={TrashIcon}
 					label={t("tutorMic.delete")}
 					tone="danger"
 					onClick={mic.discard}
 				/>
-			) : grip ? (
-				<SlideTarget action="delete" reach={-slide} />
 			) : (
 				start
 			)}
-			<div
-				className="relative flex h-[72px] translate-x-[calc(var(--slide)*24px)] items-center justify-center transition-[translate] duration-100 sm:h-[76px] rtl:translate-x-[calc(var(--slide)*-24px)]"
-				style={{ "--slide": slide } as CSSProperties}
+			<MicButton
+				label={label}
+				ring={working ? "still" : started ? "fill" : "invite"}
+				spoken={mic.spoken}
+				onClick={(event) => {
+					if (!started) mic.start();
+					// A double click starts one recording. It must not also send it.
+					else if (event.detail < 2) mic.finish();
+				}}
+				onKeyDown={(event) => {
+					// A key held down must not start and send over and over.
+					if (event.repeat) event.preventDefault();
+					else if (event.key === "Escape" && started) mic.discard();
+				}}
 			>
-				<button
-					type="button"
-					aria-label={label}
-					title={label}
-					aria-keyshortcuts="Space Enter"
-					onContextMenu={(event) => event.preventDefault()}
-					onPointerDown={(event) => {
-						if (!event.isPrimary || event.button !== 0 || press.current != null)
-							return;
-						ignoreClick.current = false;
-						if (locked) return;
-						event.currentTarget.setPointerCapture(event.pointerId);
-						origin.current = event.clientX;
-						begin(event.pointerId);
-					}}
-					onPointerMove={(event) => {
-						if (press.current !== event.pointerId) return;
-						const next = slideTo(event);
-						if (next === 1) lock();
-						else update(next);
-					}}
-					onPointerUp={(event) => {
-						if (press.current !== event.pointerId) return;
-						const next = slideTo(event);
-						if (next === 1) lock();
-						else release(next === -1);
-					}}
-					onPointerCancel={(event) => {
-						if (press.current === event.pointerId) release(true);
-					}}
-					onLostPointerCapture={(event) => {
-						if (press.current === event.pointerId) release(true);
-					}}
-					onKeyDown={(event) => {
-						if (event.key === "Escape" && grip) return release(true);
-						// The same slide for a learner holding the key down.
-						if (
-							press.current != null &&
-							event.key ===
-								(isRtl(event.currentTarget) ? "ArrowLeft" : "ArrowRight")
-						)
-							return lock();
-						if (event.key !== " " && event.key !== "Enter") return;
-						event.preventDefault();
-						if (event.repeat) return;
-						if (locked) release(false);
-						else begin(event.key);
-					}}
-					onKeyUp={(event) => {
-						if (press.current !== event.key) return;
-						event.preventDefault();
-						release(false);
-					}}
-					onBlur={() => {
-						if (press.current !== null) release(true);
-					}}
-					onClick={(event) => {
-						// Switch access and screen readers may synthesize only a click.
-						// They cannot hold, so their recording starts locked.
-						const assistive = event.detail === 0;
-						if (locked) {
-							if (assistive || !ignoreClick.current) release(false);
-						} else if (assistive && !grip) {
-							begin("assistive");
-							lock();
-						}
-					}}
-					className={cn(
-						"relative grid size-[72px] cursor-pointer touch-none select-none place-items-center rounded-full text-white outline-none transition-[background-color,transform] duration-150 [-webkit-touch-callout:none] focus-visible:ring-[3px] focus-visible:ring-signal/40 focus-visible:ring-offset-2 motion-safe:active:scale-[0.97] sm:size-[76px]",
-						cancel
-							? "bg-red-600 hover:bg-red-700"
-							: grip && !locked
-								? "bg-ink"
-								: "bg-cobalt hover:bg-cobalt-hover",
-					)}
-				>
-					{working ? (
-						<LoaderIcon className="size-7 motion-safe:animate-spin" />
-					) : locked ? (
-						<ArrowUpIcon className="size-7" />
-					) : cancel ? (
-						<TrashIcon className="size-7" />
-					) : grip ? (
-						<WaveformIcon className="size-7" />
-					) : (
-						<MicIcon className="size-7" />
-					)}
-				</button>
-			</div>
-			{grip && !locked ? <SlideTarget action="lock" reach={slide} /> : end}
+				{working ? (
+					<LoaderIcon className="size-7 motion-safe:animate-spin" />
+				) : started ? (
+					<ArrowUpIcon className="size-7" />
+				) : (
+					<MicIcon variant="filled" className="size-7" />
+				)}
+			</MicButton>
+			{end}
 		</>
 	);
-}
-
-function isRtl(element: Element) {
-	return getComputedStyle(element).direction === "rtl";
 }

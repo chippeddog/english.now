@@ -477,7 +477,7 @@
 		"paused": "Mikrofon duraklatıldı"
 	},
 	"tutorSettings": {
-		"handsFreeHelp": "Düğmeyi basılı tutmadan konuşun. Pratiğe döndüğünüzde mikrofon dinlemeye başlar.",
+		"handsFreeHelp": "Düğmeye basmadan konuşun. Pratiğe döndüğünüzde mikrofon dinlemeye başlar.",
 		"autoPlay": "Yanıtları sesli oynat",
 		"autoTranslate": "Yanıtları otomatik çevir",
 		"microphone": "Mikrofon",
@@ -488,9 +488,6 @@
 		"typeButton": "Yazın",
 		"voiceButton": "Konuşun",
 		"handsFree": "Eller serbest",
-		"hold": "Konuşmak için basılı tutun",
-		"release": "Göndermek için bırakın",
-		"cancel": "Silmek için bırakın",
 		"delete": "Sil",
 		"send": "Gönder",
 		"connecting": "Bağlanıyor…",

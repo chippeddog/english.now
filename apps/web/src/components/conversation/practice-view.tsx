@@ -145,7 +145,7 @@ export default function PracticeView({ data }: { data: SessionData }) {
 	const lastTutorId = chat.messages
 		.filter((message) => message.role === "assistant")
 		.at(-1)?.id;
-	const busy = saving || mic.busy || mic.holding;
+	const busy = saving || mic.busy || mic.started;
 	// Includes a reply still on its way. Finishing waits until it is saved.
 	const replies = countLearnerReplies(
 		chat.messages.filter((message) => message.role === "user"),
@@ -265,7 +265,7 @@ export default function PracticeView({ data }: { data: SessionData }) {
 							onAutoPlayChange={setAutoPlay}
 						/>
 						<Button
-							disabled={saving || mic.holding}
+							disabled={saving || mic.started}
 							size="default"
 							variant="destructive"
 							className="min-h-9 rounded-full px-3.5 text-sm max-[430px]:size-10 max-[430px]:p-0 sm:min-h-10 sm:px-4"

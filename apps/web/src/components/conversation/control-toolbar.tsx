@@ -3,8 +3,9 @@ import { useMutation } from "@tanstack/react-query";
 import { type RefObject, useEffect, useRef, useState } from "react";
 import {
 	HandsFreeStatus,
-	HoldToTalk,
+	MicButton,
 	SideButton,
+	TapToTalk,
 } from "@/components/tutor/voice-controls";
 import { Button } from "@/components/ui/button";
 import {
@@ -48,7 +49,6 @@ export function ControlToolbar({
 	const trpc = useTRPC();
 	const hint = useMutation(trpc.conversation.hint.mutationOptions());
 	const [hintFor, setHintFor] = useState<string>();
-	const [canceling, setCanceling] = useState(false);
 	const last = chat.messages.at(-1);
 	const lastId = last?.id ?? "start";
 	const showHint = hintFor === lastId;
@@ -67,9 +67,8 @@ export function ControlToolbar({
 		!mic.paused &&
 		!mic.opening &&
 		!mic.audio.active;
-	const glow = canceling
-		? "off"
-		: mic.holding || recording
+	const glow =
+		mic.started || recording
 			? "listen"
 			: thinking
 				? "think"
@@ -180,7 +179,7 @@ export function ControlToolbar({
 				</div>
 			)}
 			{mic.handsFree && <HandsFreeStatus name={name} mic={mic} />}
-			{!typing && mic.holding && mic.full && (
+			{!typing && mic.started && mic.full && (
 				<output className="mx-auto mb-2 block w-fit rounded-full bg-[#F5F7FA] px-3 py-1 font-medium text-xs ring-1 ring-[#172033]/[0.06]">
 					{t("tutorMic.full")}
 				</output>
@@ -206,7 +205,7 @@ export function ControlToolbar({
 						ref={composer}
 						value={chat.draft}
 						maxLength={2000}
-						disabled={mic.holding}
+						disabled={mic.started}
 						onChange={(event) => chat.setDraft(event.target.value)}
 						onKeyDown={(event) => {
 							if (event.key === "Escape" && !chat.draft.trim()) {
@@ -243,40 +242,29 @@ export function ControlToolbar({
 					</Button>
 				</form>
 			) : (
-				<div className="mx-auto grid max-w-xs grid-cols-3 place-items-center gap-2 pt-1">
+				<div className="flex items-center justify-center gap-4 pt-1 sm:gap-5">
 					{mic.handsFree ? (
 						<>
 							{typeButton}
-							<button
-								type="button"
-								aria-label={handsFreeLabel}
-								title={handsFreeLabel}
+							<MicButton
+								label={handsFreeLabel}
+								ring={recording && !mic.muted ? "full" : "still"}
+								spoken={mic.spoken}
+								muted={mic.muted}
 								onClick={mic.toggleMute}
-								className={cn(
-									"grid size-[72px] cursor-pointer place-items-center rounded-full outline-none transition-[background-color,color,box-shadow,transform] duration-150 focus-visible:ring-[3px] focus-visible:ring-signal/40 focus-visible:ring-offset-2 motion-safe:active:scale-[0.97] sm:size-[76px]",
-									mic.muted
-										? "bg-ink text-white hover:bg-ink/90"
-										: "bg-cobalt text-white hover:bg-cobalt-hover",
-									recording && !mic.muted && "ring-[6px] ring-cobalt/15",
-								)}
 							>
 								{mic.muted ? (
 									<MicOffIcon className="size-7" />
 								) : mic.opening ? (
 									<LoaderIcon className="size-7 motion-safe:animate-spin" />
 								) : (
-									<MicIcon className="size-7" />
+									<MicIcon variant="filled" className="size-7" />
 								)}
-							</button>
+							</MicButton>
 							{hintButton}
 						</>
 					) : (
-						<HoldToTalk
-							mic={mic}
-							start={typeButton}
-							end={hintButton}
-							onCancelChange={setCanceling}
-						/>
+						<TapToTalk mic={mic} start={typeButton} end={hintButton} />
 					)}
 				</div>
 			)}

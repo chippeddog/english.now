@@ -463,7 +463,7 @@
 		"paused": "麦克风已暂停"
 	},
 	"tutorSettings": {
-		"handsFreeHelp": "无需按住按钮就能说话。返回练习后，麦克风会自动开始收音。",
+		"handsFreeHelp": "无需点按按钮就能说话。返回练习后，麦克风会自动开始收音。",
 		"autoPlay": "自动朗读回复",
 		"autoTranslate": "自动翻译回复",
 		"microphone": "麦克风",
@@ -474,9 +474,6 @@
 		"typeButton": "文字输入",
 		"voiceButton": "语音输入",
 		"handsFree": "免按键说话",
-		"hold": "按住说话",
-		"release": "松开发送",
-		"cancel": "松开删除",
 		"delete": "删除",
 		"send": "发送",
 		"connecting": "正在连接……",

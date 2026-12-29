@@ -491,7 +491,7 @@
 		"paused": "Microfone pausado"
 	},
 	"tutorSettings": {
-		"handsFreeHelp": "Fale sem precisar segurar um botão. O microfone começa a captar sua voz assim que você volta à prática.",
+		"handsFreeHelp": "Fale sem precisar apertar um botão. O microfone começa a captar sua voz assim que você volta à prática.",
 		"autoPlay": "Reproduzir respostas em voz alta",
 		"autoTranslate": "Traduzir respostas automaticamente",
 		"microphone": "Microfone",
@@ -502,9 +502,6 @@
 		"typeButton": "Digitar",
 		"voiceButton": "Falar",
 		"handsFree": "Mãos livres",
-		"hold": "Segure para falar",
-		"release": "Solte para enviar",
-		"cancel": "Solte para apagar",
 		"delete": "Apagar",
 		"send": "Enviar",
 		"connecting": "Conectando…",

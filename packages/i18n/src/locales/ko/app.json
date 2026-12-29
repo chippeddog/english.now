@@ -463,7 +463,7 @@
 		"paused": "마이크 일시 중지"
 	},
 	"tutorSettings": {
-		"handsFreeHelp": "버튼을 누르고 있지 않아도 말할 수 있어요. 연습 화면으로 돌아가면 마이크가 켜져요.",
+		"handsFreeHelp": "버튼을 누르지 않아도 말할 수 있어요. 연습 화면으로 돌아가면 마이크가 켜져요.",
 		"autoPlay": "답변 음성 재생",
 		"autoTranslate": "답변 자동 번역",
 		"microphone": "마이크",
@@ -474,9 +474,6 @@
 		"typeButton": "글로 입력",
 		"voiceButton": "말하기",
 		"handsFree": "핸즈프리",
-		"hold": "누른 채로 말하기",
-		"release": "손을 떼면 전송돼요",
-		"cancel": "손을 떼면 삭제돼요",
 		"delete": "삭제",
 		"send": "보내기",
 		"connecting": "연결 중…",

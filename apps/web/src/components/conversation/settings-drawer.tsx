@@ -121,7 +121,7 @@ export default function ConversationSettingsDrawer({
 						<button
 							type="button"
 							aria-label={t("tutor.settings")}
-							disabled={mic.holding}
+							disabled={mic.started}
 							className={cn(
 								"grid size-9 shrink-0 cursor-pointer place-items-center rounded-full outline-none transition-[background-color,color,transform] duration-150 focus-visible:ring-[3px] focus-visible:ring-signal/40 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 motion-safe:active:scale-[0.97] sm:size-10",
 								open

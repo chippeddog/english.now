@@ -192,6 +192,13 @@ body {
 	color-scheme: light;
 }
 
+/* Stop the desktop overscroll bounce from dragging the sidebar with the page. */
+@media (width >= 64rem) {
+	html:has([data-app-sidebar]) {
+		overscroll-behavior-y: none;
+	}
+}
+
 :root {
 	--radius: 0.625rem;
 	--background: oklch(1 0 0);
@@ -558,11 +565,19 @@ a:focus-visible .logo-mark .logo-eye-lag {
 	}
 }
 
-/* Chevrons beside the hold-to-talk button show which way to slide. */
-@keyframes slide-hint {
-	50% {
-		translate: var(--slide-hint) 0;
+/* A slow wave leaves the microphone button until the learner starts to record. */
+@keyframes mic-invite {
+	from {
+		scale: 0.82;
+		opacity: 0;
+	}
+	20% {
 		opacity: 0.45;
+	}
+	75%,
+	to {
+		scale: 1.2;
+		opacity: 0;
 	}
 }
 

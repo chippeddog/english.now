@@ -12,8 +12,8 @@ function feed(turn: TutorSpeech, frame: Float32Array, ms: number) {
 	return state;
 }
 
-describe("hold-to-talk microphone", () => {
-	it("does not auto-send a held reply and ignores quick taps and silence", () => {
+describe("tap-to-talk microphone", () => {
+	it("does not auto-send a reply and ignores quick taps and silence", () => {
 		const turn = new TutorSpeech();
 		feed(turn, speech, 200);
 		expect(feed(turn, quiet, 2000)).toBe("recording");
@@ -25,7 +25,7 @@ describe("hold-to-talk microphone", () => {
 		feed(silent, quiet, 2000);
 		expect(silent.take()).toBeNull();
 	});
-	it("bounds long recordings while respecting explicit release", () => {
+	it("bounds long recordings while respecting an explicit send", () => {
 		expect(feed(new TutorSpeech(), speech, MAX_SPEECH_MS)).toBe("full");
 	});
 });
@@ -55,7 +55,7 @@ describe("live microphone frames", () => {
 		if (tail) streamed.push(...tail);
 		expect(new Float32Array(streamed)).toEqual(complete.take());
 	});
-	it("keeps silence and accidental taps local and sends the remaining frames on release", () => {
+	it("keeps silence and accidental taps local and sends the remaining frames when sent", () => {
 		const held = new TutorSpeech();
 		feed(held, quiet, 200);
 		expect(held.drain()).toBeNull();
@@ -68,7 +68,7 @@ describe("live microphone frames", () => {
 		feed(turn, speech, 40);
 		expect(turn.take()).toHaveLength(40 * 16);
 	});
-	it("submits a held reply even if the last frame already streamed", () => {
+	it("submits a reply even if the last frame already streamed", () => {
 		const turn = new TutorSpeech();
 		feed(turn, speech, 200);
 		expect(turn.drain()).toHaveLength(200 * 16);

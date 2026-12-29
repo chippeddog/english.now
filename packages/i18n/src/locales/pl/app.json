@@ -505,7 +505,7 @@
 		"paused": "Mikrofon wstrzymany"
 	},
 	"tutorSettings": {
-		"handsFreeHelp": "Mów bez przytrzymywania przycisku. Mikrofon włączy się, gdy wrócisz do ćwiczenia.",
+		"handsFreeHelp": "Mów bez naciskania przycisku. Mikrofon włączy się, gdy wrócisz do ćwiczenia.",
 		"autoPlay": "Odtwarzaj odpowiedzi na głos",
 		"autoTranslate": "Automatycznie tłumacz odpowiedzi",
 		"microphone": "Mikrofon",
@@ -515,10 +515,7 @@
 		"type": "Wpisz odpowiedź…",
 		"typeButton": "Pisz",
 		"voiceButton": "Mów",
-		"handsFree": "Bez przytrzymywania",
-		"hold": "Przytrzymaj i mów",
-		"release": "Puść, aby wysłać",
-		"cancel": "Puść, aby usunąć",
+		"handsFree": "Bez naciskania",
 		"delete": "Usuń",
 		"send": "Wyślij",
 		"connecting": "Łączenie…",

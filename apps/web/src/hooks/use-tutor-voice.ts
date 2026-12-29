@@ -1,4 +1,7 @@
-import { TutorSpeech } from "@english.now/api/services/tutor-speech";
+import {
+	MAX_SPEECH_MS,
+	TutorSpeech,
+} from "@english.now/api/services/tutor-speech";
 import { useTranslation } from "@english.now/i18n";
 import {
 	useCallback,
@@ -16,9 +19,6 @@ import {
 	speechPcm,
 } from "@/lib/tutor-recorder";
 import type { useTutorMessages } from "./use-tutor-messages";
-
-// "locked" is a hold that goes on after the learner lets go of the button.
-type Grip = "off" | "hold" | "locked";
 
 const MIC_IDLE_MS = 60_000;
 
@@ -46,7 +46,8 @@ export function useTutorVoice({
 	} = chat;
 	const { prepare, stop } = audio;
 	const { openDialog } = useUpgradeDialog();
-	const [grip, setGrip] = useState<Grip>("off");
+	/** The learner pressed the button. The microphone may still be opening. */
+	const [started, setStarted] = useState(false);
 	const [full, setFull] = useState(false);
 	const [open, setOpen] = useState(false);
 	const [input, setInput] = useState<{
@@ -56,29 +57,30 @@ export function useTutorVoice({
 	const turn = useRef<TutorSpeech | null>(null);
 	/** How loud the learner is right now, from 0 to 1, for the glow. */
 	const level = useRef(0);
-	const holding = grip !== "off";
+	/** How much of the longest recording is used, from 0 to 1, for the ring. */
+	const spoken = useRef(0);
 	const recording = handsFree
 		? chat.learnerSpeaking
-		: holding && Boolean(input);
+		: started && Boolean(input);
 	const suspended =
 		!open ||
 		paused ||
 		!canSpeak ||
 		(Boolean(audio.active) && !audio.active?.live) ||
-		(handsFree ? typing : !holding || full);
+		(handsFree ? typing : !started || full);
 
 	// The worklet outlives individual renders. Never restart it for a caption or
 	// a change between learner and tutor speech.
-	const latest = useRef({ suspended, discard, t });
+	const latest = useRef({ suspended, t });
 	useLayoutEffect(() => {
-		latest.current = { suspended, discard, t };
+		latest.current = { suspended, t };
 	});
 
 	const closeMic = useCallback(() => {
 		pauseMic();
 		cancelSpeech();
 		turn.current = null;
-		setGrip("off");
+		setStarted(false);
 		setOpen(false);
 	}, [cancelSpeech, pauseMic]);
 
@@ -98,19 +100,12 @@ export function useTutorVoice({
 		};
 	}, [closeMic, stop]);
 
+	// After a recording, keep the muted track warm for the next press.
 	useEffect(() => {
-		if (grip !== "hold") return;
-		const blur = () => latest.current.discard();
-		window.addEventListener("blur", blur);
-		return () => window.removeEventListener("blur", blur);
-	}, [grip]);
-
-	// After a hold, keep the muted track warm for the next press.
-	useEffect(() => {
-		if (!open || handsFree || holding) return;
+		if (!open || handsFree || started) return;
 		const timer = setTimeout(() => setOpen(false), MIC_IDLE_MS);
 		return () => clearTimeout(timer);
-	}, [open, handsFree, holding]);
+	}, [open, handsFree, started]);
 
 	useEffect(() => {
 		if (!available || chat.reachedLimit) closeMic();
@@ -148,7 +143,8 @@ export function useTutorVoice({
 		if (automatic) chat.setHandsFree(true);
 		else {
 			turn.current = new TutorSpeech();
-			setGrip("hold");
+			spoken.current = 0;
+			setStarted(true);
 			setFull(false);
 		}
 		setOpen(true);
@@ -157,7 +153,7 @@ export function useTutorVoice({
 	function discard() {
 		cancelSpeech();
 		turn.current = null;
-		setGrip("off");
+		setStarted(false);
 	}
 
 	function finish() {
@@ -170,7 +166,6 @@ export function useTutorVoice({
 			pushAudio(speechPcm(tail));
 			chat.sendMessage();
 		} else if (durationMs >= 160) toast.error(t("tutor.transcribeError"));
-		else if (input) toast(t("tutorMic.hold"), { id: "hold-to-talk" });
 		discard();
 	}
 
@@ -210,6 +205,7 @@ export function useTutorVoice({
 			const current = turn.current;
 			if (!current) return;
 			if (current.push(data) === "full") setFull(true);
+			spoken.current = current.durationMs / MAX_SPEECH_MS;
 			const chunk = current.drain();
 			if (chunk) pushAudio(speechPcm(chunk));
 		};
@@ -231,11 +227,11 @@ export function useTutorVoice({
 		handsFree,
 		muted: handsFree && !open,
 		toggleMute: () => (open ? closeMic() : start(true)),
-		holding,
-		locked: grip === "locked",
+		started,
 		full,
 		opening: open && !input,
 		level,
+		spoken,
 		recording,
 		busy: chat.sending,
 		waiting: chat.waiting,
@@ -245,8 +241,7 @@ export function useTutorVoice({
 			closeMic();
 			chat.setHandsFree(false);
 		},
-		hold: () => start(false),
-		lock: () => setGrip((grip) => (grip === "hold" ? "locked" : grip)),
+		start: () => start(false),
 		discard,
 		finish,
 		sendText: () => chat.sendMessage(chat.draft),
